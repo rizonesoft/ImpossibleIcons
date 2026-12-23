@@ -200,7 +200,7 @@ def check_notes(row, failed, following=()):
 
 
 def snapshot():
-    return os_probe.head_commit(ROOT, None), gallery.inputs(), gallery.read('site/icons.html')
+    return os_probe.head_commit(ROOT, None), gallery.inputs(), gallery.read('gallery/icons.html')
 
 
 def verify(base, names, spec):
@@ -227,7 +227,7 @@ def verify(base, names, spec):
     hashes = {path: value for value, path in
               (line.split('  ', 1) for line in packed(start[0], 'icons/color/SOURCES.sha256').decode().splitlines())}
     manifest = engine.parse(packed(start[0], 'pack/manifest.json'))['assets']
-    page = gallery.read('site/icons.html').decode()
+    page = gallery.read('gallery/icons.html').decode()
     guide = gallery.read('docs/icons.md').decode().splitlines()
     index = cards(page)
     starts = {match[1]: match.start() for match in re.finditer(r'<article data-key="([^"]+)"', page)}
