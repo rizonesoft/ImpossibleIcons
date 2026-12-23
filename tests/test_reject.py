@@ -37,6 +37,8 @@ def brand(tmp_path):
     )
     # The tools of today need the parts of today, so the generated drawings are made again from both.
     shutil.copytree(REPO / 'parts', root / 'parts', dirs_exist_ok=True, ignore=shutil.ignore_patterns('__pycache__'))
+    # An accepted value names the section of the plan that owns it, and that is a section of today.
+    shutil.copytree(REPO / 'todo', root / 'todo')
     command(root, ENGINE, 'build')
     command(root, 'tools/pack.py', 'build')
     accept(root)
