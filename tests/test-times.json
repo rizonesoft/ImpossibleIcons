@@ -22,7 +22,7 @@
  "scripts/tests/test_writer_scorecard.py": 1,
  "tests/test_app_rules.py": 85,
  "tests/test_approved.py": 284,
- "tests/test_brand_hooks.py": 424,
+ "tests/test_hooks.py": 424,
  "tests/test_check.py": 352,
  "tests/test_check_icons.py": 23,
  "tests/test_consistency.py": 240,

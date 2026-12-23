@@ -53,7 +53,7 @@ def accept(root):
     for icon in result(root, STATUS):
         for (rule, size), value in consistency.family(icon, consistency.source(icon, root)).items():
             if beyond := {part: number for part, number in value.items() if consistency.excess(rule, number)[0] > 0}:
-                records.append({'icon': icon, 'rule': rule, 'size': size, 'value': beyond, 'owner': 'D06 T02 §1',
+                records.append({'icon': icon, 'rule': rule, 'size': size, 'value': beyond, 'owner': 'D01 T01 §4',
                                 'reason': 'drawn before the rule'})
     (root / consistency.EXCEPTIONS).write_text(json.dumps(records))
 
@@ -86,7 +86,7 @@ def test_refuse(brand):
         assert targets(brand, key) == specific
         assert targets(brand) == before
     (brand / 'tools/brand-revision').write_text('0' * 40 + '\n')
-    reject(brand, 'No contrast', error='Impossible Brand')
+    reject(brand, 'No contrast', error='Impossible Icons')
     assert targets(brand) == before
 
 
@@ -255,7 +255,7 @@ except ValueError as error:
     raise SystemExit(str(error))
 """)
     before = targets(brand)
-    command(brand, 'tools/call.py', error='Impossible Brand')
+    command(brand, 'tools/call.py', error='Impossible Icons')
     assert targets(brand) == before
 
 
@@ -321,7 +321,7 @@ def test_parser_before_dependencies(brand):
     (brand / 'tools/brand-revision').write_text('0' * 40 + '\n')
     parser_exit(brand, ['--help'], 0, 'reason')
     parser_exit(brand, [KEY], 2, 'required: reason')
-    command(brand, ENGINE, 'reject', KEY, '--', '-blurry', error='Impossible Brand')
+    command(brand, ENGINE, 'reject', KEY, '--', '-blurry', error='Impossible Icons')
     assert targets(brand) == before
 
 

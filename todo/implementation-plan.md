@@ -16,13 +16,13 @@ Sections: 1 | Checklist items: 5
 
 ### Phase 1: Releases, requests, sizes and family
 
-Sections: 4 | Checklist items: 22
+Sections: 4 | Checklist items: 23
 
 | Status | Reference  | Deliverable                                         | Needs       | Items |
 | ------ | ---------- | --------------------------------------------------- | ----------- | ----- |
 | [ ]    | D01 T01 §2 | Releases with a version and checksums               | none        | 6     |
 | [ ]    | D01 T01 §3 | Everything Impossible OS and the programs ask for   | none        | 5     |
-| [ ]    | D01 T01 §4 | Sizes for screens at 125 and 250 percent            | none        | 6     |
+| [ ]    | D01 T01 §4 | Sizes for screens at 125 and 250 percent            | none        | 7     |
 | [ ]    | D01 T01 §5 | Rows of the family list and proof of every importer | third-party | 5     |
 
 ### Phase 2: High contrast and more icons
@@ -54,4 +54,4 @@ Sections: 1 | Checklist items: 2
 
 Progress: 0/11 verified sections, 1 ready to run now.
 
-Checklist: 0/54 items completed (includes Commit items).
+Checklist: 0/55 items completed (includes Commit items).

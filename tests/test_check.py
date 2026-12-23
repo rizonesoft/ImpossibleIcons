@@ -343,12 +343,12 @@ def test_missing_asset_is_reported_and_nothing_is_written(tmp_path, capsys):
         return err.splitlines()
 
     before = snapshot()
-    assert refused().count(diagnostic) == 1
+    assert sum(line.startswith(diagnostic) for line in refused()) == 1
     assert snapshot() == before
     git(tmp_path, 'init', '-b', 'main')
     git(tmp_path, 'add', '.')
     shutil.copyfile(REPO / 'pack/manifest.json', manifest)
     before = snapshot()
-    assert refused('--staged').count(diagnostic) == 1
+    assert sum(line.startswith(diagnostic) for line in refused('--staged')) == 1
     assert snapshot() == before
     assert check.main(tmp_path) == 0, capsys.readouterr()

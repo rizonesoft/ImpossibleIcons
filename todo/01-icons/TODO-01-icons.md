@@ -47,7 +47,7 @@ title: "TODO-01 -- Impossible Icons"
 
 ## 1. Outside review of the first version
 
-The first version (2026-12-23) was built in one go: the website, the guides, the drift check, the workflows and the copy of the site kit in `tools/common/`. This section has it read by the pinned reviewer and repairs what it finds, before anything is built on it.
+The first version (2026-12-23) was built in one go: the website, the guides, the drift check, the workflows and the copy of the site kit in `tools/common/`. This section has it read by the pinned reviewer and repairs what it finds, before anything is built on it. Codex read all four new repositories once on 2026-12-23 (40 findings); the true ones about the code were repaired the same day and those about the plan are in the sections below, so this section reads the state after that.
 
 **Phase:** 0
 **Needs:** none
@@ -60,7 +60,7 @@ The first version (2026-12-23) was built in one go: the website, the guides, the
 2. Repair each true finding at its source. Done when: every blocking finding has a test that failed first.
 
 - [ ] Give the reviewer the whole of `tools/website.py`, `tools/readme.py` and `tools/drift.py` with this repository's promises from `README.md`. Done when: each finding is recorded as true or false with its evidence. Cheaper substitute: a review of the last diff alone.
-- [ ] Do the same for `site/` in a browser at 390 and 1280 pixels, light and dark, with `tools/common/browser/check.mjs`. Done when: the pictures of all pages are looked at and each visible fault is a finding. Cheaper substitute: the check alone, without looking.
+- [ ] Do the same for `site/` in a browser at 390 and 1280 pixels, light and dark, with `tools/common/browser/check.mjs build/site --every --pictures build/pictures`. Done when: the pictures of all pages are looked at and each visible fault is a finding. Cheaper substitute: the check alone, without looking.
 - [ ] Break each promise of `family.json` on purpose in a scratch clone: a changed copy, a deleted one, an old README and an old page. Done when: `tools/drift.py` names each and repairs what it may. Cheaper substitute: reading the code.
 - [ ] Prove the workflows of `.github/workflows/` on GitHub: a red test holds the site back, and a planted drift is repaired by `drift.yml`. Done when: the runs are named in the record with their links. Cheaper substitute: a run on this computer.
 - [ ] Commit: `review: faults of the first version repaired`
@@ -104,7 +104,7 @@ Impossible OS and each program name the icons they show. This section holds that
 1. Read what is asked for with `tools/asked.py`. Done when: the list names the repository and file of each request.
 2. Draw what is missing. Done when: the list is empty.
 
-- [ ] Write `tools/asked.py`: read the icon names from Impossible OS (`resources/icons/`, its icon table) and from each program's `brand.json`, at the commit on `main`. Done when: an icon that is asked for and is not here is named with the place that asks. Cheaper substitute: a list typed by hand.
+- [ ] Write `tools/asked.py`: read the icon names from Impossible OS (`resources/icons/`, its icon table) and the icon rows of each program in Impossible SDK's `site/family.json`, at the commit on `main`; a program without a row, or with one that cannot be read, is named as such and never skipped. Done when: an icon that is asked for and is not here is named with the place that asks, and a program without a row is a fault in a test. Cheaper substitute: a list typed by hand.
 - [ ] Name each icon here that nobody uses, in `python3 tools/asked.py --unused`. Done when: each has a reason to stay in `catalogue.json` or a proposal to go. Cheaper substitute: leaving them unnamed.
 - [ ] Draw every missing icon, with its 24 and 16, in `icons/apps/` or `icons/src/`. Done when: `python3 tools/asked.py` exits 0. Cheaper substitute: an icon that stands for two things.
 - [ ] Run `tools/asked.py` in `tools/drift.py` as a row of its own. Done when: a new request becomes an issue within six hours. Cheaper substitute: a run by hand.
@@ -127,13 +127,14 @@ Windows at 125 percent asks for 20 and 40 pixels, and at 150 and 250 percent for
 2. Put 20 and 40 into the ICO files. Done when: Windows takes them.
 
 - [ ] Make `icons/color/{20,40,60,80}` with `tools/render.py`, the 20 from the drawing for 24 or 16, whichever scores better in `tools/score.py`. Done when: the choice of each icon is written down and all pass the contrast and the edge test. Cheaper substitute: the 24 scaled for all.
+- [ ] Let `tools/check_icons.py`, `tools/render.py`, `tools/website.py` and the rules in `docs/drawing.md` take a drawing `<name>.20.svg`, which an icon may have and need not. Done when: a test passes with one, and `<name>.21.svg` is still refused. Cheaper substitute: a name that the hook lets through unread.
 - [ ] Draw a 20 of its own as `<name>.20.svg` where neither passes. Done when: `python3 tools/check.py` exits 0 for all icons at 20. Cheaper substitute: a lower limit.
-- [ ] Put 20 and 40 into each ICO of `tools/website.py` and into the slider and the panel. Done when: the browser check finds 16, 20, 24, 32, 40, 48, 64, 128 and 256 in an ICO. Cheaper substitute: the PNG alone.
+- [ ] Put 20 and 40 into each ICO of `tools/website.py` and into the slider and the panel. Done when: the browser check finds 16, 20, 24, 32, 40, 48, 64, 128 and 256 in an ICO, and the PNG files of 60 and 80 on the page and in both archives. Cheaper substitute: the PNG alone.
 - [ ] Draw the 16 of the PDF file again so that its record can leave `icons/exceptions.json`, or say there why it has to stay. Done when: `python3 tools/consistency.py` exits 0. Cheaper substitute: a wider limit for all.
 - [ ] Tell Impossible OS and Impossible SDK with `helio ask` that the sizes are there. Done when: both answered with a commit or a plan section. Cheaper substitute: waiting until they notice.
 - [ ] Commit: `icons: sharp at 125 and 250 percent`
 
-**Test checkpoint:** `python3 tools/check.py` exits 0 and fails when a 20 is replaced by a scaled 256.
+**Test checkpoint:** `python3 tools/check.py` exits 0 and fails when a 20, a 40, a 60 or an 80 is replaced by a scaled 256.
 
 ## 5. Rows of the family list and proof of every importer
 
@@ -168,12 +169,12 @@ With high contrast on, a person sees few colours and needs clear edges. Soft gra
 
 **Build order:**
 
-1. Settle the look with five icons. Done when: they pass 7:1 on black and on white.
+1. Settle the look with five icons, each as a pair: one for a black ground, one for a white. Done when: each passes 7:1 on its own ground.
 2. Make the others. Done when: all system, tool, settings and file icons have one.
 
-- [ ] Write the rules for high contrast in `docs/icons.md`, and the folder, page, monitor, drive and gear in `parts/` by them. Done when: each part passes 7:1 against `#000000` and `#FFFFFF`. Cheaper substitute: the colour icon in grey.
-- [ ] Make the set in `icons/contrast/` from those parts for the system, tools, settings, access, files, folders and devices. Done when: `python3 tools/check.py` measures 7:1 for each at 16, 24, 32 and 48. Cheaper substitute: one large size.
-- [ ] Add the ground "High contrast" to the website and the files to each icon's page. Done when: the browser check finds the contrast file under that ground. Cheaper substitute: the colour icon on black.
+- [ ] Write the rules for high contrast in `docs/icons.md`, and the folder, page, monitor, drive and gear in `parts/` by them. One colour cannot pass 7:1 on both grounds, so each part has a version for black and one for white. Done when: each version passes 7:1 against its ground, `#000000` or `#FFFFFF`. Cheaper substitute: the colour icon in grey.
+- [ ] Make the set in `icons/contrast/black/` and `icons/contrast/white/` from those parts for the system, tools, settings, access, files, folders and devices. Done when: `python3 tools/check.py` measures 7:1 for each on its own ground at 16, 24, 32 and 48. Cheaper substitute: one large size.
+- [ ] Add the grounds "High contrast, black" and "High contrast, white" to the website and the files to each icon's page. Done when: the browser check finds the right file under each ground. Cheaper substitute: the colour icon on black.
 - [ ] Give Impossible OS the set with `helio ask impossible/watcher`, with the names it needs. Done when: the request is answered with a plan section. Cheaper substitute: files that nobody loads.
 - [ ] Commit: `icons: a set for high contrast`
 

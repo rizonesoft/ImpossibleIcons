@@ -345,8 +345,8 @@ def test_an_icon_that_a_program_never_had_is_not_taken_yet(art, capsys):
     git(brand.parent / 'Go', 'remote', 'add', 'origin', str(brand.parent / 'Go.git'))
     push(brand.parent / 'Go', {'identity/icon-64.png': 'old 64 Go', 'helio.conf': 'project: impossible\nlane: go\n'})
     push(brand, {'consumers.json': json.dumps(expected(['Chess', 'Sudoku', 'Go'])), 'icons/color/64/go.png': 'old 64 Go', 'icons/color/256/go.png': 'old 256 Go'})
-    assert report() == 1
-    assert capsys.readouterr().out.splitlines() == ['not taken yet: Go identity/icon-256.png icons/color/256/go.png']
+    assert report() == 0     # an offer, not a fault: the program decides when it takes it
+    assert capsys.readouterr().out.splitlines() == ['not taken yet: Go identity/icon-256.png icons/color/256/go.png', 'every copy that a program took is in step']
 
 
 def test_an_old_main_and_a_missing_program_are_not_called_in_step(art, capsys):

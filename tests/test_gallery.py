@@ -12,7 +12,7 @@ import render
 import score
 from gitfixtures import PACK_TIMEOUT, REPO, git, run_tree
 from playwright.sync_api import sync_playwright
-from test_brand_hooks import make_repo
+from test_hooks import make_repo
 from test_polish import draft as draft_fixture
 from test_polish import polish, prepare, revise
 from test_sheet import floor

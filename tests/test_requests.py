@@ -336,7 +336,7 @@ def test_native_names(setup):
     records = []
     for kind, name in items:
         item = req(name) | {'kind': kind}
-        item['draft_path'] = 'drafts/' + name
+        item['draft_path'] = f'drafts/{name}.svg'
         records.append(item)
     publish(setup['Print'], *records)
     assert collect(root).count('already in the pack') == 3
@@ -348,7 +348,7 @@ def test_native_names(setup):
     line = next(line for line in body.splitlines() if line.startswith('**Request inputs**'))
     meta = json.loads(line.split('`')[1])
     assert (meta['kind'], meta['name']) == items[2]
-    assert meta['sources'][0]['draft_path'] == 'drafts/os_logo_16'
+    assert meta['sources'][0]['draft_path'] == 'drafts/os_logo_16.svg'
     assert meta['sources'][0]['draft_sha256'] == 'a' * 64
     assert collect(root).count('unchanged') == 3
     assert not git(root, 'status', '--porcelain')

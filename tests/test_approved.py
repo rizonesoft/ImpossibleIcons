@@ -478,7 +478,7 @@ def test_system_reviews():
 
 
 def test_system_rerun(tmp_path, monkeypatch):
-    from test_brand_hooks import make_repo
+    from test_hooks import make_repo
 
     root = make_repo(tmp_path, REPO)
     for module in (gallery, gallery.engine, render):

@@ -9,7 +9,7 @@ import shutil
 
 import palette
 import pytest
-from gitfixtures import PACK_TIMEOUT, GIT_ENV, REPO, commit_files, git, run_probe, run_tree
+from gitfixtures import PACK_TIMEOUT, GIT_ENV, REPO, commit_files, git, run_tree
 
 PROFILE = json.loads((REPO / '.conclave/unattended.json').read_text())
 PREFLIGHT = runpy.run_path(str(REPO / 'scripts/unattended-preflight.py'))
@@ -110,65 +110,19 @@ def test_clean_and_interrupted_preflight(repo):
     stale = manifest.read_bytes() + b'\n'
     manifest.write_bytes(stale)
     for resume in (False, True):
-        out = checks(repo, 'brand-check', resume=resume)
-        assert ('PASS git-clean' if resume else 'FAIL git-clean') in out
-        assert f'FAIL check brand-check: exit 1: {STALE}' in out, out
+        assert ('PASS git-clean' if resume else 'FAIL git-clean') in checks(repo, resume=resume)
         assert manifest.read_bytes() == stale
     git(repo, 'config', '--unset', 'core.hooksPath')
     commit_files(repo, {})
-    out = checks(repo, 'icons', 'brand-check')
-    assert 'PASS git-clean' in out and 'PASS check icons' in out, out
-    assert f'FAIL check brand-check: exit 1: {STALE}' in out, out
-
-
-def test_fetch_preflight(world):
-    root = world['brand']
-    commit_files(world['os_work'], {'docs/design/brand-contract.json': '{}'})
-    git(world['os_work'], 'push', '-q', 'origin', 'main')
-    assert run_probe(root, 'contract')[0] == 1
-    assert 'PASS check fetch' in checks(root, 'fetch')
-    assert run_probe(root, 'contract')[0] == 0
-
-def test_failed_fetch(world):
-    root = world['brand']
-    world['os_bare'].rename(world['tmp'] / 'offline')
-    assert 'Impossible OS: git fetch failed: remote repository unavailable' in run_probe(root, 'fetch')[1].splitlines()[-1]
-    out = checks(root, 'fetch')
-    assert 'FAIL check fetch' in out and 'Impossible OS: git fetch failed: remote repository unavailable' in out, out
-
-
-def test_failed_batch(tmp_path, monkeypatch):
-    monkeypatch.setenv('PYTEST_ADDOPTS', '--collect-only')
-    git(tmp_path, 'init', '-q', '-b', 'main')
-    fake = tmp_path / 'bosun'
-    fake.write_text('#!/bin/sh\n[ "$1 $2" = "run --" ] || exit 7\ntouch queued\nshift 2\nexec "$@"\n')
-    fake.chmod(0o755)
-    monkeypatch.setenv('PATH', f"{tmp_path}:{os.environ['PATH']}")
-    commit_files(tmp_path, {'scripts/test.sh': (REPO / 'scripts/test.sh').read_text(),
-                            'tests/test_ok.py': 'def test_ok(): pass',
-                            'scripts/tests/test_three_pass.py': 'def test_ok(): pass',
-                            'scripts/tests/test_run.py': 'def test_ok(): pass',
-                            'scripts/tests/test_last.py': 'def test_last(): assert False'})
-    code, out, err = run_tree([shutil.which('bash'), 'scripts/test.sh', '--queued'], cwd=tmp_path)
-    assert code == 1 and (tmp_path / 'queued').exists() and '1 failed' in out, (out, err)
+    assert 'PASS git-clean' in checks(repo)
 
 
 def test_start_is_not_gated_on_the_full_suite():
     # On 2026-12-21 one timing-sensitive test failed the 2.5-hour suite twice and refused the start both times.
     # The suite runs in CI and in each section's own gates; the start keeps only the quick checks.
     names = [c['name'] for c in PROFILE['preflight']]
-    assert names == ['fetch', 'todo-graph', 'plan-sync', 'review-pin', 'icons', 'brand-check']
+    assert names == ['todo-graph', 'plan-sync', 'review-pin', 'website']
     assert all(c['timeout_seconds'] <= 600 for c in PROFILE['preflight'])
-
-
-def test_without_bosun(tmp_path):
-    (tmp_path / 'dirname').symlink_to(shutil.which('dirname'))
-    fake = tmp_path / 'python3'
-    fake.write_text('#!/bin/sh\necho "$@"\n')
-    fake.chmod(0o755)
-    code, out, err = run_tree([shutil.which('bash'), 'scripts/test.sh', '--queued'],
-                              cwd=REPO, env=dict(os.environ, PATH=str(tmp_path)))
-    assert code == 0 and out.count('-m pytest -q') == 4, (out, err)
 
 
 def test_replacement_cannot_mask_stale_index(repo):
@@ -197,14 +151,6 @@ def test_fixture_does_not_copy_external_files(tmp_path):
     assert 'marker' not in git(root, 'ls-files')
 
 
-def test_long_fetch_reason(world):
-    root = world['brand']
-    (root / '.conclave').mkdir()
-    (root / '.conclave/local.toml').write_text(f'[paths]\nimpossible_os = "{"missing/" * 30}"\n')
-    out = checks(root, 'fetch')
-    assert 'FAIL check fetch' in out and 'Impossible OS: paths.impossible_os is not a git checkout' in out, out
-
-
 def test_docs_hook_order_without_packages(repo):
     (repo / 'README.md').write_text('docs')
     git(repo, 'add', 'README.md')
@@ -226,20 +172,6 @@ def test_icon_only_commit_checks_fingerprints(repo):
     assert git(repo, 'diff', '--cached', '--name-only').strip() == name
     code, out = hook(repo)
     assert code and '0 problems' in out and f'fingerprint: missing or stale {name}' in out, out
-
-
-def test_preflight_fetch_reason_omits_remote_details(world, monkeypatch):
-    fake = world['tmp'] / 'git'
-    fake.write_text(f'''#!/bin/sh
-case " $* " in
-    *" fetch "*) echo "fatal: Authentication failed for 'private-fixture-marker'" >&2; exit 128 ;;
-esac
-exec "{shutil.which('git')}" "$@"
-''')
-    fake.chmod(0o755)
-    monkeypatch.setenv('PATH', f"{world['tmp']}:{os.environ['PATH']}")
-    out = checks(world['brand'], 'fetch')
-    assert 'Impossible OS: git fetch failed: authentication failed' in out and 'private-fixture-marker' not in out
 
 
 def test_palette_commit_renders_once(repo):

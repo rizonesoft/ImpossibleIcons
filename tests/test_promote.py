@@ -5,7 +5,7 @@ import json
 import part_new
 import pytest
 from gitfixtures import REPO, git
-from test_brand_hooks import make_repo
+from test_hooks import make_repo
 from test_polish import GUIDE, polish, prepare
 from test_polish import draft as sample_draft
 from test_validate import CHECK, ENGINE, command, square
@@ -90,7 +90,7 @@ def test_staged_tables(tmp_path):
     command(root, CHECK, error='non-draft: computer')
     guide.write_bytes(clean + b'\n')
     git(root, 'add', GUIDE)
-    assert 'Brand pack verified' in command(root, CHECK, '--staged')
+    assert 'Icons pack verified' in command(root, CHECK, '--staged')
     unpack(root, 'folder_closed', 'folder_closed')
     command(root, 'tools/gallery.py')
     git(root, 'add', STATUS, PACK, GUIDE, 'gallery')
@@ -104,7 +104,7 @@ def test_staged_tables(tmp_path):
     command(root, CHECK, error='missing draft row: folder_closed')
     guide.write_bytes(valid + b'\n')
     git(root, 'add', GUIDE)
-    assert 'Brand pack verified' in command(root, CHECK, '--staged')
+    assert 'Icons pack verified' in command(root, CHECK, '--staged')
 
 
 def unpack(root, key, file):

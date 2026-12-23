@@ -385,7 +385,7 @@ def test_a_small_drawing_that_renders_slowly_is_found(tmp_path):
     plain = tmp_path / 'plain.svg'
     plain.write_text(SVG.format('<rect width="48" height="48"/>'))
     assert limits.drawing(slow)['bytes'] < FILE['main']['bytes']
-    most = {'processor.one render': 5 * limits.one_render(plain)}
+    most = {'processor.one render': 5 * limits.one_render(plain, 0)}     # the least of three, so a cold start does not raise it
     took = {path.name: limits.one_render(path) for path in (slow, plain)}
     assert [line.split(': ')[1] for line in limits.slow(most, took)] == ['slow.svg']
 
