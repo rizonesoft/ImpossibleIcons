@@ -33,7 +33,7 @@ export default async function ({browser, engine, address, say, shots}) {
   await page.keyboard.press('ArrowRight');
   await page.waitForFunction(() => document.querySelector('#panel .name').textContent !== 'Music Folder', null, {timeout: 5000}).catch(() => say(`${engine}: the next icon does not open`));
   await page.keyboard.press('Escape');
-  if (await page.locator('#panel[open]').count() || page.url().includes('#')) say(`${engine}: the panel does not close`);
+  await page.waitForFunction(() => !document.getElementById('panel').open && !location.hash, null, {timeout: 5000}).catch(() => say(`${engine}: the panel does not close`));
   // The panel and the page are one text; an ICO is one that Windows can read.
   const made = await page.evaluate(async () => {
     const data = new DataView(await (await fetch('/ico/mail.ico')).arrayBuffer()), sizes = [];

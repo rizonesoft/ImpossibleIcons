@@ -71,7 +71,7 @@ def apply(key, reason, snapshot):
 def run(key, reason):
     require(render.NAME.fullmatch(key + '.svg') and '.' not in key, f'invalid icon name: {key}')
     require(reason.strip() and reason.isprintable(), 'expected a printable, nonblank reason')
-    part_new.require_checkout('reject icons in Impossible Brand')
+    part_new.require_checkout('reject icons in Impossible Icons')
     with render.render_lock(resume=True):
         render.checked(engine.ROOT / 'build/contract.lock')
         with contract.pinned(engine.ROOT) as snapshot:

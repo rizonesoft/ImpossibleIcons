@@ -53,6 +53,5 @@
  "tests/test_score.py": 12,
  "tests/test_seed_identity.py": 128,
  "tests/test_sheet.py": 25,
- "tests/test_suite.py": 1,
  "tests/test_validate.py": 14
 }

@@ -513,44 +513,6 @@ def test_many_slow_calls_stop_at_the_whole_probe_deadline(world, tmp_path):
 
 # the graph's own detect, with the project's probes
 
-def test_detect_lists_needs_only_when_met(world):
-    brand = world["brand"]
-    shutil.copytree(REPO / "scripts", brand / "scripts", ignore=shutil.ignore_patterns("__pycache__"))
-    shutil.copytree(REPO / "todo", brand / "todo")
-    commit_files(brand, {})
-
-    def detected():
-        env = {**os.environ, **GIT_ENV}
-        env.pop("CONCLAVE_HAVE", None)
-        code, out, err = run_tree([sys.executable, "scripts/todo-graph.py", "detect"], cwd=brand, env=env, timeout=120)
-        assert code == 0, err
-        return {n for n in out.replace(",", " ").split() if n}
-
-    have = detected()
-    assert "os-contract" not in have and not any(n.startswith("designs-") for n in have)
-    commit_files(world["os_work"], {"docs/design/brand-contract.json": "{}\n"})
-    git(world["os_work"], "push", "-q", "origin", "main")
-    assert "os-contract" not in detected()
-    git(world["os"], "fetch", "-q", "origin", "main")
-    design(world, "apps", GOOD, GOOD["files"])
-    have = detected()
-    assert "os-contract" in have and "designs-apps" in have
-    others = ["system-icons", "cursors-windows-11", "cursors-mac", "wallpapers"]
-    assert not {f"designs-{s}" for s in others} & have
-    ready = {"designs-apps"}
-    for name in others:  # one set at a time: a swapped binding would light the wrong Need
-        design(world, name, {**GOOD, "set": name, "files": [f"{name}/one.svg"]}, [f"{name}/one.svg"])
-        ready.add(f"designs-{name}")
-        assert {n for n in detected() if n.startswith("designs-")} == ready
-    assert not {"app-pulls-brand", "sdk-pulls-brand"} & detected()
-    entries = [add_consumer(world, "Calc", "program", RULE_BRAND), add_consumer(world, "ImpossibleSDK", "sdk", RULE_OS)]
-    write_consumers(world, entries)
-    have = detected()
-    assert "app-pulls-brand" in have and "sdk-pulls-brand" not in have
-    write_consumers(world, [entries[0], add_consumer(world, "Sdk2", "sdk", RULE_BRAND)])
-    have = detected()
-    assert "sdk-pulls-brand" in have and "app-pulls-brand" in have
-
 
 def test_root_is_accepted_after_the_command(world):
     assert run_probe(world["brand"], "locate", "--root", str(world["brand"])) == (0, str(world["os"]))

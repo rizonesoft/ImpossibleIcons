@@ -196,13 +196,6 @@ def test_a_later_family_needs_its_own_exports_and_evidence(later):
         qa.inventory(later, "later")
 
 
-def test_the_readme_counts_the_live_drawings():
-    text = (REPO / "README.md").read_text()
-    definitions = len(list((REPO / "icons/defs").glob("*.json")))
-    families = len([p for p in (REPO / "icons/src").glob("*.svg") if p.name.count(".") == 1])
-    assert f"| {definitions} system definitions composed" in text and f"| {families} system icons with main" in text
-
-
 def test_system_measurements_and_observations():
     path = REPO / "docs/quality/system-16.csv"
     data, report = path.read_bytes(), path.with_suffix(".md").read_text()

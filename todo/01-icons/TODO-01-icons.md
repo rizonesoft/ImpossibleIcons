@@ -129,6 +129,7 @@ Windows at 125 percent asks for 20 and 40 pixels, and at 150 and 250 percent for
 - [ ] Make `icons/color/{20,40,60,80}` with `tools/render.py`, the 20 from the drawing for 24 or 16, whichever scores better in `tools/score.py`. Done when: the choice of each icon is written down and all pass the contrast and the edge test. Cheaper substitute: the 24 scaled for all.
 - [ ] Draw a 20 of its own as `<name>.20.svg` where neither passes. Done when: `python3 tools/check.py` exits 0 for all icons at 20. Cheaper substitute: a lower limit.
 - [ ] Put 20 and 40 into each ICO of `tools/website.py` and into the slider and the panel. Done when: the browser check finds 16, 20, 24, 32, 40, 48, 64, 128 and 256 in an ICO. Cheaper substitute: the PNG alone.
+- [ ] Draw the 16 of the PDF file again so that its record can leave `icons/exceptions.json`, or say there why it has to stay. Done when: `python3 tools/consistency.py` exits 0. Cheaper substitute: a wider limit for all.
 - [ ] Tell Impossible OS and Impossible SDK with `helio ask` that the sizes are there. Done when: both answered with a commit or a plan section. Cheaper substitute: waiting until they notice.
 - [ ] Commit: `icons: sharp at 125 and 250 percent`
 

@@ -147,6 +147,7 @@ def test_cold_identity(tmp_path, inventory_root):
     # expanded inventory, including new hashes and their order, to a cold build.
     hashes = Path('icons/color/SOURCES.sha256')
     original = expected.pop(hashes).splitlines(keepends=True)
+    expected.pop(Path('icons/color/LICENSE.md'))  # MIT since the icons are their own product
     current = assets(inventory_root)
     assert {p: current[p] for p in expected} == expected
     pinned = set(original)
