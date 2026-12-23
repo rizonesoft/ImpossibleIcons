@@ -5,7 +5,9 @@ import struct
 import sys
 from html import escape
 
-from common.shell import Refused, archive, main
+import contract
+import palette
+from common.shell import Refused, archive, main, slug
 
 SIZES = (16, 24, 32, 48, 64, 96, 128, 256)     # the steps of the slider; 72 is taken from the downloads
 START, PROOF = 64, ("folder_pictures", "mail", "settings")
@@ -25,11 +27,21 @@ def rows(root):
     drawn = {p.stem for p in (root / "icons/color/256").glob("*.png")}
     if drawn ^ listed["icons"].keys():
         raise Refused(f"catalogue.json and icons/color/ differ: {', '.join(sorted(drawn ^ listed['icons'].keys())[:5])}")
+    for name in [*listed["icons"], *(c for c, _ in listed["categories"])]:
+        slug(name)
     known = {name for name, _ in listed["categories"]}
     for name, row in listed["icons"].items():
         if row["category"] not in known:
             raise Refused(f"catalogue.json: {name} has the unknown category {row['category']}")
     return listed
+
+
+def coloured(drawing, name, lookup, tokens):
+    """The drawing with its colours in place of the names of the palette, which no browser knows."""
+    done = palette.transform(drawing, lookup, token_theme="light", tokens=tokens, allow_literals=True)
+    if b"palette:" in done:
+        raise Refused(f"{name}: a name of the palette is left in it")
+    return done
 
 
 def article(name, row, near, files):
@@ -57,13 +69,14 @@ COPY = [""]
 def build(site):
     root, listed = site.root, rows(site.root)
     icons, COPY[0] = listed["icons"], site.icons["copy"]
+    lookup, tokens = palette.theme_lookup("light", palette.read(root / "palette.json")["roles"]), contract.load(root)[0]["tokens"]
     licence, everything, drawings = (root / "LICENSE").read_bytes(), {}, {}
     order = [n for c, _ in listed["categories"] for n in sorted((n for n, r in icons.items() if r["category"] == c), key=lambda n: icons[n]["title"].lower())]
     for name in order:
         folder = root / ("icons/apps" if (root / f"icons/apps/{name}.svg").exists() else "icons/src")
         pictures = []
         for variant in ("", ".24", ".16"):
-            drawing = (folder / f"{name}{variant}.svg").read_bytes()
+            drawing = coloured((folder / f"{name}{variant}.svg").read_bytes(), f"{name}{variant}.svg", lookup, tokens)
             site.add(f"svg/{name}{variant}.svg", drawing)
             everything[f"svg/{name}{variant}.svg"] = drawings[f"{name}{variant}.svg"] = drawing
         for size in (16, 24, 32, 48, 64, 72, 96, 128, 256):
