@@ -324,9 +324,9 @@ def test_a_copy_is_in_step_behind_changed_missing_or_not_taken(art, capsys):
     brand, push, report = art
     old = git(brand, 'rev-parse', 'HEAD').strip()
     assert report() == 0 and capsys.readouterr().out == 'every copy that a program took is in step\n'
-    push(brand, {'icons/color/64/chess.png': 'new 64 Chess', 'identity/programs/sudoku/banner-light.png': 'banner'})
+    push(brand, {'icons/color/64/chess.png': 'new 64 Chess'})
     assert report() == 1
-    assert capsys.readouterr().out.splitlines() == [f'behind: Chess identity/icon-64.png from {old[:8]}', 'not taken yet: Sudoku identity/banner-light.png identity/programs/sudoku/banner-light.png']
+    assert capsys.readouterr().out.splitlines() == [f'behind: Chess identity/icon-64.png from {old[:8]}']
     push(brand.parent / 'Chess', {'identity/icon-64.png': 'new 64 Chess'})
     assert report() == 0
     push(brand.parent / 'Chess', {'identity/icon-64.png': 'its own'})
@@ -336,6 +336,17 @@ def test_a_copy_is_in_step_behind_changed_missing_or_not_taken(art, capsys):
     assert report() == 1
     said = capsys.readouterr().out
     assert 'changed there: Chess identity/icon-64.png icons/color/64/chess.png' in said and 'missing: Sudoku identity/icon-256.png' in said
+
+
+def test_an_icon_that_a_program_never_had_is_not_taken_yet(art, capsys):
+    brand, push, report = art
+    git(brand.parent, 'init', '-q', '--bare', '-b', 'main', 'Go.git')
+    git(brand.parent, 'init', '-q', '-b', 'main', 'Go')
+    git(brand.parent / 'Go', 'remote', 'add', 'origin', str(brand.parent / 'Go.git'))
+    push(brand.parent / 'Go', {'identity/icon-64.png': 'old 64 Go', 'helio.conf': 'project: impossible\nlane: go\n'})
+    push(brand, {'consumers.json': json.dumps(expected(['Chess', 'Sudoku', 'Go'])), 'icons/color/64/go.png': 'old 64 Go', 'icons/color/256/go.png': 'old 256 Go'})
+    assert report() == 1
+    assert capsys.readouterr().out.splitlines() == ['not taken yet: Go identity/icon-256.png icons/color/256/go.png']
 
 
 def test_an_old_main_and_a_missing_program_are_not_called_in_step(art, capsys):

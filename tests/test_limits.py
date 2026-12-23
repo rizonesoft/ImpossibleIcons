@@ -135,7 +135,7 @@ def test_a_drawing_over_one_limit_is_named_for_that_limit(tree, name, inside, sa
     *((folder, 9500, f'shipped.{folder}: 1') for folder in limits.FOLDERS),
     ('contract', 45000, 'shipped.all: '),  # outside pack/ and outside the four folders
     ('design/apps.json', 45000, 'shipped.all: '),
-    ('docs/quality/mac.csv', 45000, 'shipped.all: '),
+    ('CREDITS.md', 45000, 'shipped.all: '),
 ])
 def test_a_large_file_is_named_for_its_folder(tree, place, size, said):
     root, write = tree
@@ -166,7 +166,7 @@ def test_a_file_that_is_gone_weighs_nothing(tree):
 @pytest.mark.skipif(os.geteuid() == 0, reason='nothing is closed to root')
 def test_a_folder_that_cannot_be_read_is_an_error(tree):
     root, _ = tree
-    folder = root / 'wallpapers/closed'
+    folder = root / 'icons/closed'
     folder.mkdir()
     (folder / 'large').write_bytes(b'x' * 90000)
     folder.chmod(0)
@@ -174,7 +174,7 @@ def test_a_folder_that_cannot_be_read_is_an_error(tree):
         found = list(limits.problems(root))
     finally:
         folder.chmod(0o700)
-    assert len(found) == 1 and 'Permission denied' in found[0] and 'wallpapers/closed' in found[0]
+    assert len(found) == 1 and 'Permission denied' in found[0] and 'icons/closed' in found[0]
 
 
 def test_an_exception_without_its_drawing_is_an_error(tree):
@@ -286,7 +286,13 @@ def test_the_staged_file_is_judged_and_not_the_one_on_disk(tmp_path):
 def test_every_commit_explained_what_it_raised():
     commits = subprocess.run(['git', '--no-replace-objects', 'log', '--format=%H', '--', limits.FILE], cwd=ROOT, check=True, capture_output=True, text=True).stdout.split()
     assert commits
-    for commit in commits:
+    shape = {*limits.FOLDERS, 'all'}
+    for commit in commits:  # newest first, so it ends where this history was still part of Impossible Brand
+        if set(json.loads(limits.committed(ROOT, commit))['shipped']) != shape:
+            break
+        parent = limits.committed(ROOT, f'{commit}^')
+        if parent is not None and set(json.loads(parent)['shipped']) != shape:
+            break
         old, new = limits.committed(ROOT, f'{commit}^'), limits.committed(ROOT, commit)
         assert new, f'{commit} drops {limits.FILE}'
         assert old is None or not list(limits.unexplained(old, new)), commit

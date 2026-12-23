@@ -24,14 +24,12 @@ def test_extraction():
             "--name-only",
             pal.SEED,
             "icons/src",
-            "identity/shortcuts",
-            "identity/logo.svg",
         ],
         cwd=REPO,
     )
     assert code == 0, error
     files = sorted(p for p in listing.splitlines() if p.endswith(".svg"))
-    assert len(files) == 268
+    assert len(files) == 264
     expected = {}
     code, output, error = run_tree(
         ["git", "--no-replace-objects", "cat-file", "--batch"],
@@ -59,7 +57,7 @@ def test_extraction():
     code, out, err = run_tree([sys.executable, "tools/palette.py", "extract"], cwd=REPO)
     assert code == 0, err
     assert json.loads(out) == expected == pal.read()["usage"]
-    assert len(pal.read()["roles"]) == 315
+    assert len(pal.read()["roles"]) == 309
     assert set(expected) >= {
         "fill-opacity",
         "stroke-opacity",

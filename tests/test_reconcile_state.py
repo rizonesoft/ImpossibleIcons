@@ -53,10 +53,7 @@ def test_all_changes(pair):
     (os / (ART+'a')).rename(os / (ART+'moved'))
     (os / (ART+'c')).unlink()
     (os / (ART+'b')).rename(os / 'other')
-    changes = {'resources/brand/new.svg': 'mark', 'resources/cursors/more': 'new',
-               'resources/icons/src/x.svg': 'new', 'resources/icons/color/16/x.png': 'new',
-               'resources/logo/x.png': 'new', 'resources/brand/logo.svg': 'changed',
-               'gh-pages/logo.svg': 'changed', DOC: BASE+'hello'}
+    changes = {'resources/icons/src/x.svg': 'new', 'resources/icons/color/16/x.png': 'new', DOC: BASE+'hello'}
     push(pair, {**changes, 'unrelated': 'ignore'})
     out = check(pair, tip(pair))
     assert set(out.splitlines()) == set(changes) | {'other'} | {ART+key for key in ('a', 'b', 'c', 'moved')}

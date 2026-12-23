@@ -30,9 +30,7 @@ def brand(tmp_path):
     # Materialize the last pre-rejection inventory, even after real rejections land.
     git(tmp_path, 'clone', '-q', '--shared', '--no-checkout', str(REPO), 'Brand')
     root = tmp_path / 'Brand'
-    git(root, 'read-tree', 'f8c827dd54f11ffa3b78dfe6faabd552737f2750')
-    # Keep the pre-rejection icons but use the cursor catalogue required by today's pack.
-    git(root, 'restore', '--staged', '--source=HEAD', '--', 'cursors')
+    git(root, 'read-tree', '0a60d2c8013bb1cb5bc067df52d5f57b9e88dd58')
     git(root, 'checkout-index', '--all')
     shutil.copytree(
         REPO / 'tools', root / 'tools', dirs_exist_ok=True, ignore=shutil.ignore_patterns('__pycache__')
@@ -40,7 +38,6 @@ def brand(tmp_path):
     # The tools of today need the parts of today, so the generated drawings are made again from both.
     shutil.copytree(REPO / 'parts', root / 'parts', dirs_exist_ok=True, ignore=shutil.ignore_patterns('__pycache__'))
     command(root, ENGINE, 'build')
-    shutil.copy2(REPO / 'design/family.json', root / 'design')  # today's gallery links the family
     command(root, 'tools/pack.py', 'build')
     accept(root)
     return root

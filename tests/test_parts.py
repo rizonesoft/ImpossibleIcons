@@ -32,7 +32,7 @@ CASES = {
 
 
 # The pre-definition artwork also works in a shallow checkout while its bytes match.
-SEED = 'bff50b9fe30e20e7cc1640fbe24cd6d6e55b6603'
+SEED = '566962794cba757a9a3d7b39c2a81f4699ad4906'
 DIGESTS = {
     'computer': '5e492ff209e1231e97bbafe47d906ad42a7efa990954c05407169878c9782fab',
     'network': 'bb042357da1764a5d930fa3447b937d228462810208818d84af8eca635e2587f',

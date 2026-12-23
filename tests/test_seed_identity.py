@@ -13,7 +13,7 @@ DRIVES = {'drive_system', 'drive_removable'}
 FOLDERS = {'folder_' + name for name in ['closed', 'open', 'desktop', 'documents', 'downloads', 'music', 'pictures', 'videos']}
 PAGES = {'file_default', 'file_image', 'file_archive', 'dll_default', 'text_file'}
 BIN = 'recycle_bin_full'
-MIGRATION = 'd8d8338'  # the commit whose icons/status.json first named all 128 families
+MIGRATION = 'bcbc3de1'  # the commit whose icons/status.json first named all 128 families
 NAMES = MONITORS | DRIVES | FOLDERS | PAGES | {BIN, 'exe_default'}
 
 
@@ -83,7 +83,7 @@ def inventory_root(request, tmp_path_factory):
 
 def test_inventory(tmp_path, inventory_root):
     baseline(tmp_path)
-    names = {Path(p).stem for p in git(REPO, 'ls-tree', '--name-only', '0a43272:icons/src').splitlines()}
+    names = {Path(p).stem for p in git(REPO, 'ls-tree', '--name-only', '65e6c2a2:icons/src').splitlines()}
     assert names - {'control_panel', 'file_explorer', 'recycle_bin_empty', 'settings',
                     'start', 'terminal', 'user_folder'} == NAMES
     assert len(NAMES) == 19

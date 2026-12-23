@@ -12,7 +12,7 @@ import pytest
 
 from gitfixtures import REPO, git, run_tree
 
-SEED = '0a43272787bbcd741f3743672e7ad1a49146dc74'
+SEED = '65e6c2a240ab1fba56f1127a845160642bf43e9a'
 SIZES = (16, 24, 32, 48, 64, 72, 96, 128, 256)
 COLOR = 'icons/color'
 LIST = 'SOURCES.sha256'
@@ -836,7 +836,7 @@ def produce_preview(repo, legacy):
     assert converter.read_bytes().startswith(b'\x7fELF')
     tool = repo / 'tools/render.py'
     if legacy:
-        original = 'e3d28d5127f3d00387581580bc5f3d0aff058d0b'
+        original = 'fb58c3b2ea805db302a1bdd2c59402f9f8be7441'
         tool.write_text(git(REPO, 'show', original + ':tools/render.py'))
     assert '27 PNGs rendered' in invoke(repo, '--out', 'preview')
     if legacy:

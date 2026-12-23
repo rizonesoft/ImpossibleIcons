@@ -226,13 +226,8 @@ def test_published_count_excludes_draft(repo, monkeypatch, capsys):
     import pack
     (repo / 'pack').mkdir()
     shutil.copyfile(REPO / 'pack/manifest.json', repo / 'pack/manifest.json')
-    (repo / 'identity').mkdir()
-    shutil.copyfile(REPO / 'identity/logo.svg', repo / 'identity/logo.svg')
     floor(repo, "new")
     (repo / "docs").mkdir()
-    (repo / 'cursors').mkdir()
-    for name in ('names.json', 'themes.json'):
-        shutil.copyfile(REPO / 'cursors' / name, repo / 'cursors' / name)
     guide = repo / 'docs/icons.md'
     header = ('## The set\n\n| Icon | File | Used for |\n| --- | --- | --- |\n')
     drafts = '\n## How is an icon polished?\n\n' + part_new.HEADER + "| new | new.svg | T1 | 2026-12-14 |\n\n## End\n"

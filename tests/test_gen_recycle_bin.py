@@ -15,7 +15,7 @@ import render
 GEN = Path('tools/generators/recycle_bin_full.py')
 PAPER = Path('parts/paper.json')
 SVG = Path('icons/src/recycle_bin_full.svg')
-SEED = '6e8068658b3fda60971b01e24a6411813047fcdb'
+SEED = '558862b73809ba26114ec37862ea850461356e16'
 UV = ['uv', 'run', '--no-project', '--with', 'scipy==1.18.1']
 
 
@@ -41,7 +41,7 @@ def generate(root, *args):
 
 def test_generate(tmp_path):
     script = (REPO / GEN).read_text()
-    assert 'GPL-3.0-only' in script and '75c468c32' in script
+    assert 'Original artwork, MIT.' in script and '75c468c32' in script
     for name in ('first', 'second'):
         root = tmp_path / name
         target = setup_tree(root)

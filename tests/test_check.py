@@ -58,9 +58,9 @@ def test_command():
 
 
 def copy_pack(tmp_path):
-    for folder in ('tools', 'parts', 'design', 'identity', 'icons', 'wallpapers', 'contract', 'pack', 'cursors'):
+    for folder in ('tools', 'parts', 'design', 'icons', 'contract', 'pack'):
         shutil.copytree(REPO / folder, tmp_path / folder, ignore=shutil.ignore_patterns('__pycache__'))
-    for file in ('CREDITS.md', 'LICENSE', 'defaults.json', 'palette.json'):
+    for file in ('CREDITS.md', 'LICENSE', 'palette.json'):
         shutil.copyfile(REPO / file, tmp_path / file)
     (tmp_path / 'docs').mkdir()
     shutil.copyfile(REPO / 'docs/icons.md', tmp_path / 'docs/icons.md')
@@ -70,8 +70,7 @@ def test_simultaneous_failures_and_recovery(tmp_path):
     copy_pack(tmp_path)
     manifest = tmp_path / 'pack/manifest.json'
     data = json.loads(manifest.read_bytes())
-    data['assets'] = [a for a in data['assets'] if a['name'] != 'settings'
-                      and (a.get('theme'), a['name']) != ('mac', 'text')]
+    data['assets'] = [a for a in data['assets'] if a['name'] != 'settings']
     manifest.write_text(json.dumps(data))
     case = json.loads((FIX / 'recovery.json').read_bytes())
     changed = list(case['stale'])
@@ -101,10 +100,9 @@ def test_simultaneous_failures_and_recovery(tmp_path):
 def test_coverage():
     import check
     spec = json.loads((FIX / 'missing.json').read_bytes())
-    pack = {'themes': [{'name': 'linux'}, {'name': 'mac'}], 'assets': [
-        {'kind': 'cursor', 'theme': 'mac', 'name': 'arrow'}]}
+    pack = {'assets': [{'kind': 'icon', 'name': 'folder'}]}
     assert list(check.missing(spec, pack)) == [
-        'missing: icon settings', 'missing: icon printer (needed for printing)', 'missing: cursor linux/arrow']
+        'missing: icon settings', 'missing: icon printer (needed for printing)']
 
 
 @pytest.mark.parametrize('source,body,needle', [
@@ -112,8 +110,6 @@ def test_coverage():
     ('icons/src/x.16.svg', '<linearGradient id="x-g"/><path fill="url(#x-g)"/>', 'x-g'),
     ('icons/apps/x.svg', '<clipPath id="x-24-g"/>', 'x-24-g'),
     ('icons/apps/x.24.svg', '<rect fill="var(--absent)"/>', 'fill'),
-    ('identity/logo.svg', '<path stroke="#fff"/>', 'stroke'),
-    ('identity/shortcuts/boot.svg', '<stop stop-color="#fff"/>', 'stop-color'),
     ('icons/src/x.svg', '<rect stroke="palette:bad.paint"/>', 'stroke'),
     ('icons/src/x.svg', '<rect fill="url(#x-g) palette:paper.white"/>', 'fill'),
     ('icons/apps/x.svg', '<path fill="#fff"/>', None),
@@ -221,14 +217,6 @@ def test_artist_resolution(tmp_path, theme):
     assert code == 0 and f'fill="{expected}"' in out and 'var(' not in out, (out, err)
 
 
-@pytest.mark.parametrize('body', ['<path style="fill:#fff"/>', '<style>path { fill: #fff }</style><path/>'])
-def test_identity_css(body):
-    import check
-    spec = json.loads((REPO / 'contract/os.json').read_bytes())
-    path = Path('identity/logo.svg')
-    assert any('style' in e and str(path) in e for e in check.drawing(path, SVG.format(body).encode(), spec, {}))
-
-
 def test_standalone_and_combined():
     import check
     spec = json.loads((REPO / 'contract/os.json').read_bytes())
@@ -236,8 +224,6 @@ def test_standalone_and_combined():
     mixed = SVG.format('<filter/><path stroke="#fff"/>').encode()
     errors = list(check.drawing(Path('icons/src/x.svg'), mixed, spec, lookup))
     assert len(errors) == 2 and 'filter' in errors[0] and 'stroke' in errors[1]
-    art = b'<s:svg xmlns:s="http://www.w3.org/2000/svg"><s:path fill="palette:paper.white"/></s:svg>'
-    assert not list(check.drawing(Path('identity/logo.svg'), art, spec, lookup))
 
 
 def test_single_pin(monkeypatch, capsys):
@@ -267,9 +253,9 @@ def test_single_pin(monkeypatch, capsys):
 
 
 def test_external_palette(tmp_path):
-    for folder in ('tools', 'parts', 'design', 'identity', 'icons', 'wallpapers', 'contract', 'pack', 'cursors'):
+    for folder in ('tools', 'parts', 'design', 'icons', 'contract', 'pack'):
         shutil.copytree(REPO / folder, tmp_path / folder, ignore=shutil.ignore_patterns('__pycache__'))
-    for file in ('CREDITS.md', 'LICENSE', 'defaults.json'):
+    for file in ('CREDITS.md', 'LICENSE'):
         shutil.copyfile(REPO / file, tmp_path / file)
     (tmp_path / 'palette.json').symlink_to(REPO / 'palette.json')
     code, _out, err = run_tree([sys.executable, 'tools/check.py'], cwd=tmp_path, timeout=PACK_TIMEOUT)
@@ -333,42 +319,15 @@ def test_cycle_diagnostics_are_local():
     assert len(set(cycles)) == 100
 
 
-@pytest.mark.parametrize('omission', ['asset', 'theme', 'file', 'combined'])
-def test_cursor_coverage(tmp_path, capsys, omission):
+def test_missing_asset_is_reported_and_nothing_is_written(tmp_path, capsys):
     import check
 
     copy_pack(tmp_path)
     manifest = tmp_path / 'pack/manifest.json'
     data = json.loads(manifest.read_bytes())
-    assert data['defaults'] == json.loads((tmp_path / 'defaults.json').read_bytes())
-    registry = json.loads((tmp_path / 'cursors/themes.json').read_bytes())
-    other = next(row for row in registry['themes'] if row['source'] == 'hand-authored'
-                 and row['name'] != data['defaults']['cursor_theme'])
-    theme = other['name']
-    wait = tmp_path / other['folder'] / 'wait'
-    diagnostic = {
-        'asset': f'missing: cursor {theme}/wait',
-        'theme': f'missing: cursor theme {theme}',
-        'combined': f'missing: cursor theme {theme}',
-        'file': f'{wait.relative_to(tmp_path)}: missing or stale, run python3 tools/pack.py build',
-    }[omission]
-    if omission == 'file':
-        wait.unlink()
-    else:
-        if omission in ('theme', 'combined'):
-            data['themes'] = [row for row in data['themes'] if row['name'] != theme]
-        data['assets'] = [a for a in data['assets'] if not (
-            a.get('theme') == theme and (omission in ('theme', 'combined') or a['name'] == 'wait'))]
-        manifest.write_text(json.dumps(data, sort_keys=True, indent=2) + '\n')
-
-    aliases = tmp_path / 'cursors/names.json'
-    if omission == 'combined':
-        aliases.write_bytes(aliases.read_bytes() + b' ')
-
-    if omission == 'file':
-        legacy = tmp_path / 'build/contract.lock'
-        legacy.parent.mkdir()
-        legacy.touch(mode=0o444)
+    data['assets'] = [a for a in data['assets'] if a['name'] != 'settings']
+    manifest.write_text(json.dumps(data, sort_keys=True, indent=2) + '\n')
+    diagnostic = 'missing: icon settings'
 
     def snapshot():
         return {path.relative_to(tmp_path): (path.stat().st_ino, path.stat().st_mtime_ns,
@@ -384,24 +343,12 @@ def test_cursor_coverage(tmp_path, capsys, omission):
         return err.splitlines()
 
     before = snapshot()
-    if omission in ('asset', 'file'):
-        diagnostics = refused()
-    else:
-        assert check.main(tmp_path) == 1
-        diagnostics = capsys.readouterr().err.splitlines()
-    assert diagnostics.count(diagnostic) == 1
-    if omission == 'combined':
-        assert 'cursors: cursors/names.json: cursor alias map changed' in diagnostics
+    assert refused().count(diagnostic) == 1
     assert snapshot() == before
-    if omission == 'combined':
-        shutil.copyfile(REPO / 'cursors/names.json', aliases)
-    if omission == 'asset':
-        git(tmp_path, 'init', '-b', 'main')
-        git(tmp_path, 'add', '.')
-    path = wait if omission == 'file' else manifest
-    shutil.copyfile(REPO / path.relative_to(tmp_path), path)
-    if omission == 'asset':
-        before = snapshot()
-        assert refused('--staged').count(diagnostic) == 1
-        assert snapshot() == before
+    git(tmp_path, 'init', '-b', 'main')
+    git(tmp_path, 'add', '.')
+    shutil.copyfile(REPO / 'pack/manifest.json', manifest)
+    before = snapshot()
+    assert refused('--staged').count(diagnostic) == 1
+    assert snapshot() == before
     assert check.main(tmp_path) == 0, capsys.readouterr()

@@ -331,7 +331,7 @@ def test_impostor(setup):
 
 def test_native_names(setup):
     root = setup['brand']
-    items = [('cursor', 'all-scroll'), ('wallpaper', 'silk-dark'), ('identity', 'png/os_logo_16.png')]
+    items = [('icon', 'all_scroll'), ('icon', 'silk_dark'), ('icon', 'os_logo_16')]
     pack(root, *[(k, n, 'hand-authored') for k, n in items])
     records = []
     for kind, name in items:
@@ -348,7 +348,7 @@ def test_native_names(setup):
     line = next(line for line in body.splitlines() if line.startswith('**Request inputs**'))
     meta = json.loads(line.split('`')[1])
     assert (meta['kind'], meta['name']) == items[2]
-    assert meta['sources'][0]['draft_path'] == 'drafts/png/os_logo_16.png'
+    assert meta['sources'][0]['draft_path'] == 'drafts/os_logo_16'
     assert meta['sources'][0]['draft_sha256'] == 'a' * 64
     assert collect(root).count('unchanged') == 3
     assert not git(root, 'status', '--porcelain')
@@ -413,12 +413,12 @@ runpy.run_path('tools/requests.py',run_name='__main__')
                 pass
 
 
-def test_cross_kind(setup):
+def test_other_kinds_are_left(setup):
     root = setup['brand']
     publish(setup['Print'], req(), req() | {'kind': 'cursor', 'draft_path': 'cursors/printer.cur'})
-    assert collect(root).count('filed D07') == 2
-    assert 'cursor printer' in graph(root, 'resolve', 'D07 T01 §1')
-    assert 'icon printer' in graph(root, 'resolve', 'D07 T01 §2')
+    assert collect(root).count('filed D07') == 1
+    assert 'icon printer' in graph(root, 'resolve', 'D07 T01 §1')
+    assert 'cursor' not in (root / FIRST).read_text()
 
 
 def snapshot(checkout):
@@ -500,13 +500,12 @@ def test_pending_selection(setup, conditional):
 def test_family_check():
     cmd = ['tools/check.py', '--require-asset', 'icon']
     assert 'missing requested icon' in command(REPO, *cmd, 'absent_fixture_g91', error=True, timeout=PACK_TIMEOUT)
-    assert 'Brand pack verified' in command(REPO, *cmd, 'folder_closed', timeout=PACK_TIMEOUT)
+    assert 'Icons pack verified' in command(REPO, *cmd, 'folder_closed', timeout=PACK_TIMEOUT)
 
 
 def test_archived_family():
     cmd = ['tools/release.py', '--verify-asset', 'icon', 'folder_closed']
-    subset = 'af7c950bb7df5cd99cf09cdf842ed39026b303e9'
-    assert 'missing requested icon folder_closed' in command(REPO, *cmd, subset, error=True, timeout=PACK_TIMEOUT)
+    assert 'missing requested icon' in command(REPO, *cmd[:-1], 'absent_fixture_g91', 'HEAD', error=True, timeout=PACK_TIMEOUT)
     assert git(REPO, 'rev-parse', 'HEAD').strip() in command(REPO, *cmd, 'HEAD', timeout=PACK_TIMEOUT)
 
 

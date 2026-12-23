@@ -190,7 +190,7 @@ def test_missing_measurement(section, empty):
 def test_read_back_card():
     import approved
     key = 'app_notepad'
-    page = (REPO / 'site/icons.html').read_text()
+    page = (REPO / 'gallery/icons.html').read_text()
     judged = json.loads((REPO / 'icons/approved/app_notepad.json').read_bytes())['judged']
     approved.check_card(approved.cards(page), key, judged, [])
     from html import escape
@@ -237,7 +237,7 @@ def test_long_failure_list():
 def test_invisible_score():
     import approved
     key = 'app_photos'
-    article = '<article data-key="app_photos"' + (REPO / 'site/icons.html').read_text().split(
+    article = '<article data-key="app_photos"' + (REPO / 'gallery/icons.html').read_text().split(
         '<article data-key="app_photos"')[1].split('</article>')[0] + '</article>'
     judged = json.loads((REPO / 'icons/approved/app_photos.json').read_bytes())['judged']
     approved.check_card(approved.cards(article), key, judged, [])
@@ -457,7 +457,7 @@ def test_system_reviews():
     assert all((REPO / path).is_file() for path in paths)
     keys = sorted(Path(path).stem for path in paths if path.count('.') == 1)
     assert len(keys) == 88
-    cards = approved.cards((REPO / 'site/icons.html').read_text())
+    cards = approved.cards((REPO / 'gallery/icons.html').read_text())
     cache = {}
     for key, report in approved.reports(SPEC, keys):
         failed = approved.measured(key, report['points'])
@@ -487,7 +487,7 @@ def test_system_rerun(tmp_path, monkeypatch):
     score.run(key)
     gallery.sheet.run(key)
     evidence = [root / 'build/icons' / f'{key}.{suffix}' for suffix in ('score.json', 'sheet.png')]
-    evidence.extend([root / 'site/icons.html', root / f'icons/approved/{key}.json'])
+    evidence.extend([root / 'gallery/icons.html', root / f'icons/approved/{key}.json'])
     before = {path: path.read_bytes() for path in evidence}
     assert all(before.values())
 

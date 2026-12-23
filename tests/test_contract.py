@@ -19,17 +19,16 @@ import contract  # tools/ is put on sys.path by tests/conftest.py
 PATH = "docs/design/brand-contract.json"
 
 
-def make_contract(icons=(("computer", "colour"),), cursors=("default",), newline="\n", **override):
+def make_contract(icons=(("computer", "colour"),), newline="\n", **override):
     data = {"profile": {"elements": ["path", "rect"], "attributes": ["d", "fill"]}, "tokens": ["accent"],
-            "sizes": [16, 48], "icons": [{"name": n, "provider": p, "used_for": f"the {n}"} for n, p in icons],
-            "cursors": list(cursors)}
+            "sizes": [16, 48], "icons": [{"name": n, "provider": p, "used_for": f"the {n}"} for n, p in icons]}
     data.update(override)
     return (json.dumps(data, indent=1) + "\n").replace("\n", newline)
 
 
 V1 = make_contract(newline="\r\n")  # CRLF: the pin must keep the blob's bytes
-V2 = make_contract(icons=(("computer", "colour"), ("printer", "colour")), cursors=("default", "wait"))
-V3 = make_contract(icons=(("computer", "colour"),), cursors=("default",))  # retires printer and wait
+V2 = make_contract(icons=(("computer", "colour"), ("printer", "colour")))
+V3 = make_contract(icons=(("computer", "colour"),))  # retires printer
 OFF = make_contract(icons=(("off", "glyph"),))
 
 
@@ -159,7 +158,6 @@ BAD = {
     "attributes of an unlisted element": ({**BASE, "profile": {"elements": ["path"], "attributes": {"rect": ["x"]}}},
                                           "not in profile.elements"),
     "profile not object": ({**BASE, "profile": ["path"]}, "profile must be an object"),
-    "cursors not list": ({**BASE, "cursors": "default"}, "cursors must be a list"),
     "tokens not list": ({**BASE, "tokens": "accent"}, "tokens must be a list"),
     "tokens repeated": ({**BASE, "tokens": ["a", "a"]}, "tokens must be unique"),
     "size zero": ({**BASE, "sizes": [0]}, "sizes must be"),
@@ -172,10 +170,6 @@ BAD = {
     "provider missing": ({**BASE, "icons": [{"name": "x", "used_for": "x"}]}, "icons[0].provider"),
     "used_for": ({**BASE, "icons": [{"name": "x", "provider": "glyph", "used_for": " "}]}, "icons[0].used_for"),
     "icon twice": ({**BASE, "icons": [{"name": "x", "provider": "glyph", "used_for": "a"}] * 2}, "listed twice"),
-    "cursor shape": ({**BASE, "cursors": [{"title": "default"}]}, "cursors[0]"),
-    "cursor name": ({**BASE, "cursors": ["Default Arrow"]}, "cursors[0]"),
-    "cursor newline": ({**BASE, "cursors": ["wait\n"]}, "cursors[0]"),
-    "cursor twice": ({**BASE, "cursors": ["wait", {"name": "wait"}]}, "cursors[1] wait is listed twice"),
 }
 
 
@@ -190,7 +184,7 @@ def test_shape_refusals_name_the_field(case):
 def required_field_matrix():
     """Every required field missing and of the wrong type, nested fields included, with the field the refusal names."""
     cases = []
-    for key, wrong in (("profile", 7), ("tokens", "accent"), ("sizes", 16), ("icons", {}), ("cursors", "default")):
+    for key, wrong in (("profile", 7), ("tokens", "accent"), ("sizes", 16), ("icons", {})):
         cases.append((f"{key} missing", {k: v for k, v in BASE.items() if k != key}, f"{key} is missing"))
         cases.append((f"{key} wrong type", {**BASE, key: wrong}, key))
     for key, wrong in (("elements", "path"), ("attributes", "d")):
@@ -204,9 +198,6 @@ def required_field_matrix():
                       f"icons[0].{key}"))
         cases.append((f"icon {key} wrong type", {**BASE, "icons": [{**icon, key: wrong}]}, f"icons[0].{key}"))
     cases.append(("icon wrong type", {**BASE, "icons": ["computer"]}, "icons[0] must be an object"))
-    cases.append(("cursor wrong type", {**BASE, "cursors": [5]}, "cursors[0]"))
-    cases.append(("cursor object without name", {**BASE, "cursors": [{}]}, "cursors[0]"))
-    cases.append(("cursor name wrong type", {**BASE, "cursors": [{"name": 5}]}, "cursors[0]"))
     return cases
 
 
@@ -232,10 +223,9 @@ def test_non_finite_numbers_are_not_json():
     assert "not valid JSON" in str(caught.value)
 
 
-def test_both_cursor_forms_and_attribute_maps_are_accepted():
-    _, (icons, cursors) = contract.parse(make_contract(
-        cursors=("wait", {"name": "text"}), profile={"elements": ["path"], "attributes": {"path": ["d"]}}))
-    assert cursors == {"wait", "text"} and icons == {"computer": "colour"}
+def test_attribute_maps_are_accepted():
+    _, icons = contract.parse(make_contract(profile={"elements": ["path"], "attributes": {"path": ["d"]}}))
+    assert icons == {"computer": "colour"}
 
 
 class Stop(Exception):
@@ -369,8 +359,7 @@ def test_source_records_the_time_and_changes(os_world):
     source = contract.pull(os_world["tip"], root, now=at + datetime.timedelta(hours=2))
     assert source["pulled"] == "2026-11-25T14:00:00Z"
     assert source["previous"] == os_world["older"]
-    assert source["changes"] == {"icons": {"added": [{"name": "printer", "provider": "colour"}], "removed": []},
-                                 "cursors": {"added": ["wait"], "removed": []}}
+    assert source["changes"] == {"icons": {"added": [{"name": "printer", "provider": "colour"}], "removed": []}}
     stored = json.loads((root / "contract" / "source.json").read_text())
     assert stored["commit"] == os_world["tip"] and stored["pulled"] == "2026-11-25T14:00:00Z"
 
@@ -380,7 +369,7 @@ def test_show_reports_first_unchanged_and_refused_pulls(os_world):
     assert cli(root, "show") == (1, "no contract pulled yet")
     assert cli(root, "pull", os_world["older"])[0] == 0
     code, out = cli(root, "show")
-    assert code == 0 and "+ icon computer (colour)" in out and "+ cursor default" in out
+    assert code == 0 and "+ icon computer (colour)" in out
     assert "previous none (first pull)" in out
     assert cli(root, "pull", os_world["older"])[0] == 0
     code, out = cli(root, "show")
@@ -392,16 +381,15 @@ def test_show_reports_first_unchanged_and_refused_pulls(os_world):
 def test_removals_are_stored_and_shown(os_world):
     root = os_world["brand"]
     assert cli(root, "pull", os_world["tip"])[0] == 0
-    commit_files(os_world["os_work"], {PATH: V3}, "retire printer and wait")
+    commit_files(os_world["os_work"], {PATH: V3}, "retire printer")
     git(os_world["os_work"], "push", "-q", "origin", "main")
     git(os_world["os"], "fetch", "-q", "origin", "main")
     retired = git(os_world["os"], "rev-parse", "origin/main").strip()
     assert cli(root, "pull", retired)[0] == 0
     source = json.loads((root / "contract" / "source.json").read_text())
-    assert source["changes"] == {"icons": {"added": [], "removed": [{"name": "printer", "provider": "colour"}]},
-                                 "cursors": {"added": [], "removed": ["wait"]}}
+    assert source["changes"] == {"icons": {"added": [], "removed": [{"name": "printer", "provider": "colour"}]}}
     code, out = cli(root, "show")
-    assert code == 0 and out.splitlines()[3:] == ["- icon printer (colour)", "- cursor wait"]
+    assert code == 0 and out.splitlines()[3:] == ["- icon printer (colour)"]
 
 
 def test_a_provider_handover_is_a_removal_and_an_addition(os_world):
@@ -548,7 +536,7 @@ def test_show_on_a_fixture_reports_the_exact_commit(os_world, order):
 def schema_one():
     # Real producer output, independent of the contract a later pull installs.
     code, raw, error = run_tree(["git", "--no-replace-objects", "show",
-        "21fcfe9351cbd1c3fc4a2f6b82995f5135776b18:contract/os.json"], cwd=REPO)
+        "61186428f51fe87a03bb746d5507282b5115999c:contract/os.json"], cwd=REPO)
     assert code == 0, error
     return json.loads(raw)
 
@@ -569,7 +557,6 @@ def test_schema_one_roundtrip(os_world):
     code, text = cli(root, "show")
     assert not code and text.splitlines()[0] == "commit " + revision
     expected = sorted(f"+ icon {i['name']} ({i['provider']})" for i in data["icons"])
-    expected += sorted(f"+ cursor {c['name']}" for c in data["cursors"]["files"])
     assert text.splitlines()[3:] == expected
     code, out, err = run_tree([sys.executable, "-c",
         "import json,contract;print(json.dumps(contract.load()))"], cwd=root / "tools")
@@ -580,7 +567,7 @@ def test_schema_one_roundtrip(os_world):
     assert cli(root, "pull", revision)[0] == 0
     again = contract.load(root)[1]
     assert again["previous"] == revision
-    assert again["changes"] == {k: {"added": [], "removed": []} for k in ("icons", "cursors")}
+    assert again["changes"] == {k: {"added": [], "removed": []} for k in ("icons",)}
     data["icons"] = [i for i in data["icons"] if (i["name"], i["provider"]) != ("settings", "colour")]
     code, report = cli(root, "pull", publish_schema(os_world, data))
     assert not code and report.splitlines()[3:] == ["- icon settings (colour)"]
@@ -589,15 +576,13 @@ def test_schema_one_roundtrip(os_world):
 @pytest.mark.parametrize("field,value", [
     ("schema", 2), ("schema", True), ("limits.ires_sizes", None), ("limits.name_bytes", False),
     ("sizes", [24, 16]), ("sizes", list(range(1, 18))), ("sizes", [16, 65536]),
-    ("cursors.shapes.0.name", "missing"), ("cursors.files.0.source", "elsewhere"),
     ("profile.elements.g.drawing", 1), ("profile.elements.svg.attributes", "width"),
     ("profile.elements.svg", None), ("profile.references.href.targets", ["unpublished"]),
     ("profile.references.clip-path.targets", ["clipPath", "absent"]),
     ("tokens.fallback_theme", "absent"), ("tokens.values.accent.dark", "#ZZZZZZ"),
     ("icons.0.sources", []), ("icons.60.used_for", "  "),
-    ("cursors.rules.read_prefix_bytes", None), ("profile.limits", None),
+    ("profile.limits", None),
     ("limits.pack_icons", 1), ("limits.name_table", 1), ("limits.ires_bytes", 1),
-    ("limits.guest_name_bytes", 1),
 ])
 def test_schema_one_refusal_preserves_pin(os_world, field, value):
     root = os_world["brand"]
@@ -626,13 +611,8 @@ def test_schema_one_false_wiring():
         contract.validate(data)
 
 
-def test_schema_one_guest_paths_and_themes():
+def test_schema_one_themes_may_omit_light():
     data = schema_one()
-    for item in data["cursors"]["files"]:
-        item["source"] = "art/cursors/" + item["name"]
-    for shape in data["cursors"]["shapes"]:
-        shape["name"] = shape["name"].upper()
-        shape["path"] = shape["path"].rsplit(chr(92), 1)[0] + chr(92) + shape["name"]
     for colors in data["tokens"]["values"].values():
         del colors["light"]
     contract.validate(data)

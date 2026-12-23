@@ -258,9 +258,9 @@ def test_check(repo):
 
 
 def test_approved_bin(tmp_path):
-    for directory in ('tools', 'icons', 'parts', 'contract', 'pack', 'identity', 'design', 'wallpapers', 'cursors'):
+    for directory in ('tools', 'icons', 'parts', 'contract', 'pack', 'design'):
         shutil.copytree(REPO / directory, tmp_path / directory, ignore=shutil.ignore_patterns('__pycache__'))
-    for name in ('palette.json', 'defaults.json', 'LICENSE', 'CREDITS.md'):
+    for name in ('palette.json', 'LICENSE', 'CREDITS.md'):
         shutil.copyfile(REPO / name, tmp_path / name)
     main = tmp_path / f'icons/src/{BIN}.svg'
     assert hashlib.sha256(main.read_bytes()).hexdigest() == PIN

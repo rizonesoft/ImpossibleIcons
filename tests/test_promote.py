@@ -93,7 +93,7 @@ def test_staged_tables(tmp_path):
     assert 'Brand pack verified' in command(root, CHECK, '--staged')
     unpack(root, 'folder_closed', 'folder_closed')
     command(root, 'tools/gallery.py')
-    git(root, 'add', STATUS, PACK, GUIDE, 'site')
+    git(root, 'add', STATUS, PACK, GUIDE, 'gallery')
     git(root, 'commit', '-m', 'Valid draft')
     valid = guide.read_bytes()
     guide.write_bytes(clean)
@@ -357,20 +357,14 @@ def test_pack_race(tmp_path):
     polish(root, key=key)
     before = snapshot(root)
     race = root / 'tools/race.py'
-    race.write_text("""import icon_engine, promote, xcursor
+    race.write_text("""import icon_engine, promote
 from pathlib import Path
 original = icon_engine.publish
-call = xcursor.subprocess.check_output
-def count(args, *a, **kw):
-    if args[:2] == ['rsvg-convert', '-w']:
-        Path('build/missed').touch()
-    return call(args, *a, **kw)
 def change(path, before, after):
     original(path, before, after)
     if path == promote.STATUS:
-        jpg = next(Path('wallpapers').glob('*.jpg'))
-        jpg.write_bytes(jpg.read_bytes() + b'editor save')
-xcursor.subprocess.check_output = count
+        credits = Path('CREDITS.md')
+        credits.write_bytes(credits.read_bytes() + b'editor save')
 icon_engine.publish = change
 try:
     promote.run('folder_closed')
@@ -378,9 +372,8 @@ except ValueError as error:
     raise SystemExit(str(error))
 """)
     command(root, 'tools/race.py', error='pack inputs changed')
-    assert not (root / 'build/missed').exists()
     assert snapshot(root) == before
-    assert any(p.read_bytes().endswith(b'editor save') for p in (root / 'wallpapers').glob('*.jpg'))
+    assert (root / 'CREDITS.md').read_bytes().endswith(b'editor save')
 
 
 def test_concurrent_floor_handoff(tmp_path):

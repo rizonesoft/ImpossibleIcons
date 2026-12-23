@@ -25,8 +25,8 @@ def make_repo(tmp_path, source):
     root = tmp_path / 'brand'
     root.mkdir()
     git(root, 'init', '-q', '-b', 'main')
-    for name in ('.githooks', 'scripts', 'tools', 'parts', 'design', 'contract', 'pack', 'icons', 'site',
-                 'identity', 'cursors', 'wallpapers', 'todo', 'defaults.json', 'palette.json', 'LICENSE', 'CREDITS.md', '.gitignore'):
+    for name in ('.githooks', 'scripts', 'tools', 'parts', 'design', 'contract', 'pack', 'icons', 'gallery',
+                 'todo', 'palette.json', 'LICENSE', 'CREDITS.md', '.gitignore'):
         if (source / name).is_symlink():
             raise ValueError(f"linked fixture root {name}")
         if (source / name).is_dir():
@@ -65,7 +65,7 @@ def test_partial_staging(repo):
     git(repo, 'add', 'design')
     manifest.write_bytes(b'broken')
     code, out = hook(repo)
-    assert not code and 'Brand pack verified' in out, out
+    assert not code and 'Icons pack verified' in out, out
     assert manifest.read_bytes() == b'broken'
 
 
@@ -89,7 +89,7 @@ def test_staged_changes(repo, change):
     git(repo, 'add', '-A')
     code, out = hook(repo, **extra)
     if change == 'docs':
-        assert not code and 'Brand pack verified' not in out, out
+        assert not code and 'Icons pack verified' not in out, out
     elif change == 'snapshot':
         assert code and 'staged snapshot' in out, out
     else:
@@ -187,8 +187,8 @@ def test_fixture_does_not_copy_external_files(tmp_path):
     external = tmp_path / 'external'
     external.mkdir()
     (external / 'marker').write_text('outside')
-    for name in ('.githooks', 'scripts', 'tools', 'parts', 'design', 'contract', 'pack', 'icons', 'site',
-                 'identity', 'cursors', 'wallpapers', 'todo', 'defaults.json', 'palette.json', 'LICENSE', 'CREDITS.md', '.gitignore'):
+    for name in ('.githooks', 'scripts', 'tools', 'parts', 'design', 'contract', 'pack', 'icons', 'gallery',
+                 'todo', 'palette.json', 'LICENSE', 'CREDITS.md', '.gitignore'):
         (source / name).mkdir(parents=True)
     (source / 'docs').mkdir()
     (source / 'docs/icons.md').write_text('fixture')

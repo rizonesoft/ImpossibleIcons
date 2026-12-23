@@ -119,17 +119,17 @@ def test_boundaries(brand, tmp_path):
     consumer.mkdir()
     git(consumer, 'init', '-q')
     before = files(tmp_path)
-    new(brand, cwd=consumer, error='parts are drawn in Impossible Brand')
+    new(brand, cwd=consumer, error='parts are drawn in Impossible Icons')
     assert before == files(tmp_path)
     git(brand, 'archive', '-o', str(tmp_path / 'brand.tar'), 'HEAD')
     archive = tmp_path / 'archive'
     with tarfile.open(tmp_path / 'brand.tar') as tar:
         tar.extractall(archive, filter='data')
     before = files(tmp_path)
-    new(archive, error='parts are drawn in Impossible Brand')
+    new(archive, error='parts are drawn in Impossible Icons')
     assert before == files(tmp_path)
     (brand / 'pack/manifest.json').unlink()
-    new(brand, error='parts are drawn in Impossible Brand')
+    new(brand, error='parts are drawn in Impossible Icons')
 
 
 @pytest.mark.parametrize('name,ref', [('../oops', 'T1'), ('printer', 'a|b'), ('printer', 'a\nb'),
@@ -277,7 +277,7 @@ def test_initialized_archive(brand, tmp_path):
         tar.extractall(archive, filter='data')
     git(archive, 'init', '-q')
     before = files(archive)
-    new(archive, error='parts are drawn in Impossible Brand')
+    new(archive, error='parts are drawn in Impossible Icons')
     assert before == files(archive)
 
 
@@ -333,7 +333,7 @@ def test_hidden_glyph(brand):
 
 def test_manifest(brand):
     save(brand / 'pack/manifest.json', {'schema': True, 'assets': [None]})
-    new(brand, error='parts are drawn in Impossible Brand')
+    new(brand, error='parts are drawn in Impossible Icons')
 
 
 def test_vendor(brand, tmp_path):
@@ -341,14 +341,14 @@ def test_vendor(brand, tmp_path):
     shutil.copytree(brand, consumer, ignore=shutil.ignore_patterns('.git'))
     git(consumer, 'init', '-q')
     commit_files(consumer, {'README.md': 'Program'})
-    new(consumer, error='parts are drawn in Impossible Brand')
+    new(consumer, error='parts are drawn in Impossible Icons')
 
 
 def test_outside_no_renderer(brand, tmp_path):
     import os
     code, _, err = run_tree([sys.executable, '-B', str(brand / ENGINE), 'part', 'new', 'printer'],
                              cwd=tmp_path, env=dict(os.environ, PATH=str(tmp_path)))
-    assert code and 'parts are drawn in Impossible Brand' in err
+    assert code and 'parts are drawn in Impossible Icons' in err
 
 
 @pytest.mark.parametrize('invalid', ['duplicate', 'date', 'end'])

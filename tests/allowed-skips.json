@@ -574,17 +574,5 @@
  "scripts/tests/test_unattended.py::WindowlessTest::test_the_kit_file_list_is_complete_in_the_kit_itself": {
   "host": "the Conclave SDK kit source",
   "reason": "Skipped: an installed copy: scripts/ holds other kits' files too"
- },
- "tests/test_wincursor.py::test_windows_loader[linux]": {
-  "host": "Windows PowerShell; .github/workflows/cursor-install.yml covers the real loader",
-  "reason": "Skipped: Windows PowerShell unavailable"
- },
- "tests/test_wincursor.py::test_windows_loader[mac]": {
-  "host": "Windows PowerShell; .github/workflows/cursor-install.yml covers the real loader",
-  "reason": "Skipped: Windows PowerShell unavailable"
- },
- "tests/test_wincursor.py::test_windows_loader[windows-11]": {
-  "host": "Windows PowerShell; .github/workflows/cursor-install.yml covers the real loader",
-  "reason": "Skipped: Windows PowerShell unavailable"
  }
 }

@@ -9,11 +9,10 @@ import sys
 import pytest
 from gitfixtures import GIT_ENV, REPO, commit_files, git, run_tree
 
-ART = 'resources/backgrounds/'
-LOCAL = 'wallpapers/'
+ART = 'resources/icons/src/'
+LOCAL = 'icons/src/'
 DOC = 'docs/design/icons.md'
 RULES = 'docs/icons.md'
-LOGO = 'resources/brand/logo.svg'
 BASE = ('# Art\n\n## Palette\n\nOriginal\n\n## How are icons rendered?\n\n'
         '- **Rendering.** Local.\n- **The icon engine.** Draw.\n\n## Adding or changing an icon\n\nOS steps.\n')
 A = 'one\n' * 100
@@ -45,14 +44,13 @@ def snapshot(root):
 @pytest.fixture
 def pair(world):
     brand = world['brand']
-    push(world, {ART+'a': A, ART+'b': 'two', ART+'c': 'three', DOC: BASE, LOGO: 'logo',
-                 'resources/logo.svg': 'logo', 'gh-pages/logo.svg': 'logo'})
+    push(world, {ART+'a': A, ART+'b': 'two', ART+'c': 'three', DOC: BASE})
     data = json.loads((REPO / 'reconcile/paths.json').read_text())
     data['os_seed'] = git(world['os'], 'rev-parse', 'origin/main').strip()
     for tool in ('reconcile', 'reconcile_paths', 'icon_quality'):
         shutil.copy2(REPO / f'tools/{tool}.py', brand / 'tools')
     commit_files(brand, {LOCAL+'a': A, LOCAL+'b': 'two', LOCAL+'c': 'three', RULES: BASE,
-                         'identity/logo.svg': 'logo', 'reconcile/paths.json': json.dumps(data),
+                         'reconcile/paths.json': json.dumps(data),
                          '.conclave/local.toml': f'[paths]\nimpossible_os = "{world["os"]}"\n',
                          '.gitignore': 'build/\n__pycache__/\n'})
     return world
@@ -119,14 +117,14 @@ def test_resolution_is_exact(pair):
     run(pair, '--accept', fresh)
     assert path.read_text() == 'merged'
     push(pair, {ART+'b': 'later'})
-    assert 'conflict: wallpapers/b' in run(pair, '--accept', fresh, ok=False)
+    assert 'conflict: '+LOCAL+'b' in run(pair, '--accept', fresh, ok=False)
 
 
 def token(out):
     return re.search(r'--accept ([0-9a-f]{64})', out)[1]
 
 
-@pytest.mark.parametrize('case', ['occupied', 'removed', 'edited', 'staged', 'link', 'os-link', 'bad-map', 'unmapped'])
+@pytest.mark.parametrize('case', ['occupied', 'removed', 'edited', 'staged', 'link', 'os-link', 'bad-map'])
 def test_refuses_unsafe_batch(pair, case, tmp_path):
     root = pair['brand']
     old = root / (LOCAL+'a')
@@ -149,14 +147,12 @@ def test_refuses_unsafe_batch(pair, case, tmp_path):
     if case == 'bad-map':
         mapping = root / 'reconcile/paths.json'
         data = json.loads(mapping.read_text())
-        data['files']['identity/new'] = 'resources/brand/logo.svg'
+        data['trees']['identity/new'] = 'resources/brand'
         mapping.write_text(json.dumps(data))
-    if case == 'unmapped':
-        (pair['os_work'] / 'resources/brand/new').write_text('art')
     rename(pair, case == 'edited')
     before = snapshot(root)
     out = run(pair, ok=False)
-    assert 'Traceback' not in out and ('resources/' in out or 'wallpapers/' in out)
+    assert 'Traceback' not in out and ('resources/' in out or LOCAL in out)
     assert snapshot(root) == before and not (tmp_path / 'outside').exists()
 
 
@@ -198,14 +194,6 @@ def test_manual(pair, before, heading):
     assert (pair['brand'] / RULES).read_text() == BASE
 
 
-def test_notice(pair):
-    commit_files(pair['brand'], {'cursors/COPYING': 'notice'})
-    push(pair, {'resources/cursors/COPYING': 'notice'})
-    run(pair)
-    push(pair, {'resources/cursors/COPYING': 'other'})
-    assert 'conflict: cursors/COPYING' in run(pair, ok=False)
-
-
 def test_fingerprint(pair):
     src, render = 'icons/src/item.svg', 'icons/color/16/item.png'
     digest = hashlib.sha256(b'art').hexdigest()
@@ -223,7 +211,7 @@ def test_retry_after_write_error(pair, monkeypatch):
     index = git(root, 'write-tree')
 
     def fail(dest, *args):
-        if str(dest).endswith('wallpapers/c'):
+        if str(dest).endswith(LOCAL+'c'):
             raise OSError('full')
         original(dest, *args)
 
@@ -358,11 +346,6 @@ def test_collect_link_and_edit(pair, tmp_path):
     assert all('conflict: '+LOCAL+key in out for key in ('a', 'b'))
 
 
-def test_derived_drift(pair):
-    push(pair, {'gh-pages/logo.svg': 'different'})
-    assert 'gh-pages/logo.svg' in run(pair, ok=False)
-
-
 def test_unrelated_icon(pair):
     (pair['brand'] / 'icons/apps').mkdir(parents=True, exist_ok=True)
     (pair['brand'] / 'icons/apps/unfinished.svg').write_text('draft')
@@ -379,7 +362,7 @@ def test_missing_document_and_edit(pair):
     push(pair, {DOC: BASE.replace('Original', 'New'), ART+'a': 'incoming'})
     before = snapshot(root)
     out = run(pair, ok=False)
-    assert 'conflict: docs/icons.md' in out and 'conflict: wallpapers/a' in out
+    assert 'conflict: docs/icons.md' in out and 'conflict: '+LOCAL+'a' in out
     assert snapshot(root) == before
 
 
@@ -405,7 +388,7 @@ def test_late_resolution(pair, monkeypatch):
         path.write_text('changed')
 
     monkeypatch.setattr(reconcile, 'publish', save)
-    with pytest.raises(ValueError, match='wallpapers/a'):
+    with pytest.raises(ValueError, match=LOCAL+'a'):
         batch.apply()
     assert path.read_text() == 'changed'
 

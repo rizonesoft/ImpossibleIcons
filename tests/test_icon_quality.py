@@ -811,7 +811,7 @@ def test_the_restore_badge_keeps_its_place_inside_the_canvas():
 
     path = "icons/color/16/file_recovery.png"
     # The badge of the drawing before the glass bin came. Only the edge of the canvas may cut it.
-    before = pixels(io.BytesIO(run_tree(["git", "show", f"d4df0c4:{path}"], cwd=REPO, text=False)[1]))
+    before = pixels(io.BytesIO(run_tree(["git", "show", f"100ba7e0:{path}"], cwd=REPO, text=False)[1]))
     now = pixels(REPO / path)
     green = {at for at, (r, g, b, _) in before.items() if g > max(r, b) + 40}
     assert len(green) == 26 and green == {at for at, (r, g, b, _) in now.items() if g > max(r, b) + 40}

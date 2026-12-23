@@ -10,9 +10,7 @@ import gallery
 import pytest
 import render
 import score
-import showcase
 from gitfixtures import PACK_TIMEOUT, REPO, git, run_tree
-from markdown_it import MarkdownIt
 from playwright.sync_api import sync_playwright
 from test_brand_hooks import make_repo
 from test_polish import draft as draft_fixture
@@ -27,11 +25,10 @@ repo = source_tree
 
 def test_stale_index(tmp_path):
     root = make_repo(tmp_path, REPO)
-    site = root / 'site'
-    page = site / 'icons.html'
+    page = root / 'gallery/icons.html'
     good = page.read_bytes()
     page.write_bytes(good.replace(b'<article ', b'<removed ', 1))
-    git(root, 'add', 'site')
+    git(root, 'add', 'gallery')
     page.write_bytes(good)
     cmd = [sys.executable, 'tools/check.py', '--staged']
     code, out, err = run_tree(cmd, cwd=root, timeout=PACK_TIMEOUT)
@@ -65,7 +62,7 @@ def offline(browser, folder, width):
 
 def test_no_card_of_the_gallery_is_pending():
     # A new drawing changes the picture of each icon that it stands next to, so those approvals are due again too.
-    page = (REPO / 'site/icons.html').read_text()
+    page = (REPO / 'gallery/icons.html').read_text()
     assert 'data-verdict="pending"' not in page
     # Each icon has its card with a verdict, so a card that is gone does not pass for one that is not pending.
     names = {p.stem for p in (REPO / 'icons/src').glob('*.svg') if p.stem.count('.') == 0}
@@ -78,20 +75,8 @@ def test_no_card_of_the_gallery_is_pending():
 def test_published_artifact(tmp_path, browser):
     import base64
 
-    shutil.copytree(REPO / 'site', tmp_path / 'isolated')
+    shutil.copytree(REPO / 'gallery', tmp_path / 'isolated')
     page, traffic = offline(browser, tmp_path / 'isolated', 1440)
-    family = json.loads((REPO / 'design/family.json').read_bytes())
-    projects = {entry['name']: entry['address'] for entry in family['links'] + family['programs']}
-    readme = browser.new_page(offline=True)
-    readme.set_content(MarkdownIt().render((REPO / 'README.md').read_text()))
-    navigation = page.get_by_role('navigation', name='Impossible projects', exact=True)
-    assert navigation.is_visible()
-    for label, url in projects.items():
-        links = navigation.get_by_role('link', name=label, exact=True)
-        assert any(link.is_visible() and link.get_attribute('href') == url for link in links.all())
-        references = readme.get_by_role('link', name=label, exact=True)
-        assert any(ref.is_visible() and ref.get_attribute('href') == url for ref in references.all())
-    readme.close()
     assets = json.loads((REPO / 'pack/manifest.json').read_bytes())['assets']
     expected = {a['name']: a for a in assets if a['kind'] == 'icon'}
     rows = (REPO / 'docs/icons.md').read_text().split('## App icons\n')[1].split('\n## ')[0]
@@ -151,20 +136,16 @@ def fixtures(root):
             png.parent.mkdir(parents=True, exist_ok=True)
             Image.new('RGBA', (size, size), 'blue').save(png)
     (root / 'pack').mkdir(exist_ok=True)
-    (root / 'pack/manifest.json').write_text(json.dumps({'assets': assets, 'themes': []}))
+    (root / 'pack/manifest.json').write_text(json.dumps({'assets': assets}))
     guide = root / 'docs/icons.md'
     rows = ''.join(f'| {key.title()} | `{key}.svg` | Test |\n' for key in records)
     guide.write_text(guide.read_text().split('\n## The set\n')[0] + f'\n## The set\n\n| Icon | File | Used for |\n| --- | --- | --- |\n{rows}')
-    shutil.copy2(REPO / 'defaults.json', root / 'defaults.json')
-    mark = 'identity/png/os_logo_32.png'
-    (root / mark).parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(REPO / mark, root / mark)
 
 
 def build(root):
     code, out, err = run_tree([sys.executable, 'tools/gallery.py'], cwd=root, timeout=PACK_TIMEOUT)
     assert code == 0, (out, err)
-    return (root / 'site/icons.html').read_bytes()
+    return (root / 'gallery/icons.html').read_bytes()
 
 
 def test_review_states(draft, browser):
@@ -176,7 +157,7 @@ def test_review_states(draft, browser):
     original = (draft / 'build/icons/sample.score.json').read_bytes()
     assert b'Inspected light at native size' in build(draft)
     assert original == (draft / 'build/icons/sample.score.json').read_bytes()
-    page, traffic = offline(browser, draft / 'site', 375)
+    page, traffic = offline(browser, draft / 'gallery', 375)
     light = page.locator('[data-key=sample] ol li').filter(has_text='Inspected light')
     assert light.locator('strong').text_content() == 'Needs review'
     assert not traffic
@@ -270,19 +251,16 @@ def test_review_states(draft, browser):
     assert 'Unpublished preview' not in cards.nth(1).text_content()
 
 
-def test_site_membership(tmp_path, monkeypatch):
+def test_gallery_membership(tmp_path, monkeypatch):
     monkeypatch.setattr(gallery, 'ROOT', tmp_path)
-    monkeypatch.setattr(
-        gallery, 'outputs', lambda *args, **kwargs: {'site/icons.html': b'card', 'site/index.html': b'link'}
-    )
-    site = tmp_path / 'site'
-    site.mkdir()
-    (site / 'icons.html').write_bytes(b'card')
+    monkeypatch.setattr(gallery, 'outputs', lambda *args, **kwargs: {'gallery/icons.html': b'card'})
+    folder = tmp_path / 'gallery'
+    folder.mkdir()
     with pytest.raises(ValueError, match='stale icon gallery'):
         gallery.verify({}, {})
-    (site / 'index.html').write_bytes(b'link')
+    (folder / 'icons.html').write_bytes(b'card')
     gallery.verify({}, {})
-    (site / 'unexpected').touch()
+    (folder / 'unexpected').touch()
     with pytest.raises(ValueError, match='stale icon gallery'):
         gallery.verify({}, {})
 
@@ -300,7 +278,6 @@ def test_changed_batch(draft, monkeypatch):
         return html
 
     monkeypatch.setattr(gallery, 'card', edit)
-    monkeypatch.setattr(showcase, 'pages', dict)
     with pytest.raises(ValueError, match='changed during'):
         gallery.outputs(SPEC, write_scores=True)
     assert not list((draft / 'build/icons').glob('*.score.json'))
@@ -348,7 +325,7 @@ def test_failure_before_finished(draft, browser):
     )
     fixtures(draft)
     build(draft)
-    page, traffic = offline(browser, draft / 'site', 1440)
+    page, traffic = offline(browser, draft / 'gallery', 1440)
     assert page.locator('article:visible').evaluate_all('cards => cards.map(c=>c.dataset.key)') == [
         'other',
         'twin',
@@ -365,7 +342,7 @@ def test_failure_before_finished(draft, browser):
 
 def test_stale_membership_before_scoring(monkeypatch):
     read = gallery.reconcile.read
-    page = read(REPO, 'site/icons.html')
+    page = read(REPO, 'gallery/icons.html')
     def unexpected(*args):
         pytest.fail('scoring started for an incomplete gallery')
     monkeypatch.setattr(gallery.score, 'batch', unexpected)
@@ -373,7 +350,7 @@ def test_stale_membership_before_scoring(monkeypatch):
     stop = page.index(b'</article>', start) + len(b'</article>')
     for stale in (page[:start] + page[stop:], page + page[start:stop]):
         def staged(root, path, stale=stale):
-            return stale if str(path) == 'site/icons.html' else read(root, path)
+            return stale if str(path) == 'gallery/icons.html' else read(root, path)
         monkeypatch.setattr(gallery.reconcile, 'read', staged)
         with pytest.raises(ValueError, match='stale icon gallery'):
             gallery.verify(SPEC, {})
@@ -389,7 +366,7 @@ def test_release_previous_page_before_scoring(monkeypatch):
     pages = []
     def tracked(root, path):
         data = read(root, path)
-        if str(path) == 'site/icons.html':
+        if str(path) == 'gallery/icons.html':
             data = Page(data)
             pages.append(weakref.ref(data))
         return data

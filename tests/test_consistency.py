@@ -16,7 +16,7 @@ from gitfixtures import APPROVED_ART, PACK_TIMEOUT, git, run_tree  # noqa: E402
 
 
 # The last commit with the 40 faults that D06 T02 §17 repaired.
-FAULTY_ART = 'db10449'
+FAULTY_ART = 'c01d3afc'
 
 
 def svg(body, size=48):
@@ -66,7 +66,7 @@ def test_another_width_to_height_is_refused():
 
 
 def test_the_deep_gold_archive_of_an_earlier_set_is_refused_and_the_approved_one_passes():
-    for revision, expected in (('febaada3', {'colour at 16 px', 'colour at 24 px'}), (APPROVED_ART, set())):
+    for revision, expected in (('ab2cd76b', {'colour at 16 px', 'colour at 24 px'}), (APPROVED_ART, set())):
         found = said(at(revision, 'file_archive.svg'), small16=at(revision, 'file_archive.16.svg'), small24=at(revision, 'file_archive.24.svg'))
         assert {line.split(': ')[2] for line in found} == expected
 
