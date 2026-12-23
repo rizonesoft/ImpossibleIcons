@@ -1,4 +1,4 @@
-"""Check already selected app families against a pinned Brand revision and the gallery."""
+"""Check already selected app families against a pinned Icons revision and the gallery."""
 import argparse
 import re
 import shutil

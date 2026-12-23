@@ -17,7 +17,6 @@ import part_new
 import polish
 import promote
 import render
-import repository
 import score
 import sheet
 from PIL import Image
@@ -27,6 +26,7 @@ import reconcile
 
 ROOT = engine.ROOT
 SIZES = render.SIZES
+PAGE = 'gallery/icons.html'
 VERDICTS = {'needs-review': 'Needs review', 'pending': 'Pending', 'finished': 'Finished'}
 STATES = {'draft': 'Draft', 'rejected': 'Rejected', 'generated': 'Generated', 'hand-authored': 'Hand-authored'}
 GROUPS = {'folder': 'Folders', 'drive': 'Drives', 'file': 'Files', 'system': 'System', 'app': 'Apps'}
@@ -270,11 +270,9 @@ def page(cards):
         .substitute(
             css=read('tools/gallery.css').decode(),
             js=read('tools/gallery.js').decode(),
-            logo=image(read('identity/png/os_logo_32.png'), 32),
             categories=options(GROUPS),
             states=options(STATES | VERDICTS),
             total=len(cards),
-            family='\n'.join(f'<a href="{e["address"]}">{e["name"]}</a>' for e in sum(repository.family(ROOT), [])),
             sections='\n'.join(sections),
         )
         .encode()
@@ -282,8 +280,8 @@ def page(cards):
 
 
 def inputs():
-    paths = ['design/family.json', 'pack/manifest.json', 'identity/png/os_logo_32.png', 'docs/icons.md']
-    for base, pattern in [('icons', '**/*'), ('tools', 'gallery.*'), ('tools/site', '*')]:
+    paths = ['pack/manifest.json', 'docs/icons.md']
+    for base, pattern in [('icons', '**/*'), ('tools', 'gallery.*')]:
         for path in (ROOT / base).glob(pattern):
             if path.is_symlink():
                 raise ValueError(f'linked gallery input: {path}')
@@ -299,7 +297,7 @@ def outputs(spec, write_scores=False, validated=None, *, verify_site=False, rast
     records, paths = inventory()
     if verify_site:
         # Reject missing or duplicate cards before rendering and scoring the pack.
-        keys = re.findall(rb'<article data-key="([^"]+)"', reconcile.read(ROOT, 'site/icons.html') or b'')
+        keys = re.findall(rb'<article data-key="([^"]+)"', reconcile.read(ROOT, PAGE) or b'')
         if sorted(keys) != sorted(key.encode() for key in records):
             raise ValueError('stale icon gallery membership, run python3 tools/gallery.py')
     cards = []
@@ -323,9 +321,7 @@ def outputs(spec, write_scores=False, validated=None, *, verify_site=False, rast
             paths[key].parent.name == 'drafts',
         )
         cards.append((group, record['category'], key, html))
-    import showcase  # it reads the inventory of this module
-    result = {f'site/{name}': text.encode() for name, text in showcase.pages().items()}
-    result['site/icons.html'] = page(cards)
+    result = {PAGE: page(cards)}
     if inputs() != before:
         raise ValueError('inputs changed during gallery build')
     for filename, (old, data) in scores.items():
@@ -337,11 +333,11 @@ def outputs(spec, write_scores=False, validated=None, *, verify_site=False, rast
 
 def verify(spec, validated, *, raster_cache=None):
     expected = outputs(spec, validated=validated, verify_site=True, raster_cache=raster_cache)
-    site = ROOT / 'site'
+    folder = ROOT / 'gallery'
     if (
-        not site.is_dir()
-        or site.is_symlink()
-        or {str(p.relative_to(ROOT)) for p in site.iterdir()} != expected.keys()
+        not folder.is_dir()
+        or folder.is_symlink()
+        or {str(p.relative_to(ROOT)) for p in folder.iterdir()} != expected.keys()
         or any(reconcile.read(ROOT, path) != data for path, data in expected.items())
     ):
         raise ValueError('stale icon gallery, run python3 tools/gallery.py')
@@ -351,9 +347,9 @@ def main():
     with render.render_lock(), contract.pinned(ROOT) as (spec, _):
         promote.check_table(ROOT)
         made = outputs(spec, write_scores=True)
-        import showcase  # it reads the inventory of this module
-        showcase.publish(ROOT / 'site', {Path(path).name: data for path, data in made.items()})
-        print('Generated the three pages of site/')
+        for path, data in made.items():
+            engine.publish(path, reconcile.read(ROOT, path), data)
+        print(f'Generated {PAGE}')
 
 
 if __name__ == '__main__':

@@ -37,59 +37,28 @@ class PathMap:
     def __init__(self, data):
         self.seed = data['os_seed']
         self.document = data['document']
-        self.local_only = set(data['local_only'])
-        self.derived = data['derived']
-        disjoint(data['local_only'])
-        self.protected = set(data['protect_deletion'])
-        self.pairs = [(key, value, group == 'trees') for group in ('trees', 'files')
-                      for key, value in data[group].items()]
-        disjoint([self.document['brand'], *(a for a, _, _ in self.pairs)])
-        disjoint([self.document['os'], *self.derived, *(b for _, b, _ in self.pairs)])
-        for brand, os_path, _ in self.pairs:
-            roots = ('resources/icons/src', 'resources/icons/color', 'resources/brand',
-                     'resources/cursors', 'resources/logo', 'resources/backgrounds')
-            if (not any(os_path == root or os_path.startswith(root + '/') for root in roots)
-                    or brand.split('/')[0] not in ('icons', 'identity', 'wallpapers', 'cursors')
-                    or self.excluded(brand)):
+        self.pairs = list(data['trees'].items())
+        disjoint([self.document['brand'], *(a for a, _ in self.pairs)])
+        disjoint([self.document['os'], *(b for _, b in self.pairs)])
+        for brand, os_path in self.pairs:
+            if not os_path.startswith('resources/icons/') or brand.split('/')[0] != 'icons':
                 raise ValueError(f'expected an art pair: {brand}, {os_path}')
-        for name in self.protected:
-            if self.to_os(name) is None:
-                raise ValueError(f'protected path outside map: {name}')
-
-    def excluded(self, name):
-        # Only loose cursor files have counterparts in the OS seed.
-        if name.startswith('cursors/') and name.count('/') > 1:
-            return True
-        return any(name == local or name.startswith(local + '/') for local in self.local_only)
 
     def translate(self, name, *, reverse):
         checked(name)
-        for brand, os_path, tree in self.pairs:
+        for brand, os_path in self.pairs:
             source, target = (os_path, brand) if reverse else (brand, os_path)
-            if tree and name.startswith(source + '/'):
+            if name.startswith(source + '/'):
                 return target + name[len(source):]
-            if not tree and name == source:
-                return target
-            if name == source or name.startswith(source + '/') or source.startswith(name + '/'):
+            if name == source or source.startswith(name + '/'):
                 raise ValueError(f'file and tree collision: {name}')
-        if reverse and name.startswith('resources/brand/'):
-            raise ValueError(f'unmapped OS art: {name}')
         return None
 
     def to_brand(self, name):
-        result = self.translate(name, reverse=True)
-        if result and self.excluded(result):
-            raise ValueError(f'OS path collides with local art: {name}')
-        return result
+        return self.translate(name, reverse=True)
 
     def to_os(self, name):
-        return None if self.excluded(checked(name)) else self.translate(name, reverse=False)
-
-    def protected_change(self, name, local, incoming):
-        """A licence disagreement needs explicit resolution, including a deletion."""
-        if name in self.protected and local != incoming:
-            return name
-        return None
+        return self.translate(name, reverse=False)
 
     def engine(self, text):
         """Only the engine paragraph in the mixed OS section belongs in manual review."""

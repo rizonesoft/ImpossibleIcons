@@ -1146,7 +1146,7 @@ def main(argv=None):
     parser.add_argument("--measure", action="store_true")
     parser.add_argument("--staged", action="store_true")
     parser.add_argument("--inventory", action="store_true",
-                        help="check staged names and identity before check.py verifies every drawing")
+                        help="check staged names before check.py verifies every drawing")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     args = parser.parse_args(argv)
     if args.inventory and (not args.staged or args.measure):
@@ -1176,13 +1176,6 @@ def main(argv=None):
         except (KeyError, ValueError, TypeError, OSError, subprocess.CalledProcessError) as error:
             problems.append(f"palette: {filename}: {error}")
             return None
-
-    for where in ("identity", "identity/shortcuts"):
-        files, read, touched = from_index(args.root, where) if args.staged else from_tree(args.root, where)
-        for f in files:
-            relevant = f == "logo.svg" if where == "identity" else f.endswith(".svg")
-            if relevant and (touched is None or changed_palette or changed_contract or f in touched):
-                light(f"{where}/{f}", read(f))
 
     for where in FOLDERS:
         files, read, touched = from_index(args.root, where) if args.staged else from_tree(args.root, where)

@@ -1,4 +1,4 @@
-"""Create a registered, reusable draft part in the Brand checkout."""
+"""Create a registered, reusable draft part in the Icons checkout."""
 from datetime import date, datetime, timezone
 from pathlib import Path
 import json
@@ -106,12 +106,12 @@ def check_part(name, library):
                 raise ValueError(f'glyph: insufficient contrast at {size}px')
 
 
-def require_checkout(refusal='parts are drawn in Impossible Brand'):
+def require_checkout(refusal='parts are drawn in Impossible Icons'):
     if (Path.cwd() != ROOT or not (ROOT / '.git').is_dir() or (ROOT / '.git').is_symlink()
             or read('tools/brand-revision') != b'$Format:%H$\n'):
         raise ValueError(refusal)
-    # The initial Brand tree distinguishes a real author checkout from vendored files.
-    seed = '0a43272787bbcd741f3743672e7ad1a49146dc74'
+    # The first tree of this history distinguishes a real author checkout from vendored files.
+    seed = '65e6c2a240ab1fba56f1127a845160642bf43e9a'
     if subprocess.run(['git', '--no-replace-objects', 'merge-base', '--is-ancestor', seed, 'HEAD'],
                       cwd=ROOT, stderr=subprocess.DEVNULL).returncode:
         raise ValueError(refusal)
@@ -123,19 +123,17 @@ def require_checkout(refusal='parts are drawn in Impossible Brand'):
     if (not isinstance(pack, dict) or type(pack.get('schema')) is not int or pack['schema'] != 1
             or not isinstance(pack.get('assets'), list) or not pack['assets']):
         raise ValueError(f'{refusal}, invalid pack/manifest.json')
-    folders = {'icon': 'icons', 'wallpaper': 'wallpapers', 'identity': 'identity', 'cursor': 'cursors'}
     for index, asset in enumerate(pack['assets']):
         try:
             name = reconcile.checked(asset['name'])
             source = reconcile.checked(asset['source'])
-            folder = folders[asset['kind']]
+            if asset['kind'] != 'icon':
+                raise ValueError('expected an icon')
             if (not name.strip() or name != name.strip() or not name.isprintable()
-                    or not source.startswith(folder + '/') or not source.isprintable()):
+                    or not source.startswith('icons/') or not source.isprintable()):
                 raise ValueError('invalid name or source')
         except (ValueError, TypeError, KeyError) as error:
             raise ValueError(f'{refusal}, pack/manifest.json: assets[{index}]: {error}') from error
-    if not any(a['kind'] == 'icon' for a in pack['assets']):
-        raise ValueError(f'{refusal}, pack/manifest.json: missing icons')
 
 
 

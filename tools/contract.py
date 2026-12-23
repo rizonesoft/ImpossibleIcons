@@ -43,7 +43,6 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE_PATH = os_probe.CONTRACT
 COMMIT = re.compile(r"[0-9a-f]{40}")
 ICON_NAME = re.compile(r"[a-z0-9_]+")
-CURSOR_NAME = re.compile(r"[a-z0-9_-]+")
 GIT_SECONDS = 15.0
 LOCK_SECONDS = 30.0
 
@@ -259,56 +258,22 @@ def _schema_icons(data, limits):
     return pairs
 
 
-def _schema_cursors(data):
-    cursors = _object(data["cursors"], "cursors")
-    files = {}
-    fold = str.maketrans("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")
-    guest = cursors.get("guest_dir")
-    _require(_label(guest) and all(part not in ("", ".", "..") for part in guest.split("/")), "cursors.guest_dir")
-    rules = _object(cursors.get("rules"), "cursors.rules")
-    _positive(rules, ("target_size", "read_prefix_bytes", "magic", "image_type", "max_nominal",
-                      "all_frames_max_axis", "distance_cutoff", "max_axis", "save_under", "frame_pixels"),
-              "cursors.rules")
-    _require(rules.get("all_frames_hotspot_inside") is True, "cursors.rules.all_frames_hotspot_inside")
-    _require(rules.get("selection") == "closest_nominal_first", "cursors.rules.selection")
-    for i, item in enumerate(_list(cursors.get("files"), "cursors.files")):
-        where = f"cursors.files[{i}]"
-        name = _object(item, where).get("name")
-        _require(_label(name) and not re.search(r"[\\/\x00-\x1f]", name) and name not in (".", "..")
-                 and name.translate(fold) not in files, where + ".name")
-        _require(len(name.encode()) <= data["limits"]["guest_name_bytes"], "limits.guest_name_bytes")
-        source = item.get("source")
-        _require(_label(source) and source.rsplit("/", 1)[-1] == name, where + ".source")
-        files[name.translate(fold)] = name
-    seen = set()
-    for i, item in enumerate(_list(cursors.get("shapes"), "cursors.shapes")):
-        where = f"cursors.shapes[{i}]"
-        name = _object(item, where).get("name")
-        shape = item.get("shape")
-        _require(_label(name) and name.translate(fold) in files, where + ".name")
-        _require(_label(shape) and shape not in seen, where + ".shape")
-        _require(item.get("path") == ("C:/" + guest + "/" + name).replace("/", "\\"), where + ".path")
-        seen.add(shape)
-    _require(files and seen, "cursors.files or cursors.shapes")
-    return set(files.values())
-
-
 def _schema_one(data):
     _require(type(data["schema"]) is int and data["schema"] == 1, "schema")
     _profile_and_tokens(data)
     limits = _object(data.get("limits"), "limits")
-    _positive(limits, ("ires_sizes", "ires_bytes", "name_bytes", "guest_name_bytes", "name_table", "pack_icons"), "limits")
+    _positive(limits, ("ires_sizes", "ires_bytes", "name_bytes", "name_table", "pack_icons"), "limits")
     sizes = _list(data["sizes"], "sizes")
     _require(1 <= len(sizes) <= limits["ires_sizes"] and all(type(n) is int and 1 <= n <= 65535 for n in sizes)
              and sizes == sorted(set(sizes)), "sizes")
-    return _schema_icons(data, limits), _schema_cursors(data)
+    return _schema_icons(data, limits)
 
 
 def validate(data):
-    """The contract's (icons, cursors) names, or a ContractError naming the first field that is wrong."""
+    """The contract's icon names, or a ContractError naming the first field that is wrong."""
     if not isinstance(data, dict):
         raise ContractError("contract: the file must be a JSON object")
-    for key in ("profile", "tokens", "sizes", "icons", "cursors"):
+    for key in ("profile", "tokens", "sizes", "icons"):
         if key not in data:
             raise ContractError(f"contract: {key} is missing")
     if "schema" in data:
@@ -349,19 +314,11 @@ def validate(data):
         if not isinstance(icon.get("used_for"), str) or not icon["used_for"].strip():
             raise ContractError(f"contract: {where}.used_for must be a non-empty string ({name})")
         icons[name] = icon["provider"]
-    cursors = set()
-    for i, cursor in enumerate(_list(data["cursors"], "cursors")):
-        name = cursor.get("name") if isinstance(cursor, dict) else cursor
-        if not isinstance(name, str) or not CURSOR_NAME.fullmatch(name):
-            raise ContractError(f"contract: cursors[{i}] must be a name matching [a-z0-9_-]+, or an object with one")
-        if name in cursors:
-            raise ContractError(f"contract: cursors[{i}] {name} is listed twice")
-        cursors.add(name)
-    return icons, cursors
+    return icons
 
 
 def parse(raw):
-    """The decoded contract and its (icons, cursors) names; strict JSON only (no NaN or Infinity)."""
+    """The decoded contract and its icon names; strict JSON only (no NaN or Infinity)."""
     try:
         data = json.loads(raw, parse_constant=_refuse_constant)
     except ValueError as error:
@@ -407,12 +364,10 @@ def read_at(commit, root):
 
 
 def _changes(old, new):
-    (old_icons, old_cursors), (new_icons, new_cursors) = old, new
-    old_pairs, new_pairs = (set(items.items()) if isinstance(items, dict) else items for items in (old_icons, new_icons))
+    old_pairs, new_pairs = (set(items.items()) if isinstance(items, dict) else items for items in (old, new))
     return {
         "icons": {"added": [{"name": n, "provider": p} for n, p in sorted(new_pairs - old_pairs)],
                   "removed": [{"name": n, "provider": p} for n, p in sorted(old_pairs - new_pairs)]},
-        "cursors": {"added": sorted(new_cursors - old_cursors), "removed": sorted(old_cursors - new_cursors)},
     }
 
 
@@ -544,7 +499,7 @@ def pull(commit, root=ROOT, now=None, replace_damaged=False, notes=None):
             "sha256": hashlib.sha256(raw).hexdigest(),
             "pulled": now.astimezone(datetime.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "previous": previous[1]["commit"] if previous else None,
-            "changes": _changes(previous[2] if previous else ({}, set()), names),
+            "changes": _changes(previous[2] if previous else {}, names),
         }
         if damaged:
             source["replaced_damaged"] = damaged
@@ -564,8 +519,6 @@ def report(source):
     for sign, key in (("+", "added"), ("-", "removed")):
         for icon in changes.get("icons", {}).get(key, []):
             lines.append(f"{sign} icon {icon['name']} ({icon['provider']})")
-        for cursor in changes.get("cursors", {}).get(key, []):
-            lines.append(f"{sign} cursor {cursor}")
     if len(lines) == header:
         lines.append("no change")
     return "\n".join(lines)

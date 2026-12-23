@@ -20,8 +20,8 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 DOC = ROOT / "docs/icons.md"
-SEED = "15ee410e2ee86a61d4290686080bc6fca7078399"
-# Interim Brand swatches until OS D08 T03 §9 publishes color.themes.high-contrast.
+SEED = "9618811617e17f32bc4aea793aad605a15df61dd"
+# Interim Icons swatches until OS D08 T03 §9 publishes color.themes.high-contrast.
 BRAND_CONTRAST = {
     "window_bg": "#000000",
     "text_primary": "#FFFFFF",
@@ -96,20 +96,16 @@ def extract():
             "--format=tar",
             SEED,
             "icons/src",
-            "identity/logo.svg",
-            "identity/shortcuts",
         ],
         ROOT,
         10,
     )
-    require(code == 0, f"missing Brand baseline {SEED}")
+    require(code == 0, f"missing Icons baseline {SEED}")
     usage = {}
     with tarfile.open(fileobj=io.BytesIO(data)) as archive:
         for member in archive:
             path = member.name
-            if not re.fullmatch(
-                r"(?:icons/src/[^/]+|identity/shortcuts/[^/]+|identity/logo)\.svg", path
-            ):
+            if not re.fullmatch(r"icons/src/[^/]+\.svg", path):
                 continue
             require(member.isfile(), f"{path}: expected a regular file")
             for node in ET.fromstring(archive.extractfile(member).read()).iter():

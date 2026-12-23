@@ -1,7 +1,7 @@
-"""Refresh the Brand registry offline from sibling origin/main commits, and report the copies of its art that fell behind.
+"""Refresh the Icons registry offline from sibling origin/main commits, and report the copies of its art that fell behind.
 
   python3 tools/consumers.py refresh        write consumers.json
-  python3 tools/consumers.py behind         compare the art in identity/ of each program with this repository, both at
+  python3 tools/consumers.py behind         compare the icons in identity/ of each program with this repository, both at
                                             origin/main; exit code 1 when a copy is not in step, 3 when one is not known
   python3 tools/consumers.py behind --ask   the same, and one Heliograph request to each program that is behind
 
@@ -147,9 +147,7 @@ def refresh(root=ROOT):
 
 def art(name):
     """The files that a program takes: its path of the file, and the path here."""
-    name = name.lower()
-    sizes = {f'icon-{n}.png': f'icons/color/{n}/{name}.png' for n in (64, 256)}
-    return sizes | {file: f'identity/programs/{name}/{file}' for file in ('banner-light.png', 'banner-dark.png', 'social-preview.png')}
+    return {f'icon-{n}.png': f'icons/color/{n}/{name.lower()}.png' for n in (64, 256)}
 
 
 def behind(root=ROOT):
@@ -210,12 +208,12 @@ def ask(root, entry, files):
         return False, f"{entry['name']}: no lane in helio.conf, so nobody was asked"
     commit = subprocess.check_output(['git', '-C', root, 'log', '-1', '--format=%H', 'refs/remotes/origin/main', '--', *files.values()], text=True).strip()
     state = sha256('\n'.join(sorted(files)).encode()).hexdigest()[:8]  # another file that is behind later is another request
-    body = '\n'.join([f'Please take these files of rizonesoft/ImpossibleBrand at {commit}, byte for byte:', '',
+    body = '\n'.join([f'Please take these files of rizonesoft/ImpossibleIcons at {commit}, byte for byte:', '',
                       *(f'- {source} to identity/{file}' for file, source in files.items()), '',
                       'Yours are an older drawing. An icon.ico or a shortcut that is made from them is made again. Close this once your main has them.'])
     if not shutil.which('helio'):
         return False, f"{entry['name']}: not asked: helio is not on the PATH"
-    done = subprocess.run(['helio', '--as', 'impossible/brand', 'ask', f"{facts['project']}/{facts['lane']}", 'Your icon or banners were drawn again',
+    done = subprocess.run(['helio', '--as', 'impossible/icons', 'ask', f"{facts['project']}/{facts['lane']}", 'Your icon was drawn again',
                            '--key', f"art-{entry['name'].lower()}-{commit}-{state}", '--whenever'], input=body, capture_output=True, text=True)
     return not done.returncode, f"{entry['name']}: {'asked' if not done.returncode else 'not asked: ' + done.stderr.strip()}"
 

@@ -1,4 +1,4 @@
-"""File a consumer's local draft using only an extracted Brand revision."""
+"""File a consumer's local draft using only an extracted Icons revision."""
 import fcntl
 import os
 from pathlib import Path
@@ -39,7 +39,7 @@ def pin(root):
             raise ValueError(f'{file}: expected sources')
         matches = [v.get('commit') for v in sources.values() if isinstance(v, dict) and v.get('kind') == 'brand']
         if len(matches) != 1:
-            raise ValueError(f'{file}: expected one Brand pin')
+            raise ValueError(f'{file}: expected one Icons pin')
         revision = matches[0]
     archived = reconcile.read(ROOT, 'tools/brand-revision').decode().strip()
     if not contract.COMMIT.fullmatch(archived) or revision != archived:

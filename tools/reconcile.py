@@ -1,4 +1,4 @@
-"""Reconcile committed OS art with Brand without staging files."""
+"""Reconcile committed OS art with Icons without staging files."""
 import argparse
 from contextlib import contextmanager
 import ctypes
@@ -111,17 +111,13 @@ def publish(path, data, expected=None, mode=None, *, staging=None, durable=False
 
 def tree(repo, paths, commit):
     blobs = {}
-    copies = {}
-    entries = git(repo, 'ls-tree', '-rz', commit, '--', 'resources', 'docs', 'gh-pages')
+    entries = git(repo, 'ls-tree', '-rz', commit, '--', 'resources', 'docs')
     for entry in entries.split(b'\0')[:-1]:
         meta, raw = entry.split(b'\t', 1)
         name = os.fsdecode(raw)
         mode, kind, oid = meta.decode().split()
         if name == paths.document['os']:
             target = paths.document['brand']
-        elif name in paths.derived:
-            copies[name] = (mode, oid)
-            continue
         elif name.startswith('resources/'):
             target = paths.to_brand(name)
         else:
@@ -130,9 +126,6 @@ def tree(repo, paths, commit):
             if mode not in ('100644', '100755') or kind != 'blob':
                 raise ValueError(f'unsafe OS entry: {name}')
             blobs[target] = oid
-    for name, (mode, oid) in copies.items():
-        if mode not in ('100644', '100755') or oid != blobs.get(paths.to_brand(paths.derived[name])):
-            raise ValueError(f'conflict: {name} differs from its canonical logo')
     return blobs
 
 
@@ -315,7 +308,7 @@ class Reconciliation:
             raise ValueError(f'conflict: {STATE} changed during reconciliation')
 
     def art_path(self, name):
-        if name == self.paths.document['os'] or name in self.paths.derived:
+        if name == self.paths.document['os']:
             return True
         if not name.startswith('resources/'):
             return False
@@ -393,7 +386,7 @@ class Batch(Reconciliation):
         if token in self.accept:
             self.accept.remove(token)
         else:
-            self.errors.append(f'conflict: {name} ({reason}). To keep Brand use --accept {token}')
+            self.errors.append(f'conflict: {name} ({reason}). To keep Icons use --accept {token}')
 
     def document(self, name):
         base, tip, local = self.blob(self.before, name), self.blob(self.after, name), self.local(name)
@@ -445,12 +438,10 @@ class Batch(Reconciliation):
                 if local == target or (local == original and target == incoming):
                     self.writes[src] = (local, None)
                     return
-            if local is None and original != incoming and src not in self.paths.protected:
+            if local is None and original != incoming:
                 self.conflict(dest, target, f'manual merge from {src}')
             else:
                 self.errors.append(f'conflict: {dest} (occupied rename from {src})')
-        elif src in self.paths.protected or dest in self.paths.protected:
-            self.errors.append(f'conflict: {src} (protected rename to {dest})')
         elif local is None or (original != incoming and local not in (original, incoming)):
             self.errors.append(f'conflict: {src} (merge at {dest} and remove {src})')
         else:
@@ -473,7 +464,7 @@ class Batch(Reconciliation):
             local, incoming = self.local(name), self.blob(self.after, name)
             if local == incoming:
                 continue
-            if self.paths.protected_change(name, local, incoming) or local != self.blob(self.before, name):
+            if local != self.blob(self.before, name):
                 self.conflict(name, local, 'OS deleted' if incoming is None else 'OS changed')
             else:
                 self.writes[name] = (local, incoming)
@@ -529,7 +520,7 @@ def main(argv=None, root=ROOT):
     commands.add_parser('run').add_argument('--accept', action='append', default=[])
     check = commands.add_parser('check')
     check.add_argument('commit')
-    check.add_argument('--os', type=Path, help='OS checkout when checking an extracted Brand pin')
+    check.add_argument('--os', type=Path, help='OS checkout when checking an extracted Icons pin')
     args = parser.parse_args(argv)
     try:
         if args.command == 'check':

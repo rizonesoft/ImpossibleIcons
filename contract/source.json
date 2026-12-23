@@ -1,21 +1,5 @@
 {
   "changes": {
-    "cursors": {
-      "added": [
-        "bd_double_arrow",
-        "crosshair",
-        "default",
-        "fd_double_arrow",
-        "fleur",
-        "not-allowed",
-        "pointer",
-        "progress",
-        "sb_h_double_arrow",
-        "sb_v_double_arrow",
-        "text"
-      ],
-      "removed": []
-    },
     "icons": {
       "added": [
         {

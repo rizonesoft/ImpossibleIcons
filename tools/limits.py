@@ -26,7 +26,7 @@ import pack_inputs
 
 ROOT = Path(__file__).resolve().parents[1]
 FILE = "contract/limits.json"
-FOLDERS = ("icons", "cursors", "identity", "wallpapers")
+FOLDERS = ("icons",)
 WORK = ("bytes", "elements", "paths", "gradients")
 CHECKS = ("tools/check.py", "tools/check_icons.py", "tools/consistency.py", "tools/pack.py")
 KEYS = {"commit", "run", "shipped", "main", "small", "exceptions", "renders", "processor", "memory", "raised"}
@@ -232,7 +232,7 @@ def measure(script, timeout=900, root=ROOT):
     real = shutil.which("rsvg-convert")
     if not real:
         raise ValueError("Install librsvg2-bin for rsvg-convert")
-    with tempfile.TemporaryDirectory(prefix="brand-limits-") as folder:
+    with tempfile.TemporaryDirectory(prefix="icons-limits-") as folder:
         calls, front = Path(folder) / "calls", Path(folder) / "rsvg-convert"
         front.write_text(f'#!/bin/sh\necho >> "{calls}" || exit 1\nexec "{real}" "$@"\n')
         front.chmod(0o755)

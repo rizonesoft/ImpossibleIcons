@@ -23,43 +23,33 @@ def dependencies():
 
 
 def drawing(path, data, spec, lookup):
-    icon = path.parts[0] == 'icons'
     literals = path.parent == Path('icons/apps')
     try:
         text = data.decode()
-        if icon:
-            svg_profile.check_prolog(text)
-        elif '<!DOCTYPE' in text:
-            raise ValueError('SVG doctypes are unsupported')
+        svg_profile.check_prolog(text)
         root = ET.fromstring(text)
     except (ValueError, ET.ParseError) as error:
         yield f'profile: {error} in {path}'
         return
 
-    if icon and (literals or path.name.startswith('app_')) and (problem := check_icons.app_rule(root)):
+    if (literals or path.name.startswith('app_')) and (problem := check_icons.app_rule(root)):
         yield f'{problem} in {path}'
     stem = path.stem
     prefix = stem.replace('.', '-') + '-'
-    if icon:
-        try:
-            svg_profile.validate_svg(text, spec, paints=lookup)
-        except svg_profile.ProfileErrors as findings:
-            for error in findings.errors:
-                yield f'profile: {error} in {path}'
-        except ValueError as error:
+    try:
+        svg_profile.validate_svg(text, spec, paints=lookup)
+    except svg_profile.ProfileErrors as findings:
+        for error in findings.errors:
             yield f'profile: {error} in {path}'
-    invalid = False
+    except ValueError as error:
+        yield f'profile: {error} in {path}'
     for el in root.iter():
         kind = el.tag.removeprefix(svg_profile.SVG_NS)
-        if not icon and (kind == 'style' or 'style' in el.attrib):
-            yield f'palette: use paint attributes instead of style in {path}'
-            invalid = True
-        if icon:
-            ident = el.get('id')
-            if ident is not None and kind in ('linearGradient', 'radialGradient', 'clipPath'):
-                sibling = '.' not in stem and ident.startswith((stem + '-16-', stem + '-24-'))
-                if sibling or not ident.startswith(prefix):
-                    yield f'id: {ident} in {path} needs prefix {prefix}'
+        ident = el.get('id')
+        if ident is not None and kind in ('linearGradient', 'radialGradient', 'clipPath'):
+            sibling = '.' not in stem and ident.startswith((stem + '-16-', stem + '-24-'))
+            if sibling or not ident.startswith(prefix):
+                yield f'id: {ident} in {path} needs prefix {prefix}'
         for attr in sorted(palette.PAINT.intersection(el.attrib)):
             value = palette.paint_value(el.get(attr))
             if not value or value == 'none':
@@ -72,14 +62,8 @@ def drawing(path, data, spec, lookup):
             if lookup is None and value.startswith('palette:'):
                 continue
             if not lookup or value not in lookup:
-                invalid = True
                 reason = 'literal' if value.startswith('#') else 'unknown'
                 yield f'palette: {reason} {attr}={value} in {path}'
-    if not icon and not invalid and lookup is not None:
-        try:
-            palette.transform(data, lookup, tokens=spec['tokens'])
-        except ValueError as error:
-            yield f'palette: {error} in {path}'
 
 
 def composite(pixel, ground):

@@ -1,5 +1,5 @@
 {
-  "seed": "15ee410e2ee86a61d4290686080bc6fca7078399",
+  "seed": "9618811617e17f32bc4aea793aad605a15df61dd",
   "roles": {
     "accent.amber": {
       "light": "#FFE79A",
@@ -210,36 +210,6 @@
       "light": "#33465F",
       "dark": "#33465F",
       "contrast": "#000000"
-    },
-    "boot.tcg.edge": {
-      "light": "#065F46",
-      "dark": "#065F46",
-      "contrast": "#000000"
-    },
-    "boot.tcg.fill": {
-      "light": "#059669",
-      "dark": "#059669",
-      "contrast": "#00FFFF"
-    },
-    "boot.vbox.edge": {
-      "light": "#4C1D95",
-      "dark": "#4C1D95",
-      "contrast": "#000000"
-    },
-    "boot.vbox.fill": {
-      "light": "#7C3AED",
-      "dark": "#7C3AED",
-      "contrast": "#00FFFF"
-    },
-    "boot.whpx.edge": {
-      "light": "#B45309",
-      "dark": "#B45309",
-      "contrast": "#000000"
-    },
-    "boot.whpx.fill": {
-      "light": "#F59E0B",
-      "dark": "#F59E0B",
-      "contrast": "#00FFFF"
     },
     "cloud.sky": {
       "light": "#7FD0FB",
@@ -2332,11 +2302,7 @@
         "icons/src/start.16.svg",
         "icons/src/start.24.svg",
         "icons/src/start.svg",
-        "icons/src/store.svg",
-        "identity/logo.svg",
-        "identity/shortcuts/boot-tcg.svg",
-        "identity/shortcuts/boot-vbox.svg",
-        "identity/shortcuts/boot-whpx.svg"
+        "icons/src/store.svg"
       ],
       "#F4F7FA": [
         "icons/src/device_mouse.16.svg",
@@ -2454,11 +2420,7 @@
         "icons/src/start.16.svg",
         "icons/src/start.24.svg",
         "icons/src/start.svg",
-        "icons/src/store.svg",
-        "identity/logo.svg",
-        "identity/shortcuts/boot-tcg.svg",
-        "identity/shortcuts/boot-vbox.svg",
-        "identity/shortcuts/boot-whpx.svg"
+        "icons/src/store.svg"
       ],
       "#35A6F2": [
         "icons/src/drive_fixed.svg",
@@ -2469,11 +2431,7 @@
         "icons/src/start.16.svg",
         "icons/src/start.24.svg",
         "icons/src/start.svg",
-        "icons/src/store.svg",
-        "identity/logo.svg",
-        "identity/shortcuts/boot-tcg.svg",
-        "identity/shortcuts/boot-vbox.svg",
-        "identity/shortcuts/boot-whpx.svg"
+        "icons/src/store.svg"
       ],
       "#1B6FE0": [
         "icons/src/drive_fixed.svg",
@@ -2484,11 +2442,7 @@
         "icons/src/start.16.svg",
         "icons/src/start.24.svg",
         "icons/src/start.svg",
-        "icons/src/store.svg",
-        "identity/logo.svg",
-        "identity/shortcuts/boot-tcg.svg",
-        "identity/shortcuts/boot-vbox.svg",
-        "identity/shortcuts/boot-whpx.svg"
+        "icons/src/store.svg"
       ],
       "#1558D6": [
         "icons/src/drive_fixed.svg",
@@ -2499,11 +2453,7 @@
         "icons/src/start.16.svg",
         "icons/src/start.24.svg",
         "icons/src/start.svg",
-        "icons/src/store.svg",
-        "identity/logo.svg",
-        "identity/shortcuts/boot-tcg.svg",
-        "identity/shortcuts/boot-vbox.svg",
-        "identity/shortcuts/boot-whpx.svg"
+        "icons/src/store.svg"
       ],
       "#1E7BE4": [
         "icons/src/drive_fixed.svg",
@@ -2515,11 +2465,7 @@
         "icons/src/start.16.svg",
         "icons/src/start.24.svg",
         "icons/src/start.svg",
-        "icons/src/store.svg",
-        "identity/logo.svg",
-        "identity/shortcuts/boot-tcg.svg",
-        "identity/shortcuts/boot-vbox.svg",
-        "identity/shortcuts/boot-whpx.svg"
+        "icons/src/store.svg"
       ],
       "#1D79E4": [
         "icons/src/drive_fixed.svg",
@@ -2530,11 +2476,7 @@
         "icons/src/start.16.svg",
         "icons/src/start.24.svg",
         "icons/src/start.svg",
-        "icons/src/store.svg",
-        "identity/logo.svg",
-        "identity/shortcuts/boot-tcg.svg",
-        "identity/shortcuts/boot-vbox.svg",
-        "identity/shortcuts/boot-whpx.svg"
+        "icons/src/store.svg"
       ],
       "#2A9AEE": [
         "icons/src/drive_fixed.svg",
@@ -2545,11 +2487,7 @@
         "icons/src/start.16.svg",
         "icons/src/start.24.svg",
         "icons/src/start.svg",
-        "icons/src/store.svg",
-        "identity/logo.svg",
-        "identity/shortcuts/boot-tcg.svg",
-        "identity/shortcuts/boot-vbox.svg",
-        "identity/shortcuts/boot-whpx.svg"
+        "icons/src/store.svg"
       ],
       "#E2E8EF": [
         "icons/src/drive_optical.16.svg",
@@ -2956,11 +2894,7 @@
         "icons/src/start.16.svg",
         "icons/src/start.24.svg",
         "icons/src/start.svg",
-        "icons/src/store.svg",
-        "identity/logo.svg",
-        "identity/shortcuts/boot-tcg.svg",
-        "identity/shortcuts/boot-vbox.svg",
-        "identity/shortcuts/boot-whpx.svg"
+        "icons/src/store.svg"
       ],
       "#4E6680": [
         "icons/src/recycle_bin_empty.svg",
@@ -3357,11 +3291,7 @@
         "icons/src/voice_access.24.svg",
         "icons/src/voice_access.svg",
         "icons/src/widgets.svg",
-        "icons/src/windows_tools.svg",
-        "identity/logo.svg",
-        "identity/shortcuts/boot-tcg.svg",
-        "identity/shortcuts/boot-vbox.svg",
-        "identity/shortcuts/boot-whpx.svg"
+        "icons/src/windows_tools.svg"
       ],
       "#9EE7FF": [
         "icons/src/computer.svg",
@@ -3942,15 +3872,6 @@
         "icons/src/terminal.16.svg",
         "icons/src/terminal.24.svg",
         "icons/src/terminal.svg"
-      ],
-      "#065F46": [
-        "identity/shortcuts/boot-tcg.svg"
-      ],
-      "#4C1D95": [
-        "identity/shortcuts/boot-vbox.svg"
-      ],
-      "#B45309": [
-        "identity/shortcuts/boot-whpx.svg"
       ]
     },
     "stroke-opacity": {
@@ -4104,11 +4025,7 @@
         "icons/src/network.svg",
         "icons/src/network_computer.svg",
         "icons/src/recycle_bin_full.svg",
-        "icons/src/start.svg",
-        "identity/logo.svg",
-        "identity/shortcuts/boot-tcg.svg",
-        "identity/shortcuts/boot-vbox.svg",
-        "identity/shortcuts/boot-whpx.svg"
+        "icons/src/start.svg"
       ],
       ".8": [
         "icons/src/computer.svg",
@@ -4447,10 +4364,7 @@
         "icons/src/user_folder.svg",
         "icons/src/voice_access.16.svg",
         "icons/src/voice_access.24.svg",
-        "icons/src/widgets.24.svg",
-        "identity/shortcuts/boot-tcg.svg",
-        "identity/shortcuts/boot-vbox.svg",
-        "identity/shortcuts/boot-whpx.svg"
+        "icons/src/widgets.24.svg"
       ],
       "#AEE2FA": [
         "icons/src/computer_management.16.svg",
@@ -5347,11 +5261,7 @@
       ],
       "#2185E6": [
         "icons/src/start.24.svg",
-        "icons/src/start.svg",
-        "identity/logo.svg",
-        "identity/shortcuts/boot-tcg.svg",
-        "identity/shortcuts/boot-vbox.svg",
-        "identity/shortcuts/boot-whpx.svg"
+        "icons/src/start.svg"
       ],
       "#40DAF2": [
         "icons/src/terminal.16.svg",
@@ -5366,15 +5276,6 @@
       ],
       "#455970": [
         "icons/src/windows_tools.16.svg"
-      ],
-      "#059669": [
-        "identity/shortcuts/boot-tcg.svg"
-      ],
-      "#7C3AED": [
-        "identity/shortcuts/boot-vbox.svg"
-      ],
-      "#F59E0B": [
-        "identity/shortcuts/boot-whpx.svg"
       ],
       "#14B8A6": [
         "icons/src/registry_editor.16.svg",
@@ -5691,9 +5592,6 @@
       ],
       ".22": [
         "icons/src/task_manager.svg"
-      ],
-      ".28": [
-        "identity/shortcuts/boot-vbox.svg"
       ]
     },
     "stop-opacity": {
@@ -5707,22 +5605,14 @@
         "icons/src/start.16.svg",
         "icons/src/start.24.svg",
         "icons/src/start.svg",
-        "icons/src/store.svg",
-        "identity/logo.svg",
-        "identity/shortcuts/boot-tcg.svg",
-        "identity/shortcuts/boot-vbox.svg",
-        "identity/shortcuts/boot-whpx.svg"
+        "icons/src/store.svg"
       ],
       "0.42": [
         "icons/src/installer.svg",
         "icons/src/start.16.svg",
         "icons/src/start.24.svg",
         "icons/src/start.svg",
-        "icons/src/store.svg",
-        "identity/logo.svg",
-        "identity/shortcuts/boot-tcg.svg",
-        "identity/shortcuts/boot-vbox.svg",
-        "identity/shortcuts/boot-whpx.svg"
+        "icons/src/store.svg"
       ],
       ".55": [
         "icons/src/recycle_bin_empty.svg",
@@ -5808,12 +5698,6 @@
     "blue.850": "window_bg",
     "blue.900": "window_bg",
     "blue.950": "window_bg",
-    "boot.tcg.edge": "text_on_accent",
-    "boot.tcg.fill": "accent",
-    "boot.vbox.edge": "text_on_accent",
-    "boot.vbox.fill": "accent",
-    "boot.whpx.edge": "text_on_accent",
-    "boot.whpx.fill": "accent",
     "cloud.sky": "text_primary",
     "drive.led": "accent",
     "drive.optical": "text_primary",

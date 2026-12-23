@@ -231,12 +231,7 @@ def pack_state(root, targets=TARGETS):
 
 def manifest(key, mode, previous, status, snapshot, prior):
     root = engine.ROOT
-    cache = pack.FrameCache(root, pack.publish)
-    outputs = pack.outputs(root, cache, snapshot=snapshot, status=status, verify_windows=pack.WINDOWS_EXPORTS)
-    proposed = outputs.pop(root / PACK)
-    for path, data in outputs.items():
-        relative = path.relative_to(root).as_posix()
-        require(read(relative) == data, f'stale {relative}, run python3 tools/pack.py build')
+    proposed = pack.outputs(root, snapshot=snapshot, status=status)[root / PACK]
     # Verify the previous pack by reversing only the proposed status in memory.
     manifest = engine.parse(proposed, PACK)
     (entry,) = [a for a in manifest['assets'] if a['kind'] == 'icon' and a['name'] == key]
