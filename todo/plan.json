@@ -1,0 +1,35 @@
+{
+  "title": "Impossible Icons implementation plan",
+  "acceptance": "Every icon is found, seen and taken on icons.impossibleos.co",
+  "phases": {
+    "0": "First version proven",
+    "1": "Releases, requests, sizes and family",
+    "2": "High contrast and more icons",
+    "3": "Own folders and whole systems",
+    "99": "Manual, operator only"
+  },
+  "needs": [
+    "windows-host",
+    "arm64-host",
+    "display-session",
+    "office",
+    "libreoffice",
+    "store-account",
+    "attended",
+    "owner-decision",
+    "third-party",
+    "operator"
+  ],
+  "probes": {
+    "windows-host": [
+      "python3",
+      "tools/windows_host.py",
+      "windows"
+    ],
+    "display-session": [
+      "python3",
+      "tools/windows_host.py",
+      "desktop"
+    ]
+  }
+}

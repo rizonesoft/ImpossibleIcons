@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate parts/paper.json for the full Recycle Bin: the empty bin's glass
-holding crumpled paper. Original artwork, GPL-3.0-only.
+holding crumpled paper. Original artwork, MIT.
 
 The paper is modelled rather than drawn: each ball has a lumpy outline (16
 points, short curve handles so folds keep a slight corner) and is split into

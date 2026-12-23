@@ -1,0 +1,297 @@
+---
+schema_version: 1
+id: icons
+domain: 01-icons
+status: active
+title: "TODO-01 -- Impossible Icons"
+---
+
+# TODO-01 -- Impossible Icons
+
+> **Goal:** Every program, file, folder, setting and device of Impossible OS has an icon that is known at a glance and sharp at every size, and anyone may take it.
+
+> **Current state:** Measured 2026-12-23. 129 icons in eight categories, each with a main, a 24 and a 16 pixel drawing (`icons/apps/`, `icons/src/`), nine PNG sizes in `icons/color/`, titles and search words in `catalogue.json`, and tests for contrast, edges, consistency and likeness in `tools/`. The website (`site/`, `tools/website.py`), the guides, the README, the drift check and its workflows are there. The history came with them from Impossible Brand, which still holds its copy until every importer has switched. Impossible OS and the programs take the icons from Impossible Brand today.
+
+## Inputs
+
+- Operator, 2026-12-23: a public repository for the icons with the treatment of the other repositories, an interactive website, drift protection, and imports by Impossible OS and every program.
+- `design/SPEC.md`: the page and when an icon is ready.
+- `docs/icons.md`: the art rules.
+- Impossible Brand's logo and palette (`palette.json`).
+
+## Outcome
+
+- Nothing in Impossible OS or a program shows a stand-in, at any scale of the screen, also in high contrast.
+- Anyone finds an icon on `icons.impossibleos.co` by the word they use for it, and takes it in the form they need.
+- What Impossible OS, the programs and the websites show is the file that is here.
+
+**Adjacency:** all=not-applicable (pictures and a website; nobody keeps records in it)
+
+**Adjacency rationale:** No user data is kept here. Which icon a person sets for a folder is kept by Impossible OS and is planned there.
+
+## Implementation Order
+
+| Order | Section | Deliverable | Depends On | Status |
+| ----- | ------- | ----------- | ---------- | ------ |
+| 1 | §1 | Outside review of the first version | -- | [ ] |
+| 2 | §2 | Releases with a version and checksums | §1 | [ ] |
+| 3 | §3 | Everything Impossible OS and the programs ask for | §1 | [ ] |
+| 4 | §4 | Sizes for screens at 125 and 250 percent | §1 | [ ] |
+| 5 | §5 | Rows of the family list and proof of every importer | §1 | [ ] |
+| 6 | §6 | Icons for high contrast | §3 | [ ] |
+| 7 | §7 | Files of every kind | §3 | [ ] |
+| 8 | §8 | Devices and places people have | §3 | [ ] |
+| 9 | §9 | Folder of your own | §8 | [ ] |
+| 10 | §10 | Icon theme for Linux, Mac files and a Windows pack | §4 | [ ] |
+| 11 | §11 | Picture for shared links on GitHub | -- | [ ] |
+
+## 1. Outside review of the first version
+
+The first version (2026-12-23) was built in one go: the website, the guides, the drift check, the workflows and the copy of the site kit in `tools/common/`. This section has it read by the pinned reviewer and repairs what it finds, before anything is built on it.
+
+**Phase:** 0
+**Needs:** none
+**Surface:** no
+**Threat model:** Linux (WSL and GitHub's runner), Python 3.13 or newer. One run writes at a time; a run killed at any point leaves the old files whole. Files of other repositories and answers of GitHub are input from outside and are checked before use. People who may push here are trusted, but slip.
+
+**Build order:**
+
+1. Review `tools/`, `site/`, `tests/` and `.github/workflows/` with `scripts/review-dispatch.py`. Done when: the findings stand in `docs/reviews/`.
+2. Repair each true finding at its source. Done when: every blocking finding has a test that failed first.
+
+- [ ] Give the reviewer the whole of `tools/website.py`, `tools/readme.py` and `tools/drift.py` with this repository's promises from `README.md`. Done when: each finding is recorded as true or false with its evidence. Cheaper substitute: a review of the last diff alone.
+- [ ] Do the same for `site/` in a browser at 390 and 1280 pixels, light and dark, with `tools/common/browser/check.mjs`. Done when: the pictures of all pages are looked at and each visible fault is a finding. Cheaper substitute: the check alone, without looking.
+- [ ] Break each promise of `family.json` on purpose in a scratch clone: a changed copy, a deleted one, an old README and an old page. Done when: `tools/drift.py` names each and repairs what it may. Cheaper substitute: reading the code.
+- [ ] Prove the workflows of `.github/workflows/` on GitHub: a red test holds the site back, and a planted drift is repaired by `drift.yml`. Done when: the runs are named in the record with their links. Cheaper substitute: a run on this computer.
+- [ ] Commit: `review: faults of the first version repaired`
+
+**Test checkpoint:** `python3 -m pytest -q tests` exits 0, and the new tests fail when their production change is reverted.
+
+## 2. Releases with a version and checksums
+
+Who installs or imports the icons by hand needs one file with a version. A release on GitHub holds the archives, `SHA256SUMS` and the notes; the website offers the newest one. Importers go on naming a commit.
+
+**Phase:** 1
+**Needs:** none
+**Surface:** no
+**Threat model:** Linux (WSL and GitHub's runner), Python 3.13 or newer. One run writes at a time; a run killed at any point leaves the old files whole. Files of other repositories and answers of GitHub are input from outside and are checked before use. People who may push here are trusted, but slip.
+
+**Build order:**
+
+1. Build the archives with `tools/release.py`. Done when: two builds give the same bytes.
+2. Publish with `.github/workflows/release.yml` on a version tag. Done when: the release and the website offer the same files.
+
+- [ ] Write `tools/release.py --out build/release`: one archive of everything, one of the drawings and one of the ICO files, each with the licences, and `SHA256SUMS` over all. Done when: two builds of one commit are equal byte by byte and every archive opens on Windows, Mac and Linux. Cheaper substitute: an archive GitHub makes of the whole repository.
+- [ ] Keep the version in `family.json` and the notes in `CHANGELOG.md`; refuse a tag that differs from it in `tools/release.py --check`. Done when: a wrong tag stops the release in a test. Cheaper substitute: a version typed by hand in three places.
+- [ ] Publish from `.github/workflows/release.yml` on a tag, after the tests, and read every file back. Done when: the digests of the published files equal `SHA256SUMS`. Cheaper substitute: an upload that is not read back.
+- [ ] Show version, date and downloads on the front page and in `README.md` through `tools/readme.py`. Done when: the page and the README name the newest release and a stale one is a fault of `tools/drift.py`. Cheaper substitute: a link to the list of releases.
+- [ ] Publish 1.0.0. Done when: it can be downloaded and `sha256sum -c SHA256SUMS` passes on it. Cheaper substitute: a draft.
+- [ ] Commit: `release: archives with a version and checksums`
+
+**Test checkpoint:** `python3 -m unittest tests.test_release` exits 0 and fails when one byte of an archive is changed.
+
+## 3. Everything Impossible OS and the programs ask for
+
+Impossible OS and each program name the icons they show. This section holds that list against `catalogue.json`, so that no window shows a stand-in.
+
+**Phase:** 1
+**Needs:** none
+**Surface:** no
+**Threat model:** Linux with Python 3.13, Pillow and `rsvg-convert`. Drawings are read from this repository only and pass the SVG profile before they are rendered. One run writes at a time and a killed run leaves the old files.
+
+**Build order:**
+
+1. Read what is asked for with `tools/asked.py`. Done when: the list names the repository and file of each request.
+2. Draw what is missing. Done when: the list is empty.
+
+- [ ] Write `tools/asked.py`: read the icon names from Impossible OS (`resources/icons/`, its icon table) and from each program's `brand.json`, at the commit on `main`. Done when: an icon that is asked for and is not here is named with the place that asks. Cheaper substitute: a list typed by hand.
+- [ ] Name each icon here that nobody uses, in `python3 tools/asked.py --unused`. Done when: each has a reason to stay in `catalogue.json` or a proposal to go. Cheaper substitute: leaving them unnamed.
+- [ ] Draw every missing icon, with its 24 and 16, in `icons/apps/` or `icons/src/`. Done when: `python3 tools/asked.py` exits 0. Cheaper substitute: an icon that stands for two things.
+- [ ] Run `tools/asked.py` in `tools/drift.py` as a row of its own. Done when: a new request becomes an issue within six hours. Cheaper substitute: a run by hand.
+- [ ] Commit: `icons: everything that is asked for is drawn`
+
+**Test checkpoint:** `python3 tools/asked.py` exits 0 and fails when one icon is taken out of `catalogue.json`.
+
+## 4. Sizes for screens at 125 and 250 percent
+
+Windows at 125 percent asks for 20 and 40 pixels, and at 150 and 250 percent for 60 and 80. Today the nearest file is scaled, which blurs it.
+
+**Phase:** 1
+**Needs:** none
+**Surface:** no
+**Threat model:** Linux with Python 3.13, Pillow and `rsvg-convert`. Drawings are read from this repository only and pass the SVG profile before they are rendered. One run writes at a time and a killed run leaves the old files.
+
+**Build order:**
+
+1. Make 20, 40, 60 and 80 pixels. Done when: each PNG is sharp.
+2. Put 20 and 40 into the ICO files. Done when: Windows takes them.
+
+- [ ] Make `icons/color/{20,40,60,80}` with `tools/render.py`, the 20 from the drawing for 24 or 16, whichever scores better in `tools/score.py`. Done when: the choice of each icon is written down and all pass the contrast and the edge test. Cheaper substitute: the 24 scaled for all.
+- [ ] Draw a 20 of its own as `<name>.20.svg` where neither passes. Done when: `python3 tools/check.py` exits 0 for all icons at 20. Cheaper substitute: a lower limit.
+- [ ] Put 20 and 40 into each ICO of `tools/website.py` and into the slider and the panel. Done when: the browser check finds 16, 20, 24, 32, 40, 48, 64, 128 and 256 in an ICO. Cheaper substitute: the PNG alone.
+- [ ] Tell Impossible OS and Impossible SDK with `helio ask` that the sizes are there. Done when: both answered with a commit or a plan section. Cheaper substitute: waiting until they notice.
+- [ ] Commit: `icons: sharp at 125 and 250 percent`
+
+**Test checkpoint:** `python3 tools/check.py` exits 0 and fails when a 20 is replaced by a scaled 256.
+
+## 5. Rows of the family list and proof of every importer
+
+Impossible SDK keeps the list of what every repository of the family takes from the others (`tools/family_sync.py`, `site/family.json`). This repository has its rows there, and here the website says who uses it and at which commit. It waits until Impossible OS and the programs have switched their imports from Impossible Brand to this repository.
+
+**Phase:** 1
+**Needs:** third-party
+**Surface:** no
+**Threat model:** Linux (WSL and GitHub's runner), Python 3.13 or newer. One run writes at a time; a run killed at any point leaves the old files whole. Files of other repositories and answers of GitHub are input from outside and are checked before use. People who may push here are trusted, but slip.
+
+**Build order:**
+
+1. Read the rows of this repository in Impossible SDK's `site/family.json`. Done when: each row is answered here.
+2. Show the importers on the website. Done when: the page names each with its commit.
+
+- [ ] Compare the rows of `../SDK/site/family.json` about this repository with `family.json` here. Done when: a row that names a file which is not here is a fault of `tools/drift.py`. Cheaper substitute: a list kept twice by hand.
+- [ ] Read in each importer which commit of the icons it has, and compare its files with that commit in `tools/drift.py`. Done when: a changed copy in an importer is found in a test and sent to its owner with `helio ask`. Cheaper substitute: trusting the commit it names.
+- [ ] Write the page `docs/who-uses-them.md` with the importers, made by `tools/readme.py`. Done when: each stands there with its commit and how far it is behind. Cheaper substitute: a list written once.
+- [ ] Ask Impossible Brand with `helio ask impossible/brand` whether its old copy is gone. Done when: the icons are in one place only and `docs/who-uses-them.md` says so. Cheaper substitute: two places that may differ.
+- [ ] Commit: `family: every importer named and proven`
+
+**Test checkpoint:** `python3 tools/drift.py` exits 0 and names each importer; a planted change in a copy makes it fail.
+
+## 6. Icons for high contrast
+
+With high contrast on, a person sees few colours and needs clear edges. Soft gradients disappear there. The system icons get a version for it.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+**Threat model:** Linux with Python 3.13, Pillow and `rsvg-convert`. Drawings are read from this repository only and pass the SVG profile before they are rendered. One run writes at a time and a killed run leaves the old files.
+
+**Build order:**
+
+1. Settle the look with five icons. Done when: they pass 7:1 on black and on white.
+2. Make the others. Done when: all system, tool, settings and file icons have one.
+
+- [ ] Write the rules for high contrast in `docs/icons.md`, and the folder, page, monitor, drive and gear in `parts/` by them. Done when: each part passes 7:1 against `#000000` and `#FFFFFF`. Cheaper substitute: the colour icon in grey.
+- [ ] Make the set in `icons/contrast/` from those parts for the system, tools, settings, access, files, folders and devices. Done when: `python3 tools/check.py` measures 7:1 for each at 16, 24, 32 and 48. Cheaper substitute: one large size.
+- [ ] Add the ground "High contrast" to the website and the files to each icon's page. Done when: the browser check finds the contrast file under that ground. Cheaper substitute: the colour icon on black.
+- [ ] Give Impossible OS the set with `helio ask impossible/watcher`, with the names it needs. Done when: the request is answered with a plan section. Cheaper substitute: files that nobody loads.
+- [ ] Commit: `icons: a set for high contrast`
+
+**Test checkpoint:** `python3 tools/check.py` exits 0 and fails when one contrast drawing gets a grey edge.
+
+## 7. Files of every kind
+
+A folder full of files is read by its icons. These kinds are common and have the plain page today. The operator sees every new icon on the page "Impossible Icons progress" as soon as it is finished.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+**Threat model:** Linux with Python 3.13, Pillow and `rsvg-convert`. Drawings are read from this repository only and pass the SVG profile before they are rendered. One run writes at a time and a killed run leaves the old files.
+
+**Build order:**
+
+1. Draw the main drawings from `parts/`. Done when: each passes `docs/icons.md`.
+2. Draw the 24 and the 16 of each. Done when: `python3 tools/consistency.py` exits 0.
+3. Put them into `catalogue.json`. Done when: the website finds them by three words a person would type.
+
+- [ ] Draw spreadsheet, presentation, database, plain data (CSV, JSON), web page and vector drawing in `icons/src/`, each with its 24 and 16. Done when: `python3 tools/check.py` exits 0, and a person who sees them without a name says what each is. Cheaper substitute: the main drawing scaled down.
+- [ ] Draw e-book, subtitle, playlist, 3D model, icon file and cursor file in `icons/src/`, each with its 24 and 16. Done when: `python3 tools/check.py` exits 0, and a person who sees them without a name says what each is. Cheaper substitute: the main drawing scaled down.
+- [ ] Draw script, settings file, log, certificate, key file, shortcut and torrent in `icons/src/`, each with its 24 and 16. Done when: `python3 tools/check.py` exits 0, and a person who sees them without a name says what each is. Cheaper substitute: the main drawing scaled down.
+- [ ] Compare every new 16 with all others in `tools/score.py`. Done when: no two icons are closer than the limit in `docs/icons.md`. Cheaper substitute: a look at the new ones alone.
+- [ ] Commit: `icons: nineteen more kinds of file`
+
+**Test checkpoint:** `python3 tools/check.py` exits 0 with the new kinds in `catalogue.json`, and `python3 tools/consistency.py` fails when two of their small drawings are exchanged.
+
+## 8. Devices and places people have
+
+The device list and the file manager show more than what is drawn so far. The operator sees every new icon on the page "Impossible Icons progress" as soon as it is finished.
+
+**Phase:** 2
+**Needs:** none
+**Surface:** no
+**Threat model:** Linux with Python 3.13, Pillow and `rsvg-convert`. Drawings are read from this repository only and pass the SVG profile before they are rendered. One run writes at a time and a killed run leaves the old files.
+
+**Build order:**
+
+1. Draw the main drawings from `parts/`. Done when: each passes `docs/icons.md`.
+2. Draw the 24 and the 16 of each. Done when: `python3 tools/consistency.py` exits 0.
+3. Put them into `catalogue.json`. Done when: the website finds them by three words a person would type.
+
+- [ ] Draw phone, tablet, laptop, monitor, headphones, microphone, game controller and battery in `icons/src/`, each with its 24 and 16. Done when: `python3 tools/check.py` exits 0, and a person who sees them without a name says what each is. Cheaper substitute: the main drawing scaled down.
+- [ ] Draw router, media server, television, watch, memory card, phone storage and Bluetooth in `icons/src/`, each with its 24 and 16. Done when: `python3 tools/check.py` exits 0, and a person who sees them without a name says what each is. Cheaper substitute: the main drawing scaled down.
+- [ ] Draw folders for projects, games, code, archives, shared and favourites, on the folder of `parts/` in `icons/src/`, each with its 24 and 16. Done when: `python3 tools/check.py` exits 0, and a person who sees them without a name says what each is. Cheaper substitute: the main drawing scaled down.
+- [ ] Compare every new 16 with all others in `tools/score.py`. Done when: no two icons are closer than the limit in `docs/icons.md`. Cheaper substitute: a look at the new ones alone.
+- [ ] Commit: `icons: devices and folders people have`
+
+**Test checkpoint:** `python3 tools/check.py` exits 0 with the new icons in `catalogue.json`, and fails when one loses its 16.
+
+## 9. Folder of your own
+
+People want one folder that looks different from the rest. The folder is built from parts already, so the website can build one for them, by the art rules.
+
+**Phase:** 3
+**Needs:** none
+**Surface:** yes
+**Fidelity:** `design/SPEC.md`
+**Job:** make a folder icon in any colour with any sign on it, and take it as ICO, SVG or PNG.
+**Treatment:** the icons first, controls quiet, light and dark ground
+**Chrome:** family header, first picture, tools, categories, icons, panel, downloads
+**Threat model:** Everything runs in the visitor's browser: a picture the visitor chooses never leaves it, and is read as an image, never as a page or a script.
+
+**Build order:**
+
+1. Draw the page in `design/SPEC.md`. Done when: both widths and lights are there.
+2. Build `/make/`. Done when: a folder made there works in Windows.
+
+- [ ] Build `/make/` in `site/make.js` with twelve colours of the palette, every sign of Iodine and every face of the folder icons. Done when: the folder keeps the light and the edges of `docs/icons.md` in each colour. Cheaper substitute: a colour laid over the yellow folder.
+- [ ] Let a visitor type one or two letters or choose a picture of their own as the sign. Done when: the picture is drawn into the face, is never sent anywhere, and a page or script given as a picture is refused. Cheaper substitute: an upload.
+- [ ] Make the ICO, the SVG and the PNG files in the browser, with a simpler sign at 16 and 24. Done when: the ICO opens in Windows with all sizes and the browser check reads it back. Cheaper substitute: one PNG.
+- [ ] Keep the folder in the address, so that it can be shared. Done when: `/make/?colour=violet&sign=heart` opens the same folder. Cheaper substitute: a page that forgets.
+- [ ] Commit: `site: a folder of your own`
+
+**Test checkpoint:** `node tools/common/browser/check.mjs build/site --all` exits 0 and fails when the ICO of a made folder loses its 16.
+
+## 10. Icon theme for Linux, Mac files and a Windows pack
+
+Who likes the icons should be able to use them on the whole computer, not one file at a time.
+
+**Phase:** 3
+**Needs:** none
+**Surface:** no
+**Threat model:** Windows 11 with PowerShell, macOS 14 or newer, GNOME 45 and Plasma 6; no administrator rights. What the user has now is remembered and can come back.
+
+**Build order:**
+
+1. Make the packs with `tools/packs.py`. Done when: each opens on its system.
+2. Write the steps into `docs/use.md`. Done when: each was followed once as written.
+
+- [ ] Write a freedesktop theme in `tools/packs.py` with the standard names, light and dark, from a table in `design/names.json`. Done when: `gtk4-icon-browser` in a container shows folders, files, places and devices from this theme and no broken name. Cheaper substitute: a folder of files with our own names.
+- [ ] Make an `.icns` of each icon with sizes 16 to 512, the largest drawn from the SVG. Done when: read back, each holds every size. Cheaper substitute: the 256 enlarged.
+- [ ] Write `install/windows.ps1` for the desktop icons, the drives and the user folders. Done when: `-Remove` brings back exactly what was there, in a test on a registry branch of its own. Cheaper substitute: changes that nobody can undo.
+- [ ] Put the packs into the release and on the website. Done when: each download is read back after publishing. Cheaper substitute: files that only the repository has.
+- [ ] Commit: `packs: the icons on every system`
+
+**Test checkpoint:** `python3 -m unittest tests.test_packs` exits 0 and fails when the theme names a file that is not in it.
+
+## 11. Picture for shared links on GitHub
+
+GitHub has no way for a program to set the picture that is shown when somebody shares the repository. The operator uploads it once.
+
+**Phase:** 99
+**Needs:** operator
+**Surface:** no
+**Threat model:** Linux (WSL and GitHub's runner), Python 3.13 or newer. One run writes at a time; a run killed at any point leaves the old files whole. Files of other repositories and answers of GitHub are input from outside and are checked before use. People who may push here are trusted, but slip.
+
+**Build order:**
+
+1. Open Settings, General, Social preview of the repository on GitHub and upload `identity/social-preview.png`. Done when: a shared link shows it.
+
+- [ ] Upload `identity/social-preview.png` under Settings, General, Social preview. Done when: `https://github.com/rizonesoft/ImpossibleIcons` shows it as `og:image`.
+- [ ] Commit: `notes: picture for shared links set`
+
+**Test checkpoint:** `curl -s https://github.com/rizonesoft/ImpossibleIcons | grep -c 'repository-images'` prints 1 or more.
+
+## Verification
+
+- Every icon of `catalogue.json` can be found, seen and taken on the live website in every size.
+- The live website equals a build of `main`, file by file (`python3 tools/drift.py --built build/site --live-only`).
+- `python3 scripts/todo-graph.py validate` and `python3 scripts/todo-graph.py plan --check` pass.

@@ -1,0 +1,1210 @@
+{
+ "schema_version": 1,
+ "categories": [
+  [
+   "programs",
+   "Programs"
+  ],
+  [
+   "system",
+   "Desktop and system"
+  ],
+  [
+   "folders",
+   "Folders"
+  ],
+  [
+   "files",
+   "Files"
+  ],
+  [
+   "settings",
+   "Settings"
+  ],
+  [
+   "tools",
+   "System tools"
+  ],
+  [
+   "access",
+   "Accessibility"
+  ],
+  [
+   "devices",
+   "Devices and drives"
+  ]
+ ],
+ "icons": {
+  "browser": {
+   "title": "Browser",
+   "category": "programs",
+   "words": [
+    "web",
+    "internet",
+    "globe",
+    "surf"
+   ]
+  },
+  "calculator": {
+   "title": "Calculator",
+   "category": "programs",
+   "words": [
+    "sums",
+    "numbers",
+    "maths"
+   ]
+  },
+  "calendar": {
+   "title": "Calendar",
+   "category": "programs",
+   "words": [
+    "date",
+    "day",
+    "month",
+    "plan"
+   ]
+  },
+  "camera": {
+   "title": "Camera",
+   "category": "programs",
+   "words": [
+    "photo",
+    "picture",
+    "lens",
+    "webcam"
+   ]
+  },
+  "charactermap": {
+   "title": "Character Map",
+   "category": "programs",
+   "words": [
+    "letters",
+    "symbols",
+    "glyphs",
+    "unicode"
+   ]
+  },
+  "chat": {
+   "title": "Chat",
+   "category": "programs",
+   "words": [
+    "message",
+    "talk",
+    "bubble",
+    "conversation"
+   ]
+  },
+  "chess": {
+   "title": "Chess",
+   "category": "programs",
+   "words": [
+    "game",
+    "board",
+    "rook",
+    "castle"
+   ]
+  },
+  "clock": {
+   "title": "Clock",
+   "category": "programs",
+   "words": [
+    "time",
+    "alarm",
+    "timer",
+    "watch"
+   ]
+  },
+  "cloud_files": {
+   "title": "Cloud Files",
+   "category": "files",
+   "words": [
+    "online",
+    "sync",
+    "storage"
+   ]
+  },
+  "colophon": {
+   "title": "Colophon",
+   "category": "programs",
+   "words": [
+    "document",
+    "writing",
+    "markdown",
+    "hash"
+   ]
+  },
+  "colorpicker": {
+   "title": "Color Picker",
+   "category": "programs",
+   "words": [
+    "colour",
+    "eyedropper",
+    "paint"
+   ]
+  },
+  "command": {
+   "title": "Command Prompt",
+   "category": "tools",
+   "words": [
+    "console",
+    "shell",
+    "cmd"
+   ]
+  },
+  "compare": {
+   "title": "Compare",
+   "category": "programs",
+   "words": [
+    "difference",
+    "diff",
+    "two",
+    "files"
+   ]
+  },
+  "computer": {
+   "title": "Computer",
+   "category": "system",
+   "words": [
+    "pc",
+    "desktop",
+    "monitor",
+    "this",
+    "pc"
+   ]
+  },
+  "computer_management": {
+   "title": "Computer Management",
+   "category": "tools",
+   "words": [
+    "admin",
+    "console",
+    "system"
+   ]
+  },
+  "control_panel": {
+   "title": "Control Panel",
+   "category": "tools",
+   "words": [
+    "options",
+    "settings",
+    "classic"
+   ]
+  },
+  "device_camera": {
+   "title": "Camera Device",
+   "category": "devices",
+   "words": [
+    "webcam",
+    "photo"
+   ]
+  },
+  "device_generic": {
+   "title": "Device",
+   "category": "devices",
+   "words": [
+    "hardware",
+    "unknown",
+    "usb"
+   ]
+  },
+  "device_keyboard": {
+   "title": "Keyboard",
+   "category": "devices",
+   "words": [
+    "keys",
+    "type"
+   ]
+  },
+  "device_manager": {
+   "title": "Device Manager",
+   "category": "tools",
+   "words": [
+    "hardware",
+    "drivers"
+   ]
+  },
+  "device_mouse": {
+   "title": "Mouse",
+   "category": "devices",
+   "words": [
+    "pointer",
+    "click"
+   ]
+  },
+  "device_printer": {
+   "title": "Printer",
+   "category": "devices",
+   "words": [
+    "print",
+    "paper"
+   ]
+  },
+  "device_scanner": {
+   "title": "Scanner",
+   "category": "devices",
+   "words": [
+    "scan",
+    "paper",
+    "copy"
+   ]
+  },
+  "device_speakers": {
+   "title": "Speakers",
+   "category": "devices",
+   "words": [
+    "sound",
+    "audio",
+    "loud"
+   ]
+  },
+  "disk_management": {
+   "title": "Disk Management",
+   "category": "tools",
+   "words": [
+    "partition",
+    "volume",
+    "drive"
+   ]
+  },
+  "diskmap": {
+   "title": "Disk Map",
+   "category": "programs",
+   "words": [
+    "space",
+    "usage",
+    "treemap",
+    "drive"
+   ]
+  },
+  "dll_default": {
+   "title": "Program Library",
+   "category": "files",
+   "words": [
+    "dll",
+    "component"
+   ]
+  },
+  "drive_fixed": {
+   "title": "Hard Drive",
+   "category": "devices",
+   "words": [
+    "disk",
+    "storage",
+    "ssd"
+   ]
+  },
+  "drive_network": {
+   "title": "Network Drive",
+   "category": "devices",
+   "words": [
+    "mapped",
+    "remote",
+    "disk"
+   ]
+  },
+  "drive_optical": {
+   "title": "Optical Drive",
+   "category": "devices",
+   "words": [
+    "cd",
+    "dvd",
+    "disc"
+   ]
+  },
+  "drive_removable": {
+   "title": "USB Drive",
+   "category": "devices",
+   "words": [
+    "stick",
+    "removable",
+    "flash"
+   ]
+  },
+  "drive_system": {
+   "title": "System Drive",
+   "category": "devices",
+   "words": [
+    "windows",
+    "c",
+    "disk",
+    "boot"
+   ]
+  },
+  "event_viewer": {
+   "title": "Event Viewer",
+   "category": "tools",
+   "words": [
+    "log",
+    "errors",
+    "record"
+   ]
+  },
+  "exe_default": {
+   "title": "Program",
+   "category": "files",
+   "words": [
+    "exe",
+    "application",
+    "window"
+   ]
+  },
+  "file_archive": {
+   "title": "Archive File",
+   "category": "files",
+   "words": [
+    "zip",
+    "rar",
+    "7z",
+    "compressed"
+   ]
+  },
+  "file_audio": {
+   "title": "Audio File",
+   "category": "files",
+   "words": [
+    "mp3",
+    "wav",
+    "flac",
+    "music"
+   ]
+  },
+  "file_calendar": {
+   "title": "Calendar File",
+   "category": "files",
+   "words": [
+    "ics",
+    "appointment"
+   ]
+  },
+  "file_code": {
+   "title": "Code File",
+   "category": "files",
+   "words": [
+    "source",
+    "c",
+    "python",
+    "script"
+   ]
+  },
+  "file_default": {
+   "title": "File",
+   "category": "files",
+   "words": [
+    "unknown",
+    "blank",
+    "page"
+   ]
+  },
+  "file_disk_image": {
+   "title": "Disk Image File",
+   "category": "files",
+   "words": [
+    "iso",
+    "img",
+    "cd"
+   ]
+  },
+  "file_document": {
+   "title": "Document File",
+   "category": "files",
+   "words": [
+    "docx",
+    "odt",
+    "text"
+   ]
+  },
+  "file_email": {
+   "title": "Email File",
+   "category": "files",
+   "words": [
+    "eml",
+    "msg",
+    "letter"
+   ]
+  },
+  "file_explorer": {
+   "title": "File Explorer",
+   "category": "system",
+   "words": [
+    "folders",
+    "browse",
+    "files"
+   ]
+  },
+  "file_font": {
+   "title": "Font File",
+   "category": "files",
+   "words": [
+    "ttf",
+    "otf",
+    "type"
+   ]
+  },
+  "file_image": {
+   "title": "Image File",
+   "category": "files",
+   "words": [
+    "png",
+    "jpg",
+    "picture"
+   ]
+  },
+  "file_package": {
+   "title": "Package File",
+   "category": "files",
+   "words": [
+    "installer",
+    "msi",
+    "box"
+   ]
+  },
+  "file_pdf": {
+   "title": "PDF File",
+   "category": "files",
+   "words": [
+    "document",
+    "adobe"
+   ]
+  },
+  "file_recovery": {
+   "title": "File Recovery",
+   "category": "tools",
+   "words": [
+    "undelete",
+    "restore",
+    "lost"
+   ]
+  },
+  "file_video": {
+   "title": "Video File",
+   "category": "files",
+   "words": [
+    "mp4",
+    "mkv",
+    "film"
+   ]
+  },
+  "folder_closed": {
+   "title": "Folder",
+   "category": "folders",
+   "words": [
+    "directory"
+   ]
+  },
+  "folder_desktop": {
+   "title": "Desktop Folder",
+   "category": "folders",
+   "words": [
+    "screen"
+   ]
+  },
+  "folder_documents": {
+   "title": "Documents Folder",
+   "category": "folders",
+   "words": [
+    "papers",
+    "files"
+   ]
+  },
+  "folder_downloads": {
+   "title": "Downloads Folder",
+   "category": "folders",
+   "words": [
+    "arrow",
+    "internet"
+   ]
+  },
+  "folder_fonts": {
+   "title": "Fonts Folder",
+   "category": "folders",
+   "words": [
+    "type",
+    "letters"
+   ]
+  },
+  "folder_libraries": {
+   "title": "Libraries Folder",
+   "category": "folders",
+   "words": [
+    "books",
+    "collection"
+   ]
+  },
+  "folder_music": {
+   "title": "Music Folder",
+   "category": "folders",
+   "words": [
+    "songs",
+    "audio"
+   ]
+  },
+  "folder_open": {
+   "title": "Folder, Open",
+   "category": "folders",
+   "words": [
+    "directory"
+   ]
+  },
+  "folder_pictures": {
+   "title": "Pictures Folder",
+   "category": "folders",
+   "words": [
+    "photos",
+    "images"
+   ]
+  },
+  "folder_screenshots": {
+   "title": "Screenshots Folder",
+   "category": "folders",
+   "words": [
+    "capture",
+    "screen"
+   ]
+  },
+  "folder_videos": {
+   "title": "Videos Folder",
+   "category": "folders",
+   "words": [
+    "films",
+    "movies"
+   ]
+  },
+  "fonts": {
+   "title": "Fonts",
+   "category": "programs",
+   "words": [
+    "type",
+    "letters",
+    "text"
+   ]
+  },
+  "ftp": {
+   "title": "FTP",
+   "category": "programs",
+   "words": [
+    "transfer",
+    "upload",
+    "server",
+    "files"
+   ]
+  },
+  "gallery": {
+   "title": "Gallery",
+   "category": "programs",
+   "words": [
+    "pictures",
+    "photos",
+    "album"
+   ]
+  },
+  "home": {
+   "title": "Home",
+   "category": "system",
+   "words": [
+    "house",
+    "start",
+    "folder"
+   ]
+  },
+  "iconeditor": {
+   "title": "Icon Editor",
+   "category": "programs",
+   "words": [
+    "pixels",
+    "draw",
+    "ico"
+   ]
+  },
+  "imprint": {
+   "title": "Imprint",
+   "category": "programs",
+   "words": [
+    "print",
+    "publish",
+    "page",
+    "layout"
+   ]
+  },
+  "installer": {
+   "title": "Installer",
+   "category": "tools",
+   "words": [
+    "setup",
+    "install",
+    "package"
+   ]
+  },
+  "live_captions": {
+   "title": "Live Captions",
+   "category": "access",
+   "words": [
+    "subtitles",
+    "speech",
+    "text",
+    "hearing"
+   ]
+  },
+  "magnifier": {
+   "title": "Magnifier",
+   "category": "access",
+   "words": [
+    "zoom",
+    "enlarge",
+    "glass"
+   ]
+  },
+  "mail": {
+   "title": "Mail",
+   "category": "programs",
+   "words": [
+    "email",
+    "letter",
+    "envelope",
+    "inbox"
+   ]
+  },
+  "mediaplayer": {
+   "title": "Media Player",
+   "category": "programs",
+   "words": [
+    "video",
+    "film",
+    "music",
+    "play"
+   ]
+  },
+  "minesweeper": {
+   "title": "Minesweeper",
+   "category": "programs",
+   "words": [
+    "game",
+    "mines",
+    "bomb"
+   ]
+  },
+  "music": {
+   "title": "Music",
+   "category": "programs",
+   "words": [
+    "song",
+    "note",
+    "audio"
+   ]
+  },
+  "narrator": {
+   "title": "Narrator",
+   "category": "access",
+   "words": [
+    "screen",
+    "reader",
+    "voice",
+    "speak"
+   ]
+  },
+  "network": {
+   "title": "Network",
+   "category": "system",
+   "words": [
+    "connections",
+    "computers"
+   ]
+  },
+  "network_computer": {
+   "title": "Network Computer",
+   "category": "system",
+   "words": [
+    "remote",
+    "pc",
+    "server"
+   ]
+  },
+  "network_share": {
+   "title": "Network Share",
+   "category": "system",
+   "words": [
+    "shared",
+    "folder"
+   ]
+  },
+  "newsreader": {
+   "title": "News Reader",
+   "category": "programs",
+   "words": [
+    "articles",
+    "feed",
+    "rss",
+    "newspaper"
+   ]
+  },
+  "nibble": {
+   "title": "Nibble",
+   "category": "programs",
+   "words": [
+    "snake",
+    "game"
+   ]
+  },
+  "notepad": {
+   "title": "Notepad",
+   "category": "programs",
+   "words": [
+    "text",
+    "note",
+    "write"
+   ]
+  },
+  "obbrowse": {
+   "title": "Object Browser",
+   "category": "tools",
+   "words": [
+    "kernel",
+    "objects",
+    "tree"
+   ]
+  },
+  "onscreenkeyboard": {
+   "title": "On-Screen Keyboard",
+   "category": "access",
+   "words": [
+    "type",
+    "keys",
+    "touch"
+   ]
+  },
+  "optimize_drives": {
+   "title": "Optimize Drives",
+   "category": "tools",
+   "words": [
+    "defragment",
+    "trim",
+    "disk"
+   ]
+  },
+  "paint": {
+   "title": "Paint",
+   "category": "programs",
+   "words": [
+    "draw",
+    "brush",
+    "palette",
+    "art"
+   ]
+  },
+  "perihelion": {
+   "title": "Perihelion",
+   "category": "programs",
+   "words": [
+    "space",
+    "planets",
+    "sun",
+    "astronomy"
+   ]
+  },
+  "photos": {
+   "title": "Photos",
+   "category": "programs",
+   "words": [
+    "picture",
+    "image",
+    "album",
+    "view"
+   ]
+  },
+  "recycle_bin_empty": {
+   "title": "Recycle Bin, Empty",
+   "category": "system",
+   "words": [
+    "trash",
+    "delete",
+    "bin"
+   ]
+  },
+  "recycle_bin_full": {
+   "title": "Recycle Bin, Full",
+   "category": "system",
+   "words": [
+    "trash",
+    "delete",
+    "bin",
+    "paper"
+   ]
+  },
+  "registry_editor": {
+   "title": "Registry Editor",
+   "category": "tools",
+   "words": [
+    "regedit",
+    "keys",
+    "cubes"
+   ]
+  },
+  "remotedesktop": {
+   "title": "Remote Desktop",
+   "category": "programs",
+   "words": [
+    "connect",
+    "another",
+    "computer",
+    "screen"
+   ]
+  },
+  "rename": {
+   "title": "Rename",
+   "category": "programs",
+   "words": [
+    "file",
+    "names",
+    "batch"
+   ]
+  },
+  "resource_monitor": {
+   "title": "Resource Monitor",
+   "category": "tools",
+   "words": [
+    "processor",
+    "memory",
+    "graph"
+   ]
+  },
+  "screensavers": {
+   "title": "Screensavers",
+   "category": "programs",
+   "words": [
+    "idle",
+    "display",
+    "animation"
+   ]
+  },
+  "security": {
+   "title": "Security",
+   "category": "tools",
+   "words": [
+    "shield",
+    "protection",
+    "defender",
+    "antivirus"
+   ]
+  },
+  "services": {
+   "title": "Services",
+   "category": "tools",
+   "words": [
+    "background",
+    "gears",
+    "daemon"
+   ]
+  },
+  "settings": {
+   "title": "Settings",
+   "category": "settings",
+   "words": [
+    "gear",
+    "options",
+    "preferences"
+   ]
+  },
+  "settings_accessibility": {
+   "title": "Accessibility Settings",
+   "category": "settings",
+   "words": [
+    "ease",
+    "of",
+    "access",
+    "person"
+   ]
+  },
+  "settings_accounts": {
+   "title": "Account Settings",
+   "category": "settings",
+   "words": [
+    "people",
+    "users",
+    "sign",
+    "in"
+   ]
+  },
+  "settings_apps": {
+   "title": "App Settings",
+   "category": "settings",
+   "words": [
+    "programs",
+    "installed",
+    "default"
+   ]
+  },
+  "settings_devices": {
+   "title": "Device Settings",
+   "category": "settings",
+   "words": [
+    "bluetooth",
+    "printers",
+    "mouse"
+   ]
+  },
+  "settings_gaming": {
+   "title": "Gaming Settings",
+   "category": "settings",
+   "words": [
+    "controller",
+    "play"
+   ]
+  },
+  "settings_network": {
+   "title": "Network Settings",
+   "category": "settings",
+   "words": [
+    "internet",
+    "wifi",
+    "ethernet"
+   ]
+  },
+  "settings_personalization": {
+   "title": "Personalization Settings",
+   "category": "settings",
+   "words": [
+    "theme",
+    "colours",
+    "background"
+   ]
+  },
+  "settings_privacy_security": {
+   "title": "Privacy and Security Settings",
+   "category": "settings",
+   "words": [
+    "lock",
+    "shield",
+    "permission"
+   ]
+  },
+  "settings_system": {
+   "title": "System Settings",
+   "category": "settings",
+   "words": [
+    "display",
+    "sound",
+    "power"
+   ]
+  },
+  "settings_time_language": {
+   "title": "Time and Language Settings",
+   "category": "settings",
+   "words": [
+    "region",
+    "clock",
+    "keyboard"
+   ]
+  },
+  "settings_update": {
+   "title": "Update Settings",
+   "category": "settings",
+   "words": [
+    "refresh",
+    "new",
+    "version"
+   ]
+  },
+  "snapshot_manager": {
+   "title": "Snapshot Manager",
+   "category": "programs",
+   "words": [
+    "restore",
+    "backup",
+    "history"
+   ]
+  },
+  "solitaire": {
+   "title": "Solitaire",
+   "category": "programs",
+   "words": [
+    "cards",
+    "game",
+    "patience"
+   ]
+  },
+  "soundrecorder": {
+   "title": "Sound Recorder",
+   "category": "programs",
+   "words": [
+    "microphone",
+    "record",
+    "voice"
+   ]
+  },
+  "ssh": {
+   "title": "SSH",
+   "category": "programs",
+   "words": [
+    "secure",
+    "shell",
+    "remote",
+    "key"
+   ]
+  },
+  "start": {
+   "title": "Start",
+   "category": "system",
+   "words": [
+    "logo",
+    "menu",
+    "impossible"
+   ]
+  },
+  "stickynotes": {
+   "title": "Sticky Notes",
+   "category": "programs",
+   "words": [
+    "reminder",
+    "yellow",
+    "memo"
+   ]
+  },
+  "stillframe": {
+   "title": "Stillframe",
+   "category": "programs",
+   "words": [
+    "video",
+    "frame",
+    "capture"
+   ]
+  },
+  "store": {
+   "title": "Store",
+   "category": "programs",
+   "words": [
+    "shop",
+    "apps",
+    "bag"
+   ]
+  },
+  "sudoku": {
+   "title": "Sudoku",
+   "category": "programs",
+   "words": [
+    "puzzle",
+    "numbers",
+    "game"
+   ]
+  },
+  "system_information": {
+   "title": "System Information",
+   "category": "tools",
+   "words": [
+    "about",
+    "hardware",
+    "details"
+   ]
+  },
+  "task_manager": {
+   "title": "Task Manager",
+   "category": "tools",
+   "words": [
+    "processes",
+    "performance",
+    "end",
+    "task"
+   ]
+  },
+  "task_scheduler": {
+   "title": "Task Scheduler",
+   "category": "tools",
+   "words": [
+    "timer",
+    "plan",
+    "automatic"
+   ]
+  },
+  "terminal": {
+   "title": "Terminal",
+   "category": "tools",
+   "words": [
+    "console",
+    "shell",
+    "command",
+    "line"
+   ]
+  },
+  "text_file": {
+   "title": "Text File",
+   "category": "files",
+   "words": [
+    "txt",
+    "note",
+    "plain"
+   ]
+  },
+  "user_avatar_default": {
+   "title": "User Picture",
+   "category": "system",
+   "words": [
+    "person",
+    "account",
+    "profile",
+    "face"
+   ]
+  },
+  "user_folder": {
+   "title": "User Folder",
+   "category": "folders",
+   "words": [
+    "home",
+    "person",
+    "profile"
+   ]
+  },
+  "voice_access": {
+   "title": "Voice Access",
+   "category": "access",
+   "words": [
+    "speech",
+    "control",
+    "microphone"
+   ]
+  },
+  "weather": {
+   "title": "Weather",
+   "category": "programs",
+   "words": [
+    "sun",
+    "cloud",
+    "rain",
+    "forecast"
+   ]
+  },
+  "widgets": {
+   "title": "Widgets",
+   "category": "programs",
+   "words": [
+    "panel",
+    "glance",
+    "tiles"
+   ]
+  },
+  "windows_tools": {
+   "title": "Windows Tools",
+   "category": "tools",
+   "words": [
+    "administration",
+    "utilities"
+   ]
+  },
+  "wordpad": {
+   "title": "WordPad",
+   "category": "programs",
+   "words": [
+    "document",
+    "write",
+    "rich",
+    "text"
+   ]
+  },
+  "zip": {
+   "title": "Zip",
+   "category": "programs",
+   "words": [
+    "archive",
+    "compress",
+    "unpack"
+   ]
+  }
+ }
+}

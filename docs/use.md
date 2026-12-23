@@ -1,0 +1,49 @@
+# Use the icons
+
+Download one icon or all of them on [the website](https://icons.impossibleos.co/), or take the files from [`icons/`](../icons/). They are free to use in anything, also in a product you sell: the [MIT licence](../LICENSE) asks only that its notice stays with the files.
+
+## Which file do I need?
+
+| You make | Take |
+| --- | --- |
+| A Windows program or shortcut | The ICO. It holds 16, 24, 32, 48, 64, 128 and 256 pixels |
+| A website | The SVG, or a PNG at the size you show and one at twice that size |
+| A phone or Mac app, a document or a slide | The PNG of 256 pixels |
+| A toolbar or a list with small icons | The PNG of 16, 24 or 32 pixels. The 16 and 24 are [drawings of their own](sizes.md) |
+
+## How do I put one in a web page?
+
+```html
+<img src="mail.svg" width="48" height="48" alt="Mail">
+```
+
+At 16 and 24 pixels use the small drawings, `mail.16.svg` and `mail.24.svg`. The large one scaled down is never as clear. Leave `alt` empty when the name stands beside the icon, so that a screen reader does not say it twice.
+
+## How do I give a Windows folder or shortcut an icon?
+
+1. Download the ICO and keep it in a folder that stays where it is.
+2. Right-click the shortcut or folder and choose "Properties".
+3. For a shortcut choose "Change Icon" on the tab "Shortcut". For a folder choose it on the tab "Customize".
+4. Press "Browse" and choose the file.
+
+## How do I put one in a program?
+
+In a resource script the lowest number is the icon that Windows shows for the program:
+
+```rc
+1 ICON "calculator.ico"
+```
+
+[Impossible SDK](https://sdk.impossibleos.co/) sets it in the project file, and its tools check that all sizes are inside.
+
+## How does a script find an icon?
+
+[`catalogue.json`](../catalogue.json) holds every icon with its title, its category and the words people search for. The website serves it at `https://icons.impossibleos.co/catalogue.json`. Every file has a fixed address:
+
+| File | Address |
+| --- | --- |
+| PNG | `https://icons.impossibleos.co/png/48/mail.png`, in 16, 24, 32, 48, 64, 72, 96, 128 and 256 |
+| SVG | `https://icons.impossibleos.co/svg/mail.svg`, `mail.24.svg` and `mail.16.svg` |
+| ICO | `https://icons.impossibleos.co/ico/mail.ico` |
+
+Copy the files into your project and do not load them from there: then your program works without this website, and an icon changes only when you say so.

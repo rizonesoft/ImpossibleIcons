@@ -1,6 +1,6 @@
 """System SVG validation adapted from Impossible OS scripts/brand_contract.py.
 
-Source commit 67eaf06b1b26b04e6faf1709c635d92136beafea, GPL-3.0-only.
+Source commit 67eaf06b1b26b04e6faf1709c635d92136beafea, relicensed under MIT by its owner, 2026-12-23.
 Icons reads the pinned clip targets and checks cost formulas at validation time.
 """
 import re

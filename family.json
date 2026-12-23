@@ -1,0 +1,232 @@
+{
+  "name": "Impossible Icons",
+  "repository": "rizonesoft/ImpossibleIcons",
+  "line": "Colour icons for programs, files, folders and devices, drawn for every size.",
+  "licence": "MIT",
+  "about": {
+    "description": "The colour icons of Impossible OS: programs, files, folders, settings and devices, drawn for every size from 16 to 256 pixels.",
+    "homepage": "https://icons.impossibleos.co",
+    "topics": [
+      "app-icons",
+      "color-icons",
+      "desktop-icons",
+      "fluent-design",
+      "ico",
+      "icon-pack",
+      "icons",
+      "impossible-os",
+      "svg-icons",
+      "windows-11"
+    ]
+  },
+  "menu": [
+    [
+      "Icons",
+      "/"
+    ],
+    [
+      "By name",
+      "/icons/"
+    ],
+    [
+      "Guides",
+      "/docs/"
+    ]
+  ],
+  "guides_line": "How to use the icons, how they are drawn and how a new one is made.",
+  "guides": [
+    {
+      "file": "docs/use.md",
+      "title": "Use the icons",
+      "about": "Which file you need, for a website, a Windows program, a shortcut or a script."
+    },
+    {
+      "file": "docs/sizes.md",
+      "title": "Why every icon is drawn three times",
+      "about": "What is different in the drawings for 16 and 24 pixels, and how they stay one icon."
+    },
+    {
+      "file": "docs/drawing.md",
+      "title": "How an icon is drawn",
+      "about": "Grid, light, colours, and what a test and a person decide."
+    }
+  ],
+  "links": [
+    {
+      "name": "Impossible OS",
+      "short": "OS",
+      "header": true,
+      "kind": "family",
+      "line": "A 64-bit operating system built from scratch, with a native Win32 API",
+      "site": "https://impossibleos.co/",
+      "repository": "https://github.com/rizonesoft/impossible-os"
+    },
+    {
+      "name": "Impossible SDK",
+      "short": "SDK",
+      "header": true,
+      "kind": "family",
+      "line": "The small C kit that the programs are built with",
+      "site": "https://sdk.impossibleos.co/",
+      "repository": "https://github.com/rizonesoft/ImpossibleSDK"
+    },
+    {
+      "name": "Impossible Brand",
+      "short": "Brand",
+      "header": true,
+      "kind": "family",
+      "line": "The icons, cursors, logo, banners and wallpapers",
+      "site": "https://brand.impossibleos.co/",
+      "repository": "https://github.com/rizonesoft/ImpossibleBrand"
+    },
+    {
+      "name": "Impossible Fonts",
+      "short": "Fonts",
+      "header": true,
+      "kind": "family",
+      "line": "The system fonts, with the widths that documents expect",
+      "site": "https://fonts.impossibleos.co/",
+      "repository": "https://github.com/rizonesoft/ImpossibleFonts"
+    },
+    {
+      "name": "Impossible Iodine",
+      "short": "Iodine",
+      "header": false,
+      "kind": "family",
+      "line": "Every interface symbol, to search and to export",
+      "site": "https://iodine.impossibleos.co/",
+      "repository": "https://github.com/rizonesoft/Iodine"
+    },
+    {
+      "name": "Impossible Icons",
+      "short": "Icons",
+      "header": false,
+      "kind": "family",
+      "line": "The colour icons, drawn for every size from 16 to 256 pixels",
+      "site": "https://icons.impossibleos.co/",
+      "repository": "https://github.com/rizonesoft/ImpossibleIcons"
+    },
+    {
+      "name": "Impossible Cursors",
+      "short": "Cursors",
+      "header": false,
+      "kind": "family",
+      "line": "Pointers for Windows, Mac and Linux, sharp at every size",
+      "site": "https://cursors.impossibleos.co/",
+      "repository": "https://github.com/rizonesoft/ImpossibleCursors"
+    },
+    {
+      "name": "Impossible Wallpapers",
+      "short": "Wallpapers",
+      "header": false,
+      "kind": "family",
+      "line": "Desktop backgrounds in pairs, for the day and for the night",
+      "site": "https://wallpapers.impossibleos.co/",
+      "repository": "https://github.com/rizonesoft/ImpossibleWallpapers"
+    },
+    {
+      "name": "Impossible Sounds",
+      "short": "Sounds",
+      "header": false,
+      "kind": "family",
+      "line": "Three sets of system sounds, to hear and to download",
+      "site": "https://sounds.impossibleos.co/",
+      "repository": "https://github.com/rizonesoft/ImpossibleSounds"
+    },
+    {
+      "name": "Calculator",
+      "short": "Calculator",
+      "header": false,
+      "kind": "program",
+      "line": "A calculator",
+      "site": null,
+      "repository": "https://github.com/rizonesoft/Calculator"
+    },
+    {
+      "name": "Minesweeper",
+      "short": "Minesweeper",
+      "header": false,
+      "kind": "program",
+      "line": "A mine-finding puzzle whose boards never need a guess",
+      "site": null,
+      "repository": "https://github.com/rizonesoft/Minesweeper"
+    },
+    {
+      "name": "Sudoku",
+      "short": "Sudoku",
+      "header": false,
+      "kind": "program",
+      "line": "Sudoku with a generator, a solver and hints that explain themselves",
+      "site": null,
+      "repository": "https://github.com/rizonesoft/Sudoku"
+    },
+    {
+      "name": "Screensavers",
+      "short": "Screensavers",
+      "header": false,
+      "kind": "program",
+      "line": "Original screensavers in one program",
+      "site": null,
+      "repository": "https://github.com/rizonesoft/Screensavers"
+    }
+  ],
+  "rows": [
+    {
+      "name": "identity",
+      "kind": "copy",
+      "owner": "rizonesoft/ImpossibleBrand",
+      "folders": {
+        "identity": "identity/programs/icons"
+      }
+    },
+    {
+      "name": "colours",
+      "kind": "values",
+      "owner": "rizonesoft/ImpossibleBrand",
+      "source": "palette.json",
+      "here": "palette.json",
+      "under": "roles"
+    },
+    {
+      "name": "wallpapers",
+      "kind": "copy",
+      "owner": "rizonesoft/ImpossibleWallpapers",
+      "files": {
+        "site/silk-light.jpg": "web/silk-light-1920.jpg",
+        "site/silk-dark.jpg": "web/silk-dark-1920.jpg"
+      }
+    },
+    {
+      "name": "readme",
+      "kind": "made",
+      "here": [
+        "README.md"
+      ],
+      "check": [
+        "python3",
+        "tools/readme.py"
+      ],
+      "make": [
+        "python3",
+        "tools/readme.py",
+        "--write"
+      ]
+    },
+    {
+      "name": "website",
+      "kind": "live"
+    },
+    {
+      "name": "about",
+      "kind": "about"
+    },
+    {
+      "name": "family",
+      "kind": "family"
+    },
+    {
+      "name": "links",
+      "kind": "links"
+    }
+  ]
+}

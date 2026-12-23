@@ -1,0 +1,18 @@
+<main id="main" tabindex="-1" class="icons">
+<section class="hero"><div class="wrap"><h1>Colour icons, drawn for every size</h1><p class="lead">{{count}} icons for programs, files, folders, settings and devices. The small ones are drawings of their own, so they stay sharp where other icons turn to mud.</p>
+<div class="proof" aria-hidden="true">{{proof}}</div></div></section>
+<section class="wrap look" aria-label="All icons">
+<div class="tool" id="tool">
+<label class="field" for="q"><span class="sr">Search the icons</span>{{search}}<input id="q" type="search" placeholder="Search: folder, music, gear" autocomplete="off" spellcheck="false" enterkeyhint="search"></label>
+<label class="size" for="size"><span>Size</span><input id="size" type="range" min="0" max="{{last}}" value="{{start}}"><output id="px" for="size">{{start_px}} px</output></label>
+<fieldset class="seg ground"><legend class="sr">Ground</legend><label><input type="radio" name="ground" value="page" checked>Page</label><label><input type="radio" name="ground" value="light">Light</label><label><input type="radio" name="ground" value="dark">Dark</label><label><input type="radio" name="ground" value="silk">Wallpaper</label></fieldset>
+</div>
+<div class="chips" role="group" aria-label="Categories">{{chips}}</div>
+<p class="found" id="found" role="status">{{count}} icons</p>
+<div class="grid" id="grid" style="--s:{{start_px}}px">{{cells}}</div>
+<p class="none" id="none" hidden>Nothing has that name. <button class="btn" id="clear" type="button">Show all icons</button></p>
+</section>
+<section class="band" id="take"><div class="wrap"><h2>Take all of them</h2><p>Free to use in anything, also in a product you sell. A credit is kind, not required beyond the MIT notice in the file.</p>
+<ul class="cards"><li><a href="/download/impossible-icons.zip" download><b>Everything</b><span>SVG, PNG in {{sizes}} sizes and ICO, {{zip}} MB</span></a></li><li><a href="/download/impossible-icons-svg.zip" download><b>Drawings only</b><span>Three SVG files for each icon, {{svg}} MB</span></a></li><li><a href="/catalogue.json"><b>Catalogue</b><span>Names, categories and search words as JSON</span></a></li></ul></div></section>
+</main>
+<dialog id="panel" aria-label="Icon"><div class="panel-bar"><button class="ib" id="prev" type="button" aria-label="Previous icon">&#8592;</button><button class="ib" id="next" type="button" aria-label="Next icon">&#8594;</button><span></span><a class="btn" id="own" href="/">Own page</a><button class="ib" id="close" type="button" aria-label="Close">&#10005;</button></div><div id="shown"></div></dialog>

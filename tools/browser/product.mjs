@@ -1,0 +1,46 @@
+/* What only this website does: search, sizes, grounds and the panel, and every picture is the drawing it says it is. */
+import {join} from 'node:path';
+export default async function ({browser, engine, address, say, shots}) {
+  const context = await browser.newContext({viewport: {width: 1280, height: 900}}), page = await context.newPage();
+  page.on('pageerror', e => say(`${engine}: ${e.message}`));
+  await page.goto(address, {waitUntil: 'load'});
+  const first = () => page.locator('#grid a').first().getAttribute('data-name'), many = () => page.locator('#grid a').count(), all = await many();
+  // What a person types, and what has to stand first.
+  for (const [asked, wanted] of Object.entries({folder: 'folder_closed', gear: 'settings', trash: 'recycle_bin_empty', email: 'mail', usb: 'drive_removable', 'task man': 'task_manager', pdf: 'file_pdf', music: 'music', 'this pc': 'computer', cmd: 'command'})) {
+    await page.fill('#q', asked);
+    if (await first() !== wanted) say(`${engine}: "${asked}" finds ${await first()} first, not ${wanted}`);
+  }
+  await page.fill('#q', 'zzz');
+  if (await many() || !await page.isVisible('#none')) say(`${engine}: a search without a result does not say so`);
+  await page.click('#clear');
+  if (await many() !== all) say(`${engine}: the search does not clear`);
+  await page.click('.chips [data-in=folders]');
+  if (!await page.evaluate(() => [...document.querySelectorAll('#grid a')].every(a => a.dataset.category === 'folders'))) say(`${engine}: a category shows another`);
+  await page.click('.chips [data-in=""]');
+  // Every step of the slider shows the picture drawn for it.
+  await page.focus('#size'); await page.keyboard.press('Home');
+  await page.waitForFunction(() => { const i = document.querySelector('#grid img'); return i.complete && i.naturalWidth === 16 * (i.currentSrc.includes('/32/') ? 2 : 1) && i.clientWidth === 16; }, null, {timeout: 5000}).catch(() => say(`${engine}: 16 is not the drawing for 16`));
+  await page.keyboard.press('End');
+  await page.waitForFunction(() => document.querySelector('#grid img').naturalWidth === 256, null, {timeout: 5000}).catch(() => say(`${engine}: 256 is not the drawing for 256`));
+  await page.click('.ground label:has([value=dark])');
+  if (!page.url().includes('size=256') || !page.url().includes('on=dark')) say(`${engine}: the address does not keep the view`);
+  await page.goto(address + '/?q=folder&size=32&on=silk#folder_music', {waitUntil: 'load'});
+  await page.waitForSelector('#panel[open] .icon', {timeout: 5000}).catch(() => say(`${engine}: an address does not open its icon`));
+  if (await page.textContent('#panel .name') !== 'Music Folder' || await page.inputValue('#q') !== 'folder') say(`${engine}: an address opens another view`);
+  if (await page.evaluate(() => { const p = document.getElementById('panel'); return p.scrollWidth > p.clientWidth; })) say(`${engine}: the panel is wider than its frame`);
+  if (!await page.evaluate(() => [...document.querySelectorAll('.near img')].every(i => Math.abs(i.clientWidth - i.clientHeight) < 2))) say(`${engine}: a close-up is squeezed`);
+  if (shots && engine === 'chromium') { await page.waitForLoadState('networkidle'); await page.screenshot({path: join(shots, 'panel.png')}); }
+  await page.keyboard.press('ArrowRight');
+  await page.waitForFunction(() => document.querySelector('#panel .name').textContent !== 'Music Folder', null, {timeout: 5000}).catch(() => say(`${engine}: the next icon does not open`));
+  await page.keyboard.press('Escape');
+  if (await page.locator('#panel[open]').count() || page.url().includes('#')) say(`${engine}: the panel does not close`);
+  // The panel and the page are one text; an ICO is one that Windows can read.
+  const made = await page.evaluate(async () => {
+    const data = new DataView(await (await fetch('/ico/mail.ico')).arrayBuffer()), sizes = [];
+    for (let i = 0; i < data.getUint16(4, true); i++) sizes.push(data.getUint8(6 + 16 * i) || 256);
+    const last = 6 + 16 * (sizes.length - 1);
+    return {sizes, whole: data.getUint32(last + 8, true) + data.getUint32(last + 12, true) === data.byteLength, png: data.getUint32(data.getUint32(18, true)) === 0x89504e47};
+  });
+  if (made.sizes.join() !== '16,24,32,48,64,128,256' || !made.whole || !made.png) say(`${engine}: a damaged ICO ${JSON.stringify(made)}`);
+  await context.close();
+}

@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""icons.impossibleos.co, built whole from icons/, catalogue.json, docs/ and site/: python3 tools/website.py --out build/site"""
+import json
+import struct
+import sys
+from html import escape
+
+from common.shell import Refused, archive, main
+
+SIZES = (16, 24, 32, 48, 64, 96, 128, 256)     # the steps of the slider; 72 is taken from the downloads
+START, PROOF = 64, ("folder_pictures", "mail", "settings")
+
+
+def ico(pictures):
+    """An ICO that holds the PNG files as they are; Windows reads it since Vista."""
+    head, body, at = struct.pack("<HHH", 0, 1, len(pictures)), b"", 6 + 16 * len(pictures)
+    for size, data in pictures:
+        head += struct.pack("<BBBBHHII", size % 256, size % 256, 0, 0, 1, 32, len(data), at + len(body))
+        body += data
+    return head + body
+
+
+def rows(root):
+    listed = json.loads((root / "catalogue.json").read_bytes())
+    drawn = {p.stem for p in (root / "icons/color/256").glob("*.png")}
+    if drawn ^ listed["icons"].keys():
+        raise Refused(f"catalogue.json and icons/color/ differ: {', '.join(sorted(drawn ^ listed['icons'].keys())[:5])}")
+    known = {name for name, _ in listed["categories"]}
+    for name, row in listed["icons"].items():
+        if row["category"] not in known:
+            raise Refused(f"catalogue.json: {name} has the unknown category {row['category']}")
+    return listed
+
+
+def article(name, row, near, files):
+    title, png = escape(row["title"]), lambda s, more="": f'<img src="/png/{s}/{name}.png" width="{s}" height="{s}" alt=""{more}>'
+    zoom = lambda s, note: f'<figure><img src="/png/{s}/{name}.png" width="{s}" height="{s}" alt="{title}, the pixels at {s}"><figcaption><b>{s} px</b><br>{note}</figcaption></figure>'
+    html = f'<img src="{name}.svg" width="48" height="48" alt="{row["title"]}">'
+    size = lambda path: f"{len(files[path]) / 1024:.1f} KB"
+    get = lambda path, text: f'<a class="btn" href="/{path}" download>{text}<small>{size(path)}</small></a>'
+    return (f'<article class="icon"><header><h1>{title}</h1><p>{escape(", ".join(row["words"]))}</p></header>'
+            f'<section><h2>By day and by night</h2><div class="big"><div data-ground="light">{png(256)}</div><div data-ground="dark">{png(256)}</div></div></section>'
+            f'<section><h2>Close up</h2><div class="near">{zoom(16, "A drawing of its own")}{zoom(24, "A drawing of its own")}{zoom(48, "The main drawing")}</div></section>'
+            '<section><h2>At its true size</h2><div class="true">' + "".join(f"<figure>{png(s)}<figcaption>{s}</figcaption></figure>" for s in (16, 24, 32, 48, 64, 96)) + "</div></section>"
+            f'<section><h2>In use</h2><div class="use"><div class="bar">{png(16)}{title}<i aria-hidden="true">&#8211;&#9633;&#10005;</i></div>'
+            f'<div class="bar dark">{png(16)}{title}<i aria-hidden="true">&#8211;&#9633;&#10005;</i></div>'
+            f'<div class="bar" aria-hidden="true"><img src="/png/24/start.png" width="24" height="24" alt=""><img src="/png/24/file_explorer.png" width="24" height="24" alt=""><span class="on">{png(24)}</span><img src="/png/24/settings.png" width="24" height="24" alt=""></div></div></section>'
+            '<section><h2>Download</h2><div class="get">' + get(f"ico/{name}.ico", "ICO") + get(f"svg/{name}.svg", "SVG") + get(f"svg/{name}.24.svg", "SVG for 24") + get(f"svg/{name}.16.svg", "SVG for 16")
+            + "".join(get(f"png/{s}/{name}.png", f"PNG {s}") for s in (16, 24, 32, 48, 64, 72, 96, 128, 256)) + f'<button class="btn" type="button" data-copy="/svg/{name}.svg">Copy the SVG</button></div></section>'
+            f'<section><h2>In a page</h2><div class="snip"><pre tabindex="0"><code>{escape(html)}</code></pre><button class="ib" type="button" aria-label="Copy the code" data-copy="{escape(html)}">{COPY[0]}</button></div></section>'
+            '<section class="more"><h2>More like it</h2>' + "".join(f'<a href="/icons/{n}/"><img src="/png/32/{n}.png" width="32" height="32" alt="" loading="lazy">{escape(r["title"])}</a>' for n, r in near) + "</section></article>")
+
+
+COPY = [""]
+
+
+def build(site):
+    root, listed = site.root, rows(site.root)
+    icons, COPY[0] = listed["icons"], site.icons["copy"]
+    licence, everything, drawings = (root / "LICENSE").read_bytes(), {}, {}
+    order = [n for c, _ in listed["categories"] for n in sorted((n for n, r in icons.items() if r["category"] == c), key=lambda n: icons[n]["title"].lower())]
+    for name in order:
+        folder = root / ("icons/apps" if (root / f"icons/apps/{name}.svg").exists() else "icons/src")
+        pictures = []
+        for variant in ("", ".24", ".16"):
+            drawing = (folder / f"{name}{variant}.svg").read_bytes()
+            site.add(f"svg/{name}{variant}.svg", drawing)
+            everything[f"svg/{name}{variant}.svg"] = drawings[f"{name}{variant}.svg"] = drawing
+        for size in (16, 24, 32, 48, 64, 72, 96, 128, 256):
+            picture = (root / f"icons/color/{size}/{name}.png").read_bytes()
+            site.add(f"png/{size}/{name}.png", picture)
+            everything[f"png/{size}/{name}.png"] = picture
+            pictures.append((size, picture))
+        everything[f"ico/{name}.ico"] = made = ico([p for p in pictures if p[0] not in (72, 96)])
+        site.add(f"ico/{name}.ico", made)
+    site.add("download/impossible-icons.zip", archive(everything | {"LICENSE.txt": licence, "catalogue.json": (root / "catalogue.json").read_bytes()}))
+    site.add("download/impossible-icons-svg.zip", archive(drawings | {"LICENSE.txt": licence}))
+    site.add("catalogue.json", (root / "catalogue.json").read_bytes())
+    site.add("LICENSE.txt", licence)
+    for name in ("icons.css", "icons.js", "copy.js", "silk-light.jpg", "silk-dark.jpg"):
+        site.add(name, (root / "site" / name).read_bytes())
+    head = f'<link rel="stylesheet" href="{site.stamp("icons.css")}">\n'
+    copying = f'<script src="{site.stamp("copy.js")}" defer></script>\n'
+
+    counted = {c: sum(r["category"] == c for r in icons.values()) for c, _ in listed["categories"]}
+    chip = lambda c, text, n: f'<button type="button" data-in="{c}" aria-pressed="{"false" if c else "true"}">{escape(text)}<small>{n}</small></button>'
+    cells = "".join(f'<a href="/icons/{n}/" data-name="{n}" data-category="{icons[n]["category"]}" data-title="{escape(icons[n]["title"].lower().replace(",", "").replace("-", " "))}" data-words="{escape(" ".join(icons[n]["words"] + [n.replace("_", " ")]))}">'
+                    f'<img src="/png/{START}/{n}.png" srcset="/png/{START}/{n}.png 1x, /png/{START * 2}/{n}.png 2x" alt="" width="{START}" height="{START}"{" loading=lazy" if i > 40 else ""}><span>{escape(icons[n]["title"])}</span></a>' for i, n in enumerate(order))
+    proof = "".join(f'<img src="/png/{s}/{n}.png" width="{s}" height="{s}" alt="">' for n in PROOF for s in (96, 48, 32, 24, 16))
+    values = dict(count=len(icons), proof=proof, search=site.icons["search"], last=len(SIZES) - 1, start=SIZES.index(START), start_px=START, cells=cells, sizes=9,
+                  chips=chip("", "All", len(icons)) + "".join(chip(c, t, counted[c]) for c, t in listed["categories"]),
+                  zip=f'{len(site.files["download/impossible-icons.zip"]) / 1e6:.0f}', svg=f'{len(site.files["download/impossible-icons-svg.zip"]) / 1e6:.1f}')
+    text = (root / "site/index.html").read_text().replace('id="grid"', f'id="grid" data-sizes="{json.dumps(SIZES)}"')
+    for name, value in values.items():
+        text = text.replace("{{" + name + "}}", str(value))
+    if "{{" in text:
+        raise Refused("site/index.html asks for something that is not made")
+    site.page("", "Impossible Icons: colour icons drawn for every size", f"{len(icons)} free colour icons for programs, files, folders, settings and devices, as SVG, PNG and ICO. Search them, see them at every size and download them.",
+              text + f'<script src="{site.stamp("icons.js")}"></script>\n', head=head + copying, here="/")
+    titles = dict(listed["categories"])
+    for i, name in enumerate(order):
+        row = icons[name]
+        same = [n for n in order if icons[n]["category"] == row["category"] and n != name]
+        at = next((j for j, n in enumerate(same) if order.index(n) > i), 0)
+        near = [(n, icons[n]) for n in (same[at:] + same[:at])[:8]]
+        site.page(f"icons/{name}/", f"{row['title']} icon, {site.name}", f"The {row['title']} icon in SVG, PNG from 16 to 256 pixels and ICO, free to use. For {', '.join(row['words'][:4])}.",
+                  f'<main id="main" tabindex="-1" class="wrap page"><p class="trail"><a href="/">All icons</a> / <a href="/?in={row["category"]}">{escape(titles[row["category"]])}</a></p>{article(name, row, near, site.files)}</main>', head=head + copying, here="/icons/")
+    lists = "".join(f'<h2>{escape(t)}</h2><ul class="all">' + "".join(f'<li><a href="/icons/{n}/"><img src="/png/32/{n}.png" width="32" height="32" alt="" loading="lazy">{escape(icons[n]["title"])}</a></li>' for n in order if icons[n]["category"] == c) + "</ul>" for c, t in listed["categories"])
+    site.page("icons/", f"All icons by name, {site.name}", f"The list of all {len(icons)} colour icons of Impossible Icons, by category.",
+              f'<main id="main" tabindex="-1" class="wrap plain"><h1>All icons by name</h1><p class="lead">{len(icons)} icons in {len(listed["categories"])} categories.</p><div style="margin-top:34px">{lists}</div></main>', head=head, here="/icons/")
+
+
+if __name__ == "__main__":
+    sys.exit(main(build, __doc__))
