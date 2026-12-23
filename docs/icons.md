@@ -30,7 +30,7 @@ The terminal runs from `terminal.slate.top` to `terminal.slate.bottom` with a cy
 
 [The art palette](../palette.json) records one role for each distinct paint. The current drawings are theme-neutral, so light and dark share the original values. Numbered blue, neutral and paper facet shades run from light to dark. The usage index preserves explicit opacity spellings and source paths separately from the paint names. Run `python3 tools/palette.py extract` to reproduce that index from the pinned pre-migration drawings.
 
-Run `python3 tools/palette.py lint` against the OS checkout's fetched `origin/main`. Each role names a token in `contrast_tokens`. Until OS theme section 9 publishes `color.themes.high-contrast`, Brand uses white text and cyan accents on black, with black marks on cyan. Lint requires a contrast ratio of at least 7:1 for each of those three solid colour pairs. This checks the palette before opacity and compositing. When the OS key appears, its values take precedence. Update the mappings and each role's contrast value together and rerun lint.
+Run `python3 tools/palette.py lint` against the OS checkout's fetched `origin/main`. Each role names a token in `contrast_tokens`. Until OS theme section 9 publishes `color.themes.high-contrast`, Icons uses white text and cyan accents on black, with black marks on cyan. Lint requires a contrast ratio of at least 7:1 for each of those three solid colour pairs. This checks the palette before opacity and compositing. When the OS key appears, its values take precedence. Update the mappings and each role's contrast value together and rerun lint.
 
 ## Small-size rules
 
@@ -95,7 +95,7 @@ Run `python3 tools/icon_engine.py sheet folder_closed` using the public key. Ope
 
 The lower strip on each ground starts with the subject at 24 and 48 px, then up to six finished neighbours in category and key order. At 16 px the subject is on the left of its closest finished match across all categories, selected by the distance rule above. Ties use key order. Hand-authored app sheets and approved system icon sheets show the same pair again at 24 px below the 16 px comparison. Check both pairs before recording recognition. At the right, check that the distinguishing detail remains visible where a white page crosses the icon. Read the keys in terminal output after judging. A draft can be the subject. Only generated and hand-authored icons qualify for comparison.
 
-For an unpublished Brand draft, place the single drawing at `icons/drafts/<name>.svg` and its record at `icons/drafts/<name>.json`. For example, a system floor tile from the draft command uses the following record.
+For an unpublished Icons draft, place the single drawing at `icons/drafts/<name>.svg` and its record at `icons/drafts/<name>.json`. For example, a system floor tile from the draft command uses the following record.
 
 ```json
 {"category":"system","definition":{"status":"draft","parts":[{"name":"tile","params":{"category":"system"}}]}}
@@ -198,7 +198,7 @@ The drawing must match the registered composition byte for byte. The sheet uses 
 | Account picture | `user_avatar_default.svg` | The default account picture: a person in a circle |
 | Widgets | `widgets.svg` | Widgets: three widget cards |
 
-Where an icon shows the Impossible OS logo, it is the logo from `identity/logo.svg`, embedded and never redrawn; its 24 and 16 px drawings snap the logo's own key coordinates to whole pixels, as the Start button's do.
+Where an icon shows the Impossible OS logo, it is the logo from `identity/logo.svg` in Impossible Brand, embedded and never redrawn; its 24 and 16 px drawings snap the logo's own key coordinates to whole pixels, as the Start button's do.
 
 Registry Editor retains the Resolute RegStudio drawing with masks converted to clip paths. Its cubes and Installer’s carton show two sides at once. The operator decided on 2026-12-22: "Keep both". They keep their angled view as the two accepted exceptions to the front view rule. Every other icon keeps the rule.
 
@@ -206,7 +206,7 @@ Every icon in the set, like every app icon, has a hand-drawn 24 px drawing (`<na
 
 ## The logo and the Start button
 
-The logo in [`identity/logo.svg`](../identity/logo.svg) keeps the original identity: four 64-unit ribbons on a 368 grid, arranged as a pinwheel whose slanted ends give the octagonal, impossible outline. The redesign keeps the geometry and changes the light: the top ribbon is the lightest cyan, the bottom the deepest blue, and each ribbon darkens where its inner end tucks under the next, which sells the impossible loop. `identity/png/` holds its renders; the OS keeps copies in `resources/logo.svg`, `gh-pages/logo.svg` and `resources/logo/` until it imports the pack.
+The logo in `identity/logo.svg` in Impossible Brand keeps the original identity: four 64-unit ribbons on a 368 grid, arranged as a pinwheel whose slanted ends give the octagonal, impossible outline. The redesign keeps the geometry and changes the light: the top ribbon is the lightest cyan, the bottom the deepest blue, and each ribbon darkens where its inner end tucks under the next, which sells the impossible loop. `identity/png/` there holds its renders; the OS keeps copies in `resources/logo.svg`, `gh-pages/logo.svg` and `resources/logo/` until it imports the pack.
 
 The Start button (`start.svg`) is the same mark inside the standard 2 px padding, and reads at 24 px on both frosted taskbars.
 
@@ -246,15 +246,9 @@ Iodine, the icon font in [Impossible Fonts](https://fonts.impossibleos.co/), car
 - Directional glyphs (arrows, back, forward, indent) are drawn for left-to-right reading and mirrored by the SDK; clocks, media controls and checks are not mirrored.
 - Judge each glyph on its actual pixels at 16 and 20 px, beyond the magnified vector, in `text_primary` on `#202020` and `#F3F3F3` before it lands.
 
-## What about cursors?
-
-The pack defaults to our Windows 11 style theme (`windows-11`). The other choices are our Mac style theme (`mac`) and GNOME Adwaita (`linux`, [credits](../CREDITS.md)). The two original themes use [Windows 11 drawings](../cursors/windows-11/src/) and [Mac drawings](../cursors/mac/src/) approved on 2026-11-25. Each supplies 59 Xcursor names in its own `xcursor/` folder. Linux uses the files directly under `cursors/`. The [cursor guide](cursors.md) covers drawing, export and installation of the separate Windows schemes.
-
-To change the default, set `cursor_theme` in [defaults.json](../defaults.json) to a name from [the theme registry](../cursors/themes.json). Run `python3 tools/pack.py build`, `python3 tools/pack.py check` and `python3 tools/check.py` in order. Commit the setting and generated `pack/manifest.json` together. Impossible OS adopts the change by moving its pack pin to the new release. To reverse it there, move the pin back to the previous release. To restore the Brand default, restore the previous setting and repeat the build and checks.
-
 ## What happens when an icon is missing?
 
-A missing icon is never shipped as the generic fallback and never parked as a stub. The consumer that needs it, an unattended run included, drafts it locally with this repository's pinned engine and files a request; this repository then designs, polishes and promotes it, and the consumer's next pin move replaces the draft. The full flow is in [the brand split design](specs/2026-11-25-brand-split-design.md#what-happens-when-something-needs-an-icon-that-does-not-exist).
+A missing icon is never shipped as the generic fallback and never parked as a stub. The consumer that needs it, an unattended run included, drafts it locally with this repository's pinned engine and files a request; this repository then designs, polishes and promotes it, and the consumer's next pin move replaces the draft. The full flow is in [the brand split design](https://github.com/rizonesoft/ImpossibleBrand/blob/main/docs/specs/2026-11-25-brand-split-design.md#what-happens-when-something-needs-an-icon-that-does-not-exist).
 
 A draft is drawn from the existing parts and metaphors (the This PC monitor, the folder, the document, the drive), following the palette, the small-size rules and the system SVG profile. Most new icons are an existing part plus an overlay (a drive with a badge, a document with a glyph).
 
@@ -264,15 +258,15 @@ A consumer's local draft composes only parts that already exist in its pinned pa
 
 Polish does not wait for a person (decided 2026-11-14): the section here that designs the icon scores it against the rules on this page, revises it and scores it again, and promotes it when every rule passes. A person can still polish by hand, which makes the icon **hand-authored** and never rewritten by the engine, or reject an icon, which sends it back through the pass. Promotion removes the icon's row from the drafts table.
 
-From the root of a Brand checkout with its original Git history, run `python3 tools/icon_engine.py part new printer --needed-by T1` to create `parts/printer.py`, register it in `parts/registry.json` and add a dated part row below. Omit the reference to record `null`. Use a single line without a pipe or backslash. Retry the same command if interrupted. The command refuses conflicting edits and keeps its recovery record in `build/part-new.json` until the three writes agree.
+From the root of an Icons checkout with its original Git history, run `python3 tools/icon_engine.py part new printer --needed-by T1` to create `parts/printer.py`, register it in `parts/registry.json` and add a dated part row below. Omit the reference to record `null`. Use a single line without a pipe or backslash. Retry the same command if interrupted. The command refuses conflicting edits and keeps its recovery record in `build/part-new.json` until the three writes agree.
 
 The starter tile has a top light and a line glyph. Pass `width` from 12 to 24 units and `stroke` from 1.6 to 4. Replace the drawing in the registered module, then run `python3 tools/icon_engine.py build` and `python3 tools/check.py`. The engine regenerates the families that use the changed part. When the part is polished, its author removes only the row with that name and `part` in the File column. Keep the registration and any icon row with the same name.
 
 ## How is an icon polished?
 
-Work in Brand on a draft. Use its public key throughout. A published draft has `status` set to `draft`, a category and three drawings. An unpublished draft has the matching SVG and definition record from the review sheet guide. Add one icon row below the drafts header, for example `| first_tile | first_tile.svg | T1 | 2026-12-14 |`. Use the exact public key, the main SVG filename without directories, the real request reference and UTC date. For application key `app_browser` the published filename is `browser.svg`. Keep any same-name part row separate. Leave operator-selected art unchanged and record its failed points on its existing catalogue row.
+Work in Icons on a draft. Use its public key throughout. A published draft has `status` set to `draft`, a category and three drawings. An unpublished draft has the matching SVG and definition record from the review sheet guide. Add one icon row below the drafts header, for example `| first_tile | first_tile.svg | T1 | 2026-12-14 |`. Use the exact public key, the main SVG filename without directories, the real request reference and UTC date. For application key `app_browser` the published filename is `browser.svg`. Keep any same-name part row separate. Leave operator-selected art unchanged and record its failed points on its existing catalogue row.
 
-For each round, run these commands from Brand. Substitute the draft key for `first_tile`.
+For each round, run these commands from Icons. Substitute the draft key for `first_tile`.
 
 ```sh
 python3 tools/icon_engine.py score first_tile
@@ -305,13 +299,13 @@ For an unpublished draft, prepare the native family before the final judgement. 
 
 Run `python3 tools/icon_engine.py build` and `python3 tools/pack.py build` before scoring the family. Regenerate the score and sheet, inspect the actual sizes and submit a fresh judgement through polish. A changed score or sheet after a pass starts another attempt at round one and retains the prior pass. A failed round still requires a revised drawing and counts towards the five-round limit.
 
-Promotion removes the draft row. Read the score, round count and attempt directly below the icon in The set or App icons. Run `python3 tools/gallery.py` and stage `site/` with the promotion. Check the ownership in `icons/status.json` and `pack/manifest.json` with `python3 tools/check.py`. Commit those files with this guide, the artwork, renders, fingerprints and accepted history.
+Promotion removes the draft row. Read the score, round count and attempt directly below the icon in The set or App icons. Run `python3 tools/gallery.py` and stage `gallery/` with the promotion. Check the ownership in `icons/status.json` and `pack/manifest.json` with `python3 tools/check.py`. Commit those files with this guide, the artwork, renders, fingerprints and accepted history.
 
 If promotion reports stale evidence, regenerate and judge it again. If interrupted, keep `build/promotion.json` and repeat the same promotion. It restores the prior state before rechecking. If another edit conflicts, preserve it separately and reconcile the affected file before retrying.
 
 ### How do I return a finished icon to draft?
 
-From the Brand checkout run `python3 tools/icon_engine.py reject folder_closed "The top edge disappears at 16 px"`. Use the public key, including the `app_` prefix, and one printable, nonblank line. This applies to any finished native family. The command leaves all three drawings, the generator definition and the requester list intact.
+From the Icons checkout run `python3 tools/icon_engine.py reject folder_closed "The top edge disappears at 16 px"`. Use the public key, including the `app_` prefix, and one printable, nonblank line. This applies to any finished native family. The command leaves all three drawings, the generator definition and the requester list intact.
 
 If the reason starts with a hyphen, put `--` before it. Quoting alone still lets the parser interpret options. Run `python3 tools/icon_engine.py reject folder_closed -- "-blurry"` to record `-blurry` exactly. To record the literal text `--help`, run `python3 tools/icon_engine.py reject folder_closed -- "--help"`. For command help, use `python3 tools/icon_engine.py reject --help`.
 
@@ -319,7 +313,7 @@ Read the new draft status in `icons/status.json` and `pack/manifest.json`. The c
 
 The command writes a fresh `build/icons/folder_closed.score.json`. Rerun score and sheet after any change and inspect each pending point. Start polish at round one with a fresh judgement for every point, including `rejection_1`, `rejection_2` and so on. The five-round limit applies to the new attempt. On a full failure row, R numbers refer to the same entries. For a list too long to fit, read `failed` in the latest round in `icons/polish/folder_closed.json`.
 
-Run `python3 tools/gallery.py` and `python3 tools/check.py` and commit `site/`, the ledger, guide, status and manifest together. If interrupted, retain `build/promotion.json` and repeat the same command with the identical key and reason. Preserve independent saves before resolving a conflict. Promote again only after all points pass.
+Run `python3 tools/gallery.py` and `python3 tools/check.py` and commit `gallery/`, the ledger, guide, status and manifest together. If interrupted, retain `build/promotion.json` and repeat the same command with the identical key and reason. Preserve independent saves before resolving a conflict. Promote again only after all points pass.
 
 Older drafts can retain their original Needed by reference. The score still requires every rejection in the ledger. Finish an interrupted operation before running score, polish or a build.
 
@@ -332,9 +326,9 @@ Older drafts can retain their original Needed by reference. The score still requ
 
 ## App icons
 
-Brand owns 40 approved app families in `design/apps.json`. The OS font viewer and the Fonts page in Settings are the intended uses of `app_fonts`. Keep all three drawings. The Fonts folder has its own key, `folder_fonts`. A consumer whose pinned pack is older than that family keeps `app_fonts` for the folder until it moves its pin. The four font file extensions in The set share `file_font`. The OS owns the extension mappings. Impossible Fonts is the system font pack and has its own repository identity. The public name is the pack key and the file is the main drawing in Brand. Heliograph owns Handoff in its own repository. Its path below is relative to that repository, where separate 16, 20, 24 and 32 px drawings accompany the main icon. Keep that identity with Heliograph.
+Icons owns 40 approved app families in `design/apps.json`. The OS font viewer and the Fonts page in Settings are the intended uses of `app_fonts`. Keep all three drawings. The Fonts folder has its own key, `folder_fonts`. A consumer whose pinned pack is older than that family keeps `app_fonts` for the folder until it moves its pin. The four font file extensions in The set share `file_font`. The OS owns the extension mappings. Impossible Fonts is the system font pack and has its own repository identity. The public name is the pack key and the file is the main drawing in Icons. Heliograph owns Handoff in its own repository. Its path below is relative to that repository, where separate 16, 20, 24 and 32 px drawings accompany the main icon. Keep that identity with Heliograph.
 
-Review each Brand family with `python3 tools/icon_engine.py score app_browser` and `python3 tools/icon_engine.py sheet app_browser`, substituting its name. Inspect the sheet at actual size on both #F3F3F3 and #202020. Record each visual judgement and reason under the polish rubric above. For approved work, record any failed point on the catalogue row and preserve the selection.
+Review each Icons family with `python3 tools/icon_engine.py score app_browser` and `python3 tools/icon_engine.py sheet app_browser`, substituting its name. Inspect the sheet at actual size on both #F3F3F3 and #202020. Record each visual judgement and reason under the polish rubric above. For approved work, record any failed point on the catalogue row and preserve the selection.
 
 For a hand-authored selection, use the three source paths in `design/apps.json`. Record the review in `icons/approved/<key>.json`, following `icons/approved/app_notepad.json`. Use the public key for `name`, the three path-to-SHA-256 entries from the current score inputs for `sources`, and the SHA-256 of the decoded sheet's RGB bytes for `sheet_pixels`. Copy the light and dark nearest keys from the sheet output into `closest`. The seven `judged` entries use the same statuses and one-line reasons as polish. Keep draft polish history separate. The gallery returns a changed sheet or source to Pending and recomputes mechanical scores on each build.
 
@@ -397,8 +391,8 @@ Run `python3 tools/gallery.py` and then `python3 tools/approved.py <full pre-bui
 
 ## Adding or changing an icon
 
-1. Edit all three drawings for a hand-authored system icon in `icons/src/`. For a generated main, follow the definition workflow below. Reconcile independent OS edits through the phase 4 handshake. Use `palette:<entry>` for solid paints and gradient stops, or `var(--accent)` for a published OS theme token. A gradient reference must stand alone as `url(#id)`. The OS profile rejects a trailing fallback colour. Prefix gradient and clip IDs with the drawing name, including `-16-` and `-24-` for overrides. Make Brand paint syntax corrections here, verifying that all delivered pixels stay identical. To convert a new drawing from literal colours, run `python3 tools/palette.py migrate drawing.svg --out named.svg`. Omitting `--out` migrates in place. Edit the paper generator or the shared glass for the full Recycle Bin.
-2. Resolve the drawing before opening it in a browser or passing it to librsvg. For example, run `python3 tools/palette.py resolve icons/src/terminal.16.svg --theme light --out "$scratch/terminal.svg"` with `scratch` set to a temporary folder. Choose `light`, `dark` or `contrast`. OS tokens resolve to literal colours from the pinned theme or its declared fallback if that theme is absent. Use paint attributes in migrated artwork. Embedded CSS cannot be resolved by the palette tool. Omit `--out` for stdout. The logo and shortcut SVGs use the same command. After editing the logo or its palette, run `python3 tools/os_identity_quality.py --refresh-wordmarks` to update the light logo embedded in both standalone wordmark pages.
+1. Edit all three drawings for a hand-authored system icon in `icons/src/`. For a generated main, follow the definition workflow below. Reconcile independent OS edits through the phase 4 handshake. Use `palette:<entry>` for solid paints and gradient stops, or `var(--accent)` for a published OS theme token. A gradient reference must stand alone as `url(#id)`. The OS profile rejects a trailing fallback colour. Prefix gradient and clip IDs with the drawing name, including `-16-` and `-24-` for overrides. Make Icons paint syntax corrections here, verifying that all delivered pixels stay identical. To convert a new drawing from literal colours, run `python3 tools/palette.py migrate drawing.svg --out named.svg`. Omitting `--out` migrates in place. Edit the paper generator or the shared glass for the full Recycle Bin.
+2. Resolve the drawing before opening it in a browser or passing it to librsvg. For example, run `python3 tools/palette.py resolve icons/src/terminal.16.svg --theme light --out "$scratch/terminal.svg"` with `scratch` set to a temporary folder. Choose `light`, `dark` or `contrast`. OS tokens resolve to literal colours from the pinned theme or its declared fallback if that theme is absent. Use paint attributes in migrated artwork. Embedded CSS cannot be resolved by the palette tool. Omit `--out` for stdout.
 3. Check with `python3 tools/palette.py lint`, `python3 tools/check_icons.py` and `python3 -m pytest tests/test_migrate.py -q`. Inspect 16 and 24 px against light and dark backgrounds. Run `python3 tools/icon_engine.py build` to validate ownership, build changed mains, render the nine shipped sizes and regenerate `icons/color/SOURCES.sha256` with them. It fingerprints the stored XML. The system inspection CSVs identify the resolved light input and measured pixels. For an isolated preview, run `python3 tools/render.py --theme contrast --out build/contrast`.
 4. Run `python3 tools/pack.py build` after updating fingerprints. Run `python3 tools/check.py` to verify the local contract, the drawings and the assembled pack. Commit the SVG, regenerated PNGs, fingerprints and manifest together.
 5. A new name reaches the OS shell only when the OS wires it (its interface half says how); a program reaches it by moving its `brand.json` pin.
