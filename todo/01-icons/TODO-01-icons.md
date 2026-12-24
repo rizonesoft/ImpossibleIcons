@@ -156,6 +156,8 @@ Impossible SDK keeps the list of what every repository of the family takes from 
 - [ ] Read in each importer which commit of the icons it has, and compare its files with that commit in `tools/drift.py`. Done when: a changed copy in an importer is found in a test and sent to its owner with `helio ask`. Cheaper substitute: trusting the commit it names.
 - [ ] Write the page `docs/who-uses-them.md` with the importers, made by `tools/readme.py`. Done when: each stands there with its commit and how far it is behind. Cheaper substitute: a list written once.
 - [ ] Ask Impossible Brand with `helio ask impossible/brand` whether its old copy is gone. Done when: the icons are in one place only and `docs/who-uses-them.md` says so. Cheaper substitute: two places that may differ.
+- [ ] Give every program its rows in the family list: `identity/icon-256.png`, `identity/icon-64.png` and `identity/icon.ico`. Done when: `site/family.json` of Impossible SDK has them for each program with an `identity/` folder, asked for with `helio ask impossible/apps`; four programs had the two pictures on 2026-12-24. Cheaper substitute: the programs that have rows today.
+- [ ] Have `identity/README.md` of every program name this repository as the source of its icon, the way Impossible Sudoku's does; Impossible Brand counted 34 on 2026-12-24 that still name Impossible Brand. Done when: a check over the `main` of every program finds none, after one `helio ask` to each lane that owns one. Cheaper substitute: correct it when an icon changes.
 - [ ] Commit: `family: every importer named and proven`
 
 **Test checkpoint:** `python3 tools/drift.py` exits 0 and names each importer; a planted change in a copy makes it fail.
@@ -296,21 +298,23 @@ GitHub has no way for a program to set the picture that is shown when somebody s
 
 ## 12. App icons embedded by the SDK build
 
-A program's executable carries its app icon from the pack it has pinned. The build of Impossible SDK (`tools/app_build.py` there) gains that step through one pull request. The point came from Impossible Brand when the icons moved here.
+A program's executable carries its app icon, `identity/icon.ico`, without a step of its own for it. The build of Impossible SDK (`tools/app_build.py` there) gains that step through one pull request. The point came from Impossible Brand when the icons moved here.
+
+Decided on 2026-12-24 (Oliver Grant, on Impossible Brand's answer 1798085804977503-408651): no `brand.json` and no launcher `brand_run.py` in the programs. Every program has its icon as files in `identity/` already, and the family list of Impossible SDK says which file here each is a copy of; a second pin would be one more thing that can go stale. Brand D04 T01 §10 is withdrawn with this.
 
 **Phase:** 1
 **Needs:** none
 **Surface:** no
-**Threat model:** Manifests and downloaded renders are untrusted input of a build: the pin of the pack is verified, and a missing or damaged frame stops the build. Builds without a manifest stay as they are. Changes to Impossible SDK stay inside a temporary worktree of it until the pull request. People who may push here are trusted, but slip.
+**Threat model:** The icon file of a program is input of a build: a missing or damaged frame stops the build with its name. A program that already sets its icon itself stays as it is. Changes to Impossible SDK stay inside a temporary worktree of it until the pull request. People who may push here are trusted, but slip.
 
 **Build order:**
 
-1. Read how the SDK and the programs set the icon of an executable today (`identity/icon.ico`), and write the change in a temporary worktree of the SDK: `tools/app_build.py` reads `brand.json`, resolves the pinned pack and embeds `app_<name>` as the icon resource. Done when: a sample program built with it shows its icon in Explorer.
+1. Read how the SDK and the programs set the icon of an executable today (`identity/icon.ico`, `tools/make_resource.py` in Impossible Sudoku), and write the change in a temporary worktree of the SDK: `tools/app_build.py` embeds the `icon` that `app.json` names, `identity/icon.ico` without one, as the icon resource. Done when: a sample program built with it shows its icon in Explorer.
 2. Open the pull request. Done when: it is open with the evidence of the sample.
 
-- [ ] Resolve the pinned pack through `brand.json` in `tools/app_build.py` of Impossible SDK and embed `app_<name>` as the icon resource. Done when: a sample program built with it shows its icon in Explorer. Cheaper substitute: the PNG files copied into each program.
-- [ ] Build the `.ico` from the pinned renders with six frames: 16, 24, 32, 48, 64 and 256. Done when: a test reads the six frames back from the built file. Cheaper substitute: one frame of 256.
-- [ ] Keep a program without `brand.json` building unchanged. Done when: its executable is the same with and without the change, and the SDK's own tests pass in the worktree. Cheaper substitute: none.
+- [ ] Embed the program's icon file as the icon resource in `tools/app_build.py` of Impossible SDK. Done when: a sample program built with it shows its icon in Explorer. Cheaper substitute: a resource script copied into each program.
+- [ ] Refuse an icon file without the frames 16, 24, 32, 48, 64 and 256. Done when: a test reads the frames back from the built executable, and a file with one frame taken out stops the build. Cheaper substitute: one frame of 256.
+- [ ] Keep a program that sets its own icon, and one that has none, building unchanged. Done when: the executable of each is the same with and without the change, and the SDK's own tests pass in the worktree. Cheaper substitute: none.
 - [ ] Bring it to Impossible SDK as one pull request with `gh pr create --repo rizonesoft/ImpossibleSDK`. Done when: `gh pr list --repo rizonesoft/ImpossibleSDK --head impossible-icons/app-icon` shows it. Cheaper substitute: a push to the SDK's `main`.
 - [ ] Commit: `consumers: app icons in the SDK build`
 
