@@ -18,6 +18,7 @@ title: "TODO-01 -- Impossible Icons"
 - `design/SPEC.md`: the page and when an icon is ready.
 - `docs/icons.md`: the art rules.
 - Impossible Brand's logo and palette (`palette.json`).
+- Impossible Brand D04 T01 §12, taken over on 2026-12-24 with every point it had (Heliograph 1798079691645069-bd5114): the consumer of §12.
 
 ## Outcome
 
@@ -44,6 +45,7 @@ title: "TODO-01 -- Impossible Icons"
 | 9 | §9 | Folder of your own | §8 | [ ] |
 | 10 | §10 | Icon theme for Linux, Mac files and a Windows pack | §4 | [ ] |
 | 11 | §11 | Picture for shared links on GitHub | -- | [ ] |
+| 12 | §12 | App icons embedded by the SDK build | §1 | [ ] |
 
 ## 1. Outside review of the first version
 
@@ -291,6 +293,28 @@ GitHub has no way for a program to set the picture that is shown when somebody s
 - [ ] Commit: `notes: picture for shared links set`
 
 **Test checkpoint:** `curl -s https://github.com/rizonesoft/ImpossibleIcons | grep -c 'repository-images'` prints 1 or more.
+
+## 12. App icons embedded by the SDK build
+
+A program's executable carries its app icon from the pack it has pinned. The build of Impossible SDK (`tools/app_build.py` there) gains that step through one pull request. The point came from Impossible Brand when the icons moved here.
+
+**Phase:** 1
+**Needs:** none
+**Surface:** no
+**Threat model:** Manifests and downloaded renders are untrusted input of a build: the pin of the pack is verified, and a missing or damaged frame stops the build. Builds without a manifest stay as they are. Changes to Impossible SDK stay inside a temporary worktree of it until the pull request. People who may push here are trusted, but slip.
+
+**Build order:**
+
+1. Read how the SDK and the programs set the icon of an executable today (`identity/icon.ico`), and write the change in a temporary worktree of the SDK: `tools/app_build.py` reads `brand.json`, resolves the pinned pack and embeds `app_<name>` as the icon resource. Done when: a sample program built with it shows its icon in Explorer.
+2. Open the pull request. Done when: it is open with the evidence of the sample.
+
+- [ ] Resolve the pinned pack through `brand.json` in `tools/app_build.py` of Impossible SDK and embed `app_<name>` as the icon resource. Done when: a sample program built with it shows its icon in Explorer. Cheaper substitute: the PNG files copied into each program.
+- [ ] Build the `.ico` from the pinned renders with six frames: 16, 24, 32, 48, 64 and 256. Done when: a test reads the six frames back from the built file. Cheaper substitute: one frame of 256.
+- [ ] Keep a program without `brand.json` building unchanged. Done when: its executable is the same with and without the change, and the SDK's own tests pass in the worktree. Cheaper substitute: none.
+- [ ] Bring it to Impossible SDK as one pull request with `gh pr create --repo rizonesoft/ImpossibleSDK`. Done when: `gh pr list --repo rizonesoft/ImpossibleSDK --head impossible-icons/app-icon` shows it. Cheaper substitute: a push to the SDK's `main`.
+- [ ] Commit: `consumers: app icons in the SDK build`
+
+**Test checkpoint:** `gh pr view --repo rizonesoft/ImpossibleSDK impossible-icons/app-icon --json state -q .state` prints `OPEN` or `MERGED`.
 
 ## Verification
 
