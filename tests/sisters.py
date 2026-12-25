@@ -1,6 +1,6 @@
 """The site kit of the commit here in the four repositories that copy it, and what is said of it.
 
-    python3 tests/sisters.py --work <folder>     copies tools/common into a clone of each and runs its whole tests.test_site
+    python3 tests/sisters.py --run               copies tools/common into a new clone of each and runs its whole tests.test_site
     python3 tests/sisters.py --asked <id> ...    notes the requests to copy it (helio ask), after reading each back
     python3 tests/sisters.py --check             0 when the record is of the kit as it is committed here, and all four passed
     python3 tests/sisters.py --offered           the same, and each of the four was asked to copy exactly this kit
@@ -16,6 +16,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,26 +31,24 @@ def git(where, *words):
 
 
 def said(output):
-    """How many tests ran, or None when they did not all pass."""
+    """How many tests passed, or None when one did not or was skipped."""
     ran = re.search(r"^Ran (\d+) tests? in ", output, re.M)
-    return int(ran[1]) if ran and re.search(r"^OK\b", output, re.M) else None
+    return int(ran[1]) if ran and re.search(r"^OK$", output, re.M) else None
 
 
 def proved(name, work, owner):
-    """The whole module of one sister, at its main, with this kit in place of its own."""
+    """The whole module of one sister, at its main, with this kit in place of its own. The clone is made here and is nobody's work."""
     clone = work / name
-    if not clone.exists():
-        subprocess.run(["git", "clone", "-q", f"{owner}{name}", clone], check=True)
-    git(clone, "fetch", "-q", "origin")
-    git(clone, "checkout", "-q", "--force", "--detach", "origin/HEAD")
-    git(clone, "rm", "-rq", "--cached", KIT)
-    git(clone, "clean", "-fdq", "--", KIT)
+    subprocess.run(["git", "clone", "-q", "--depth", "1", f"{owner}{name}", clone], check=True)
+    git(clone, "rm", "-rq", KIT)
     kit = subprocess.run(["git", "-C", ROOT, "archive", "HEAD", KIT], capture_output=True, check=True).stdout
     subprocess.run(["tar", "-x", "-C", clone], input=kit, check=True)
     git(clone, "add", KIT)     # what a sister ignores it could not copy either
     same = git(clone, "write-tree", f"--prefix={KIT}/") == git(ROOT, "rev-parse", f"HEAD:{KIT}")
     done = subprocess.run([sys.executable, "-m", "unittest", "tests.test_site"], cwd=clone, capture_output=True, text=True)
-    (work / f"{name}.txt").write_text(done.stdout + done.stderr)
+    told = ROOT / "build/sisters" / f"{name}.txt"
+    told.parent.mkdir(parents=True, exist_ok=True)
+    told.write_text(done.stdout + done.stderr)
     passed = said(done.stderr) if same and not done.returncode else None
     return {"commit": git(clone, "rev-parse", "HEAD"), "passed": passed, "asked": None}
 
@@ -57,12 +56,12 @@ def proved(name, work, owner):
 def faults(record, offered):
     kit = git(ROOT, "rev-parse", f"HEAD:{KIT}")
     if record.get("kit") != kit:
-        return [f"the record is of another kit than the one committed here ({kit[:12]}): run tests/sisters.py --work <folder>"]
+        return [f"the record is of another kit than the one committed here ({kit[:12]}): run tests/sisters.py --run"]
     found = []
     for name in SISTERS:
         row = record.get("sisters", {}).get(name) or {}
         if not row.get("passed"):
-            found.append(f"{name}: its whole tests.test_site has not passed with this kit")
+            found.append(f"{name}: its whole tests.test_site has not passed with this kit, whole and without a skipped test")
         if offered and not row.get("asked"):
             found.append(f"{name}: nobody asked it to copy this kit")
     return found
@@ -81,23 +80,22 @@ def asked(record, number, show):
 def main(words=None, owner=OWNER, show=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     way = parser.add_mutually_exclusive_group(required=True)
-    way.add_argument("--work", type=Path)
+    way.add_argument("--run", action="store_true")
     way.add_argument("--asked", nargs="+")
     way.add_argument("--check", action="store_true")
     way.add_argument("--offered", action="store_true")
     given = parser.parse_args(words)
     record = json.loads(RECORD.read_text()) if RECORD.exists() else {}
-    if given.work:
+    if given.run:
         if git(ROOT, "status", "--porcelain", "--", KIT):
             raise SystemExit("sisters: the kit has changes that are not committed")
-        given.work.mkdir(parents=True, exist_ok=True)
-        with concurrent.futures.ThreadPoolExecutor(2) as pool:
-            rows = dict(zip(SISTERS, pool.map(lambda name: proved(name, given.work.resolve(), owner), SISTERS)))
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as work, concurrent.futures.ThreadPoolExecutor(2) as pool:
+            rows = dict(zip(SISTERS, pool.map(lambda name: proved(name, Path(work), owner), SISTERS)))
         record = {"kit": git(ROOT, "rev-parse", f"HEAD:{KIT}"), "commit": git(ROOT, "log", "-1", "--format=%H", "--", KIT), "sisters": rows}
     for number in given.asked or ():
         show = show or (lambda n: subprocess.run(["helio", "--as", "impossible/icons", "show", n], capture_output=True, text=True).stdout)
         record["sisters"][asked(record, number, show)]["asked"] = number
-    if given.work or given.asked:
+    if given.run or given.asked:
         part = RECORD.with_suffix(".part")
         part.write_text(json.dumps(record, indent=2) + "\n")
         os.replace(part, RECORD)

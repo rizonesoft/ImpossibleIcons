@@ -13,7 +13,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sisters
 
-GOOD = "import unittest\nfrom pathlib import Path\nclass T(unittest.TestCase):\n    def test_a(self): self.assertEqual(Path('tools/common/a.py').read_text(), 'new')\n    def test_b(self): pass\n"
+GOOD = "import unittest\nfrom pathlib import Path\nclass T(unittest.TestCase):\n    def test_a(self): self.assertEqual(Path('tools/common/a.py').read_text(), 'new')\n    def test_b(self): self.assertFalse(Path('tools/common/gone.py').exists())\n"
 
 
 class Sisters(unittest.TestCase):
@@ -50,13 +50,10 @@ class Sisters(unittest.TestCase):
 
     def test_the_record_is_whole_or_refused(self):
         self.assertEqual(self.run_it("--check")[0], 1)     # there is none
-        code, said = self.run_it("--work", self.top / "work")
+        code, said = self.run_it("--run")
         self.assertEqual(code, 0, said)
         self.assertEqual({r["passed"] for r in json.loads(sisters.RECORD.read_text())["sisters"].values()}, {2})
-        self.assertFalse((self.top / "work/Sounds/tools/common/gone.py").exists())     # the kit as it is, not laid over the old one
         self.assertEqual(self.run_it("--check")[0], 0)
-        (self.top / "work/Sounds/tools/common/a.pyc").write_text("what Python leaves of a run")
-        self.assertEqual(self.run_it("--work", self.top / "work")[0], 0)     # and it runs again in the same folder
         code, said = self.run_it("--offered")
         self.assertEqual((code, said.count("nobody asked")), (1, 4))     # run in all four, and not yet offered
         self.assertRaises(SystemExit, self.run_it, "--asked", "5")     # to somebody else
@@ -69,22 +66,24 @@ class Sisters(unittest.TestCase):
         self.assertIn("another kit", said)
 
     def test_a_request_that_names_another_commit_is_refused(self):
-        self.run_it("--work", self.top / "work")
+        self.run_it("--run")
         with mock.patch.object(self, "show", lambda number: "| 1  impossible/icons to impossible/cursors  request open: copy 2f8b515"):
             self.assertRaises(SystemExit, self.run_it, "--asked", "1")
 
     def test_a_sister_that_fails_or_runs_nothing_has_not_passed(self):
         self.commit(self.top / "ImpossibleSounds", {"tests/test_site.py": GOOD.replace("'new'", "'old'")})
         self.commit(self.top / "ImpossibleCursors", {"tests/test_site.py": ""})
-        code, said = self.run_it("--work", self.top / "work")
+        self.commit(self.top / "ImpossibleScreensavers", {"tests/test_site.py": GOOD.replace("    def test_b", "    @unittest.skip('no browser')\n    def test_b")})
+        code, said = self.run_it("--run")
         self.assertEqual(code, 1)
         self.assertIn("Sounds: its whole", said)
         self.assertIn("Cursors: its whole", said)
+        self.assertIn("Screensavers: its whole", said)     # one of its tests was skipped
         self.assertNotIn("Wallpapers: its whole", said)
 
     def test_a_kit_that_is_not_committed_is_not_offered(self):
         (self.root / "tools/common/a.py").write_text("half")
-        self.assertRaises(SystemExit, self.run_it, "--work", self.top / "work")
+        self.assertRaises(SystemExit, self.run_it, "--run")
 
 
 if __name__ == "__main__":
