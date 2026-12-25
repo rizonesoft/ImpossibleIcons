@@ -34,7 +34,7 @@ title: "TODO-01 -- Impossible Icons"
 
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
-| 1 | §1 | Outside review of the first version | -- | [ ] |
+| 1 | §1 | Outside review of the first version | -- | [x] |
 | 2 | §2 | Releases with a version and checksums | §1 | [ ] |
 | 3 | §3 | Everything Impossible OS and the programs ask for | §1 | [ ] |
 | 4 | §4 | Sizes for screens at 125 and 250 percent | §1 | [ ] |
@@ -85,9 +85,12 @@ The first version (2026-12-23) was built in one go: the website, the guides, the
 - [x] Do the same for `site/` in a browser at 390 and 1280 pixels, light and dark, with `node tools/common/browser/check.mjs build/site --every --pictures build/pictures`. Done when: the pictures of all pages are looked at and each visible fault is a finding. Cheaper substitute: the check alone, without looking. Shipped: the same record: 136 pages, 544 pictures, no visible fault.
 - [x] Break each promise of `family.json` on purpose in a scratch clone: a changed copy, a deleted one, an old README, an old page, a colour, the box on GitHub, a member and an address. Done when: `tools/drift.py` names each, repairs what it may, leaves the rest to a person, and a second look finds the repaired ones in step. Cheaper substitute: reading the code. Shipped: the same record: each named, and in step at the second look where a machine repairs.
 - [x] Prove the workflows of `.github/workflows/` on GitHub: a red test holds the site back, also when `pages.yml` is started by hand (`tests/test_workflows.py` runs that step for failed, pending, absent and passed tests), and a planted drift is repaired by `drift.yml`. Done when: the record names each run with its commit, the result of each job, the content after the repair and a clean second look. Cheaper substitute: a run on this computer. Shipped: runs 51717158759, 51717379818, 51718139344 and 51721651690 (the clean second look, fa6a8ff); the same record, The workflows on GitHub.
-- [ ] Commit: `review: faults of the first version repaired`
+- [x] Commit: `review: faults of the first version repaired`
 
 **Test checkpoint:** `python3 -m pytest -q tests`, `tools/common/browser/all.sh --test` and `tools/common/browser/all.sh build/site` on a fresh build exit 0, and the new tests fail when their production change is reverted.
+
+> **Verified:** 2026-12-25 | §1 | 8cb437913a96d27f29421d3bb7972b8071d1d6ef
+> **Review:** `docs/reviews/d01-t01-s1.json`
 
 ## 2. Releases with a version and checksums
 
