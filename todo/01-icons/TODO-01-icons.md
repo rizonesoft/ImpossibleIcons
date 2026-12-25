@@ -137,25 +137,30 @@ Who installs or imports the icons by hand needs one file with a version. A relea
 
 ## 3. Everything Impossible OS and the programs ask for
 
+> **Started:** 2026-12-25T15:32:07Z
+
 Impossible OS and each program name the icons they show. This section holds that list against `catalogue.json`, so that no window shows a stand-in.
+
+Read on 2026-12-25 at `origin/main`: Impossible OS (`rizonesoft/impossible-os`) asks by the table `accepted_icons[]` in `tools/irespack.c` and by the pictures in `resources/icons/color/<size>/`; the one-colour signs in `src/kernel/icon_store.c` are no icons of this repository. A program asks by the `copy` rows of `site/family.json` in Impossible SDK whose owner is `ImpossibleIcons`; the other programs stand in `consumers.json` here and take the file of their own name (`tools/consumers.py`, `art`). Heliograph has no such row, because it keeps its own icon in its own repository (`design/apps.json`, `docs/icons.md`).
 
 **Phase:** 1
 **Needs:** none
 **Surface:** no
-**Threat model:** Linux with Python 3.13, Pillow and `rsvg-convert`. Drawings are read from this repository only and pass the SVG profile before they are rendered. One run writes at a time and a killed run leaves the old files.
+**Threat model:** Linux with Python 3.13, Pillow and `rsvg-convert`. What the other repositories say comes from GitHub over the network and is text to compare, never run and never a path to write to: an answer that is late, cut off or no answer changes nothing and is told apart from a fault, and a table that cannot be read is a fault with its place. Drawings are read from this repository only and pass the SVG profile before they are rendered. `tools/asked.py` writes nothing.
 
 **Build order:**
 
 1. Read what is asked for with `tools/asked.py`. Done when: the list names the repository and file of each request.
-2. Draw what is missing. Done when: the list is empty.
+2. Answer what is missing. Done when: the list is empty.
 
-- [ ] Write `tools/asked.py`: read the icon names from Impossible OS (`resources/icons/`, its icon table) and the icon rows of each program in Impossible SDK's `site/family.json`, at the commit on `main`; a program without a row, or with one that cannot be read, is named as such and never skipped. Done when: an icon that is asked for and is not here is named with the place that asks, and a program without a row is a fault in a test. Cheaper substitute: a list typed by hand.
-- [ ] Name each icon here that nobody uses, in `python3 tools/asked.py --unused`. Done when: each has a reason to stay in `catalogue.json` or a proposal to go. Cheaper substitute: leaving them unnamed.
-- [ ] Draw every missing icon, with its 24 and 16, in `icons/apps/` or `icons/src/`. Done when: `python3 tools/asked.py` exits 0. Cheaper substitute: an icon that stands for two things.
-- [ ] Run `tools/asked.py` in `tools/drift.py` as a row of its own. Done when: a new request becomes an issue within six hours. Cheaper substitute: a run by hand.
+- [ ] Write `tools/asked.py`: read the names from Impossible OS (`accepted_icons[]` in `tools/irespack.c`, the pictures in `resources/icons/color/`), the `copy` rows of each program in Impossible SDK's `site/family.json`, each at the commit on `main` with `tools/common/drift.py`, and the programs of `consumers.json`. A program of the family list without a row, and a table or row that cannot be read, is named as such and never skipped. Done when: an icon that is asked for and is not here is named with each place that asks and ends with 1; a program without a row, an empty table, a row with another path and a list without programs each end with 1 in a test; an answer that does not come ends with 75. Cheaper substitute: a list typed by hand.
+- [ ] Record in `design/asked.json` which icon another repository owns, with its files, and let `tools/asked.py` look for them there. Done when: Heliograph is answered by `brand/icon/icon.svg`, `icon-16.svg` and `icon-24.svg` of its own repository, and a test in which one of the three is gone there ends with 1. Cheaper substitute: a name that is passed over.
+- [ ] Name each icon here that nobody asks for, in `python3 tools/asked.py --unused`, and write in `design/asked.json` why each of them stays or that it is proposed to go. Done when: the command ends with 1 for an icon that nobody asks for and that has no reason, for a reason of an icon that is asked for by now, and for one of an icon that is not in `catalogue.json`. Cheaper substitute: leaving them unnamed.
+- [ ] Answer every name that `tools/asked.py` calls missing: by a drawing with its 24 and 16 in `icons/apps/` or `icons/src/`, or by its owner in `design/asked.json`. Done when: `python3 tools/asked.py` exits 0. Cheaper substitute: an icon that stands for two things.
+- [ ] Run `tools/asked.py` as the row `asked for` of `family.json`, which `tools/drift.py` looks at every six hours. Done when: a test of `tools/drift.py` with an icon taken out shows the row as changed and with the missing name, and with no answer as unreachable. Cheaper substitute: a run by hand.
 - [ ] Commit: `icons: everything that is asked for is drawn`
 
-**Test checkpoint:** `python3 tools/asked.py` exits 0 and fails when one icon is taken out of `catalogue.json`.
+**Test checkpoint:** `python3 tools/asked.py` and `python3 tools/asked.py --unused` exit 0, `python3 -m pytest tests/test_asked.py` passes, and the first exits 1 with the name and the place when `calculator` is taken out of `catalogue.json`.
 
 ## 4. Sizes for screens at 125 and 250 percent
 
