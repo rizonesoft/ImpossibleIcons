@@ -35,18 +35,13 @@ Its outside review named eight faults of the kit as it was at 5b13f03. Points 1,
 
 ## The kit in the other repositories
 
-The kit of ac15655 was copied into a scratch clone of `main` of each; `diff -r` found it equal. The whole module `python3 -m unittest tests.test_site` ran in each, and each was asked through Heliograph to copy exactly this commit, after it was on `main`.
+`docs/reviews/site-kit.json` is the record: the kit as its tree in git, the commit it came with, and for Cursors, Screensavers, Sounds and Wallpapers the commit it ran at, how many tests of the whole `tests.test_site` passed, and the request to copy that commit. `tests/sisters.py` writes it and nobody else; `python3 tests/sisters.py --offered` ends with 1 as soon as one byte of the kit differs, one of the four has not passed, or one was not asked.
 
-| Repository | Commit | Result | Request to copy ac15655 |
-| --- | --- | --- | --- |
-| Impossible Cursors | ab54389 | 57 passed | 1798176656154813-a963f5 |
-| Impossible Sounds | 1942935 | 46 passed | 1798176656045251-536953 |
-| Impossible Wallpapers | 42ffd77 | 46 passed | 1798176656110149-8969cd |
-| Impossible Screensavers | 638e000 | 59 passed, `Engine` with them | 1798176656224804-338d1f |
-
-These requests replace the ones for 2f8b515. One test of Cursors failed before with the kit of 2f8b515, at their 89be292, also with the kit they had there. They repaired it in between.
+One test of Cursors failed before with the kit of 2f8b515, at their 89be292, also with the kit they had there. They repaired it in between.
 
 Impossible Sounds measured that whole JSON of GitHub which is no answer said "changed" (405e4b): true for the box, repaired in 76a49cb. A list of the family or of values that is whole JSON and lacks something was committed like that, so a person looks at once; only its words were wrong and are right now.
+
+What Sounds and Cursors found later in the kit (1798174732049440-4ad4f6, 1798176011206526-0dfbd2, 1798177394538198-baa2bb) is filed in D01 T01 §13.
 
 ## The workflows on GitHub
 
