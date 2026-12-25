@@ -77,9 +77,14 @@ test('a website without its own test is a fault', async () => {
   assert.equal(status, 1); assert.match(err, /product[.]mjs is not there/);
 });
 
-test('an address that is none is refused, and the server goes on', async () => {
-  const site = await serve(join(repository(''), 'build/site'));
+test('an address that is none is refused, a folder leads on, and the server goes on', async () => {
+  const root = repository(''), site = await serve(join(root, 'build/site'));
+  mkdirSync(join(root, 'build/site/docs/a b'), {recursive: true}); writeFileSync(join(root, 'build/site/docs/a b/index.html'), 'the guide');
   try {
+    const led = await fetch(site.address + '/docs/a%20b?q=1', {redirect: 'manual'});
+    assert.deepEqual([led.status, led.headers.get('location')], [301, '/docs/a%20b/?q=1']);
+    assert.equal(await (await fetch(site.address + '/docs/a%20b')).text(), 'the guide');
+    assert.equal((await fetch(site.address + '/docs')).status, 404);     // a folder without a page
     assert.equal((await fetch(site.address + '/%')).status, 400);
     assert.equal((await fetch(site.address + '/')).status, 200);
     assert.equal((await fetch(site.address + '/nowhere')).status, 404);

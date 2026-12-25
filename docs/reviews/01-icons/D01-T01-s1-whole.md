@@ -31,3 +31,4 @@ Its outside review named eight faults of the kit as it was at 5b13f03. Points 1,
 
 - Point 2, true: a repair deleted a file in a copied folder that nobody had committed yet. Only a file that git has is taken away now; `test_a_new_file_that_git_does_not_know_is_kept`.
 - Point 8, true: the check had no screen to touch and none with two pixels to one. The look at 390 pixels is one now; `check.test.mjs`, "the small screen is one to touch".
+- Point 9 (6b3113), true: the server of the check answered a folder without its last stroke with the missing page, and GitHub Pages leads on to the folder. `serve.mjs` does so too; `check.test.mjs`, "a folder leads on".
