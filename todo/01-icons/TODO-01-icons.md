@@ -167,27 +167,34 @@ Read on 2026-12-25 at `origin/main`: Impossible OS (`rizonesoft/impossible-os`) 
 
 ## 4. Sizes for screens at 125 and 250 percent
 
+> **Started:** 2026-12-25T17:19:32Z
+
 Windows at 125 percent asks for 20 and 40 pixels, and at 150 and 250 percent for 60 and 80. Today the nearest file is scaled, which blurs it.
+
+Measured on 2026-12-25 with `blur_share` of `tools/check_icons.py`: at 20 pixels an edge runs through 23 percent of the painted pixels in the middle icon, whether the drawing for 24, for 16 or the main one is taken, because the edges of none of them lie on that grid. The main drawing at 40, 60 and 80 has 15, 8 and 8 percent, as it has 15 at 32 and 11 at 64, which are shipped. So 20 needs a drawing of its own for every icon, and 40, 60 and 80 come from the main drawing. A first try moved each edge of the 24 to the next whole pixel of the 20 grid by rule, and all 129 icons got one without a soft edge.
 
 **Phase:** 1
 **Needs:** none
 **Surface:** no
-**Threat model:** Linux with Python 3.13, Pillow and `rsvg-convert`. Drawings are read from this repository only and pass the SVG profile before they are rendered. One run writes at a time and a killed run leaves the old files.
+**Threat model:** Linux with Python 3.13, Pillow and `rsvg-convert`. Drawings are read from this repository only and pass the SVG profile before they are rendered or moved to another grid. A written drawing is read back by the same checks as one drawn by hand. One run writes at a time and a killed run leaves the old files, each file whole.
 
 **Build order:**
 
-1. Make 20, 40, 60 and 80 pixels. Done when: each PNG is sharp.
-2. Put 20 and 40 into the ICO files. Done when: Windows takes them.
+1. Make a drawing for 20 pixels of each icon with `tools/snap.py`. Done when: each edge lies on a whole pixel.
+2. Make 20, 40, 60 and 80 pixels. Done when: each PNG is the render of its drawing.
+3. Put 20 and 40 into the ICO files. Done when: Windows takes them.
 
-- [ ] Make `icons/color/{20,40,60,80}` with `tools/render.py`, the 20 from the drawing for 24 or 16, whichever scores better in `tools/score.py`. Done when: the choice of each icon is written down and all pass the contrast and the edge test. Cheaper substitute: the 24 scaled for all.
-- [ ] Let `tools/check_icons.py`, `tools/render.py`, `tools/website.py` and the rules in `docs/drawing.md` take a drawing `<name>.20.svg`, which an icon may have and need not. Done when: a test passes with one, and `<name>.21.svg` is still refused. Cheaper substitute: a name that the hook lets through unread.
-- [ ] Draw a 20 of its own as `<name>.20.svg` where neither passes. Done when: `python3 tools/check.py` exits 0 for all icons at 20. Cheaper substitute: a lower limit.
-- [ ] Put 20 and 40 into each ICO of `tools/website.py` and into the slider and the panel. Done when: the browser check finds 16, 20, 24, 32, 40, 48, 64, 128 and 256 in an ICO, the PNG files of 60 and 80 on the page and in `impossible-icons.zip`, and a drawing `<name>.20.svg` in `impossible-icons-svg.zip`. Cheaper substitute: the PNG alone.
+- [ ] Write `tools/snap.py`: it makes `<name>.20.svg` from the drawing for 24, or from the one for 16 where `design/twenty.json` says so, by moving every straight edge to a whole pixel of 20 while a gap, a line and a letter stem keep at least one pixel, and what was equal or centred stays so. Without `--write` it changes nothing and ends with 1 for a 20 that is missing or is not what its source gives. Done when: it makes all 129, a second run writes none, and a test with a moved edge, a changed source, an icon without a 20 and a source that fits no grid ends with 1 and the name. Cheaper substitute: the 24 scaled for all.
+- [ ] Let a 20 be drawn by hand: `design/twenty.json` names it with its reason and the digest of the 24 that it was drawn after. Done when: `tools/snap.py` leaves it alone, and ends with 1 when the 24 changed since or when the entry has no reason. Cheaper substitute: a hand drawing that the next run writes over.
+- [ ] Let `tools/check_icons.py`, `tools/validate.py`, `tools/render.py`, `tools/score.py` and the rules in `docs/drawing.md` take `<name>.20.svg`, held to the same edges, stroke, contrast and names as the 24 and the 16. Done when: a test passes with one, one with an edge between two pixels is refused, and `<name>.21.svg` is still refused. Cheaper substitute: a name that the hook lets through unread.
+- [ ] Look at all 129 at 20 beside their 24 and 16, on light and on dark, and take the 16 or draw by hand where the sign cannot be read. Done when: `design/twenty.json` holds each choice that is not the 24, and `docs/quality/twenty.md` says who looked, at which commit and what was changed. Cheaper substitute: a number in place of a look.
+- [ ] Make `icons/color/{20,40,60,80}` with `tools/render.py`, 20 from its own drawing and the others from the main one. Done when: `python3 tools/check.py` exits 0, and ends with 1 when one of the four is replaced by a scaled 256. The pack for Impossible OS keeps the sizes of `contract/os.json`. Cheaper substitute: pictures that no check compares.
+- [ ] Put 20 and 40 into each ICO of `tools/website.py` and all four into the slider, the panel and the article, and the drawing for 20 into the downloads. Done when: the browser check finds 16, 20, 24, 32, 40, 48, 64, 128 and 256 in an ICO, the PNG files of 60 and 80 on the page and in `impossible-icons.zip`, and `<name>.20.svg` in `impossible-icons-svg.zip`. Cheaper substitute: the PNG alone.
 - [ ] Draw the 16 of the PDF file again so that its record can leave `icons/exceptions.json`, or say there why it has to stay. Done when: `python3 tools/consistency.py` exits 0. Cheaper substitute: a wider limit for all.
 - [ ] Tell Impossible OS and Impossible SDK with `helio ask` that the sizes are there. Done when: both answered with a commit or a plan section. Cheaper substitute: waiting until they notice.
 - [ ] Commit: `icons: sharp at 125 and 250 percent`
 
-**Test checkpoint:** `python3 tools/check.py` exits 0 and fails when a 20, a 40, a 60 or an 80 is replaced by a scaled 256.
+**Test checkpoint:** `python3 tools/snap.py` and `python3 tools/check.py` exit 0; the second fails when a 20, a 40, a 60 or an 80 is replaced by a scaled 256, and the first when one edge of a 20 is moved.
 
 ## 5. Rows of the family list and proof of every importer
 
