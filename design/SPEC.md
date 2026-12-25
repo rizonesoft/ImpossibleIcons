@@ -11,7 +11,7 @@
 | Icons | All of them, on one page, each with its name; the size is a real file of that size, never a scaled one |
 | Panel | One icon: light and dark, its pixels at 16, 24 and 48, its true sizes, in a title bar and on a taskbar, all downloads |
 | Page of an icon | The same as the panel, with an address of its own at `/icons/<name>/` |
-| Take all of them | Everything, drawings only, and the catalogue |
+| Take all of them | Everything, drawings only, icon files only, and the catalogue; under them the newest release, how to check it, and all releases |
 | Family footer | Every other website of the family |
 
 - The address keeps the view: `/?q=folder&in=files&size=32&on=dark#folder_music` opens it again.

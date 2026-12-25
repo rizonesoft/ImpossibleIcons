@@ -111,6 +111,7 @@ class Hub:
     """GitHub as far as a release needs it. "fault" changes one thing."""
     def __init__(self, fault=None):
         self.all, self.tags, self.fault, self.opened, self.next = {}, [HERE], fault, 0, 1
+        self.stale = 0     # so many answers after the publication are older than it
 
     def releases(self, tag):
         return [r for r in self.all.values() if r["tag_name"] == tag]
@@ -134,12 +135,15 @@ class Hub:
         if self.fault == "text":
             made["body"] = "Something else"
 
-    def read(self, made):
+    def read(self, made, wanted):
+        if self.stale:
+            self.stale -= 1
+            return self.all[made["id"]] | {"draft": True}, self.all[made["id"]]["files"]
         return self.all[made["id"]], self.all[made["id"]]["files"]
 
     def state(self, made):
         now = self.all[made["id"]]
-        return now["tag_name"], now["author"]["login"], now["draft"]
+        return now["id"], now["tag_name"], now["author"]["login"], now["draft"]
 
     def remove(self, made):
         del self.all[made["id"]]
@@ -150,6 +154,7 @@ class Hub:
         if self.fault != "ignored":
             self.all[made["id"]]["draft"] = False
             self.opened += 1
+            self.stale = 9 if self.fault == "stale" else 2 if self.fault == "late" else 0
         if self.fault == "moved":
             self.tags = [OTHER]
         if self.fault == "early":
@@ -165,6 +170,9 @@ class Publish(Folder):
     def setUp(self):
         super().setUp()
         self.say()
+        naps = mock.patch.object(release.time, "sleep")
+        naps.start()
+        self.addCleanup(naps.stop)
         self.built = self.root / "built"
         self.version, _ = release.build(self.root, self.built, ARCHIVES)
         self.tag = f"v{self.version}"
@@ -213,11 +221,20 @@ class Publish(Folder):
             self.assertRaisesRegex(Refused, what, self.go, hub)
             self.assertEqual((self.public(hub), len(hub.all)), ([], 1), fault)
 
+    def test_an_answer_that_is_older_than_the_publication_takes_nothing_back(self):
+        hub = Hub("late")
+        self.assertIn("is public: ", self.go(hub))
+        hub = Hub("stale")     # the whole time: it says so, and the release stays what it is
+        self.assertRaisesRegex(Refused, "draft is True and not False; it was made public, so run this again", self.go, hub)
+        self.assertEqual((len(self.public(hub)), hub.opened), (1, 1))
+        hub.fault, hub.stale = None, 0
+        self.assertIn("is public already", self.go(hub))
+
     def test_a_record_of_another_release_is_refused(self):
-        for key, wrong in (("id", 99), ("tag_name", "v9.9.9"), ("prerelease", True), ("draft", None)):
+        for key, wrong in (("id", 99), ("tag_name", "v9.9.9"), ("prerelease", True), ("draft", None), ("draft", 1), ("prerelease", 0)):
             hub = Hub()
             read = hub.read
-            hub.read = lambda made: (read(made)[0] | {key: wrong}, read(made)[1])
+            hub.read = lambda made, wanted: (read(made, wanted)[0] | {key: wrong}, read(made, wanted)[1])
             self.assertRaisesRegex(Refused, f"GitHub's {key} is", self.go, hub)
             self.assertEqual((self.public(hub), hub.opened), ([], 0))
         hub = Hub()     # a person made an early version of this tag public
@@ -275,6 +292,9 @@ class Publish(Folder):
         hub.releases = lambda tag: [old | {}]
         hub.all[1] = old | {"draft": False}     # the list says draft, and it is public
         self.assertRaisesRegex(Refused, "is not the draft", self.go, hub)
+        for wrong in ((2, self.tag, release.US, True), (1, self.tag, release.US, 1), (1, "v9.9.9", release.US, True)):
+            hub.state = lambda made: wrong
+            self.assertRaisesRegex(Refused, "is not the draft", self.go, hub)
         self.assertEqual((len(hub.all), hub.all[1]["draft"]), (1, False))
 
     def test_a_public_release_that_differs_is_named_and_left(self):
@@ -325,11 +345,22 @@ class Calls(unittest.TestCase):
         page = [{"tag_name": f"v0.0.{n}"} for n in range(100)]
         self.assertEqual(self.hub([page, [{"tag_name": "v1.0.0"}]]).releases("v1.0.0"), [{"tag_name": "v1.0.0"}])
 
+    def test_a_list_without_an_end_and_a_file_nobody_wants_are_not_taken(self):
+        full = [{"tag_name": "v1.0.0"}] * 100
+        self.assertRaisesRegex(ValueError, "has no end", self.hub([full] * 60).releases, "v1.0.0")
+        self.assertEqual(len(self.sent), 50)
+        self.assertRaisesRegex(ValueError, "is no list", self.hub([{"message": "slow down"}]).releases, "v1.0.0")
+        there = [{"name": n, "url": "https://api.github.com/x"} for n in ("a.zip", "huge.zip", "b.zip", "b.zip")]
+        self.assertEqual(self.hub([{"id": 7}, there, b"PK"]).read({"id": 7}, {"a.zip", "b.zip"})[1], [("a.zip", b"PK"), ("huge.zip", None), ("b.zip", None), ("b.zip", None)])
+        self.assertEqual(len(self.sent), 3)
+        with mock.patch.object(drift, "LIMIT", 9):
+            self.assertRaisesRegex(OSError, "has no end", self.hub([b"0123456789"]).ask, "/x")
+
     def test_files_go_up_and_come_back_as_bytes(self):
         hub = self.hub([{}, {"id": 7}, [{"name": "a.zip", "url": "https://api.github.com/x"}], b"{}", b""])
         hub.add({"upload_url": "https://uploads.github.com/repos/some/where/releases/7/assets{?name,label}"}, "a.zip", b"PK")
         self.assertEqual(self.sent[0], ("POST", "https://uploads.github.com/repos/some/where/releases/7/assets?name=a.zip", b"PK"))
-        self.assertEqual(hub.read({"id": 7}), ({"id": 7}, [("a.zip", b"{}")]))
+        self.assertEqual(hub.read({"id": 7}, {"a.zip"}), ({"id": 7}, [("a.zip", b"{}")]))
         hub.open({"id": 7})
         self.assertEqual((self.sent[-1][0], json.loads(self.sent[-1][2])), ("PATCH", {"draft": False, "make_latest": "legacy"}))
 
@@ -344,7 +375,7 @@ class Calls(unittest.TestCase):
             self.assertRaisesRegex(Refused, "does not get the token", hub.add, {"upload_url": strange + "{?name}"}, "a.zip", b"PK")
             self.assertEqual(self.sent, [])
             hub.ask("/x")
-            self.assertRaisesRegex(Refused, "does not get the token", hub.read, {"id": 7})
+            self.assertRaisesRegex(Refused, "does not get the token", hub.read, {"id": 7}, {"a.zip"})
             self.assertEqual(len(self.sent), 3)     # the two lists, and nothing to the strange place
 
 

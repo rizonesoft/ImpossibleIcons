@@ -17,6 +17,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -102,6 +103,19 @@ def build(root, out, archives):
     return version, files
 
 
+def pages(ask, address):
+    """Every entry of a list that GitHub gives in pages of 100."""
+    found = []
+    for page in range(1, 51):
+        some = ask(f"{address}?per_page=100&page={page}")
+        if not isinstance(some, list):
+            raise ValueError(f"{address} is no list")
+        found += some
+        if len(some) < 100:
+            return found
+    raise ValueError(f"{address} has no end")
+
+
 class GitHub:
     """What a release needs of GitHub, each call once: a run that breaks off is started again as a whole."""
 
@@ -115,18 +129,11 @@ class GitHub:
         call = urllib.request.Request(address, data=data, method=method,
                                       headers={"User-Agent": "impossible-release", "Accept": take, "Content-Type": kind})
         call.add_unredirected_header("Authorization", "Bearer " + self.token)     # a file comes from another host, which must not see it
-        with urllib.request.urlopen(call, timeout=120) as answer:
-            content = answer.read()
+        content = drift.fetch(call)     # it knows an answer without an end, one that breaks off and one that takes for ever
         return json.loads(content) if content and take != "application/octet-stream" else content
 
     def releases(self, tag):
-        found, page = [], 1
-        while True:
-            some = self.ask(f"/releases?per_page=100&page={page}")
-            found += [r for r in some if r["tag_name"] == tag]
-            if len(some) < 100:
-                return found
-            page += 1
+        return [r for r in pages(self.ask, "/releases") if r["tag_name"] == tag]
 
     def commit(self, tag):
         """The commit that the tag names now, or None."""
@@ -147,20 +154,15 @@ class GitHub:
     def add(self, release, name, content):
         self.ask(release["upload_url"].partition("{")[0] + f"?name={name}", "POST", content, "application/octet-stream")
 
-    def read(self, release):
-        """The release as GitHub has it now, and [(name, content)] of its files."""
-        now = self.ask(f"/releases/{release['id']}")
-        files, page = [], 1
-        while True:
-            some = self.ask(f"/releases/{release['id']}/assets?per_page=100&page={page}")
-            files += [(a["name"], self.ask(a["url"], take="application/octet-stream")) for a in some]
-            if len(some) < 100:
-                return now, files
-            page += 1
+    def read(self, release, wanted):
+        """The release as GitHub has it now, and [(name, content)] of its files; one that nobody wants is not taken."""
+        now, files = self.ask(f"/releases/{release['id']}"), pages(self.ask, f"/releases/{release['id']}/assets")
+        names = [a["name"] for a in files]
+        return now, [(a["name"], self.ask(a["url"], take="application/octet-stream") if a["name"] in wanted and names.count(a["name"]) == 1 else None) for a in files]
 
     def state(self, release):
         now = self.ask(f"/releases/{release['id']}")
-        return now.get("tag_name"), (now.get("author") or {}).get("login"), now.get("draft")
+        return now.get("id"), now.get("tag_name"), (now.get("author") or {}).get("login"), now.get("draft")
 
     def remove(self, release):
         self.ask(f"/releases/{release['id']}", "DELETE")
@@ -173,17 +175,21 @@ class GitHub:
         self.ask(f"/releases/{release['id']}", "PATCH", json.dumps({"draft": True}).encode())
 
 
+class Older(Refused):
+    """GitHub still shows the draft of a release that is public: its answer is older than the publication, and proves nothing."""
+
+
 def same(hub, release, tag, title, notes, wanted, draft):
     """Refuses unless GitHub gives back what was built, as the release it is meant to be; the release as GitHub has it."""
-    now, files = hub.read(release)
+    now, files = hub.read(release, wanted)
     got = dict(files)
-    faults = [f"GitHub's {what} is {now.get(what)!r} and not {right!r}" for what, right in (("id", release["id"]), ("tag_name", tag), ("prerelease", False), ("draft", draft)) if now.get(what) != right]
+    faults = [f"GitHub's {what} is {now.get(what)!r} and not {right!r}" for what, right in (("id", release["id"]), ("tag_name", tag), ("prerelease", False), ("draft", draft)) if (type(now.get(what)), now.get(what)) != (type(right), right)]     # 1 is not True
     faults += [f"{n} is missing" for n in sorted(wanted.keys() - got.keys())] + [f"{n} is not a file of this release" for n in sorted(got.keys() - wanted.keys())]
     faults += [f"{n} is there twice" for n in sorted(got) if sum(name == n for name, _ in files) > 1]
     faults += [f"{n} came back changed" for n in sorted(wanted.keys() & got.keys()) if got[n] != wanted[n]]
     faults += [f"the {what} came back changed" for what, a, b in (("title", now["name"], title), ("text", (now["body"] or "").replace("\r\n", "\n").strip(), notes.strip())) if a != b]
     if faults:
-        raise Refused("; ".join(faults))
+        raise (Older if now.get("draft") is True and not draft else Refused)("; ".join(faults))
     return now
 
 
@@ -212,7 +218,8 @@ def publish(root, tag, folder, hub, commit, archives):
     if strange:
         raise Refused(f"{', '.join(strange)} has a draft of {tag}; look at it and take it away first")
     for old in drafts:
-        if hub.state(old) != (tag, US, True):     # asked again, for itself, before it goes
+        state = hub.state(old)
+        if state != (old["id"], tag, US, True) or state[-1] is not True:     # asked again, for itself, before it goes
             raise Refused(f"the release {old['id']} is not the draft that GitHub's list says; nothing was changed")
         hub.remove(old)
     new = hub.draft(tag, title, notes)
@@ -222,11 +229,21 @@ def publish(root, tag, folder, hub, commit, archives):
     still()
     hub.open(new)
     try:
-        now = same(hub, new, tag, title, notes, built, False)
         still()     # moved in this very moment
-    except Refused:
-        hub.close(new)     # it was public for a moment, and does not stay so
-        raise
+        for wait in (2, 4, 8, 16, None):     # an answer may be older than the publication
+            try:
+                now = same(hub, new, tag, title, notes, built, False)
+                break
+            except Refused:
+                if wait is None:
+                    raise
+            time.sleep(wait)
+        still()
+    except Older as error:
+        raise Refused(f"{error}; it was made public, so run this again") from None
+    except Refused as error:
+        hub.close(new)     # public, and not what was tested: it does not stay so
+        raise Refused(f"{error}; the release is a draft again") from None
     return f"{title} is public: {now['html_url']}"
 
 
@@ -240,15 +257,12 @@ def here(root):
 
 def newest(repository):
     """What release.json has to say: {} before the first release. Raises Unreachable when nobody can say."""
-    found, page, more = [], 1, True
+    address = f"https://api.github.com/repos/{repository}/releases"
     try:
-        while more:
-            address = f"https://api.github.com/repos/{repository}/releases?per_page=100&page={page}"
-            said = json.loads(drift.get(address) or b"")
-            if not isinstance(said, list) or any(type(r[key]) is not bool for r in said for key in ("draft", "prerelease")):
-                raise ValueError
-            found += [r for r in said if not r["draft"] and not r["prerelease"] and r["tag_name"][:1] == "v" and VERSION.fullmatch(r["tag_name"][1:])]
-            page, more = page + 1, len(said) == 100
+        said = pages(lambda page: json.loads(drift.get(page) or b""), address)
+        if any(type(r[key]) is not bool for r in said for key in ("draft", "prerelease")):
+            raise ValueError
+        found = [r for r in said if not r["draft"] and not r["prerelease"] and r["tag_name"][:1] == "v" and VERSION.fullmatch(r["tag_name"][1:])]
         best = max(found, key=lambda r: order(r["tag_name"][1:]), default=None)
         if best is None:
             return {}

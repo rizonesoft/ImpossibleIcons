@@ -49,4 +49,4 @@ GitHub then checks the tag, tests its commit, opens the archives on Linux, a Mac
 - The run names a draft of a person: whoever made it takes it away, then start the run again.
 - The version is there: it became public, and only the last answer was lost. Start the run again: it reads the release back, changes nothing and says whether it is what was built.
 
-Never move a tag, and never change a release that is public. When the last look finds a difference, raise the version and release that.
+Never move a tag, and never change a release that is public. Only the run itself takes a version back into a draft: when the tag moved while it was published, or a file is still not what was tested half a minute later. When the last look finds a difference, raise the version and release that.
