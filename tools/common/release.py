@@ -158,6 +158,10 @@ class GitHub:
                 return now, files
             page += 1
 
+    def state(self, release):
+        now = self.ask(f"/releases/{release['id']}")
+        return now.get("tag_name"), (now.get("author") or {}).get("login"), now.get("draft")
+
     def remove(self, release):
         self.ask(f"/releases/{release['id']}", "DELETE")
 
@@ -198,6 +202,8 @@ def publish(root, tag, folder, hub, commit, archives):
 
     still()
     there = hub.releases(tag)
+    if any(type(r.get("id")) is not int or type(r.get("draft")) is not bool or type(r.get("prerelease")) is not bool for r in there):
+        raise Refused(f"GitHub's list of the releases of {tag} is not whole; nothing was changed")
     public, drafts = [r for r in there if not r["draft"]], [r for r in there if r["draft"]]
     if public:
         same(hub, public[0], tag, title, notes, built, False)
@@ -206,6 +212,8 @@ def publish(root, tag, folder, hub, commit, archives):
     if strange:
         raise Refused(f"{', '.join(strange)} has a draft of {tag}; look at it and take it away first")
     for old in drafts:
+        if hub.state(old) != (tag, US, True):     # asked again, for itself, before it goes
+            raise Refused(f"the release {old['id']} is not the draft that GitHub's list says; nothing was changed")
         hub.remove(old)
     new = hub.draft(tag, title, notes)
     for name in sorted(built):
@@ -254,8 +262,8 @@ def renew(root, write):
     try:
         want = newest(facts(root)["repository"])
     except drift.Unreachable as error:
-        print(f"nobody can say now which release is the newest: {error}")     # in step until GitHub says otherwise
-        return 0
+        print(f"nobody can say now which release is the newest: {error}")
+        return os.EX_TEMPFAIL     # drift.py: unreachable, and nothing changes
     text, place = json.dumps(want, indent=2) + "\n", root / "release.json"
     if place.exists() and place.read_text(encoding="utf-8") == text:
         return 0

@@ -137,6 +137,10 @@ class Hub:
     def read(self, made):
         return self.all[made["id"]], self.all[made["id"]]["files"]
 
+    def state(self, made):
+        now = self.all[made["id"]]
+        return now["tag_name"], now["author"]["login"], now["draft"]
+
     def remove(self, made):
         del self.all[made["id"]]
 
@@ -258,6 +262,20 @@ class Publish(Folder):
         other.draft("v0.9.0", "Another", "Another", "somebody")
         self.go(other)
         self.assertEqual(len(other.all), 2)
+
+    def test_a_list_that_is_not_whole_takes_nothing_away(self):
+        for wrong in ({"draft": "false"}, {"draft": None}, {"prerelease": 0}, {"id": "1"}):
+            hub = Hub()
+            old = hub.draft(self.tag, "Old", "Old")
+            hub.releases = lambda tag: [old | wrong]
+            self.assertRaisesRegex(Refused, "is not whole", self.go, hub)
+            self.assertEqual(len(hub.all), 1)
+        hub = Hub()
+        old = hub.draft(self.tag, "Old", "Old")
+        hub.releases = lambda tag: [old | {}]
+        hub.all[1] = old | {"draft": False}     # the list says draft, and it is public
+        self.assertRaisesRegex(Refused, "is not the draft", self.go, hub)
+        self.assertEqual((len(hub.all), hub.all[1]["draft"]), (1, False))
 
     def test_a_public_release_that_differs_is_named_and_left(self):
         hub = Hub()

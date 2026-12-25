@@ -13,7 +13,7 @@ from pathlib import Path
 
 import website
 from common import drift, release
-from pack import ROOT, pack, read
+from common.shell import ROOT
 from pack_inputs import shipped
 
 ORIGIN = re.compile(r'(?:https://github[.]com/|git@github[.]com:|ssh://git@github[.]com/)'
@@ -36,6 +36,7 @@ def archives(root, version):
 
 
 def verify_archive(commit, required=None):
+    from pack import pack, read     # this needs Pillow; what release.yml and drift.yml ask for does not
     commit = git('rev-parse', '--verify', f'{commit}^{{commit}}').decode().strip()
     with tempfile.TemporaryDirectory() as directory:
         archive = Path(directory) / 'release.tar'
@@ -63,9 +64,11 @@ def verify_asset(kind, name, revision):
 
 
 def public(tag):
-    """A version is announced when everybody can take it: GitHub shows no draft here. An older tag without a version has no release."""
-    if not release.VERSION.fullmatch(tag.removeprefix('v')):
+    """A version is announced when everybody can take it: GitHub shows no draft here. An older tag, which begins with a word, has no release."""
+    if not re.match(r'v?\d', tag):
         return
+    if not release.VERSION.fullmatch(tag.removeprefix('v')):
+        raise ValueError(f'{tag} is no version such as v1.0.0')
     try:
         there = json.loads(drift.get(f'https://api.github.com/repos/rizonesoft/ImpossibleIcons/releases/tags/{tag}') or b'{}')
     except (drift.Unreachable, ValueError) as error:

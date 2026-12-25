@@ -22,6 +22,7 @@ import opened
 from PIL import Image
 import release as icons
 import website
+import yaml
 from common import release
 from common.shell import digest
 from common.test_release import Build, Calls, Folder, Newest, Publish, Version, said     # noqa: F401
@@ -120,6 +121,8 @@ class Announce(unittest.TestCase):
         with mock.patch.object(icons.drift, "get", side_effect=icons.drift.Unreachable("down")):
             self.assertRaisesRegex(ValueError, "nobody can say", icons.public, "v1.0.0")
             icons.public("one")     # an older tag, which has no release
+        for tag in ("v1.0.0-rc1", "v1.0", "1.0", "v1.0.0.0", "v01.0.0"):
+            self.assertRaisesRegex(ValueError, "is no version", icons.public, tag)
 
 
 class Row(Folder):
@@ -142,9 +145,10 @@ class Row(Folder):
             done = subprocess.run([sys.executable, "tools/drift.py", "--report", "report", *words], cwd=self.root, capture_output=True, text=True)
             return done.returncode, {r["name"]: r["state"] for r in json.loads((self.root / "report").read_text())}
         still = {"release": "in step", "readme": "in step"}
+        silent = still | {"release": "unreachable"}     # nobody could say, and that is not the same as right
         for answer in (None, "[]", "<html>", "{}", '[{"tag_name": 1}]', '{"message": "rate limit"}'):
             (self.root / "answer").unlink(missing_ok=True) if answer is None else (self.root / "answer").write_text(answer)
-            self.assertEqual(look("--repair"), (0, still), answer)
+            self.assertEqual(look("--repair"), (0, still if answer == "[]" else silent), answer)
             self.assertEqual((self.root / "release.json").read_text(), "{}\n", answer)
         self.assertNotIn("Newest release", (self.root / "README.md").read_text())
         (self.root / "answer").write_text(json.dumps([said("v1.0.0")]))
@@ -155,11 +159,35 @@ class Row(Folder):
         self.assertEqual(look(), (0, still))
         for answer in ("broken", "{}", '[{"tag_name": 1}]'):     # what was known stays
             (self.root / "answer").write_text(answer)
-            self.assertEqual(look("--repair"), (0, still), answer)
+            self.assertEqual(look("--repair"), (0, silent), answer)
             self.assertEqual(json.loads((self.root / "release.json").read_text()), ONE, answer)
 
 
-class Workflow(unittest.TestCase):
+class Workflow(Folder):
+    def test_the_step_that_opens_the_archives_runs_as_it_stands(self):
+        job = yaml.safe_load((ROOT / ".github/workflows/release.yml").read_text())["jobs"]["opens"]
+        step = next(s["run"] for s in job["steps"] if "matrix.open" in s.get("run", ""))
+        way = next(m["open"] for m in job["strategy"]["matrix"]["include"] if m["system"].startswith("ubuntu"))
+        self.assertTrue(shutil.which("unzip"))
+        release.build(ROOT, self.root / "release", icons.archives)
+        (self.root / "tests").mkdir()
+        shutil.copy(ROOT / "tests/opened.py", self.root / "tests")
+        run = lambda: subprocess.run(["bash", "-e", "-c", step.replace("${{ matrix.open }}", way).replace("python ", f"{sys.executable} ")], cwd=self.root, capture_output=True, text=True)
+        done = run()
+        self.assertEqual((done.returncode, done.stdout.strip()), (0, "every archive came out whole"), done.stderr)
+        shutil.rmtree(self.root / "out")
+        one = next((self.root / "release").glob("*svg*.zip"))
+        one.write_bytes(one.read_bytes()[:-9])
+        self.assertNotEqual(run().returncode, 0)
+
+    def test_the_programs_need_only_what_the_workflows_install(self):
+        """Only requirements.txt: no Pillow, no numpy."""
+        self.assertEqual(re.findall(r"(?m)^([A-Za-z-]+)", (ROOT / "requirements.txt").read_text()), ["markdown"])
+        for words, code in ((["--check"], 0), (["--out", str(self.root / "out")], 0), (["--newest"], 75)):
+            done = subprocess.run([sys.executable, "-c", "import sys; sys.modules.update(PIL=None, numpy=None, yaml=None); sys.path.insert(0, 'tools'); import release; "
+                                   f"release.drift.get = lambda url: b'<'; sys.exit(release.release.main(release.archives, {words!r}))"], cwd=ROOT, capture_output=True, text=True)
+            self.assertEqual(done.returncode, code, done.stderr)
+
     def test_order_rights_and_commit_of_each_job(self):
         text = (ROOT / ".github/workflows/release.yml").read_text()
         head, jobs = text.split("\njobs:\n")

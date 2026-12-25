@@ -82,6 +82,7 @@ jobs:
           path: release
       - name: Every file of each archive comes out as it went in
         run: |
+          mkdir out
           open() { ${{ matrix.open }}; }
           for zip in release/*.zip; do open "$zip" "out/$(basename "$zip" .zip)"; done
           python tests/opened.py release out
