@@ -59,3 +59,7 @@ The test that failed in the second run asks for `jq`, which the container did no
 `identity/png/icon-20.png` had the SHA-256 aff9aec28ea7eb29... before b3cb3aa and has it again in fa6a8ff. `proven` read the website of that commit back.
 
 The second look, [51721651690](https://github.com/rizonesoft/ImpossibleIcons/actions/runs/51721651690) at fa6a8ff, found all in step: `look` and `issue` passed, the other jobs had nothing to do. `tools/common/browser/all.sh --test` ran here at fa6a8ff in Chromium, Firefox and WebKit: 12 passed.
+
+## The tests of the completion review's gaps
+
+With the code of 2322649 the three tests named under that review were run against the new `test_common.py`: each failed. With bb6f038 each passes.
