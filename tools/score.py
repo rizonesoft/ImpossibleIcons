@@ -15,7 +15,17 @@ import contract
 import reconcile
 
 GROUNDS = {'light': 243, 'dark': 32}
-VIEWS = {16: 16, 20: 24, 24: 24, 32: None, 48: None}
+VIEWS = {16: 16, 20: 20, 24: 24, 32: None, 48: None}
+
+
+def shown(path, size, files):
+    """The drawing that is shown at this size. An icon without its own 20 is shown there with its 24."""
+    if path.parent.name == 'drafts' or not VIEWS.get(size):
+        return path
+    own = path.with_suffix(f'.{VIEWS[size]}.svg')
+    return own if size != 20 or files.get(str(own)) is not None else path.with_suffix('.24.svg')
+
+
 JUDGED = ('optical_size', 'light', 'stroke', 'corners', 'legibility', 'recognition', 'cohesion')
 MIN_DISTANCE = 5
 REJECTIONS = 'icons/rejections.json'
@@ -61,11 +71,14 @@ def snapshot(key, spec):
         name = ('app_' if path.parent.name == 'apps' else '') + path.stem
         families[name] = path
         files[str(path)] = main
-        for size in ((16, 24) if key == name else (16,)):
-            native = str(path.with_suffix(f'.{size}.svg'))
-            files[native] = reconcile.read(root, native)
-            if files[native] is None and name != key:
-                raise ValueError(f'missing: {native}')
+        for size in (check_icons.NATIVE if key == name else (16,)):
+            own = str(path.with_suffix(f'.{size}.svg'))
+            data = reconcile.read(root, own)
+            if data is None and size not in check_icons.SMALL:
+                continue
+            files[own] = data
+            if data is None and name != key:
+                raise ValueError(f'missing: {own}')
     if key is None:
         return files, families, roles
     return subject(key, files, families, roles)
@@ -98,8 +111,11 @@ def batch(spec, keys, validated=None, *, pictures=None):
     for key in keys:
         files = common.copy()
         if key in families:
-            native = str(families[key].with_suffix('.24.svg'))
-            files[native] = reconcile.read(engine.ROOT, native)
+            for size in (20, 24):
+                own = str(families[key].with_suffix(f'.{size}.svg'))
+                data = reconcile.read(engine.ROOT, own)
+                if data is not None or size in check_icons.SMALL:
+                    files[own] = data
         inputs = subject(key, files, families.copy(), roles)
         yield key, compute(key, spec, *inputs, cache=cache)[1]
 
@@ -108,7 +124,7 @@ def measure(key, spec, files, families, roles, cache=None):
     path = families[key]
     folder = path.parent.name
     single = folder == 'drafts'
-    variants = (path,) if single else (path, path.with_suffix('.16.svg'), path.with_suffix('.24.svg'))
+    variants = (path,) if single else (path, *(own for size in check_icons.NATIVE if str(own := path.with_suffix(f'.{size}.svg')) in files))
     drawings = {p.name: files[str(p)] for p in variants}
     lookups = {theme: palette.theme_lookup(theme, roles) for theme in GROUNDS}
     errors = {'grid': [], 'palette': [], 'profile': [], 'native': []}
@@ -140,8 +156,9 @@ def measure(key, spec, files, families, roles, cache=None):
     elif cache is None or cache['validated'].get((folder, path.stem)) != drawings:
         for problem in validate.family(folder, path.stem, drawings, spec, lookups['light'], native_check=native):
             record(problem)
-        if checked != {16, 24}:
-            unavailable['native'] = 'native validation incomplete at ' + str(sorted({16, 24} - checked))
+        wanted = {int(p.stem.split('.')[1]) for p in variants[1:]}
+        if checked != wanted:
+            unavailable['native'] = 'native validation incomplete at ' + str(sorted(wanted - checked))
 
     if cache is None:
         cache = {}
@@ -197,7 +214,7 @@ def measure(key, spec, files, families, roles, cache=None):
             size = None if stem == path.stem else int(stem.split('.')[-1])
             geometry, _ = check_icons.check_drawing(
                 text, source, stem.replace('.', '-'), size, [] if size else
-                [stem + '-16', stem + '-24'], geometry_only=True)
+                [f'{stem}-{s}' for s in check_icons.NATIVE], geometry_only=True)
             for finding in geometry:
                 record(f'{finding} in {path.parent / source}')
 
@@ -213,8 +230,8 @@ def measure(key, spec, files, families, roles, cache=None):
             peers[other] = peer
     contrasts, distances = {}, {}
     for theme, ground in GROUNDS.items():
-        for size, native in VIEWS.items():
-            source = path.with_suffix(f'.{native}.svg') if native and not single else path
+        for size in VIEWS:
+            source = shown(path, size, files)
             reason = blocked.get(source.name)
             count = None
             if not reason:

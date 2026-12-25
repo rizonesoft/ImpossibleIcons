@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="folder_desktop-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:manila.back.top" /><stop offset="1" stop-color="palette:manila.back.bottom" /></linearGradient><linearGradient id="folder_desktop-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:manila.front.top" /><stop offset="1" stop-color="palette:manila.front.bottom" /></linearGradient><linearGradient id="folder_desktop-20-g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.700" /><stop offset="1" stop-color="palette:blue.700" /></linearGradient></defs>
+<path d="M2.4 19.2L2.4 12Q2.4 9.6 4.8 9.6L16.8 9.6L19.2 12L43.2 12Q45.6 12 45.6 13.2L45.6 19.2Z" fill="url(#folder_desktop-20-g1)" />
+<path d="M4.8 14.4L43.2 14.4L43.2 19.2L4.8 19.2Z" fill="palette:manila.reflected" />
+<path d="M3.6 16.8L44.4 16.8C45.063 16.8 45.6 17.337 45.6 18L45.6 39.6C45.6 40.263 45.063 40.8 44.4 40.8L3.6 40.8C2.937 40.8 2.4 40.263 2.4 39.6L2.4 18C2.4 17.337 2.937 16.8 3.6 16.8Z" fill="url(#folder_desktop-20-g2)" />
+<path d="M2.4 16.8L45.6 16.8L45.6 19.2L2.4 19.2Z" fill="palette:accent.amber" fill-opacity="1.0" />
+<path d="M18 21.6L30 21.6C30.663 21.6 31.2 22.03 31.2 22.56L31.2 30.24C31.2 30.77 30.663 31.2 30 31.2L18 31.2C17.337 31.2 16.8 30.77 16.8 30.24L16.8 22.56C16.8 22.03 17.337 21.6 18 21.6Z" fill="url(#folder_desktop-20-g3)" />
+<path d="M21.6 31.2L26.4 31.2L26.4 33.6L21.6 33.6Z" fill="palette:blue.700" fill-opacity="1.0" />
+<path d="M19.2 33.6L28.8 33.6L28.8 36L19.2 36Z" fill="palette:blue.700" fill-opacity="1.0" />
+</svg>

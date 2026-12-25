@@ -11,6 +11,8 @@ from PIL import Image
 from test_os_pack import ROOT, read, run
 from test_os_pack import small as pack_fixture
 
+from tools.pack_inputs import SIZES
+
 small = pack_fixture
 
 MANIFEST = 'pack/manifest.json'
@@ -59,7 +61,8 @@ def test_inventory(tmp_path):
             assert tmp_path / drawing['source'] == variant
             assert digest(variant) == drawing['sha256']
         assert a['sizes'] == contract_sizes
-        for size in a['sizes']:
+        remaining.remove(path.with_suffix('.20.svg'))     # shipped beside what the contract asks for, and not named
+        for size in SIZES:
             with Image.open(tmp_path / f'icons/color/{size}/{path.stem}.png') as png:
                 assert png.format == 'PNG' and png.size == (size, size)
                 png.load()
@@ -101,7 +104,7 @@ def test_status_refusal(small, key, value):
 
 
 @pytest.mark.parametrize('source', ['icons/apps/notepad.svg', 'icons/apps/notepad.16.svg',
-                                    'icons/apps/notepad.24.svg'])
+                                    'icons/apps/notepad.20.svg', 'icons/apps/notepad.24.svg'])
 def test_source(small, source):
     path = small / source
     path.write_bytes(path.read_bytes() + b' ')

@@ -33,7 +33,7 @@ def sources(name, listed, expected, current):
 
 
 def export(name, size, drawings, png, fingerprint):
-    source = size if size in (16, 24) else 0
+    source = size if size in drawings else 0
     expected = render.convert(shutil.which('rsvg-convert'), drawings[source][1], size)
     if expected != png or render.digest(png) != fingerprint:
         raise ValueError(f'icons/color/{size}/{name}.png: wrong render or fingerprint')
@@ -235,7 +235,7 @@ def verify(base, names, spec):
     for key, report in reports(spec, ['app_' + n for n in names]):
         name = key[4:]
         entry, = [a for a in manifest if a['kind'] == 'icon' and a['name'] == key]
-        if (entry['status'] != 'hand-authored' or entry['sizes'] != list(render.SIZES)
+        if (entry['status'] != 'hand-authored' or entry['sizes'] != spec['sizes']
                 or entry['source'] != paths(name)[0]):
             raise ValueError(f'{key}: incorrect manifest entry')
         for size in render.SIZES:

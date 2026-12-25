@@ -34,9 +34,10 @@
     }
   },
   "name": "task_manager",
-  "sheet_pixels": "c3f73d568885d09742a0cb4c6566bd926bd2dc9d769e62a2e8094febeea1d6dc",
+  "sheet_pixels": "35700e1c70ddce19e48e52bdf49afd15396516cbf09298b7fa7ec36aca9654c5",
   "sources": {
     "icons/src/task_manager.16.svg": "a85cb3eb144ba5af63162fc668eb77c3408081ad09f6c22118b4737773d4a903",
+    "icons/src/task_manager.20.svg": "a638270be75bfde85e76232c3bdea1bbf542eddceb7b131a33a5d9deebbeebe8",
     "icons/src/task_manager.24.svg": "c5f32a7a1efeeb2dac88aa11e731805e57982015408587ce596e126ba63b6bd4",
     "icons/src/task_manager.svg": "5881fb0fb8c1e3124e05b5ff6a21e7d46bef2860a7e9b5f0488fcf7e7bdcbccd"
   }

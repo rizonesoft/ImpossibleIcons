@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="remotedesktop-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4452" /><stop offset="1" stop-color="#1E252E" /></linearGradient><linearGradient id="remotedesktop-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B7CF0" /><stop offset="1" stop-color="#1B3F9E" /></linearGradient><linearGradient id="remotedesktop-20-g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6BEBF8" /><stop offset="1" stop-color="#22B4E8" /></linearGradient></defs>
+<path d="M4.8 4.8L43.2 4.8C44.525 4.8 45.6 5.875 45.6 7.2L45.6 31.2C45.6 32.525 44.525 33.6 43.2 33.6L4.8 33.6C3.475 33.6 2.4 32.525 2.4 31.2L2.4 7.2C2.4 5.875 3.475 4.8 4.8 4.8Z" fill="url(#remotedesktop-20-g1)" />
+<path d="M3.6 6L44.4 6L44.4 32.4L3.6 32.4Z" fill="none" stroke="#8A98AA" stroke-opacity=".6" stroke-width="2.4" />
+<path d="M5.7 7.2L42.3 7.2C42.797 7.2 43.2 7.469 43.2 7.8L43.2 30.6C43.2 30.931 42.797 31.2 42.3 31.2L5.7 31.2C5.203 31.2 4.8 30.931 4.8 30.6L4.8 7.8C4.8 7.469 5.203 7.2 5.7 7.2Z" fill="url(#remotedesktop-20-g2)" />
+<path d="M15 12L33 12C33.331 12 33.6 12.43 33.6 12.96L33.6 22.8C33.6 23.463 33.331 24 33 24L15 24C14.669 24 14.4 23.463 14.4 22.8L14.4 12.96C14.4 12.43 14.669 12 15 12Z" fill="url(#remotedesktop-20-g3)" />
+<path d="M12 9.6L36 9.6L36 24L12 24ZM14.4 12L14.4 21.6L33.6 21.6L33.6 12Z" fill="#263F5E" fill-rule="evenodd" />
+<path d="M21.6 24L26.4 24L26.4 26.4L21.6 26.4Z" fill="#FFFFFF" fill-opacity="1.0" />
+<path d="M16.8 26.4L31.2 26.4L31.2 28.8L16.8 28.8Z" fill="#D4E0EB" />
+<path d="M19.2 33.6L28.8 33.6L31.2 38.4L16.8 38.4Z" fill="#A9B7C7" fill-opacity="1.0" />
+<path d="M12 38.4L36 38.4L36 43.2L12 43.2Z" fill="#A9B7C7" fill-opacity="1.0" />
+</svg>

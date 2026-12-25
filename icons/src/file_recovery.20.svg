@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="file_recovery-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:glass.body.light" /><stop offset="1" stop-color="palette:glass.body.dark" /></linearGradient><linearGradient id="file_recovery-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:paper.white" /><stop offset="1" stop-color="palette:paper.white" /></linearGradient><linearGradient id="file_recovery-20-g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:accent.green.pale" /><stop offset="1" stop-color="palette:accent.green.dark" /></linearGradient></defs>
+<g><path d="M2.4 9.6L38.4 9.6L32.4 40.8L8.4 40.8Z" fill="url(#file_recovery-20-g1)" />
+<path d="M3.9 10.8L36.9 10.8L30.9 39.6L9.9 39.6Z" fill="none" stroke="palette:glass.rim.dark" stroke-width="2.4" stroke-linejoin="round" />
+<path d="M2.4 9.6Q20.4 3.6 38.4 9.6Q38.4 14.4 20.4 14.4Q2.4 14.4 2.4 9.6Z" fill="palette:glass.rim.dark" /></g>
+<path d="M45.6 26.438C42.217 22.346 36.466 20.294 31.452 21.243C26.438 22.193 22.518 25.956 21.529 30.989C20.539 36.337 22.677 41.089 26.94 45.6L41.352 45.6C43.038 44.11 44.482 42.184 45.6 40.368Z" fill="url(#file_recovery-20-g2)" />
+<path d="M45.6 30.901C44.107 25.736 38.344 22.383 33.05 22.785C27.757 23.186 23.552 27.222 23.134 32.693C22.716 38.34 26.208 43.609 31.37 45.6L36.43 45.6C40.767 44.08 44.46 39.978 45.6 36.299Z" fill="url(#file_recovery-20-g3)" />
+<path d="M28.4 33.067C28.4 24.96 40.8 24.96 40.8 33.067Q40.8 40.8 32.4 39.2" fill="none" stroke="palette:paper.white" stroke-width="2.4" stroke-linecap="round" />
+<path d="M24.4 28.8L28.4 36.267L33.4 28.8Z" fill="palette:paper.white" />
+</svg>

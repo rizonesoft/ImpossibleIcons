@@ -116,7 +116,7 @@ def draw(root, name, inside):
     ('large.16.svg', '<g/>' * 5, 'elements, where the limit is 4'),  # the exception is for the main drawing alone
     ('large.svg', '<g/>' * 30, 'elements, where the limit is 24'),
     ('large.svg', '<path/>', 'needs no exception, or may have none'),
-    ('a.20.svg', '<path/>', 'a drawing for 20 px has no limit'),
+    ('a.32.svg', '<path/>', 'a drawing for 32 px has no limit'),
     ('a.24.svg', '<path>', 'mismatched tag'),
 ])
 def test_a_drawing_over_one_limit_is_named_for_that_limit(tree, name, inside, said):

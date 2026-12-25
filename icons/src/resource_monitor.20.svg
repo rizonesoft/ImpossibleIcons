@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="resource_monitor-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:terminal.slate.top" /><stop offset="1" stop-color="palette:terminal.slate.bottom" /></linearGradient><linearGradient id="resource_monitor-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:monitor.screen.light" /><stop offset="1" stop-color="palette:monitor.screen.dark" /></linearGradient></defs>
+<g><path d="M4.8 7.2L43.2 7.2C44.525 7.2 45.6 8.275 45.6 9.6L45.6 33.6C45.6 34.925 44.525 36 43.2 36L4.8 36C3.475 36 2.4 34.925 2.4 33.6L2.4 9.6C2.4 8.275 3.475 7.2 4.8 7.2Z" fill="url(#resource_monitor-20-g1)" />
+<path d="M3.6 8.4L44.4 8.4L44.4 34.8L3.6 34.8Z" fill="none" stroke="palette:neutral.580" stroke-opacity=".6" stroke-width="2.4" />
+<path d="M5.8 9.6L42.2 9.6C42.752 9.6 43.2 10.03 43.2 10.56L43.2 32.571C43.2 33.139 42.752 33.6 42.2 33.6L5.8 33.6C5.248 33.6 4.8 33.139 4.8 32.571L4.8 10.56C4.8 10.03 5.248 9.6 5.8 9.6Z" fill="url(#resource_monitor-20-g2)" />
+<path d="M21.6 36L26.4 36L26.4 38.4L21.6 38.4Z" fill="palette:neutral.460" fill-opacity="1.0" />
+<path d="M16.8 38.4L31.2 38.4L31.2 40.8L16.8 40.8Z" fill="palette:neutral.460" fill-opacity="1.0" />
+<path d="M6.8 25.371L15.8 19.2L24 23.314L32.2 15.36L41.2 19.2" fill="none" stroke="palette:accent.green.mid" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M6.8 29.486L15.8 25.371L24 21.257L32.2 24.343L41.2 20.229" fill="none" stroke="palette:blue.250" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" /></g>
+</svg>

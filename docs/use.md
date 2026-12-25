@@ -6,10 +6,10 @@ Download one icon or all of them on [the website](https://icons.impossibleos.co/
 
 | You make | Take |
 | --- | --- |
-| A Windows program or shortcut | The ICO. It holds 16, 24, 32, 48, 64, 128 and 256 pixels |
+| A Windows program or shortcut | The ICO. It holds 16, 20, 24, 32, 40, 48, 64, 128 and 256 pixels, so that it is sharp at 125 and 250 percent too |
 | A website | The SVG, or a PNG at the size you show and one at twice that size |
 | A phone or Mac app, a document or a slide | The PNG of 256 pixels |
-| A toolbar or a list with small icons | The PNG of 16, 24 or 32 pixels. The 16 and 24 are [drawings of their own](sizes.md) |
+| A toolbar or a list with small icons | The PNG of 16, 20, 24 or 32 pixels. The first three are [drawings of their own](sizes.md) |
 
 ## How do I put one in a web page?
 
@@ -17,7 +17,13 @@ Download one icon or all of them on [the website](https://icons.impossibleos.co/
 <img src="mail.svg" width="48" height="48" alt="Mail">
 ```
 
-At 16 and 24 pixels use the small drawings, `mail.16.svg` and `mail.24.svg`. The large one scaled down is never as clear. Leave `alt` empty when the name stands beside the icon, so that a screen reader does not say it twice.
+At 16, 20 and 24 pixels use the small drawings, `mail.16.svg`, `mail.20.svg` and `mail.24.svg`. The large one scaled down is never as clear. Leave `alt` empty when the name stands beside the icon, so that a screen reader does not say it twice.
+
+On a sharp screen a PNG needs more pixels than it is wide. Name the files, and the browser takes the one that fits:
+
+```html
+<img src="16/mail.png" srcset="16/mail.png 1x, 20/mail.png 1.25x, 24/mail.png 1.5x, 32/mail.png 2x, 40/mail.png 2.5x" width="16" height="16" alt="Mail">
+```
 
 ## How do I give a Windows folder or shortcut an icon?
 
@@ -66,8 +72,8 @@ The notes of version 1.0.0 name a shorter command, `sha256sum -c SHA256SUMS`. It
 
 | File | Address |
 | --- | --- |
-| PNG | `https://icons.impossibleos.co/png/48/mail.png`, in 16, 24, 32, 48, 64, 72, 96, 128 and 256 |
-| SVG | `https://icons.impossibleos.co/svg/mail.svg`, `mail.24.svg` and `mail.16.svg` |
+| PNG | `https://icons.impossibleos.co/png/48/mail.png`, in 16, 20, 24, 32, 40, 48, 60, 64, 72, 80, 96, 128 and 256 |
+| SVG | `https://icons.impossibleos.co/svg/mail.svg`, `mail.24.svg`, `mail.20.svg` and `mail.16.svg` |
 | ICO | `https://icons.impossibleos.co/ico/mail.ico` |
 
 Copy the files into your project and do not load them from there: then your program works without this website, and an icon changes only when you say so.

@@ -1,8 +1,8 @@
-"""Check that the three drawings of an icon look like one icon: margin, outline, colour, centre and size.
+"""Check that the drawings of an icon look like one icon: margin, outline, colour, centre and size.
 
     python3 tools/consistency.py                 every family, against icons/exceptions.json
     python3 tools/consistency.py --table         the table of docs/quality/consistency.md, measured now
-    python3 tools/consistency.py --sheet <key>   build/icons/<key>.shapes.png, the three outlines side by side
+    python3 tools/consistency.py --sheet <key>   build/icons/<key>.shapes.png, the outlines side by side
 
 The rules and their limits are explained in docs/icons.md, and measured in docs/quality/consistency.md."""
 import argparse
@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EXCEPTIONS = 'icons/exceptions.json'
-SMALL = (16, 24)
+SMALL = (16, 20, 24)  # px: an icon may have no drawing for 20, and tools/snap.py says when it should
 MAIN = 256  # px: the main drawing is measured large, where no pixel is a compromise
 SOLID = 64  # alpha: from here a pixel counts for the bounds, below it is a shadow or a soft edge
 GRID = 32  # both outlines are laid on this grid before they are compared
@@ -72,7 +72,7 @@ def edges(picture):
 
 
 def measure(main, small, image=image):
-    """{(rule, size): {part: value}}, from the light drawings: main is an SVG, small maps 16 and 24 to theirs."""
+    """{(rule, size): {part: value}}, from the light drawings: main is an SVG, small maps 16, 24 and perhaps 20 to theirs."""
     big = image(main, MAIN)
     bounds = box(big)
     if not bounds:
@@ -194,13 +194,25 @@ def inventory(icons, names):
     wanted = {('apps/' if icon.startswith('app_') else 'src/') + icon.removeprefix('app_') + end + '.svg'
               for icon in icons for end in ('', *(f'.{size}' for size in SMALL))}
     return [f'consistency: icons/{name}: ' + ('missing' if name in wanted else 'belongs to no icon of icons/status.json')
-            for name in sorted(wanted ^ set(names))]
+            for name in sorted(wanted ^ set(names)) if name not in wanted or not name.endswith('.20.svg')]
+
+
+def drawn(name, read):
+    """{size: drawing} of the small ones; the 20 only where the icon has one."""
+    small = {}
+    for size in SMALL:
+        try:
+            small[size] = read(f'{name}.{size}.svg')
+        except (KeyError, FileNotFoundError):
+            if size != 20:
+                raise
+    return small
 
 
 def family(icon, read, image=image):
     """measure() for one icon; read(name) gives a drawing, for example read('clock.16.svg'), and image() renders it."""
     name = icon.removeprefix('app_')
-    return measure(read(f'{name}.svg'), {size: read(f'{name}.{size}.svg') for size in SMALL}, image)
+    return measure(read(f'{name}.svg'), drawn(name, read), image)
 
 
 def source(icon, root=ROOT):
@@ -209,13 +221,14 @@ def source(icon, root=ROOT):
 
 
 def sheet(icon, target, root=ROOT):
-    """The three outlines at one size, over the three drawings, so that a change of shape shows at a glance."""
+    """The outlines at one size, over the drawings, so that a change of shape shows at a glance."""
     from PIL import Image
     read, side, gap = source(icon, root), 384, 24
     name = icon.removeprefix('app_')
-    canvas = Image.new('RGB', (3 * side + 4 * gap, 2 * side + 3 * gap), '#F3F3F3')
-    for column, size in enumerate((*SMALL, MAIN)):
-        picture = image(read(f'{name}.svg' if size == MAIN else f'{name}.{size}.svg'), size)
+    shown = {**drawn(name, read), MAIN: read(f'{name}.svg')}
+    canvas = Image.new('RGB', (len(shown) * (side + gap) + gap, 2 * side + 3 * gap), '#F3F3F3')
+    for column, (size, svg) in enumerate(shown.items()):
+        picture = image(svg, size)
         big = picture.resize((side, side), Image.Resampling.LANCZOS if size == MAIN else Image.Resampling.NEAREST)
         x = gap + column * (side + gap)
         canvas.paste(big, (x, gap), big)
@@ -242,7 +255,7 @@ def table(measured):
     yield '| --- | --- | --- | --- | --- |'
     for rule in PARTS:
         for size in (None,) if rule == 'size' else SMALL:
-            rows = sorted(((*worst(rule, values[rule, size]), icon) for icon, values in measured.items()), reverse=True)
+            rows = sorted(((*worst(rule, values[rule, size]), icon) for icon, values in measured.items() if (rule, size) in values), reverse=True)
             count = sum(row[0] > 0 for row in rows)
             cells = [f"{icon}, {'' if len(PARTS[rule]) == 1 else part + ' '}{round(measured[icon][rule, size][part], DIGITS):g}" if row else 'none'
                      for row in (rows[0] if count else None, rows[count - 1] if count else None, *(rows[count:count + 1] or [None]))

@@ -34,9 +34,10 @@
     }
   },
   "name": "installer",
-  "sheet_pixels": "40be8ad140437b9dc00f6fa97a959fee64ac9709208f86993cfe5ed876a23deb",
+  "sheet_pixels": "9ed6068b215e03ddaa7793ac3cc3739fcf202eaf3e8adf22d589adf4c1c56885",
   "sources": {
     "icons/src/installer.16.svg": "8007f3e8776238444452215a0c9f22a7d51f3b90378ac3623e50373a442670cd",
+    "icons/src/installer.20.svg": "68dd9fe9940d470077034bf060145d6d4c77cbc8b76dba18e46707f557d25f46",
     "icons/src/installer.24.svg": "29186f4c70215a0975bcf378f9e14f55ad24b30bbf43bf104ab41b4758327728",
     "icons/src/installer.svg": "6f34a64d0743c16d17399e6afe5d5a1052ba69f7765f7a7b937c2539f0735758"
   }

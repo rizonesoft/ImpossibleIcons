@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="folder_closed-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:manila.back.top" /><stop offset="1" stop-color="palette:manila.back.bottom" /></linearGradient><linearGradient id="folder_closed-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:manila.front.top" /><stop offset="1" stop-color="palette:manila.front.bottom" /></linearGradient></defs>
+<path d="M2.4 19.2L2.4 12Q2.4 9.6 4.8 9.6L18.24 9.6L20.16 12L43.2 12Q45.6 12 45.6 13.2L45.6 19.2Z" fill="url(#folder_closed-20-g1)" />
+<path d="M4.8 14.4L43.2 14.4L43.2 19.2L4.8 19.2Z" fill="palette:manila.reflected" />
+<path d="M3.6 16.8L44.4 16.8C45.063 16.8 45.6 17.337 45.6 18L45.6 39.818C45.6 40.36 45.063 40.8 44.4 40.8L3.6 40.8C2.937 40.8 2.4 40.36 2.4 39.818L2.4 18C2.4 17.337 2.937 16.8 3.6 16.8Z" fill="url(#folder_closed-20-g2)" />
+<path d="M2.4 16.8L45.6 16.8L45.6 19.2L2.4 19.2Z" fill="palette:accent.amber" fill-opacity="1.0" />
+</svg>

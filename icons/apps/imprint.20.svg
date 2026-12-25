@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="imprint-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6EBF1" /><stop offset="1" stop-color="#A9B7C7" /></linearGradient><linearGradient id="imprint-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#40AEF5" /><stop offset="1" stop-color="#1B74E2" /></linearGradient></defs>
+<path d="M14.4 19.2L33.6 19.2L33.6 28.8L14.4 28.8Z" fill="url(#imprint-20-g1)" />
+<path d="M16.8 21.6L19.2 21.6L19.2 24L16.8 24ZM26.4 21.6L31.2 21.6L31.2 24L26.4 24Z" fill="#5D6B7C" />
+<path d="M16.8 26.4L31.2 26.4C32.525 26.4 33.6 27.475 33.6 28.8L33.6 42.24C33.6 44.096 32.525 45.6 31.2 45.6L16.8 45.6C15.475 45.6 14.4 44.096 14.4 42.24L14.4 28.8C14.4 27.475 15.475 26.4 16.8 26.4Z" fill="url(#imprint-20-g2)" />
+<path d="M19.2 2.4L26.4 2.4L26.4 9.6L33.6 9.6L22.8 19.2L14.4 9.6L19.2 9.6Z" fill="#1E9E50" />
+</svg>

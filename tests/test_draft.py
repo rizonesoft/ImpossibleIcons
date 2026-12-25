@@ -102,7 +102,7 @@ def test_printer(archives, program):
     for size in render.SIZES:
         path = svg.parent / str(size) / 'printer.png'
         assert path.read_bytes() == render.convert(shutil.which('rsvg-convert'), resolved, size)
-    assert len(saved) == 11
+    assert len(saved) == 2 + len(render.SIZES)
 
 
 def test_os(archives, program):
@@ -216,7 +216,7 @@ runpy.run_path({str(pack / 'tools/icon_engine.py')!r}, run_name='__main__')
     old = partial.stat().st_mtime_ns
     run(program, pack, *PRINTER, *REQUEST)
     assert partial.stat().st_mtime_ns == old and request(program, 'printer')
-    assert len(list((program / 'brand-drafts').rglob('*.png'))) == 9
+    assert len(list((program / 'brand-drafts').rglob('*.png'))) == len(render.SIZES)
 
 
 @pytest.mark.parametrize('entry', [{'name': 'other'}, {'name': 'other', 'kind': 'icon', 'what': 'thing',

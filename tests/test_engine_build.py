@@ -92,7 +92,7 @@ def pixels(root, name, main, small):
 def test_build(repo, tmp_path):
     icons = repo / 'icons'
     before = snapshot(repo)
-    assert '45 PNGs rendered' in invoke(repo)
+    assert '65 PNGs rendered' in invoke(repo)
     after = snapshot(repo)
     assert before.items() <= after.items()
     other = fixture(tmp_path / 'other')
@@ -108,7 +108,7 @@ def test_build(repo, tmp_path):
         pixels(repo, name, expected, small)
     small[16] = drawing('logo.blue.dark')
     (icons / 'apps/browser.16.svg').write_bytes(small[16])
-    assert '9 PNGs rendered' in invoke(repo)
+    assert '13 PNGs rendered' in invoke(repo)
     pixels(repo, 'browser', drawing('blue.050'), small)
     assert (icons / 'apps/browser.16.svg').read_bytes() == small[16]
 
@@ -197,16 +197,16 @@ def test_dependencies(repo):
         assert invoke(repo).splitlines()[0] == 'generated: '
 
     monitors = ['computer', 'network']
-    change('icons/defs/disk.json', '"drive"', '"drive", "params":{"kind":"removable"}', ['disk'], 9)
-    change('parts/monitor.py', 'palette:logo.blue.light', 'var(--accent)', monitors, 18)
-    change('contract/os.json', '#005FB8', '#005FB7', monitors, 18)
+    change('icons/defs/disk.json', '"drive"', '"drive", "params":{"kind":"removable"}', ['disk'], 13)
+    change('parts/monitor.py', 'palette:logo.blue.light', 'var(--accent)', monitors, 26)
+    change('contract/os.json', '#005FB8', '#005FB7', monitors, 26)
     tokens = load(repo / 'contract/os.json')['tokens']['values']
     key = next(k for k in tokens if k != 'accent' and tokens[k]['light'] != '#005FB7')
     change('contract/os.json', tokens[key]['light'], '#112233', [], 0)
     roles = load(repo / 'palette.json')['roles']
     for role, names in [('logo.blue.mid', monitors), ('logo.blue.light', [])]:
         old = json.dumps(roles[role], indent=2).replace('\n', '\n    ')
-        change('palette.json', f'"{role}": {old}', f'"{role}": ' + old.replace(roles[role]['light'], '#123456'), names, len(names)*9)
+        change('palette.json', f'"{role}": {old}', f'"{role}": ' + old.replace(roles[role]['light'], '#123456'), names, len(names)*13)
     change('tools/icon_engine.py', 'VERSION = 1', 'VERSION = 2', ['computer', 'disk', 'network'], 0)
 
 
@@ -333,7 +333,7 @@ except ValueError as exc:
     for path, value in before.items():
         if path.parts[1] == 'color':
             assert failed[path] == value
-    assert '18 PNGs rendered' in invoke(repo)
+    assert '26 PNGs rendered' in invoke(repo)
     other = fixture(tmp_path / 'fresh')
     shutil.copyfile(part, other / 'parts/monitor.py')
     invoke(other)
@@ -392,7 +392,7 @@ reconcile.rename_atomic = stop
 icon_engine.build()
 """)
     assert run_tree([sys.executable, str(script)], cwd=repo)[0] == 39
-    assert '18 PNGs rendered' in invoke(repo)
+    assert '26 PNGs rendered' in invoke(repo)
     assert '0 PNGs rendered' in invoke(repo)
 
 
@@ -466,7 +466,7 @@ def test_definition_bin(repo):
     main.write_bytes(expected)
     paper = repo / 'parts/paper.json'
     paper.write_text(paper.read_text().replace('paper.facet.210', 'paper.white'))
-    assert '9 PNGs rendered' in invoke(repo)
+    assert '13 PNGs rendered' in invoke(repo)
     assert main.read_bytes() != expected
 
 

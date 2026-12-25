@@ -34,9 +34,10 @@
     }
   },
   "name": "app_weather",
-  "sheet_pixels": "b03b8019a785a1f6e6c45e7ed0c81b89daadccc0f435b2292a2d48cf39fd3cd7",
+  "sheet_pixels": "fbca3baa2a233bbd72d639eb9d07032e33899ed0563f184f8e5685d13aaa791e",
   "sources": {
     "icons/apps/weather.16.svg": "57a41159dba3010d82c108bcc956b1a9e44c89f03f281db41b220fbc71c2a221",
+    "icons/apps/weather.20.svg": "d2072297ff4a6c1bb49a5662bb5ac53039dafe442b0f425b149bed5a722ae6ca",
     "icons/apps/weather.24.svg": "2b8a711ee41618df78c9eb3b47fa92b68794b0f8b45a005e8c493596154feef0",
     "icons/apps/weather.svg": "347893863c2939ebfdad591dd4a668e5d4ee63012a50ec92fb5725e7df885674"
   }

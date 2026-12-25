@@ -34,9 +34,10 @@
     }
   },
   "name": "app_fonts",
-  "sheet_pixels": "49c50eb2e98c1d867eac75f81510bb55f6ba94d75745964117c1cc0d942e98fa",
+  "sheet_pixels": "9f9e974dfc5382e9d37d43aa86b7b5ddd1917c36460f3d565d89f6e623905823",
   "sources": {
     "icons/apps/fonts.16.svg": "65be1f1c69e0108ba4b84bd6451b2cb12e8592ee9b65f4402f2cb8de7c97c26b",
+    "icons/apps/fonts.20.svg": "ad417268fb2461c460d5eac03411a724e47aba4d8b796f03462a2905464ed321",
     "icons/apps/fonts.24.svg": "e41eb37139fe7d697795814f371a3d0620dd70ff8681a4f60fb8299ef5bec818",
     "icons/apps/fonts.svg": "88ea050a8f41e099c32d606cc5bf3bc3b044766aa3cc9c844461563a6559347b"
   }

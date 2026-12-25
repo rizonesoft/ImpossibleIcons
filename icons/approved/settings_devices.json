@@ -34,9 +34,10 @@
     }
   },
   "name": "settings_devices",
-  "sheet_pixels": "e2bb19f60ba3e8be2cb68d9761c5301282443004bb4cc25e5c3d283060e817a3",
+  "sheet_pixels": "df8647d2ec78f6e69188468c1e3de0d0fbed24d628f22f34b92ef9b954096be5",
   "sources": {
     "icons/src/settings_devices.16.svg": "91142b023e29ca716c8832b43cf2d507bf8cb9a4b420a7e36eaf6fc9c6210084",
+    "icons/src/settings_devices.20.svg": "3cad3ce6bb78f7bcc12b1df8676d92bf9049cb173b194668fd43996382bc0ef0",
     "icons/src/settings_devices.24.svg": "b1e34443573a77e4c988dd93ffe46659d52ee60efb101dd1b80c34f78bb02865",
     "icons/src/settings_devices.svg": "749da2a99666a9d5ee0e1da71b63c64b52b9e5ca05dc438409d93a5af57e03a8"
   }

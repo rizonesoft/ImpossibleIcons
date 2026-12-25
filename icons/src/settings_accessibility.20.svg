@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="settings_accessibility-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.300" /><stop offset="1" stop-color="palette:blue.700" /></linearGradient><linearGradient id="settings_accessibility-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:paper.white" /><stop offset="1" stop-color="palette:neutral.124" /></linearGradient></defs>
+<path d="M3 23.4C3 34.771 12.402 44.8 24 44.8C35.823 44.8 45.055 34.771 45.055 23.4C45.055 11.906 35.823 2.88 24 2.88C12.402 2.88 3 11.906 3 23.4Z" fill="url(#settings_accessibility-20-g1)" />
+<path d="M21.4 11.52C21.4 12.899 22.564 14.016 24 14.016C25.723 14.016 26.989 12.899 26.989 11.52C26.989 10.141 25.723 9.024 24 9.024C22.564 9.024 21.4 10.141 21.4 11.52Z" fill="url(#settings_accessibility-20-g2)" />
+<path d="M12 17.28C18 21.6 30.327 21.6 36.218 17.28" fill="none" stroke="palette:paper.white" stroke-width="2.4" stroke-linecap="round" />
+<path d="M24 19.2L26.4 19.2L26.4 28.8L24 28.8Z" fill="palette:paper.white" fill-opacity="1.0" />
+<path d="M25.2 27L18 37.333M25.2 27L30.327 37.333" fill="none" stroke="palette:paper.white" stroke-width="2.4" stroke-linecap="round" />
+</svg>

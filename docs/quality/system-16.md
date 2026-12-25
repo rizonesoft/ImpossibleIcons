@@ -40,7 +40,9 @@ December 2026 inspection after `11cf232`. I compared all 88 small drawings again
 
 23 December 2026 inspection (D06 T03 §7, second repair after the completion review). The green badge of File Recovery and its white ring are the old ones again at 16 px, cut only where the canvas ends. I inspected each changed view at actual size and enlarged on #F3F3F3 and #202020. Changed here: file_recovery.
 
-Measurement SHA-256 `b8f27fee8eeb61db14f876ca2788fe85be14bf306e8328d07716fd2c77334042`
+25 December 2026 inspection (D01 T01 §4). The band of file_pdf is one pixel lower and its letters are four pixels high, so more of the page shows and its colour comes closer to the large drawing, which its exception did not reach. I inspected it at actual size and enlarged on #F3F3F3 and #202020. The other 87 are unchanged.
+
+Measurement SHA-256 `8d5cb3a098714b402d2b3d2633c2c532f73b56b7584a62a6aef170041cb5f021`
 
 The CSV gives nonzero alpha bounds with exclusive right and bottom, minimum edge clearance in pixels, mean alpha divided by 255 for optical weight and mean absolute greyscale difference from each ground over occupied pixels. Weight spans 0.15146 to 0.66219. The lowest means are 19.17 on light for the pale blank page and 43.61 on dark for Terminal. Their contours and the teal prompt remain visible. Clearance spans 0 to 2 px. For all 14 edge contacts I also rendered at 32 px with viewBox `-24 -24 96 96`, preserving scale. All resulting alpha bounds fit [8,24) on both axes. The main grid padding rule applies to the main art. These small drawings use the dedicated pixel grid.
 

@@ -1,6 +1,6 @@
 # Application icons at native sizes
 
-The input is Brand `9579a1170406fbd473f6ad392e6b2175a18eec8e`. Its 40 design entries account for 120 sources and 360 exported PNGs. All 360 decoded RGBA images matched fresh renders. The other 40 views are 20 px display samples of the 24 px drawings. There is no exported 20 px file. Color Picker required a repair in all three drawings. OS `7eb26f01cf220b3c5993ee3eefc18037f16b2625` has the system converter and no matching application source tree. Brand introduced this application in 1ab61f3. The OS has no Color Picker copy to regenerate or reconcile. The nine exports and their source and render hashes were regenerated here. All consumer paths are unchanged.
+The input is Brand `9579a1170406fbd473f6ad392e6b2175a18eec8e`. Its 40 design entries accounted then for 120 sources and 360 exported PNGs, and all 360 decoded RGBA images matched fresh renders. The 20 px views of that inspection were samples of the 24 px drawings. Color Picker required a repair in all three drawings. OS `7eb26f01cf220b3c5993ee3eefc18037f16b2625` has the system converter and no matching application source tree. Brand introduced this application in 1ab61f3. The OS has no Color Picker copy to regenerate or reconcile. The nine exports and their source and render hashes were regenerated here. All consumer paths are unchanged.
 
 December 2026 inspection after `11cf232`. I inspected all 40 applications at ten sizes on both grounds. In the main drawings I centred the Chess rook and Sound Recorder vertically, aligned the three rook highlights and curved the microphone reflection. The Compare highlight clears the front page. The Magnifier reflection clears the plus. The Mail shadow follows the flap. The Photos and Stillframe hills reach both bottom corners. The Rename stem ends inside the crossbars and the Solitaire ace has an open A.
 
@@ -34,7 +34,9 @@ December 2026 inspection after `11cf232`. I inspected all 40 applications at ten
 
 23 December 2026 inspection (D06 T03 §7, second repair after the completion review). The green badge of File Recovery and its white ring are the old ones again at 16 px, cut only where the canvas ends. I inspected each changed view at actual size and enlarged on #F3F3F3 and #202020. No view of this group changed.
 
-Measurement SHA-256 `3496fb0dd59f6c1915eb6bd93e6d4fc002b61da051d320cf527db4a73c49c532`
+25 December 2026 inspection (D01 T01 §4). Every icon has a drawing of its own for 20 px, made from its 24 or its 16 px drawing by tools/snap.py or by hand, as design/twenty.json says. I inspected each 20 px view at actual size and enlarged on #F3F3F3 and #202020, beside its 24 px drawing, and read each note against it. The PNG files for 20, 40, 60 and 80 px are exported since then. Notes that changed: calendar, colophon.
+
+Measurement SHA-256 `14a4112fb18c667a9f7a705bc6d6e44b9d91034e18011be73fac259bc2784439`
 
 ## Replay
 
@@ -42,7 +44,7 @@ Use Python 3, Pillow 13.0.0 and rsvg-convert 2.61.3. From the root of a Git arch
 
 [The measurements](apps.csv) include SHA-256 for the input, the PNG bytes when shipped and the decoded RGBA pixels. The box runs from x,y to the exclusive right and bottom. Clearance is the shortest distance from that box to the canvas edge. Weight is total alpha divided by the area of an opaque canvas. The light and dark columns give the mean absolute difference in 8-bit grayscale from each ground over pixels with nonzero alpha, after compositing. Alpha affects the composite. The subsequent Pillow histogram mask includes each nonzero-alpha pixel once. For example two grayscale differences of 10 and 100 with masks 1 and 255 yield 55. They help select close looks. They do not measure text accessibility.
 
-I checked the 17 zero-clearance cases by doubling both raster dimensions and changing only the inspection viewBox to `-24 -24 96 96`. Subtracting half the native size from each edge of the resulting alpha box put all 17 within the original canvas. No shape was cut off. Weight ranged from 0.19792 for Perihelion to 0.84416 for Minesweeper, both at 20 px. Weather at 32 px on light and Nibble at 20 px on dark had the smallest grayscale differences, 22.09 and 29.54 respectively. The cloud outline and colored cells remained distinct.
+No view touches the edge of the canvas. Weight ranges from 0.21607 for Imprint to 0.83463 for Minesweeper, both at 24 px. Weather at 32 px on light and Nibble at 20 px on dark have the smallest grayscale differences, 22.09 and 32.22 respectively. The cloud outline and the coloured cells remain distinct.
 
 ## Color Picker repair
 
@@ -52,16 +54,16 @@ The initial checkpoint ran from a Git archive of df804a57a1426f9b52adadbe33fe9ac
 
 ## Visual inspection
 
-Each observation covers all ten columns on both grounds. I checked edge definition, silhouette, weight, internal spacing, clipping, contrast and alignment across the three drawings. I checked baseline, counters and overlap wherever lettering or foreground objects occur. The small columns simplify detail, particularly at 16 px. At 20 px the 24 px grid is resampled so fine edges soften.
+Each observation covers all ten columns on both grounds. I checked edge definition, silhouette, weight, internal spacing, clipping, contrast and alignment across the three drawings. I checked baseline, counters and overlap wherever lettering or foreground objects occur. The small columns simplify detail, particularly at 16 px.
 
 - browser | The grid stays inside the circular rim at both poles and along the sides. The crossings match the brightness of the bands.
 - calculator | Three key columns stay apart from each other and from the rim. The orange key anchors the lower right below the cyan display.
-- calendar | Both binding posts clear the rim. The grid is faint on light at 20 px but the blue header still separates the page.
+- calendar | Both binding posts clear the rim. The dots of the grid are pale and stand in even rows, and the blue header separates the page.
 - charactermap | The A has a triangular opening, level feet and a crossbar that blends into both legs. The rear grid remains visible at upper right.
 - chat | The white balloon overlaps the lower right of the blue one. Their tails point apart. Three dots stay separate at 16 px.
 - chess | Both slots in the crown stay open. The base is wider than the shaft and lies flat.
 - clock | The hands meet at the hub and clear the rim. The simplified small dial preserves the same time.
-- colophon | The hash opening remains visible over the short text lines. The folded corner does not touch the glyph.
+- colophon | The hash opening remains visible, over the short text lines from 24 px up. The folded corner does not touch the glyph.
 - colorpicker | The repaired wedges meet without the original diagonal seams. The white ring separates the central blue disc from the wheel.
 - command | The handle sits above the red case and the white prompt fits below the seam. The cursor shares the lower baseline of the chevron.
 - compare | The foreground page leaves the red change visible. The green row fits the right page with air on both sides.
@@ -98,7 +100,7 @@ Each observation covers all ten columns on both grounds. I checked edge definiti
 
 ## Results by size
 
-Each line records an inspected native size, the light and dark verdicts and a detail seen in those views. A soft edge at 20 px reflects the resampled 24 px source. The wheel results describe the corrected sheet.
+Each line records an inspected native size, the light and dark verdicts and a detail seen in those views. A soft edge at 20 px is a curve or a slope, for the straight edges stand on whole pixels. The wheel results describe the corrected sheet.
 
 - browser | 16 px | light pass | dark pass | grid crisp
 - browser | 20 px | light pass | dark pass | grid soft
@@ -121,7 +123,7 @@ Each line records an inspected native size, the light and dark verdicts and a de
 - calculator | 128 px | light pass | dark pass | dot clear
 - calculator | 256 px | light pass | dark pass | equal gaps
 - calendar | 16 px | light pass | dark pass | six days clear
-- calendar | 20 px | light pass | dark pass | grid soft
+- calendar | 20 px | light pass | dark pass | dots of the grid even
 - calendar | 24 px | light pass | dark pass | posts clear
 - calendar | 32 px | light pass | dark pass | blue date
 - calendar | 48 px | light pass | dark pass | tabs clear
@@ -171,7 +173,7 @@ Each line records an inspected native size, the light and dark verdicts and a de
 - clock | 128 px | light pass | dark pass | rim smooth
 - clock | 256 px | light pass | dark pass | hands aligned
 - colophon | 16 px | light pass | dark pass | hash open
-- colophon | 20 px | light pass | dark pass | rules soft
+- colophon | 20 px | light pass | dark pass | hash even, no lines below it
 - colophon | 24 px | light pass | dark pass | fold clear
 - colophon | 32 px | light pass | dark pass | hash open
 - colophon | 48 px | light pass | dark pass | lines clear

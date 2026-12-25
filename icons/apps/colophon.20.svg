@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="colophon-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" /><stop offset="1" stop-color="#E3E9F0" /></linearGradient></defs>
+<path d="M12 2.4L28.8 2.4L38.4 12L38.4 43.2C38.4 44.525 37.325 45.6 36 45.6L12 45.6C10.675 45.6 9.6 44.525 9.6 43.2L9.6 4.8C9.6 3.475 10.675 2.4 12 2.4Z" fill="url(#colophon-20-g1)" />
+<path d="M13.8 3.6L28.32 3.6L37.2 12.72L37.2 41.4C37.2 43.325 36.125 44.4 34.2 44.4L13.8 44.4C11.875 44.4 10.8 43.325 10.8 41.4L10.8 6.6C10.8 4.675 11.875 3.6 13.8 3.6Z" fill="none" stroke="#33465F" stroke-opacity=".3" stroke-width="2.4" stroke-linejoin="round" />
+<path d="M28.8 2.4L28.8 12L38.4 12Z" fill="#C3CEDA" />
+<path d="M20.4 13.8L20.4 34.2" stroke="#1450C8" stroke-opacity="1.0" stroke-width="2.4" stroke-linecap="round" />
+<path d="M27.6 13.8L27.6 34.2" stroke="#1450C8" stroke-opacity="1.0" stroke-width="2.4" stroke-linecap="round" />
+<path d="M15.6 20.4L32.4 20.4" stroke="#1450C8" stroke-opacity="1.0" stroke-width="2.4" stroke-linecap="round" />
+<path d="M15.6 27.6L32.4 27.6" stroke="#1450C8" stroke-opacity="1.0" stroke-width="2.4" stroke-linecap="round" />
+</svg>

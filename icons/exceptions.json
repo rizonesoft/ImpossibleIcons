@@ -1,3 +1,1 @@
-[
- {"icon": "file_pdf", "rule": "colour", "size": 16, "value": {"green": -37.327, "blue": -40.024}, "owner": "D01 T01 §4", "reason": "Three letters of five pixels need a band of seven, so the red takes a larger share of 16 px than of 48."}
-]
+[]

@@ -34,9 +34,10 @@
     }
   },
   "name": "device_keyboard",
-  "sheet_pixels": "3408e2f4e076f3d8896c2483d2d5bce046cddf18d32541032e4460a45a50d492",
+  "sheet_pixels": "0c091c61d32d47ee0c8054d938a7a0b2ba97b060320f7ae1ca3b41a7784e52b7",
   "sources": {
     "icons/src/device_keyboard.16.svg": "1ec2a537ac05bd14453fe46aabd4cc478ab8957bfc3fcd30b430909f51e6e103",
+    "icons/src/device_keyboard.20.svg": "a0ea8eb2ea7e65b9816d8f5e7600e03597bd909e95eece7fbb99363a413b64e5",
     "icons/src/device_keyboard.24.svg": "1a703f6cd8502e06940c2655841890a2a6e5b1152620cf781d2448127b55f762",
     "icons/src/device_keyboard.svg": "7bbde87c828faaca108bba4f770e8569446fc4070f46b0d8e1884fc2633a8fa8"
   }

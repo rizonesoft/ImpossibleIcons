@@ -172,7 +172,7 @@ def problems(root):
     seen = set()
     for path in sorted((root / "icons").glob("*/*.svg")):
         name = path.relative_to(root).as_posix()
-        kind = {"": "main", ".16": "small", ".24": "small"}.get(Path(path.stem).suffix)
+        kind = {"": "main", ".16": "small", ".20": "small", ".24": "small"}.get(Path(path.stem).suffix)
         if not kind:
             yield f"limits: {name}: a drawing for {Path(path.stem).suffix[1:]} px has no limit"
             continue

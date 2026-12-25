@@ -13,7 +13,7 @@ import pytest
 from gitfixtures import REPO, git, run_tree
 
 SEED = '65e6c2a240ab1fba56f1127a845160642bf43e9a'
-SIZES = (16, 24, 32, 48, 64, 72, 96, 128, 256)
+SIZES = (16, 20, 24, 32, 40, 48, 60, 64, 72, 80, 96, 128, 256)
 COLOR = 'icons/color'
 LIST = 'SOURCES.sha256'
 
@@ -58,9 +58,18 @@ def test_cold_inventory(tmp_path, revision, count):
     invoke(root, '--out', 'empty')
     canonical = snapshot(root / COLOR)
     invoke(root)
-    assert snapshot(root / COLOR) == canonical
-    actual = snapshot(root / 'empty')
-    assert actual.keys() == expected.keys()
+    if revision == SEED:     # it had nine sizes and no drawing for 20 pixels: what it had comes out the same, and more beside it
+        now = snapshot(root / COLOR)
+        assert set(canonical[LIST].splitlines()) <= set(now[LIST].splitlines())
+        assert {name: now[name] for name in canonical if name != LIST} == {name: data for name, data in canonical.items() if name != LIST}
+        actual = snapshot(root / 'empty')
+        assert actual.keys() - expected.keys() == {f'{size}/{Path(name).name}' for size in (20, 40, 60, 80) for name in expected if name != LIST}
+        assert actual.pop(LIST) == now[LIST]
+        assert expected.pop(LIST) == canonical[LIST]
+    else:
+        assert snapshot(root / COLOR) == canonical
+        actual = snapshot(root / 'empty')
+        assert actual.keys() == expected.keys()
     for name in expected:
         assert actual[name] == expected[name], name
 
@@ -838,7 +847,7 @@ def produce_preview(repo, legacy):
     if legacy:
         original = 'fb58c3b2ea805db302a1bdd2c59402f9f8be7441'
         tool.write_text(git(REPO, 'show', original + ':tools/render.py'))
-    assert '27 PNGs rendered' in invoke(repo, '--out', 'preview')
+    assert '39 PNGs rendered' in invoke(repo, '--out', 'preview')
     if legacy:
         shutil.copy2(REPO / 'tools/render.py', tool)
     else:
@@ -865,7 +874,7 @@ def test_elf_preview_adoption(repo, legacy, partial, old, monkeypatch, capsys):
     result = capsys.readouterr().out
     names = 'abc' if legacy else ('a' if partial else '')
     assert calls == expected_calls(names)
-    count = 27 if legacy else (9 if partial else 0)
+    count = 39 if legacy else (13 if partial else 0)
     assert result.strip() == f'3 families, {count} PNGs rendered'
     assert snapshot(repo / 'preview') == before
     calls.clear()
@@ -1079,7 +1088,7 @@ Path({str(escaped)!r}).touch()
 
 def test_wrapper_is_uncacheable(repo):
     for _ in range(2):
-        assert '27 PNGs rendered' in invoke(repo, path=repo / 'bin')
+        assert '39 PNGs rendered' in invoke(repo, path=repo / 'bin')
 
 
 def test_unavailable_dependency_scan(repo, monkeypatch):

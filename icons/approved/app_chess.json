@@ -34,9 +34,10 @@
     }
   },
   "name": "app_chess",
-  "sheet_pixels": "ee75e8f42525a984ecbfd15135ff51644cb35fd4dd92a93a4287ec4b808bdc34",
+  "sheet_pixels": "3c1a4fa9a19dee4a706a28913e8fe08e2d52fb3dc71bafe58f87abea75cb98a6",
   "sources": {
     "icons/apps/chess.16.svg": "f158d69c90deb49741b26988c548719b9f69fff9012b1cca03f9aae3f52596b6",
+    "icons/apps/chess.20.svg": "8239a3f655ce54cdce6c6c569077c58475541683447244eec4a6e0d8f7c1b8eb",
     "icons/apps/chess.24.svg": "65432656b68d837c94f3745c8c1072a2f7376c9abd301261d66bf4a2d3d45cc9",
     "icons/apps/chess.svg": "78198fdcce798613faa17ce81ba1c45f683af7303490f8344efa92866626a847"
   }

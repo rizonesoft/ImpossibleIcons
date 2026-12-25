@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="newsreader-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" /><stop offset="1" stop-color="#E3E9F0" /></linearGradient><linearGradient id="newsreader-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FE3FA" /><stop offset="1" stop-color="#3AA0F5" /></linearGradient></defs>
+<path d="M9.6 2.4L38.4 2.4C39.725 2.4 40.8 3.475 40.8 4.8L40.8 43.2C40.8 44.525 39.725 45.6 38.4 45.6L9.6 45.6C8.275 45.6 7.2 44.525 7.2 43.2L7.2 4.8C7.2 3.475 8.275 2.4 9.6 2.4Z" fill="url(#newsreader-20-g1)" />
+<path d="M9.6 3.6L38.4 3.6C39.063 3.6 39.6 4.137 39.6 4.8L39.6 43.2C39.6 43.863 39.063 44.4 38.4 44.4L9.6 44.4C8.937 44.4 8.4 43.863 8.4 43.2L8.4 4.8C8.4 4.137 8.937 3.6 9.6 3.6Z" fill="none" stroke="#33465F" stroke-opacity=".3" stroke-width="2.4" />
+<path d="M12 7.2L36 7.2L36 9.6L12 9.6Z" fill="#1450C8" fill-opacity="1.0" />
+<path d="M13 12L23 12C23.552 12 24 12.537 24 13.2L24 22.8C24 23.463 23.552 24 23 24L13 24C12.448 24 12 23.463 12 22.8L12 13.2C12 12.537 12.448 12 13 12Z" fill="url(#newsreader-20-g2)" />
+<path d="M12 26.4L36 26.4L36 28.8L12 28.8Z" fill="#1B74E2" fill-opacity="0.85" />
+<path d="M12 31.2L31.2 31.2L31.2 33.6L12 33.6Z" fill="#1B74E2" fill-opacity="0.85" />
+<path d="M12 36L36 36L36 38.4L12 38.4Z" fill="#1B74E2" fill-opacity="0.85" />
+<path d="M26.4 12L36 12L36 14.4L26.4 14.4Z" fill="#1B74E2" fill-opacity="0.85" />
+<path d="M26.4 16.8L36 16.8L36 19.2L26.4 19.2Z" fill="#1B74E2" fill-opacity="0.85" />
+<path d="M26.4 21.6L36 21.6L36 24L26.4 24Z" fill="#1B74E2" fill-opacity="0.85" />
+</svg>

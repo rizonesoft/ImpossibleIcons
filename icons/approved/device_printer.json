@@ -34,9 +34,10 @@
     }
   },
   "name": "device_printer",
-  "sheet_pixels": "b9ffa37919ec516813bd7afc660d6915df751f838b2c7163b2589d367e50571a",
+  "sheet_pixels": "bcd4a088a8cfb50305ce32968e4b8668142e52805794bedb4ac0e44fceb01bf5",
   "sources": {
     "icons/src/device_printer.16.svg": "7d20561d6390a54c16b8723d317be727d667677a857156e958ad830e74739f8c",
+    "icons/src/device_printer.20.svg": "ab125177d19c3114b85e8c410fcb638cbd114d8d0cbf29916e6ecfe3894489ff",
     "icons/src/device_printer.24.svg": "ce06774206ed8d4a745e7607f6995a3f8b9bd1341e8759fde7a4e1b07fcaf4e1",
     "icons/src/device_printer.svg": "29590d33413fb644d656ad181f54f20c31ec4ac039cfac0f5536becc41e9045b"
   }

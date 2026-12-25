@@ -342,7 +342,7 @@ def validate_one(name):
         (path, main), = mains.items()
         folder, name = Path(path).parent.name, Path(path).stem
         files = {name + '.svg': main}
-        for size in (16, 24):
+        for size in validate.check_icons.NATIVE:
             file = f'{name}.{size}.svg'
             files[file] = reconcile.read(ROOT, f'icons/{folder}/{file}')
         lookup = palette.theme_lookup(roles=roles)

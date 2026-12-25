@@ -41,10 +41,10 @@ def test_changed_measurement_or_missing_observation():
         qa.verify(names, b"new", b"new", report.rsplit("\n", 1)[0])
 
 
-def test_twenty_uses_24_without_an_export():
+def test_twenty_has_its_own_drawing_and_export():
     row, image = qa.measure(REPO, "browser", 20, qa.hashes(REPO))
     assert image.size == (20, 20)
-    assert row["source"] == "apps/browser.24.svg" and row["export"] is None
+    assert row["source"] == "apps/browser.20.svg" and row["export"] == "20/browser.png"
 
 
 def test_colorpicker_wheel_is_solid_inside_its_rim():
@@ -77,10 +77,10 @@ def test_display_export_is_unexpected(tmp_path):
     shutil.copytree(REPO / "design", tmp_path / "design")
     shutil.copytree(REPO / "icons/color", tmp_path / "icons/color")
     assert len(qa.inventory(tmp_path)) == 40
-    extra = tmp_path / "icons/color/20/browser.png"
+    extra = tmp_path / "icons/color/21/browser.png"
     extra.parent.mkdir()
     extra.write_bytes(b"unexpected")
-    with pytest.raises(ValueError, match="20/browser"):
+    with pytest.raises(ValueError, match="21/browser"):
         qa.inventory(tmp_path)
 
 
@@ -243,19 +243,18 @@ def test_shared_system_drawing(size):
     assert size in qa.FAMILIES["system-24"]
     row, image = qa.measure(REPO, "camera", size, qa.hashes(REPO), "src")
     assert image.size == (size, size)
-    assert row["source"] == "src/camera.24.svg"
-    assert row["export"] == ("24/camera.png" if size == 24 else None)
+    assert row["source"] == f"src/camera.{size}.svg"
+    assert row["export"] == f"{size}/camera.png"
 
 
-@pytest.mark.parametrize("size,x,y,w,h", [(20, 8, 8, 10, 4), (24, 10, 9, 11, 6)])
-def test_caption_counters_at_shared_sizes(size, x, y, w, h):
+@pytest.mark.parametrize("size,x,y,bar,stem", [
+    (20, 9, 7, "###..###", "#....#.."), (24, 10, 9, "####...####", "#......#...")])
+def test_caption_counters_at_small_sizes(size, x, y, bar, stem):
     from PIL import Image
-    svg = (REPO / "icons/src/live_captions.24.svg").read_text()
+    svg = (REPO / f"icons/src/live_captions.{size}.svg").read_text()
     im = Image.frombytes("RGBA", (size, size), b"".join(qa.render(svg, size))).convert("L")
-    rows = ["".join("#" if im.getpixel((i, j)) < 140 else "." for i in range(x, x+w))
-            for j in range(y, y+h)]
-    bar, stem = ("####..####", "#.....#...") if size == 20 else ("####...####", "#......#...")
-    assert rows == [bar] * (h//2 - 1) + [stem, stem] + [bar] * (h//2 - 1)
+    rows = ["".join("#" if im.getpixel((i, j)) < 140 else "." for i in range(x, x+len(bar))) for j in range(y, y+6)]
+    assert rows == [bar] * 2 + [stem] * 2 + [bar] * 2
 
 
 GOOD = "clear separate visible matches normal centred inside"
@@ -396,7 +395,7 @@ def test_uninspected_even_after_digest_refresh(note):
     path = REPO / "docs/quality/system-24.csv"
     data, report = path.read_bytes(), path.with_suffix(".md").read_text()
     def digest(text):
-        return qa.observation_digest(hashlib.sha256(data).hexdigest(), "camera", "20", "light pass", text, [], GOOD.replace("clear", "soft-readable").replace("inside", "edge-contained").split())
+        return qa.observation_digest(hashlib.sha256(data).hexdigest(), "camera", "20", "light pass", text, [], GOOD.replace("clear", "soft-readable").split())
 
     old = "Dark body frames blue glass"
     edited = report.replace(old, note).replace(digest(old), digest(note))
@@ -415,7 +414,7 @@ def test_only_reviewed_descriptions_can_replace_an_inspection(tmp_path, monkeypa
 
     def edit(note):
         def digest(text):
-            return qa.observation_digest(measurement, "camera", "20", "light pass", text, [], GOOD.replace("clear", "soft-readable").replace("inside", "edge-contained").split())
+            return qa.observation_digest(measurement, "camera", "20", "light pass", text, [], GOOD.replace("clear", "soft-readable").split())
         return report.replace(old, note).replace(digest(old), digest(note))
 
     for note in ("Need to check lens", "Inspect the glass later", "Lens belongs to another camera",
@@ -562,7 +561,7 @@ def revise_camera(tmp_path, monkeypatch, size, note=None, clipping=None):
     qa.verify(qa.inventory(REPO, "system-24"), data, data, "\n".join(lines), (20, 24))
 
 
-@pytest.mark.parametrize("size,clipping", [("20", "inside"), ("24", "edge-contained")])
+@pytest.mark.parametrize("size,clipping", [("20", "edge-contained"), ("24", "edge-contained")])
 def test_observations_match_measured_clearance(tmp_path, monkeypatch, size, clipping):
     with pytest.raises(ValueError, match=f"clearance.*camera {size} px light"):
         revise_camera(tmp_path, monkeypatch, size, clipping=clipping)

@@ -8,8 +8,10 @@ from html import escape
 import contract
 import palette
 from common.shell import Refused, archive, digest, main, slug
+from pack_inputs import SIZES
 
-SIZES = (16, 24, 32, 48, 64, 72, 96, 128, 256)     # of the PNG files and the steps of the slider
+ICO = (16, 20, 24, 32, 40, 48, 64, 128, 256)     # what an ICO holds; SIZES are those of the PNG files and of the slider
+DRAWN = ("", ".24", ".20", ".16")     # the drawings of an icon
 START, PROOF = 64, ("folder_pictures", "mail", "settings")
 
 
@@ -44,41 +46,47 @@ def coloured(drawing, name, lookup, tokens):
     return done
 
 
+def picture(name, size, more=""):
+    """An icon at one size: on a screen with more pixels the browser takes the file with just the pixels it shows."""
+    sharp = ", ".join(f"/png/{int(size * ratio)}/{name}.png {ratio:g}x" for ratio in (1, 1.25, 1.5, 2, 2.5) if size * ratio in SIZES)
+    return f'<img src="/png/{size}/{name}.png"' + (f' srcset="{sharp}"' if "," in sharp else "") + f' width="{size}" height="{size}" alt=""{more}>'
+
+
 def article(name, row, near, files):
-    title, png = escape(row["title"]), lambda s, more="": f'<img src="/png/{s}/{name}.png" width="{s}" height="{s}" alt=""{more}>'
+    title, png = escape(row["title"]), lambda s: picture(name, s)
     zoom = lambda s, note: f'<figure><img src="/png/{s}/{name}.png" width="{s}" height="{s}" alt="{title}, the pixels at {s}"><figcaption><b>{s} px</b><br>{note}</figcaption></figure>'
     html = f'<img src="{name}.svg" width="48" height="48" alt="{row["title"]}">'
     size = lambda path: f"{len(files[path]) / 1024:.1f} KB"
     get = lambda path, text: f'<a class="btn" href="/{path}" download>{text}<small>{size(path)}</small></a>'
     return (f'<article class="icon"><header><h1>{title}</h1><p>{escape(", ".join(row["words"]))}</p></header>'
             f'<section><h2>By day and by night</h2><div class="big"><div data-ground="light">{png(256)}</div><div data-ground="dark">{png(256)}</div></div></section>'
-            f'<section><h2>Close up</h2><div class="near">{zoom(16, "A drawing of its own")}{zoom(24, "A drawing of its own")}{zoom(48, "The main drawing")}</div></section>'
+            f'<section><h2>Close up</h2><div class="near">{zoom(16, "A drawing of its own")}{zoom(20, "A drawing of its own")}{zoom(24, "A drawing of its own")}{zoom(48, "The main drawing")}</div></section>'
             '<section><h2>At its true size</h2><div class="true">' + "".join(f"<figure>{png(s)}<figcaption>{s}</figcaption></figure>" for s in SIZES if s < 128) + "</div></section>"
             f'<section><h2>In use</h2><div class="use"><div class="bar">{png(16)}{title}<i aria-hidden="true">&#8211;&#9633;&#10005;</i></div>'
             f'<div class="bar dark">{png(16)}{title}<i aria-hidden="true">&#8211;&#9633;&#10005;</i></div>'
             f'<div class="bar" aria-hidden="true"><img src="/png/24/start.png" width="24" height="24" alt=""><img src="/png/24/file_explorer.png" width="24" height="24" alt=""><span class="on">{png(24)}</span><img src="/png/24/settings.png" width="24" height="24" alt=""></div></div></section>'
-            '<section><h2>Download</h2><div class="get">' + get(f"ico/{name}.ico", "ICO") + get(f"svg/{name}.svg", "SVG") + get(f"svg/{name}.24.svg", "SVG for 24") + get(f"svg/{name}.16.svg", "SVG for 16")
+            '<section><h2>Download</h2><div class="get">' + get(f"ico/{name}.ico", "ICO") + get(f"svg/{name}.svg", "SVG") + "".join(get(f"svg/{name}{d}.svg", f"SVG for {d[1:]}") for d in DRAWN[1:])
             + "".join(get(f"png/{s}/{name}.png", f"PNG {s}") for s in SIZES) + f'<button class="btn" type="button" data-copy="/svg/{name}.svg" data-is="{digest(files[f"svg/{name}.svg"])}">Copy the SVG</button></div></section>'
             f'<section><h2>In a page</h2><div class="snip"><pre tabindex="0"><code>{escape(html)}</code></pre><button class="ib" type="button" aria-label="Copy the code" data-copy="{escape(html)}">{COPY[0]}</button></div></section>'
-            '<section class="more"><h2>More like it</h2>' + "".join(f'<a href="/icons/{n}/"><img src="/png/32/{n}.png" width="32" height="32" alt="" loading="lazy">{escape(r["title"])}</a>' for n, r in near) + "</section></article>")
+            '<section class="more"><h2>More like it</h2>' + "".join(f'<a href="/icons/{n}/">{picture(n, 32, " loading=lazy")}{escape(r["title"])}</a>' for n, r in near) + "</section></article>")
 
 
 COPY = [""]
 
 
 def drawn(root, listed):
-    """{path: bytes} of every file of an icon that people take: three drawings, nine pictures and one ICO for each."""
+    """{path: bytes} of every file of an icon that people take: its drawings, its pictures and one ICO."""
     lookup, tokens = palette.theme_lookup("light", palette.read(root / "palette.json")["roles"]), contract.load(root)[0]["tokens"]
     files = {}
     for name in listed["icons"]:
         folder = root / ("icons/apps" if (root / f"icons/apps/{name}.svg").exists() else "icons/src")
         pictures = []
-        for variant in ("", ".24", ".16"):
+        for variant in DRAWN:
             files[f"svg/{name}{variant}.svg"] = coloured((folder / f"{name}{variant}.svg").read_bytes(), f"{name}{variant}.svg", lookup, tokens)
         for size in SIZES:
-            files[f"png/{size}/{name}.png"] = picture = (root / f"icons/color/{size}/{name}.png").read_bytes()
-            pictures.append((size, picture))
-        files[f"ico/{name}.ico"] = ico([p for p in pictures if p[0] not in (72, 96)])
+            files[f"png/{size}/{name}.png"] = made = (root / f"icons/color/{size}/{name}.png").read_bytes()
+            pictures.append((size, made))
+        files[f"ico/{name}.ico"] = ico([p for p in pictures if p[0] in ICO])
     return files
 
 
@@ -108,8 +116,8 @@ def build(site):
     counted = {c: sum(r["category"] == c for r in icons.values()) for c, _ in listed["categories"]}
     chip = lambda c, text, n: f'<button type="button" data-in="{c}" aria-pressed="{"false" if c else "true"}">{escape(text)}<small>{n}</small></button>'
     cells = "".join(f'<a href="/icons/{n}/" data-name="{n}" data-category="{icons[n]["category"]}" data-title="{escape(icons[n]["title"].lower().replace(",", "").replace("-", " "))}" data-words="{escape(" ".join(icons[n]["words"] + [n.replace("_", " ")]))}">'
-                    f'<img src="/png/{START}/{n}.png" srcset="/png/{START}/{n}.png 1x, /png/{START * 2}/{n}.png 2x" alt="" width="{START}" height="{START}"{" loading=lazy" if i > 40 else ""}><span>{escape(icons[n]["title"])}</span></a>' for i, n in enumerate(order))
-    proof = "".join(f'<img src="/png/{s}/{n}.png" width="{s}" height="{s}" alt="">' for n in PROOF for s in (96, 48, 32, 24, 16))
+                    f'{picture(n, START, " loading=lazy" if i > 40 else "")}<span>{escape(icons[n]["title"])}</span></a>' for i, n in enumerate(order))
+    proof = "".join(picture(n, s) for n in PROOF for s in (96, 48, 32, 24, 16))
     values = dict(count=len(icons), proof=proof, search=site.icons["search"], last=len(SIZES) - 1, start=SIZES.index(START), start_px=START, cells=cells, sizes=len(SIZES),
                   chips=chip("", "All", len(icons)) + "".join(chip(c, t, counted[c]) for c, t in listed["categories"]),
                   zip=f'{len(site.files["download/impossible-icons.zip"]) / 1e6:.0f}', svg=f'{len(site.files["download/impossible-icons-svg.zip"]) / 1e6:.1f}', ico=f'{len(site.files["download/impossible-icons-ico.zip"]) / 1e6:.1f}',
@@ -129,7 +137,7 @@ def build(site):
         near = [(n, icons[n]) for n in (same[at:] + same[:at])[:8]]
         site.page(f"icons/{name}/", f"{row['title']} icon, {site.name}", f"The {row['title']} icon in SVG, PNG from 16 to 256 pixels and ICO, free to use. For {', '.join(row['words'][:4])}.",
                   f'<main id="main" tabindex="-1" class="wrap page"><p class="trail"><a href="/">All icons</a> / <a href="/?in={row["category"]}">{escape(titles[row["category"]])}</a></p>{article(name, row, near, site.files)}</main>', head=head + copying, here="/icons/")
-    lists = "".join(f'<h2>{escape(t)}</h2><ul class="all">' + "".join(f'<li><a href="/icons/{n}/"><img src="/png/32/{n}.png" width="32" height="32" alt="" loading="lazy">{escape(icons[n]["title"])}</a></li>' for n in order if icons[n]["category"] == c) + "</ul>" for c, t in listed["categories"])
+    lists = "".join(f'<h2>{escape(t)}</h2><ul class="all">' + "".join(f'<li><a href="/icons/{n}/">{picture(n, 32, " loading=lazy")}{escape(icons[n]["title"])}</a></li>' for n in order if icons[n]["category"] == c) + "</ul>" for c, t in listed["categories"])
     site.page("icons/", f"All icons by name, {site.name}", f"The list of all {len(icons)} colour icons of Impossible Icons, by category.",
               f'<main id="main" tabindex="-1" class="wrap plain"><h1>All icons by name</h1><p class="lead">{len(icons)} icons in {len(listed["categories"])} categories.</p><div style="margin-top:34px">{lists}</div></main>', head=head, here="/icons/")
 

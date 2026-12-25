@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="settings_update-20-g1" gradientUnits="userSpaceOnUse" x1="22.8" y1="7.2" x2="22.8" y2="40.8"><stop offset="0" stop-color="palette:blue.250" /><stop offset="1" stop-color="palette:blue.700" /></linearGradient></defs>
+<path d="M35.85 18.8C33.744 13.424 28.648 9.81 22.878 9.599C17.108 9.431 11.763 12.622 9.27 17.83" fill="none" stroke="url(#settings_update-20-g1)" stroke-width="4.8" stroke-linecap="round" />
+<path d="M9.75 29.2C11.856 34.576 16.952 38.19 22.722 38.401C28.492 38.569 33.837 35.378 36.33 30.17" fill="none" stroke="url(#settings_update-20-g1)" stroke-width="4.8" stroke-linecap="round" />
+<path d="M40.8 9.6L40.8 21.6L28.8 21.6Z" fill="url(#settings_update-20-g1)" />
+<path d="M4.8 38.4L4.8 26.4L16.8 26.4Z" fill="url(#settings_update-20-g1)" />
+</svg>

@@ -96,6 +96,30 @@ def test_cap(draft):
     assert (draft / GUIDE).read_text() == guide
 
 
+def test_a_finished_icon_is_judged_again_only_when_its_picture_changed(draft):
+    prepare(draft, fail=None)
+    polish(draft)
+    status = draft / 'icons/status.json'
+    records = json.loads(status.read_bytes())
+    records['sample']['status'] = 'hand-authored'
+    status.write_text(json.dumps(records))
+    guide = (draft / GUIDE).read_text().replace(ROW + '\n', '')
+    guide += '| + | sample | Score 13/13 in 1 round, attempt 1 |\n'
+    (draft / GUIDE).write_text(guide)
+    prior = (draft / HISTORY).read_bytes()
+    shutil.rmtree(draft / 'build')     # another computer has no copy of the history
+    revise(draft, 3)
+    prepare(draft, fail='light')
+    polish(draft, 'is rejected first: light')
+    assert (draft / HISTORY).read_bytes() == prior
+    prepare(draft, fail=None)
+    assert 'round 1: pass' in polish(draft)
+    polish(draft, 'already passed')
+    a, b = json.loads((draft / HISTORY).read_bytes())['rounds']
+    assert [a] == json.loads(prior)['rounds'] and b['attempt'] == 2
+    assert (draft / GUIDE).read_text() == guide.replace('attempt 1 |', 'attempt 2 |')
+
+
 def test_pass_and_rejection_attempt(draft):
     prepare(draft, fail=None)
     assert 'pass' in polish(draft)
@@ -241,7 +265,7 @@ def test_shared_part(draft):
         return {p: p.read_bytes() for p in (draft / 'icons').rglob('other*') if p.suffix in ('.png', '.svg')}
 
     approved = finished()
-    assert len(approved) == 12
+    assert len(approved) == 3 + 13     # its three drawings and a PNG of each size
     (draft / GUIDE).write_text(part_new.HEADER + '| first_tile | first_tile.svg | T2 | 2026-12-14 |\n')
     floor(draft, 'first_tile')
     prepare(draft, key='first_tile')

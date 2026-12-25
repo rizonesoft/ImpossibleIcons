@@ -34,9 +34,10 @@
     }
   },
   "name": "app_imprint",
-  "sheet_pixels": "4102d9f8a404dddb49bc426231b31efed87e1ce69825182ec2b8ac586e50af21",
+  "sheet_pixels": "37699c195b93df2538622d644caaeba1c45398d3819f685ecc107b70c7d004fe",
   "sources": {
     "icons/apps/imprint.16.svg": "4604c6b382245571a8c5df8e5ad0d13179d6a75049f3c07df896b96c104cb1ec",
+    "icons/apps/imprint.20.svg": "c22d671d6115457998f33631b8f39ee5083fe1e530536b45cd67f8a0b07a4bd7",
     "icons/apps/imprint.24.svg": "7e1342f15bc64f6c035672aa2b19b4ea07a5a061dbd4d36c02f6fcf6e2990c47",
     "icons/apps/imprint.svg": "c4a553b26ac63db5dee54210f0958cd14ab33de91b855db22ffa62cee678b4eb"
   }

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="disk_management-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.100" /><stop offset="1" stop-color="palette:neutral.532" /></linearGradient></defs>
+<path d="M6 12L42.6 12C43.988 12 45.6 13.612 45.6 15.6L45.6 32.4C45.6 34.388 43.988 36 42.6 36L6 36C4.012 36 2.4 34.388 2.4 32.4L2.4 15.6C2.4 13.612 4.012 12 6 12Z" fill="url(#disk_management-20-g1)" />
+<path d="M6 13.2L42.6 13.2C43.325 13.2 44.4 14.275 44.4 15.6L44.4 32.4C44.4 33.725 43.325 34.8 42.6 34.8L6 34.8C4.675 34.8 3.6 33.725 3.6 32.4L3.6 15.6C3.6 14.275 4.675 13.2 6 13.2Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="2.4" />
+<path d="M9.6 16.8L21.6 16.8L21.6 24L9.6 24Z" fill="palette:blue.600" fill-opacity="1.0" />
+<path d="M21.6 16.8L31.2 16.8L31.2 24L21.6 24Z" fill="palette:accent.purple.dark" fill-opacity="1.0" />
+<path d="M31.2 16.8L40.8 16.8L40.8 24L31.2 24Z" fill="palette:accent.green.dark" fill-opacity="1.0" />
+<path d="M9.6 28.8L26.4 28.8L26.4 31.2L9.6 31.2Z" fill="palette:neutral.724" fill-opacity="0.6" />
+<path d="M36 28.8L38.4 28.8L38.4 31.2L36 31.2Z" fill="palette:accent.green.dark" fill-opacity="1.0" />
+</svg>

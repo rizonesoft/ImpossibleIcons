@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="security-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.300" /><stop offset="1" stop-color="palette:blue.750" /></linearGradient><linearGradient id="security-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:paper.white" /><stop offset="1" stop-color="palette:paper.white" /></linearGradient><linearGradient id="security-20-g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:accent.green.pale" /><stop offset="1" stop-color="palette:accent.green.dark" /></linearGradient></defs>
+<g><path d="M22.8 4.8L38.4 10.56L38.4 22.08C38.4 31.68 30.6 39.36 22.8 43.2C15 39.36 7.2 31.68 7.2 22.08L7.2 10.56Z" fill="url(#security-20-g1)" />
+<path d="M23.385 34.56C23.385 40.074 27.925 44.88 33.525 44.88C39.114 44.88 43.584 40.074 43.584 34.56C43.584 29.046 39.114 24.576 33.525 24.576C27.925 24.576 23.385 29.046 23.385 34.56Z" fill="url(#security-20-g2)" />
+<path d="M24.555 34.56C24.555 39.438 28.571 43.44 33.525 43.44C38.478 43.44 42.432 39.438 42.432 34.56C42.432 29.682 38.478 25.728 33.525 25.728C28.571 25.728 24.555 29.682 24.555 34.56Z" fill="url(#security-20-g3)" />
+<path d="M29.04 34.56L32.628 38.093L38.458 31.469" fill="none" stroke="palette:paper.white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></g>
+</svg>

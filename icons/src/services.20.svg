@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="services-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.020" /><stop offset="1" stop-color="palette:neutral.244" /></linearGradient><linearGradient id="services-20-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.652" /><stop offset=".48" stop-color="palette:neutral.796" /><stop offset="1" stop-color="palette:neutral.950" /></linearGradient></defs>
+<path d="M4.8 2.4L38.4 2.4C39.725 2.4 40.8 3.475 40.8 4.8L40.8 38.4C40.8 39.725 39.725 40.8 38.4 40.8L4.8 40.8C3.475 40.8 2.4 39.725 2.4 38.4L2.4 4.8C2.4 3.475 3.475 2.4 4.8 2.4Z" fill="url(#services-20-g1)" />
+<path d="M4.8 3.6L38.4 3.6C39.063 3.6 39.6 4.137 39.6 4.8L39.6 38.4C39.6 39.063 39.063 39.6 38.4 39.6L4.8 39.6C4.137 39.6 3.6 39.063 3.6 38.4L3.6 4.8C3.6 4.137 4.137 3.6 4.8 3.6Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="2.4" />
+<path d="M2.4 2.4L40.8 2.4L40.8 7.2L2.4 7.2Z" fill="palette:blue.600" fill-opacity="1.0" />
+<path d="M7.2 9.6L9.6 9.6L9.6 12L7.2 12Z" fill="palette:accent.green.dark" fill-opacity="1.0" />
+<path d="M12 9.6L33.6 9.6L33.6 12L12 12Z" fill="palette:neutral.508" fill-opacity="1.0" />
+<path d="M7.2 16.8L9.6 16.8L9.6 19.2L7.2 19.2Z" fill="palette:accent.green.dark" fill-opacity="1.0" />
+<path d="M12 16.8L33.6 16.8L33.6 19.2L12 19.2Z" fill="palette:neutral.508" fill-opacity="1.0" />
+<path d="M7.2 24L9.6 24L9.6 26.4L7.2 26.4Z" fill="palette:accent.green.dark" fill-opacity="1.0" />
+<path d="M12 24L33.6 24L33.6 26.4L12 26.4Z" fill="palette:neutral.508" fill-opacity="1.0" />
+<path d="M7.2 31.2L9.6 31.2L9.6 33.6L7.2 33.6Z" fill="palette:accent.green.dark" fill-opacity="1.0" />
+<path d="M12 31.2L33.6 31.2L33.6 33.6L12 33.6Z" fill="palette:neutral.508" fill-opacity="1.0" />
+<path d="M28.992 35.2C28.992 32.819 31.055 30.24 33.6 30.24C36.781 30.24 39.36 32.819 39.36 35.2C39.36 37.321 36.781 39.36 33.6 39.36C31.055 39.36 28.992 37.321 28.992 35.2Z" fill="palette:blue.100" />
+<path d="M33.6 26.82L35.1 26.94L36.18 24.036L40.236 25.716L38.94 28.536L40.092 29.508L40.932 30.66L42.342 29.364L43.182 33.42L41.73 34.2L41.79 35.2L41.73 36.2L43.182 36.92L42.342 40.236L40.932 38.94L40.092 40.092L38.94 40.932L40.236 42.342L36.18 43.182L35.1 41.73L33.6 41.79L32.4 41.73L31.536 43.182L28.291 42.342L29.328 40.932L28.406 40.092L27.629 38.94L25.373 40.236L24.029 36.92L26.352 36.2L26.256 35.2L26.352 34.2L24.029 33.42L25.373 29.364L27.629 30.66L28.406 29.508L29.328 28.536L28.291 25.716L31.536 24.036L32.4 26.94ZM30.24 35.2C30.24 36.746 31.744 38 33.6 38C35.92 38 37.8 36.746 37.8 35.2C37.8 33.654 35.92 31.8 33.6 31.8C31.744 31.8 30.24 33.654 30.24 35.2Z" fill="url(#services-20-steel)" fill-rule="evenodd" />
+</svg>

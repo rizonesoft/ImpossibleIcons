@@ -34,9 +34,10 @@
     }
   },
   "name": "dll_default",
-  "sheet_pixels": "a4b0673a27a723ce5d24526224218801e471cf6c094e22b946f596b5d9a22b3d",
+  "sheet_pixels": "fc4c463c98d55b1fe112bc51eefeafd6e20c35df777a6c563a69eb31592cf40a",
   "sources": {
     "icons/src/dll_default.16.svg": "2eb05fd6439f1b6830799ae8b3950e463358891b22b65d0a0223e58221e28033",
+    "icons/src/dll_default.20.svg": "9471f15dc13a551adb8e8b206591964f4552ced3abe23252a5d3328e761b389c",
     "icons/src/dll_default.24.svg": "69d292d76dd9b3d9c0db662a314317da287df550ca9e36e38c2bfc274240df8a",
     "icons/src/dll_default.svg": "74356127b3f66aab0e60202993185a680f13dfb1b6c499edc01901e6336c61bb"
   }

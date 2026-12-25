@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="chess-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4FB8FA" /><stop offset="1" stop-color="#1450C8" /></linearGradient></defs>
+<path d="M12 4.8L16.8 4.8L16.8 12L21.6 12L21.6 4.8L26.4 4.8L26.4 12L31.2 12L31.2 4.8L36 4.8L36 17.76L31.2 24L32.8 36L36 36L36 43.2L12 43.2L12 36L15.2 36L16.8 24L12 17.76Z" fill="url(#chess-20-g1)" />
+<path d="M16.8 21.6L31.2 21.6L31.2 24L16.8 24Z" fill="#1450C8" />
+</svg>

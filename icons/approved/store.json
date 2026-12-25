@@ -34,9 +34,10 @@
     }
   },
   "name": "store",
-  "sheet_pixels": "6669b9fe1c10fb4f7f707d9e15c5ad8877db0a3b5fb4cea93e98747f3aa1b8d2",
+  "sheet_pixels": "6e34aaaf34a1213b4987eaba1704411134743b89040c4661138e3ca5b73eadd8",
   "sources": {
     "icons/src/store.16.svg": "8ef3f6016e19a9475d839018765d03403252c57ebc016034ad18002448045679",
+    "icons/src/store.20.svg": "a18e44ccd48989706bad38e97bd31e1c448eb4ab65390eb9ed1db3b5affeb1ad",
     "icons/src/store.24.svg": "25775bf34706804146088fd29317fb16f3275c9fa226d3f248b27a96cf81a4fa",
     "icons/src/store.svg": "e729ac63d1507a2cb5234a828a800ea3203033a49008c59c4f3ce98768b7d227"
   }

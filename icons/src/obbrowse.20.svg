@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="obbrowse-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:manila.back.top" /><stop offset="1" stop-color="palette:manila.back.bottom" /></linearGradient><linearGradient id="obbrowse-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:manila.front.top" /><stop offset="1" stop-color="palette:manila.front.bottom" /></linearGradient><linearGradient id="obbrowse-20-g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.400" /><stop offset="1" stop-color="palette:blue.600" /></linearGradient><linearGradient id="obbrowse-20-g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:accent.purple.light" /><stop offset="1" stop-color="palette:accent.purple.dark" /></linearGradient><linearGradient id="obbrowse-20-g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.150" /><stop offset="1" stop-color="palette:logo.top.end" /></linearGradient><linearGradient id="obbrowse-20-g6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.150" /><stop offset="1" stop-color="palette:logo.top.end" /></linearGradient></defs>
+<path d="M2.4 16.8L2.4 9.6Q2.4 7.2 4.8 7.2L18 7.2L19.2 9.6L43.2 9.6Q45.6 9.6 45.6 10.8L45.6 16.8Z" fill="url(#obbrowse-20-g1)" />
+<path d="M4.8 12L43.2 12L43.2 16.8L4.8 16.8Z" fill="palette:manila.reflected" />
+<path d="M3.6 14.4L44.4 14.4C45.063 14.4 45.6 14.937 45.6 15.6L45.6 44.8C45.6 45.242 45.063 45.6 44.4 45.6L3.6 45.6C2.937 45.6 2.4 45.242 2.4 44.8L2.4 15.6C2.4 14.937 2.937 14.4 3.6 14.4Z" fill="url(#obbrowse-20-g2)" />
+<path d="M12 19.2L14.4 19.2L14.4 38.4L12 38.4Z" fill="palette:blue.700" fill-opacity="1.0" />
+<path d="M12 26.4L33.6 26.4L33.6 28.8L12 28.8Z" fill="palette:blue.700" fill-opacity="1.0" />
+<path d="M12 36L24 36L24 38.4L12 38.4Z" fill="palette:blue.700" fill-opacity="1.0" />
+<path d="M9.6 19.2C9.6 21.188 11.212 22.8 13.2 22.8C15.188 22.8 16.8 21.188 16.8 19.2C16.8 18.206 15.188 17.4 13.2 17.4C11.212 17.4 9.6 18.206 9.6 19.2Z" fill="url(#obbrowse-20-g3)" />
+<path d="M31.2 27.6C31.2 29.588 32.812 31.2 34.8 31.2C36.788 31.2 38.4 29.588 38.4 27.6C38.4 25.612 36.788 24 34.8 24C32.812 24 31.2 25.612 31.2 27.6Z" fill="url(#obbrowse-20-g4)" />
+<path d="M21.6 37.2C21.6 39.188 23.212 40.8 25.2 40.8C27.188 40.8 28.8 39.188 28.8 37.2C28.8 35.212 27.188 33.6 25.2 33.6C23.212 33.6 21.6 35.212 21.6 37.2Z" fill="url(#obbrowse-20-g5)" />
+<path d="M19.2 27.6C19.2 29.588 20.812 31.2 22.8 31.2C24.788 31.2 26.4 29.588 26.4 27.6C26.4 25.612 24.788 24 22.8 24C20.812 24 19.2 25.612 19.2 27.6Z" fill="url(#obbrowse-20-g6)" />
+</svg>

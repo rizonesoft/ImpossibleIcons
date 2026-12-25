@@ -45,7 +45,7 @@ class Archives(Folder):
         time.tzset()
         self.assertEqual(files["notes.md"].decode().strip(), re.split(r"(?m)^## .*\n", (ROOT / "CHANGELOG.md").read_text())[1].strip())
         names = json.loads((ROOT / "catalogue.json").read_bytes())["icons"]
-        svg = {f"{n}{v}.svg" for n in names for v in ("", ".24", ".16")}
+        svg = {f"{n}{v}.svg" for n in names for v in ("", ".24", ".20", ".16")}
         ico = {f"{n}.ico" for n in names}
         png = {f"png/{s}/{n}.png" for n in names for s in website.SIZES}
         want = {"": {f"svg/{n}" for n in svg} | {f"ico/{n}" for n in ico} | png | {"catalogue.json"}, "svg-": svg, "ico-": ico}
@@ -89,12 +89,13 @@ class Archives(Folder):
                 self.assertEqual(struct.unpack_from("<HH", made), (0, 1))
                 self.assertTrue(all(w == h and (colours, zero, planes, bits) == (0, 0, 1, 32) for w, h, colours, zero, planes, bits, _, _ in inside))
                 with Image.open(io.BytesIO(made)) as icon:     # and a reader of ICO files that is not ours finds the same pictures
-                    self.assertEqual({w for w, _ in icon.info["sizes"]}, set(website.SIZES) - {72, 96})
-                    icon.size = (32, 32)
-                    with Image.open(io.BytesIO(pictures[32])) as same:
-                        self.assertEqual(icon.convert("RGBA").tobytes(), same.convert("RGBA").tobytes())
-                self.assertEqual({w or 256: made[at:at + size] for w, *_, size, at in inside}, {s: p for s, p in pictures.items() if s not in (72, 96)}, name)
-            for variant in ("", ".24", ".16"):
+                    self.assertEqual({w for w, _ in icon.info["sizes"]}, set(website.ICO))
+                    for side in (20, 32, 40):     # Windows takes 20 and 40 at 125 and 250 percent
+                        icon.size = (side, side)
+                        with Image.open(io.BytesIO(pictures[side])) as same:
+                            self.assertEqual(icon.convert("RGBA").tobytes(), same.convert("RGBA").tobytes())
+                self.assertEqual({w or 256: made[at:at + size] for w, *_, size, at in inside}, {s: p for s, p in pictures.items() if s in website.ICO}, name)
+            for variant in ("", ".24", ".20", ".16"):
                 source = next(ROOT.glob(f"icons/*/{name}{variant}.svg")).read_bytes()
                 for kind, path in (("", f"svg/{name}{variant}.svg"), ("svg", f"{name}{variant}.svg")):
                     self.assertEqual(held[kind].read(path), real(source), path)

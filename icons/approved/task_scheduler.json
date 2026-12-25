@@ -34,9 +34,10 @@
     }
   },
   "name": "task_scheduler",
-  "sheet_pixels": "78ec0c4be2ef34ff3f9afb3fbaf96493b2189d13443307e5aea2ae4cd88211c3",
+  "sheet_pixels": "0c343c45e332c9b69be0388f4ba15f98bf15b505485f59a1b57bcb66c1503ea3",
   "sources": {
     "icons/src/task_scheduler.16.svg": "91fa59fb4cd9e039d0a8cbff1934cf1921c19fa1d15f18e3f25b8123681b9af7",
+    "icons/src/task_scheduler.20.svg": "81024a64257237c44fc6d6df194acb79152ba5b9e70f108ffd4d313c507d80c3",
     "icons/src/task_scheduler.24.svg": "df12ecba5d5a3f4939922de20c5f93d1b30a3b5e5e3470de6cf3b0159548ca22",
     "icons/src/task_scheduler.svg": "2807f244304965e4b6d5507102484a3d6f6d8bf06ba33dd501275fddce556ee8"
   }

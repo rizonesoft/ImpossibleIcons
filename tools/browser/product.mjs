@@ -43,7 +43,7 @@ export default async function ({browser, engine, address, say, shots}) {
     const last = 6 + 16 * (sizes.length - 1);
     return {sizes, whole: data.getUint32(last + 8, true) + data.getUint32(last + 12, true) === data.byteLength, png: data.getUint32(data.getUint32(18, true)) === 0x89504e47};
   });
-  if (made.sizes.join() !== '16,24,32,48,64,128,256' || !made.whole || !made.png) say(`${engine}: a damaged ICO ${JSON.stringify(made)}`);
+  if (made.sizes.join() !== '16,20,24,32,40,48,64,128,256' || !made.whole || !made.png) say(`${engine}: a damaged ICO ${JSON.stringify(made)}`);
   await context.close();
   // Every archive on a phone and on a desk, by day and by night: one press, and what arrives is the file of the website.
   for (const width of [390, 1280]) for (const theme of ['light', 'dark']) {
@@ -64,13 +64,13 @@ export default async function ({browser, engine, address, say, shots}) {
     await other.close();
   }
   // Every file of an icon, on its page on a phone and in the panel on a desk.
-  const files = ['ico/mail.ico', 'svg/mail.svg', 'svg/mail.24.svg', 'svg/mail.16.svg', ...[16, 24, 32, 48, 64, 72, 96, 128, 256].map(s => `png/${s}/mail.png`)];
+  const files = ['ico/mail.ico', 'svg/mail.svg', 'svg/mail.24.svg', 'svg/mail.20.svg', 'svg/mail.16.svg', ...[16, 20, 24, 32, 40, 48, 60, 64, 72, 80, 96, 128, 256].map(s => `png/${s}/mail.png`)];
   for (const [place, width] of [['/icons/mail/', 390], ['/#mail', 1280]]) {
     const other = await browser.newContext({viewport: {width, height: 900}}), one = await other.newPage(), links = one.locator('.icon .get a[download]');
     await one.goto(address + place, {waitUntil: 'load'}); await links.first().waitFor({timeout: 6000}).catch(() => {});
     if (await links.count() !== files.length) say(`${engine}: ${await links.count()} files to take and not ${files.length}`, other);
     else for (const [i, name] of files.entries()) {
-      if (i === 8) await one.waitForTimeout(1100);     // Chromium takes ten downloads in a second and drops the next
+      if (i % 8 === 7) await one.waitForTimeout(1100);     // Chromium takes ten downloads in a second and drops the next
       const wanted = await (await one.request.get(`${address}/${name}`)).body(), [came] = await Promise.all([one.waitForEvent('download', {timeout: 8000}).catch(() => null), links.nth(i).click()]);
       if (!came || came.suggestedFilename() !== name.split('/').pop() || !readFileSync(await came.path()).equals(wanted)) say(`${engine}: button ${i + 1} does not bring ${name}`, other);
     }

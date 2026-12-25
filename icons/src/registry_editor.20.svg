@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<path d="M19.2 10.8L33.6 16.8L19.2 25.2L4.8 16.8Z" fill="palette:registry.glint" /><path d="M4.8 16.8L19.2 25.2L19.2 40.8L4.8 33.3Z" fill="palette:registry.edge" /><path d="M19.2 25.2L33.6 16.8L33.6 33.3L19.2 40.8Z" fill="palette:registry.teal.dark" /><path d="M4.8 22.8L19.2 30.6L33.6 22.8" fill="none" stroke="palette:registry.shadow" stroke-opacity=".35" stroke-width="2.4" /><path d="M4.8 28.8L19.2 35.1L33.6 28.8" fill="none" stroke="palette:registry.shadow" stroke-opacity=".35" stroke-width="2.4" />
+<path d="M33.6 7.2L38.4 9.6L33.6 12L28.8 9.6Z" fill="palette:registry.glint" /><path d="M28.8 9.6L33.6 12L33.6 16L28.8 14.4Z" fill="palette:registry.edge" /><path d="M33.6 12L38.4 9.6L38.4 14.4L33.6 16Z" fill="palette:registry.teal.dark" />
+<path d="M40.8 24L45.6 26.4L40.8 28.8L36 26.4Z" fill="palette:registry.glint" /><path d="M36 26.4L40.8 28.8L40.8 33.3L36 31.5Z" fill="palette:registry.edge" /><path d="M40.8 28.8L45.6 26.4L45.6 31.5L40.8 33.3Z" fill="palette:registry.teal.dark" />
+</svg>

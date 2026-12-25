@@ -89,7 +89,11 @@ def inventory(root, sizes, errors=None, *, status=None):
                 variants[size] = drawing(root, variant)
                 verify(variant, variants[size]['sha256'])
                 sources.remove(variant)
-            for size in sizes:
+            twenty = path.with_suffix('.20.svg')
+            if twenty in sources:  # checked like the others, and not named: the contract asks for no 20 pixels
+                verify(twenty, drawing(root, twenty)['sha256'])
+                sources.remove(twenty)
+            for size in pack_inputs.SIZES:  # all that are shipped; the manifest names those of the contract
                 png = root / 'icons/color' / str(size) / (path.stem + '.png')
                 verify(png, hashlib.sha256(png.read_bytes()).hexdigest())
                 with Image.open(png) as image:

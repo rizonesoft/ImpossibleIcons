@@ -34,9 +34,10 @@
     }
   },
   "name": "resource_monitor",
-  "sheet_pixels": "529cae4191d45bc9f010a47b4982501bc801d533142cd8fc55a6f95cb8ec8b65",
+  "sheet_pixels": "4436f1f2e234e4f88a41090b2b71e8d9eb9a321080a50fcf8e06579c49fcc478",
   "sources": {
     "icons/src/resource_monitor.16.svg": "90d6eef8877264698901bb76ebad425832313f870dbe56003bb775ed1df71299",
+    "icons/src/resource_monitor.20.svg": "db09f2ebe9ef792db1b20fb417c2f81e5701516fc6ceb59dff3f002bcc9b57f2",
     "icons/src/resource_monitor.24.svg": "aa614e2f12ebef3661f7fa2067ee800cf6ac56359049f9b06813b421a888cb67",
     "icons/src/resource_monitor.svg": "e9c217941fee8e93110fedc10bef76a3e9dde29049482ac21ccdb10c67a1e31b"
   }

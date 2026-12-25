@@ -52,7 +52,7 @@ class Site(Pages):
 
     def test_an_archive_holds_every_file_of_every_icon(self):
         """What the catalogue names and the page of an icon offers, byte for byte, and nothing else."""
-        one = lambda n: [f"svg/{n}.svg", f"svg/{n}.24.svg", f"svg/{n}.16.svg", f"ico/{n}.ico"] + [f"png/{s}/{n}.png" for s in (16, 24, 32, 48, 64, 72, 96, 128, 256)]
+        one = lambda n: [f"svg/{n}.svg", f"svg/{n}.24.svg", f"svg/{n}.20.svg", f"svg/{n}.16.svg", f"ico/{n}.ico"] + [f"png/{s}/{n}.png" for s in (16, 20, 24, 32, 40, 48, 60, 64, 72, 80, 96, 128, 256)]
         names = json.loads(self.files["catalogue.json"])["icons"]
         whole = {path: path for name in names for path in one(name)} | {"LICENSE.txt": "LICENSE.txt", "catalogue.json": "catalogue.json"}
         drawn = {path.removeprefix("svg/"): path for path in whole if path.startswith("svg/")} | {"LICENSE.txt": "LICENSE.txt"}

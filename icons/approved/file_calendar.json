@@ -34,9 +34,10 @@
     }
   },
   "name": "file_calendar",
-  "sheet_pixels": "16b9a1a7d2778e23f527ede227847a20fbe515566853cf73e0480e1795b807f0",
+  "sheet_pixels": "a647a9e8b85a5523d7e7494ae161c9a9652857fd59fccb73fcc18781924debce",
   "sources": {
     "icons/src/file_calendar.16.svg": "ea5e6e501bca44f38a61a5e5820b9b58d009b149e3a2da8dd824aff61c4aed5e",
+    "icons/src/file_calendar.20.svg": "e8c486c7eae8c0415190c07ad580ccc69526082fd549a4030983e2f00059f8bd",
     "icons/src/file_calendar.24.svg": "165b9a771644325bc5da23d7a659dfc9faab22b6f96ba447e6f401752fa49cea",
     "icons/src/file_calendar.svg": "e102a38816d124bc9f1600839f453dd826ccd7d89b71285859a699940eca2dcc"
   }

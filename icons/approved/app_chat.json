@@ -34,9 +34,10 @@
     }
   },
   "name": "app_chat",
-  "sheet_pixels": "42731db30e03f8ae998e2097e6e5ede0376f26bb2f859479318c834040f4ee25",
+  "sheet_pixels": "2ee4fb27b8a556f0959794b8c8e7923b34f61dceadea71887633c7b38ff85454",
   "sources": {
     "icons/apps/chat.16.svg": "91c9b3c6af025b200b20fac414bd248b2e62ffd65cba38255813a5d9c17e1e19",
+    "icons/apps/chat.20.svg": "d833e850f4a1c8fd1977cfe8dba56738375a1528b2c01852cba5ecde855e0a51",
     "icons/apps/chat.24.svg": "d48800f3716e1ed1980028cea237d5adc1f369a4f4754aee02599fa8aa080806",
     "icons/apps/chat.svg": "01ca67981c4b8947c1f385f7ebea096606a4336a56c7abf7814bed607a1f40b9"
   }

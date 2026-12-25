@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="folder_libraries-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:manila.back.top" /><stop offset="1" stop-color="palette:manila.back.bottom" /></linearGradient><linearGradient id="folder_libraries-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:manila.front.top" /><stop offset="1" stop-color="palette:manila.front.bottom" /></linearGradient></defs>
+<path d="M2.4 16.8L2.4 9.6Q2.4 7.2 4.8 7.2L18 7.2L19.2 9.6L43.2 9.6Q45.6 9.6 45.6 10.8L45.6 16.8Z" fill="url(#folder_libraries-20-g1)" />
+<path d="M4.8 12L43.2 12L43.2 16.8L4.8 16.8Z" fill="palette:manila.reflected" />
+<path d="M3.6 14.4L44.4 14.4C45.063 14.4 45.6 14.937 45.6 15.6L45.6 42C45.6 42.663 45.063 43.2 44.4 43.2L3.6 43.2C2.937 43.2 2.4 42.663 2.4 42L2.4 15.6C2.4 14.937 2.937 14.4 3.6 14.4Z" fill="url(#folder_libraries-20-g2)" />
+<path d="M9.6 19.2L14.4 19.2L14.4 40.8L9.6 40.8Z" fill="palette:blue.600" fill-opacity="1.0" />
+<path d="M16.8 21.6L19.2 21.6L19.2 40.8L16.8 40.8Z" fill="palette:accent.purple.dark" fill-opacity="1.0" />
+<path d="M21.6 19.2L26.4 19.2L26.4 40.8L21.6 40.8Z" fill="palette:logo.top.end" fill-opacity="1.0" />
+<path d="M29.2 21.6L32.933 20.16L36.667 38.88L32.933 40.032Z" fill="palette:accent.orange" fill-opacity="1.0" />
+</svg>

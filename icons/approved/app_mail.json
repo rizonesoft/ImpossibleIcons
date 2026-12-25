@@ -34,9 +34,10 @@
     }
   },
   "name": "app_mail",
-  "sheet_pixels": "7b3349331533a05f286ca33f0c65760dd2c4ab7590f2016ca278d9b7d9a39f7f",
+  "sheet_pixels": "f7504a3c1e8ff83377e4d05f4ba4f87e927bee661190fb9fdf2f9801a64b333e",
   "sources": {
     "icons/apps/mail.16.svg": "f7b5f90270c548562bc4908b167788bb350d6bcb096fd2b5bc1c82fa4381f96b",
+    "icons/apps/mail.20.svg": "a13c0759e364a9e5226f35927b86ce784211736a42c08614a74ecbd0dc382caf",
     "icons/apps/mail.24.svg": "af969cca55ca040df495e57a48bbc9aa41c9340296a8d603d0276728e57fcad5",
     "icons/apps/mail.svg": "35b1432ff8e5d67d20184bacee4e2106ee818dc6f501740787cd7242560af50d"
   }

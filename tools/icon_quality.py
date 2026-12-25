@@ -14,10 +14,11 @@ from xml.etree import ElementTree
 from PIL import Image, ImageChops, ImageDraw, ImageStat
 
 from check_icons import render
+import pack_inputs
 import palette
 
 ROOT = Path(__file__).resolve().parents[1]
-SIZES = (16, 20, 24, 32, 48, 64, 72, 96, 128, 256)
+SIZES = (16, 20, 24, 32, 48, 64, 72, 96, 128, 256)  # judged one by one; 40, 60 and 80 show the main drawing between two of them
 STATUSES = ("draft", "generated", "hand-authored")
 FAMILIES = {"apps": SIZES, "system-16": (16,), "system-24": (20, 24), "system-main": SIZES[3:],
             "later": SIZES}
@@ -35,7 +36,7 @@ def hashes(root):
 
 
 def drawings(directory, names):
-    return {f"icons/{directory}/{name}{suffix}.svg" for name in names for suffix in ("", ".16", ".24")}
+    return {f"icons/{directory}/{name}{suffix}.svg" for name in names for suffix in ("", ".16", ".20", ".24")}
 
 
 def inventory(root, family="apps"):
@@ -52,9 +53,9 @@ def inventory(root, family="apps"):
     expected = drawings(directory, names)
     actual = {p.relative_to(root).as_posix() for p in (root / "icons" / directory).rglob("*") if p.is_file()}
     extra = drawings(directory, later)
-    if (len(names) != count or len(set(names)) != design[key] or sorted(expected) != sorted(design["files"])
+    if (len(names) != count or len(set(names)) != design[key] or not expected >= set(design["files"]) or len(design["files"]) != 3 * count
             or actual != expected | extra):
-        raise ValueError(f"{family} inventory differs from the {count} approved triples and the later families "
+        raise ValueError(f"{family} inventory differs from the {count} approved drawings and the later families "
                          f"of icons/status.json: {sorted(actual ^ (expected | extra))}")
     folder = root / "icons/color"
     if family == "later":
@@ -64,7 +65,7 @@ def inventory(root, family="apps"):
         known = {p.stem for part in ("apps", "src") for p in (root / "icons" / part).glob("*.svg")}
         if stray := sorted(p.relative_to(folder).as_posix() for p in folder.rglob("*.png") if p.stem not in known):
             raise ValueError(f"exports without a drawing: {', '.join(stray)}")
-    exports = {f"{size}/{name}.png" for name in names for size in SIZES if size != 20}
+    exports = {f"{size}/{name}.png" for name in names for size in pack_inputs.SIZES}
     found = {p.relative_to(folder).as_posix() for p in folder.rglob("*.png") if p.stem in names}
     if found != exports:
         raise ValueError(f"{family} exports differ: {sorted(found ^ exports)}")
@@ -91,9 +92,9 @@ def check_edges(svg, size, name):
 
 
 def measure(root, name, size, digests, directory="apps", lookup=None):
-    suffix = ".16" if size == 16 else ".24" if size <= 24 else ""
+    suffix = f".{size}" if size <= 24 else ""
     source = f"{directory}/{name}{suffix}.svg"
-    export = None if size == 20 else f"{size}/{name}.png"
+    export = f"{size}/{name}.png"
 
     def read(folder, path):
         data = (root / folder / path).read_bytes()

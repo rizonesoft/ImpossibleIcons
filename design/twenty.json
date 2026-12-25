@@ -1,0 +1,669 @@
+{
+ "browser": {
+  "from": "24",
+  "source": "a069076b259959bb233f4196e308365fc28e7f478b9c2bf1345a468054d7a6a2",
+  "drawing": "71caeba95473f2c63e6c363ee0ad4992bb8d316ea8d12023cbf0b77486356647"
+ },
+ "calculator": {
+  "from": "24",
+  "source": "c9c0c3a9ddb908829c165c10bb819f74a67b7006ffee7b14efcc010a6c6119e4",
+  "drawing": "5e7cab507a0f24313127cd66867d87ae566162fc670ddb4170cfec5cf6621a00"
+ },
+ "calendar": {
+  "from": "24",
+  "source": "ed06203c53658b392bda09126db1d7b6e4db87080c666b5e6ba4d1c4536193df",
+  "drawing": "6ba5c3448dedae0b7e1432a2f933e95a6538578302fb6f78bd9c84662fa89faf"
+ },
+ "camera": {
+  "from": "24",
+  "source": "520e0cceedc81fa1b5c495eafe53bc9115fa57fad3c23056da9e21a22097876c",
+  "drawing": "1e10c67c5ac18c4d0cc710391f8ff40a20721f8f07525c3b11c35ae6c9fd0885"
+ },
+ "charactermap": {
+  "from": "24",
+  "source": "d0a60d7a58c570904010cd4b9bbf3a364495348638654192842fa9871f40735a",
+  "drawing": "301d9ebf6d2257a50df0439e6d7ae6461b6456751d762ee11de96e5b432ec271"
+ },
+ "chat": {
+  "from": "16",
+  "source": "91c9b3c6af025b200b20fac414bd248b2e62ffd65cba38255813a5d9c17e1e19",
+  "drawing": "d833e850f4a1c8fd1977cfe8dba56738375a1528b2c01852cba5ecde855e0a51",
+  "why": "The three dots of the 24 run into one line here."
+ },
+ "chess": {
+  "from": "24",
+  "source": "65432656b68d837c94f3745c8c1072a2f7376c9abd301261d66bf4a2d3d45cc9",
+  "drawing": "8239a3f655ce54cdce6c6c569077c58475541683447244eec4a6e0d8f7c1b8eb"
+ },
+ "clock": {
+  "from": "24",
+  "source": "a9659b1b45b2e06334e3fa4e895db3aec826b29b0accc0a02fc91b2a40936fae",
+  "drawing": "c464c807d10657a5e895915fdb3e0afe0182b17340d002ada4e0cfc7a85ac8cc"
+ },
+ "cloud_files": {
+  "from": "24",
+  "source": "878f03edf07b5fc13af8c4f18557f7b2354870a922230fe2f2a465a03697c4f0",
+  "drawing": "272467ff85010dc368fc7ea50c3433033e203a283574a81ddb4ebb94af9c7a4a"
+ },
+ "colophon": {
+  "from": "16",
+  "source": "fc95b18bb58bcf8796d39aed1117e6ed0e0f9da56e8e225506abae2f7a4463d8",
+  "drawing": "e5a8aa5988c0c7756709edae7d81ba443b341eb4a62a5f2e2f04da9a31d5d4a3",
+  "why": "The bold sign of the 24 covers the corner of the page here."
+ },
+ "colorpicker": {
+  "from": "24",
+  "source": "0abf18aa386da829c68b463e126a23cad670908f51b2033ab4889dfcd7a75d47",
+  "drawing": "64f741f0c93d3066e83dff470f53a69ac146110a65b50ffdc4192308963ac389"
+ },
+ "command": {
+  "from": "24",
+  "source": "651104639aec7b753d871a105b62a5a4689978a458de9cba01c922ae993c5255",
+  "drawing": "4c8691632f8fc2890f402416e60963f32036baf12cc7c4e01281ec8e32d5c658"
+ },
+ "compare": {
+  "from": "24",
+  "source": "501cbd6eed2b56d12505ba5286aba00109506bac78e5d4eb824168a760cc8fbe",
+  "drawing": "b16b78f9a387b42f8adca2eda38f58bdf755de8900a0e58df1947186ab5004b1"
+ },
+ "computer": {
+  "from": "24",
+  "source": "2a7ee8453577436f40e06ab1ee6dfc322a72c6aa02f93a86813031856dfec386",
+  "drawing": "b8134f974dfad98f604ddaa61805ba28d89fbadf6aef3415cc532b281a8a4e2c"
+ },
+ "computer_management": {
+  "from": "24",
+  "source": "065d8a06f4fd66f741530cb86eade7dfe3f2de3bc9da2588fcf9ef66df6e86e2",
+  "drawing": "702bbc7766cbfe96f634b3dc74e967bf2a611dd911bea48bff40ab1981cf076b"
+ },
+ "control_panel": {
+  "from": "24",
+  "source": "2dd7a19a756abe2a15766c232ceb0878db9fb03b31edba09a678bf22220d944c",
+  "drawing": "e0b43c28123dac71908617a41b3273ccdb675e36c92579ee4a856ba51dcd3ec8"
+ },
+ "device_camera": {
+  "from": "24",
+  "source": "362b1d59767d56ffad72e82d16b7f44c321037a30a14c118bfc207584b49a8a1",
+  "drawing": "c0140ae42b868220e21b3505977b8d1c268eb02e462addc6e501bddc95bf807d"
+ },
+ "device_generic": {
+  "from": "24",
+  "source": "b6c0bc3dc1b7ae3d1d67b491a9b393a0a30116cb995f1179065a769891fb7a0d",
+  "drawing": "aa230cc63875b693adbbef7320e6a8c49cec67c8e002ad9ac8017e6d19efc50e"
+ },
+ "device_keyboard": {
+  "from": "hand",
+  "source": "1a703f6cd8502e06940c2655841890a2a6e5b1152620cf781d2448127b55f762",
+  "drawing": "a0ea8eb2ea7e65b9816d8f5e7600e03597bd909e95eece7fbb99363a413b64e5",
+  "why": "The keys of its 24 are more than 20 pixels hold, and those of its 16 get unequal gaps."
+ },
+ "device_manager": {
+  "from": "24",
+  "source": "a9e9d327468f8708edf0a27f2fbac1f16206f1e8201c77c5a39e06d1299d9c60",
+  "drawing": "f0d6d9bb2597b4ba456c66353c8eda455e28931b62d80dae47cdff684ecaa815"
+ },
+ "device_mouse": {
+  "from": "24",
+  "source": "c410bdcf53f14202bfb481cbfd4c59b587c12be65e68225d126a2236f0d71754",
+  "drawing": "4a151248a111c7bd5064b070276f69f501dba047b7d762f818795e78e100f9cb"
+ },
+ "device_printer": {
+  "from": "24",
+  "source": "ce06774206ed8d4a745e7607f6995a3f8b9bd1341e8759fde7a4e1b07fcaf4e1",
+  "drawing": "ab125177d19c3114b85e8c410fcb638cbd114d8d0cbf29916e6ecfe3894489ff"
+ },
+ "device_scanner": {
+  "from": "24",
+  "source": "c4375a6e5c451a314852b75e36cdbb1e92638b592669d0848a0e106d36afa140",
+  "drawing": "40f7fdc7332ab2f81232e1973ddb14ec69571cba351a7dfe0ecbf07ec27e2eeb"
+ },
+ "device_speakers": {
+  "from": "24",
+  "source": "7aadbe192ac601277c573dfc3b480ccce8f9563d81b5d71cf9ffd2047becca3f",
+  "drawing": "a816f89c7b3108619fbea4e7a0d4570efb129ca917b5be8568fc00ea785973b9"
+ },
+ "disk_management": {
+  "from": "24",
+  "source": "91bdc9def706370f4f03905ba9d9f2f6a81da77533f83023352c94bff90fa39b",
+  "drawing": "4c0a1bba85168e021caa5c4eb91021bacf1cc65a9277af326732ab4392867ff4"
+ },
+ "diskmap": {
+  "from": "24",
+  "source": "a08f92d56f620768b013effdaabcbab82c8e518914db590df74bf15505b0a9cf",
+  "drawing": "10249975cede448cc2c0dc2543879f8a95efd5ce8c85b6b45ca18897bebf5a93"
+ },
+ "dll_default": {
+  "from": "hand",
+  "source": "69d292d76dd9b3d9c0db662a314317da287df550ca9e36e38c2bfc274240df8a",
+  "drawing": "9471f15dc13a551adb8e8b206591964f4552ced3abe23252a5d3328e761b389c",
+  "why": "Only the corner of the page: it has four pixels, as on the other pages."
+ },
+ "drive_fixed": {
+  "from": "24",
+  "source": "90ac18cbba1af68d87afef3427c26d29ba07041cccded9a32c8312d486d66041",
+  "drawing": "38f217a9afc3153e9b48baffa830f5669b132fb5298097726372891c78bd1fe9"
+ },
+ "drive_network": {
+  "from": "24",
+  "source": "e138a0b1645ebf504259bf3610ed70c5eb77317986dd4ba6616bcae4a38436be",
+  "drawing": "f09dd9847eba2f3a73f8a63bc8284474a20c17801245c3dc3217d7c593f25ed4"
+ },
+ "drive_optical": {
+  "from": "24",
+  "source": "11c4e31f38399fd8d34fdf25a0c2d1649215472bb937206e28437da726f308bc",
+  "drawing": "5dd7fe1fd1b9eff1f328d59dffa961cb8cc7553ad2a5aee13177e314a475b5b7"
+ },
+ "drive_removable": {
+  "from": "24",
+  "source": "f58e1c1d27a26c714d9fd0b8a6aef2aaf18f8c2193f6b5e96149423cb1376ad5",
+  "drawing": "e8d1ee644a5af4746a87cafa317ebc8eb27bfcfef415873bc467d182635dccc2"
+ },
+ "drive_system": {
+  "from": "24",
+  "source": "a3293939e81e73c8eaa45190f9f7774a8ce6f638e1a0fa9e940071614da2ebae",
+  "drawing": "6773231de9f9aae1f94765291599911ae46d58af099b2c56cc1f23b2c4d0b27d"
+ },
+ "event_viewer": {
+  "from": "24",
+  "source": "5c625fcc7e5e43df616bc16867ef0c642aafdd54121a043e5853f02765d228b7",
+  "drawing": "bd17f5df718c632478fccd25fd32abf5c3022b3b26e5356ab35f9d3794f752af"
+ },
+ "exe_default": {
+  "from": "24",
+  "source": "c133c37b0104316c1ed2a0fde6450d773ac871a8f54dab06c38b67989486edc7",
+  "drawing": "c02eb979f87084a5329cd5897bb80987ab63393796715f1577f5138b994c11f8"
+ },
+ "file_archive": {
+  "from": "16",
+  "source": "725c4d120371b505cd2918157e99b7cbe590781e7bd494234d6d75d74e1d2517",
+  "drawing": "eafc4363a42c885605954a3d9b50417129b3e2337dd10718af81fd7b0cc22694",
+  "why": "The lines of its 24 are more than 20 pixels hold."
+ },
+ "file_audio": {
+  "from": "24",
+  "source": "49b65c41ecf354aab6119837650db3e12601f68c77e134fc64ce3bfd2785f99a",
+  "drawing": "d316826edc5f8aead460ca8a6eb2bc2b445625d36e55ed7ad1df493bade5c14c"
+ },
+ "file_calendar": {
+  "from": "hand",
+  "source": "165b9a771644325bc5da23d7a659dfc9faab22b6f96ba447e6f401752fa49cea",
+  "drawing": "e8c486c7eae8c0415190c07ad580ccc69526082fd549a4030983e2f00059f8bd",
+  "why": "Only the corner of the page: it has four pixels, as on the other pages."
+ },
+ "file_code": {
+  "from": "24",
+  "source": "6d328407518eeaacbb0d02bb26a9b9955c50fb5acc81ad78398dd0492872bb52",
+  "drawing": "fa30145e797a33b4f350b823504006c20c221ad36ab4a1824381ac9b4cbfdf96"
+ },
+ "file_default": {
+  "from": "24",
+  "source": "4f3ddeaac17f3ed4a1a9d34eff942f964043e49656e8759a991fbd7386c3ca3f",
+  "drawing": "d26d2aa92b2b016e61c9ef2640bd984ce02877c2b5f20283174b56c0fc74ef97"
+ },
+ "file_disk_image": {
+  "from": "24",
+  "source": "5910a2699da9503657c87fb51dfc13ee3e02b8ddec9c497bdaf5b72958ed5e2a",
+  "drawing": "53a1f33f17845f5e423d4bd967dafee0b90217b5d466b2381bc23bf9e76e67bd"
+ },
+ "file_document": {
+  "from": "16",
+  "source": "38c0aa0010a6c6d7438fe97008465deb7b218d9a703088b647fa161be0c5e4e0",
+  "drawing": "ee2c9e8940fed59ec386fe4ec7bdc22ba6ca0d67e1e753bed410e15ce53f5c19",
+  "why": "The lines of its 24 are more than 20 pixels hold."
+ },
+ "file_email": {
+  "from": "24",
+  "source": "66fcc87924c25e822f9deec861ba912f844974d54944187e97d6387f2a3fed18",
+  "drawing": "cb109b8415ec3ad78e3dd4fbdc24dfc4413e6cf6abe182d17d23d35974d96145"
+ },
+ "file_explorer": {
+  "from": "24",
+  "source": "172d2d2c1ac443c3e00f56f8dc30bab8a39f7b4e172a6b0d35f5f30d2e618c30",
+  "drawing": "1d9f4ca57c325e2b97baef17f3b1d17fecd10d7e91e21db8fa1f3522d1d7c92a"
+ },
+ "file_font": {
+  "from": "24",
+  "source": "c60279c8089fae02c4f5fd4fe9d986c581b8272e6878fda63de060af3180cb28",
+  "drawing": "16788c935723a1b4e7ff7e899adcc33b532f6b329ebc64807d6a957120768663"
+ },
+ "file_image": {
+  "from": "24",
+  "source": "e4d1847bb2b2ebed040a3aab72229ea5f0d56499213e3ad8b140c24e65dd14ef",
+  "drawing": "57cb4ccf02238573d55f10ab29aa35b10c787e0a85ed382e563f20f62b9d6e40"
+ },
+ "file_package": {
+  "from": "hand",
+  "source": "66dc46d6946d5189bee885d54fb6c4ffdc895cb7efad2dd08e57a56dbadb4180",
+  "drawing": "b458f258646c0a9f8de3da82afb6801dfcbf268232bc23ca1b35b8592e650751",
+  "why": "Only the corner of the page: it has four pixels, as on the other pages."
+ },
+ "file_pdf": {
+  "from": "hand",
+  "source": "317d440a80edac41816d04d6fa34dc6128ca5e13f83b6b94e6c84af30fb27bdf",
+  "drawing": "a692431da54e838b43d85974fce27656db6460981a299b048048292ffb18c93b",
+  "why": "The page of its 24 gets too wide for its letters by the rule; this one is as wide as the other pages."
+ },
+ "file_recovery": {
+  "from": "16",
+  "source": "77385790b38694aacbbb761ed3584a091084e61c3d06d793487d00dd39e09b84",
+  "drawing": "5600677fede10d1ee6b0aa8ad679c0eff0e55f38131176c4642517af7fe1e3ac",
+  "why": "The badge of the 24 reaches the edge of the picture here."
+ },
+ "file_video": {
+  "from": "24",
+  "source": "a03dd4213e0fc1cd4a509b4aeda00e298e957c51352b62567cb8834127338eb0",
+  "drawing": "faab16e195f3b976da1df65d626ca94ecbc61a37dfa62dd803adbfb05376db1e"
+ },
+ "folder_closed": {
+  "from": "24",
+  "source": "ba517a7dc9798e1fef1cf8b4f4cdd58bd758896b190769b3f56160a8fd93c4a7",
+  "drawing": "671d4eae38d4572359f99ca9248099dd164a77fcd285311f48eb6f5a03da439a"
+ },
+ "folder_desktop": {
+  "from": "24",
+  "source": "c4f53ae2c4d0458208f2cf023e2476ca60b3beaa559a21d6ce122e0fe993fca0",
+  "drawing": "5b482fd058308f112e527200d11d3481040ea533760c6406813d2095d37da29d"
+ },
+ "folder_documents": {
+  "from": "24",
+  "source": "7b12d7be4fca240ddce456a34435817ab7007fcdefc4a85e5fed9e679816d9c0",
+  "drawing": "652257b257f33549a415f4f244c58237ab38de248ac6922a4bcbf9a6221247ee"
+ },
+ "folder_downloads": {
+  "from": "24",
+  "source": "c94ef2df6b30141758a5d16aea5cd26ea649fe1fe5511a03d066b2de0d1de48e",
+  "drawing": "5ccb5f64df6c69a4485f2f24c0406337a043ac345c634a5678e48561af6a7762"
+ },
+ "folder_fonts": {
+  "from": "24",
+  "source": "7aa2efde21ad72c7600dc6cf38987590156cfc2cf2ed628a6c15a43831753287",
+  "drawing": "8241ed00f2899353ae4406201f33270d7a80ade60854f51098607bbaa9ef3e10"
+ },
+ "folder_libraries": {
+  "from": "24",
+  "source": "c3fd05b81245a118f8d3df721b3f7bd605e1b87ebd2a538e9f6a1b925e53109e",
+  "drawing": "b3c008c2c12df310db2a0f0eeb3a75df4ffa2cfff42de7d372c27b496bad9415"
+ },
+ "folder_music": {
+  "from": "24",
+  "source": "48505f4b8b5b946944a5ee67aa2200df3fdf6faa7caa4c63bfafc75a175e7c4f",
+  "drawing": "715e39a0fe9516c80fec7e5d63ccd8ca23659cc7cd68061cf8d8240a85b848db"
+ },
+ "folder_open": {
+  "from": "24",
+  "source": "b16dcf2c703697428e818d7f5529293134d75751c35c2c703ca175da918b1eb1",
+  "drawing": "79b990b6192357d50070ec4dd301ee91535ce0c4e819114cbf72798db0a49d91"
+ },
+ "folder_pictures": {
+  "from": "24",
+  "source": "1da0ed317715b63df7fb7c2c32ae4ae95abdb8a0397366cdf61afbfc6cfffc57",
+  "drawing": "43712b45df8d8fc9a07b6fd5a1cf5823681bf557a49c2c143ba3585b77dc78cc"
+ },
+ "folder_screenshots": {
+  "from": "24",
+  "source": "982b6c09525209ef6c875351b8fcd5e97adeb8b573f2ca4d96f289e12c3545db",
+  "drawing": "0f24fd5396d97c200f0dbbac0820f0565c2ec8654cb081e9c1c02d4ca50c24a5"
+ },
+ "folder_videos": {
+  "from": "24",
+  "source": "cb3278c46ba07b42116afdedccc265e5bc1e471038cea8c8b8a3d64c194113b2",
+  "drawing": "ee527ea5703a3157052cc741b082122442c9efcfe91f9bba3fd044ea0c9d626d"
+ },
+ "fonts": {
+  "from": "24",
+  "source": "e41eb37139fe7d697795814f371a3d0620dd70ff8681a4f60fb8299ef5bec818",
+  "drawing": "ad417268fb2461c460d5eac03411a724e47aba4d8b796f03462a2905464ed321"
+ },
+ "ftp": {
+  "from": "24",
+  "source": "6a03560f8eac4dc9df9e30448281739e5ae8fd031eb432b45f2a499a565f4916",
+  "drawing": "03f92309298d25397d0050b49a4226e2f04a19d111a6b07f57119c04f449f7b5"
+ },
+ "gallery": {
+  "from": "24",
+  "source": "493ca8f20843b980430d68fed96e795d34d683cfffa2c82b4c946b2905ed1aca",
+  "drawing": "673c7856c448b4441e8f303249c93ff7c1b3304fb82d041c9e67b79fe291b62e"
+ },
+ "home": {
+  "from": "24",
+  "source": "75c040af59e2917d171efd0576a22228d9e32193c47b346d5e866357726665e1",
+  "drawing": "4491908165b99296c85f5492b28dc9058fe4a6e3c82793d572e34c473f88fc42"
+ },
+ "iconeditor": {
+  "from": "24",
+  "source": "6c116952c049d8e367c1b9811b49102afbc6ea9520714e62140dd83f64d82095",
+  "drawing": "d2ebfa542ad4cf0ce5b444ef92277155887db84a97ee0137704368bd6b96becf"
+ },
+ "imprint": {
+  "from": "16",
+  "source": "4604c6b382245571a8c5df8e5ad0d13179d6a75049f3c07df896b96c104cb1ec",
+  "drawing": "c22d671d6115457998f33631b8f39ee5083fe1e530536b45cd67f8a0b07a4bd7",
+  "why": "The drive of the 24 gets too wide for its height here."
+ },
+ "installer": {
+  "from": "24",
+  "source": "29186f4c70215a0975bcf378f9e14f55ad24b30bbf43bf104ab41b4758327728",
+  "drawing": "68dd9fe9940d470077034bf060145d6d4c77cbc8b76dba18e46707f557d25f46"
+ },
+ "live_captions": {
+  "from": "24",
+  "source": "e602c93385fb1a42cc47c4ffd1cfece8423c44d8d8fb672605370c6fb61a905b",
+  "drawing": "7aaedf62db5f8cf7e976863e3f20eb0f060fa8a304389b04a52ad4e718586e85"
+ },
+ "magnifier": {
+  "from": "24",
+  "source": "30fdd437b22be6b42d9b8347a052e559045d15895bada115b2712d99812dd8c2",
+  "drawing": "2bafd419d95ed4aba57fb1ac42029c484b069a8fa548e5b600a1ec3f1a243c27"
+ },
+ "mail": {
+  "from": "24",
+  "source": "af969cca55ca040df495e57a48bbc9aa41c9340296a8d603d0276728e57fcad5",
+  "drawing": "a13c0759e364a9e5226f35927b86ce784211736a42c08614a74ecbd0dc382caf"
+ },
+ "mediaplayer": {
+  "from": "24",
+  "source": "d0486c282e247c82856695652db7f93fc472234b956b78025ecee61b199ec90d",
+  "drawing": "61a52c7f187d7567f252b66ec619b44f6bca6c22e834abeced78a591548bed57"
+ },
+ "minesweeper": {
+  "from": "24",
+  "source": "a1e97421855efbb9a8a7150574f11c68363b4c593fb6e1120c671b2948f5b720",
+  "drawing": "f605f4b9f15cd925dc0680ba5211f4da3b002f89e578a82660cbba1a8a9cb56a"
+ },
+ "music": {
+  "from": "24",
+  "source": "0c175c62ba88dbd526fbf134b79801155d96bde24ca20322239fe09575f73011",
+  "drawing": "cc7c04a700d41884d8d09ffc3bd575056e1c71a751ea40d4ad92d7129b7013a3"
+ },
+ "narrator": {
+  "from": "24",
+  "source": "2a28b1fd9a01cb74113139a39f3b55bf1cab25560a1b4b5d1afa854cb22f70e7",
+  "drawing": "1e516d5acd8fd6a41435c345818292c971138aec4a66645c62064187c26f23c3"
+ },
+ "network": {
+  "from": "hand",
+  "source": "b74cc1b4bb5e781db9c22b3201cc1fd6032959175d70d754d80ede05485cf2bc",
+  "drawing": "fb8b441fe071b3a4ee708ef47cf204554a92d8b033ad2504464e227ec81f541c",
+  "why": "The computers of its 24 lose half of their height by the rule, and the whole gets too wide."
+ },
+ "network_computer": {
+  "from": "24",
+  "source": "2b11fb960c2a4419cf102b55e7023c4f193d17f8778e3e23366d39dc759e4d45",
+  "drawing": "6a170eaef1933857f7e8369a0dae19ccc5c45fc901b493982a0aa4578343adc7"
+ },
+ "network_share": {
+  "from": "24",
+  "source": "59aec855e7c23cffdce0d619fd6094ef3e308877faed79c8af9e9e8b719f9b1e",
+  "drawing": "1e3897d5ff2fd924896430ed0f00c9fef285c548c32b7b41a3597943b59940f1"
+ },
+ "newsreader": {
+  "from": "24",
+  "source": "ac047ef4b139a32e203d55929d2da1c19b2a699a1039b8dd2c719f1e93dd4770",
+  "drawing": "f524ae59edc4c71801e6ffc54c5bfc39a77bece7333d249e003b1616d7cb2fb4"
+ },
+ "nibble": {
+  "from": "24",
+  "source": "447fa8593292a6c8f8af8c7f97d64624b46c8b3fc32a9cc077140f6cc439f313",
+  "drawing": "b9a070b8a04f9ede572ad357aa00497ceda2fa699b4c7b601105e97d321f0ea0"
+ },
+ "notepad": {
+  "from": "16",
+  "source": "7d4cc16b33c5178a561e911334401f9875a2f5c9fe97b2c81c02a41c7e88723b",
+  "drawing": "ccf1c1dcc7966114f4c58d5d6721e7166d66c504a5334774fce737cb06c58ec8",
+  "why": "The rings of the 24 get unequal gaps here."
+ },
+ "obbrowse": {
+  "from": "24",
+  "source": "bfee0d75696ef50a2b6b242c052d985bba735830d76cede88f08565d99a89bee",
+  "drawing": "af2f770b4813ec0d816b94f55c1231c99d43a51ab5478fddf1981233e8a7a7bd"
+ },
+ "onscreenkeyboard": {
+  "from": "24",
+  "source": "e249828866b32e9439c9cdb018e43c6f7687a9994b6f1005e10ae751c2108b35",
+  "drawing": "3e4565ec6be390c319bc93afdc3dec1dba8a8cd7429686dda17bfdaf520dffa2"
+ },
+ "optimize_drives": {
+  "from": "hand",
+  "source": "9499420777516527c3236708f008249f3f9e9c6203e5a701f2559b06428345ad",
+  "drawing": "ebea82da17e10848bf7e9f12388be7d1ba8158b1026677e4556796303d4577ec",
+  "why": "The lines of its 24 are more than 20 pixels hold with a margin, and the bars of its 16 run into each other."
+ },
+ "paint": {
+  "from": "24",
+  "source": "e1a14f1d578170b145b631c451a18be1ffe5cda2ab26ef7b97c73aa60c59a381",
+  "drawing": "6b92dd88be21d7b3901fd325a5e21ec7bec4435d83b3ae7694889f3ebcf04684"
+ },
+ "perihelion": {
+  "from": "24",
+  "source": "3ffebf8b192d90a327ecc056af0287f094fc726aadbfb3142284692d4d56ce20",
+  "drawing": "c6a6781c37ffd85f9ec96350e02e1ee510b5c2f27e06a7bf33c67ec9de51be2a"
+ },
+ "photos": {
+  "from": "24",
+  "source": "ddce098aed4115c73b89ae7d6c09eda167446c31d3426b8469fb702a9d5c9bf9",
+  "drawing": "036eef3ff801b1e8672dcb53fd6ed4955a14962fdb65651b57e34039f2ea98b3"
+ },
+ "recycle_bin_empty": {
+  "from": "24",
+  "source": "a1af540051bdaf5c86d62935e6087ec7cb3f6c8969f651ffc61025380b52ec7c",
+  "drawing": "f17730dcd5e23c502308d19eba398928e9cfb75e7d07966cc0e2573d4fa0a7e0"
+ },
+ "recycle_bin_full": {
+  "from": "24",
+  "source": "ddf0ff9951273346ae08f7090406de5b31e2b477f9b5fe250e9d30c5b9ea143e",
+  "drawing": "72b0be49ff492d115b858a03d0bd6b98e8ec625407982a908bd802cc7295bc88"
+ },
+ "registry_editor": {
+  "from": "24",
+  "source": "cde18a65f347f16d3b1013381de072bfd36f87aadbfb1e855035d98142f528cb",
+  "drawing": "7eb46717b84974e9c32f0905c4b743be8243a57fe0cd3014d7d65f5ab4ee0b70"
+ },
+ "remotedesktop": {
+  "from": "24",
+  "source": "a5fa943efe1fa0b8e5c3e7042e940d27eb77f20d8a1a65e5433beb7f1a464524",
+  "drawing": "6799e78472925d28c08afcf06ebf82380981423f1a004cba8613155b4cdad6e2"
+ },
+ "rename": {
+  "from": "24",
+  "source": "dee6586f06e3d88efb124783408e71a20520025cecf2533317ba5b7f373e5319",
+  "drawing": "3c19a5230d61ca538ed88ab9d713b82e7802f0d92b6ecf3fe0d7f8e1189db921"
+ },
+ "resource_monitor": {
+  "from": "24",
+  "source": "aa614e2f12ebef3661f7fa2067ee800cf6ac56359049f9b06813b421a888cb67",
+  "drawing": "db09f2ebe9ef792db1b20fb417c2f81e5701516fc6ceb59dff3f002bcc9b57f2"
+ },
+ "screensavers": {
+  "from": "24",
+  "source": "1a39a45e4680632d705b2c18d912e9a8ff0237b64be077b82857778e794eec43",
+  "drawing": "11f0c913540d1f0e5d047c4923dabb647e2c03d5ad9499c965ddd2099af8df1d"
+ },
+ "security": {
+  "from": "24",
+  "source": "5112e23b2d37812a46276d2d7685fe99a714b3d432d24bacbe331f5ccee70b43",
+  "drawing": "14f6e6be5ce4ec915ce04fd5b6f7aa6295e4e9729881ebba0119cca7a6453ff6"
+ },
+ "services": {
+  "from": "24",
+  "source": "209130122a35a105b31ea48222eca1485ab9145847072a3f21c2dd9c6905e070",
+  "drawing": "28dc572d91b5d6783ecf1fd9a78f3584266f8b1b9219ab9d8f211e4fe6f2cb12"
+ },
+ "settings": {
+  "from": "24",
+  "source": "24a89359d1623338bd1ee710c9f27edffa59658d4c1c7b478e2e684ff1267d97",
+  "drawing": "468660eb2c109670d2a3d2a4d227318edbbd98aa3828036f5bd232568c2a8673"
+ },
+ "settings_accessibility": {
+  "from": "24",
+  "source": "c44f4e7decaf17c97c6b10b59fb36ba5b32cf3d0bb770f5730c604718851003c",
+  "drawing": "869fc8de0e7f0f9483e3f71c68bba6dd97c86e115970e78fa226212bebb4c840"
+ },
+ "settings_accounts": {
+  "from": "24",
+  "source": "ae40dea05150f54073cabdb239ab14180bf6f4a62c72b65c070a2506e184e4a9",
+  "drawing": "2322990e644122ed2d0ffffac46ee9ce6ddf86795832dbcd5963e9cbadbf981e"
+ },
+ "settings_apps": {
+  "from": "24",
+  "source": "5399057d2d95c3a30ea1b21e6d30b01ad239b2f8f8141c15cc3cf06c01668fe5",
+  "drawing": "e48f35814960941c740debbb37d11f7b6d31edcf5f202770362c825e342651ad"
+ },
+ "settings_devices": {
+  "from": "24",
+  "source": "b1e34443573a77e4c988dd93ffe46659d52ee60efb101dd1b80c34f78bb02865",
+  "drawing": "3cad3ce6bb78f7bcc12b1df8676d92bf9049cb173b194668fd43996382bc0ef0"
+ },
+ "settings_gaming": {
+  "from": "24",
+  "source": "6e86dc5fda417bf4cff0d414802dab14021a278e60664e6ebaecb2d2a4aa525f",
+  "drawing": "82851f032131c6fde1d7223cb18ee98de904cd9c8085d2d215147ded567e1d95"
+ },
+ "settings_network": {
+  "from": "24",
+  "source": "43716764a9a3e0ef2b8a803c253f8b74a5854f6fe429196b6d9961edf132daf0",
+  "drawing": "bc39b78198d56500f88b99ea356ace9f6726c7587276a63d87dc584ba249c30e"
+ },
+ "settings_personalization": {
+  "from": "24",
+  "source": "78a64a69b2954e4a427529c9b8d8b267f39f586230d13a4d84bce8d1e5f156fe",
+  "drawing": "484e76229489f6c8a225b885206e04e58b0e4e4ed61d314288972c97fec9afe0"
+ },
+ "settings_privacy_security": {
+  "from": "24",
+  "source": "8a38ebb90da7e136f81913a8c787ee716e1c738ff048d66e015b4b43da9af1bf",
+  "drawing": "885a5291d88aea884e316dec07a875c144bcea0e337c136610cf252c4b44603c"
+ },
+ "settings_system": {
+  "from": "24",
+  "source": "3a088397f5c29c5872e4025d25c8c3ca96a88257b6491e7729d23bca2d689e51",
+  "drawing": "3d1c4896a7ad5c449c3481427078d470ea598efe99f99ad54cbf44367bb9a188"
+ },
+ "settings_time_language": {
+  "from": "24",
+  "source": "84983770fa3c5a492b41adddeeb62b3fe79e1902973a7af35d23a81c9eb927fc",
+  "drawing": "462a4ab4e44c5457405e4b6b9a1860bd6a59c3325ee172894f03c2cdb9e62282"
+ },
+ "settings_update": {
+  "from": "16",
+  "source": "704965efb8cf63fa5e26c189c37bf81116e120cb28a734bd3d2da5f27f404d17",
+  "drawing": "30606688a7bb19fd15ac28de7b92d9f76ac0d6d64880dcc18a22bc8d81b4a5d1",
+  "why": "The arrows of the 24 get another outline than the large drawing here."
+ },
+ "snapshot_manager": {
+  "from": "24",
+  "source": "509b4b477578d0ff00c65faf1e3756e9a2545a8ae0a8709862a7dab2e85da47a",
+  "drawing": "b89799a14840d09b5711fecdc761899a124b5f532864ea43ffcb5a5220b4938c"
+ },
+ "solitaire": {
+  "from": "24",
+  "source": "f5ee9ba2329063e3db55d6ce277772875751b2f8cc4a4584ef71d0ae5ccca84b",
+  "drawing": "d529d463d5fa463eda2849276255c5a0188aec71e130ad82e73fce015f1291ad"
+ },
+ "soundrecorder": {
+  "from": "24",
+  "source": "e82f3fdd4dcaedd1f394e2610b8a5440fac12fdee8ca56ccc06fc7ee0995c69b",
+  "drawing": "99fc3b4c229e67e3b46ec0288dc5c317c8401098238f5cc98e0938c4965ef552"
+ },
+ "ssh": {
+  "from": "24",
+  "source": "9049ca86d857136142cfe22cb3a30099a7a15151e21d29461d71e15690b529a2",
+  "drawing": "8008cfd0eeaae2d893dc90bcf956a6a78f52f3a9e6bbc090877d04313bcb0701"
+ },
+ "start": {
+  "from": "24",
+  "source": "8a34baad028eddc1bf98bed4130d213089625ba03458c58b821622f424be9112",
+  "drawing": "425152dc66f5f0280fe83fca3ba8cbb5d40c5e97516e940dd6bd229f3802fbda"
+ },
+ "stickynotes": {
+  "from": "24",
+  "source": "e167503a2ee5ec8c1f16f49a0db9ca37b7c6abeb0a7c2971bf8a2a405170c1f3",
+  "drawing": "e111bfbbecb3373e81e9185cebbe9e5674c954adcaba46c6a1e27ef5bb3b00a6"
+ },
+ "stillframe": {
+  "from": "24",
+  "source": "8b54c69c12312397fbe6e419579b4e431940a5e9badc3d4a29730058ff0d9488",
+  "drawing": "b27cc5ee5f516f6053e2253d89559dd72fc9cfd30243413a30b168b981a559a3"
+ },
+ "store": {
+  "from": "16",
+  "source": "8ef3f6016e19a9475d839018765d03403252c57ebc016034ad18002448045679",
+  "drawing": "a18e44ccd48989706bad38e97bd31e1c448eb4ab65390eb9ed1db3b5affeb1ad",
+  "why": "The handle of the 24 reaches the edge of the picture here."
+ },
+ "sudoku": {
+  "from": "hand",
+  "source": "8b135c1946780bbded3603d05774499203093b6b58804a484a94f5e42a7298ab",
+  "drawing": "fba8bf2b16683918d65200ee10595961d810ddf16efc36dbed4002ee9aa07343",
+  "why": "The figures of its 24 are more than 20 pixels hold, and those of its 16 cannot be read here."
+ },
+ "system_information": {
+  "from": "16",
+  "source": "5feee2d11b621c378c4a8191f30603f952838697b33279710a6466f2ad1b9072",
+  "drawing": "c515ce1d326f41557eaf446a93009d7a599f67e5c712387c1684274775937c52",
+  "why": "The letter of the 24 is two soft pixels wide here."
+ },
+ "task_manager": {
+  "from": "24",
+  "source": "c5f32a7a1efeeb2dac88aa11e731805e57982015408587ce596e126ba63b6bd4",
+  "drawing": "a638270be75bfde85e76232c3bdea1bbf542eddceb7b131a33a5d9deebbeebe8"
+ },
+ "task_scheduler": {
+  "from": "24",
+  "source": "df12ecba5d5a3f4939922de20c5f93d1b30a3b5e5e3470de6cf3b0159548ca22",
+  "drawing": "81024a64257237c44fc6d6df194acb79152ba5b9e70f108ffd4d313c507d80c3"
+ },
+ "terminal": {
+  "from": "24",
+  "source": "1050e4f6e6bbd7d75c3d43786ed8c29daf19ee5d84ae514f56477b2c9955ac77",
+  "drawing": "2474cf9f65f0a14f0568b82a689ef4928476cbfd92da77e04625868530163098"
+ },
+ "text_file": {
+  "from": "24",
+  "source": "c524322644e33c18d7c27f398fc2070ab72043ff5dcacd35d18667a03d9804cf",
+  "drawing": "16845201f04cef6ea035fde341a6210c2f167b46a27dd0f55bb8bbad2480dff4"
+ },
+ "user_avatar_default": {
+  "from": "24",
+  "source": "1dfe02c429b19ce593ace10435a527d2d9f03b65bc02de97526832dcfeef813f",
+  "drawing": "75b7235fff490131c310a8d8fd4185f95ebe72a865c5df5d5cb33319c9554a9e"
+ },
+ "user_folder": {
+  "from": "hand",
+  "source": "0da56277f53c32780dbdd60e05aff79516980d55d279cee172269ed4154379e8",
+  "drawing": "61068f53bf35b53db439acf90d317e4c88daae8485f3ba8893ea25c36537cccb",
+  "why": "The person keeps a round head and shoulders; the rule made a flat foot of the shoulders."
+ },
+ "voice_access": {
+  "from": "16",
+  "source": "dd2e9753aa2c632cdfd6b3a7d11839d474eed2568dea72bf900ac2c0bdd7a319",
+  "drawing": "33a5b8b09d58b3c8977902e134a5ffa516896a534fd326b17d6abb1e5677971a",
+  "why": "The microphone of the 24 closes over its holder here."
+ },
+ "weather": {
+  "from": "16",
+  "source": "57a41159dba3010d82c108bcc956b1a9e44c89f03f281db41b220fbc71c2a221",
+  "drawing": "d2072297ff4a6c1bb49a5662bb5ac53039dafe442b0f425b149bed5a722ae6ca",
+  "why": "The cloud of the 24 reaches the edge of the picture here."
+ },
+ "widgets": {
+  "from": "24",
+  "source": "36b9650e98305cf7f2ced404123f111af61d981542662f5ad67f9d2eaf29ecdd",
+  "drawing": "7d3d4bf287a837c48be99c39a10c456c334fdeaab9e133fac7b3db06bf39b228"
+ },
+ "windows_tools": {
+  "from": "24",
+  "source": "b510844853c8f3e3a355919ade4fe112f7b49287f421e0233124115a0ba995c0",
+  "drawing": "5c1a2cf7affac2ed8e49e340b03d400fdf0b3d468f868eb3a7ee60e2d18dcd14"
+ },
+ "wordpad": {
+  "from": "16",
+  "source": "1ac2ec70ddf9ce83dd0eb4353e6ce2962039dd7ff30013dbf827e1bfa0dca2f6",
+  "drawing": "f6cb968358cacfe03cd86bee9d41751239c9d02c1ab3a81ba0b21fe789b2794c",
+  "why": "The picture on the page of the 24 becomes a square tile here, which the checks refuse."
+ },
+ "zip": {
+  "from": "24",
+  "source": "3c1597bfc6632fb3ea2a218e55c006d741634eee3422317d89864a9187d99d9a",
+  "drawing": "ea723adcb59092d707ce867e7b0b8dccc167dd88b84d8846efad5bdb19e21e85"
+ }
+}

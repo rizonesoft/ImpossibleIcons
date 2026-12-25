@@ -34,9 +34,10 @@
     }
   },
   "name": "drive_removable",
-  "sheet_pixels": "ab3a94695f85bc0c0d2c36063d117a8f8f7a98dd393883da239c82a1407d9499",
+  "sheet_pixels": "46c9f0950cf67a2124e6c3900e7334fb6ad3368076b8bb174f66cf14edf610e7",
   "sources": {
     "icons/src/drive_removable.16.svg": "9489f8e38cb20e2546347040c0561f43e2f09fa92d27cda6f4859ded672d81e3",
+    "icons/src/drive_removable.20.svg": "e8d1ee644a5af4746a87cafa317ebc8eb27bfcfef415873bc467d182635dccc2",
     "icons/src/drive_removable.24.svg": "f58e1c1d27a26c714d9fd0b8a6aef2aaf18f8c2193f6b5e96149423cb1376ad5",
     "icons/src/drive_removable.svg": "7140aedf1a6027ea7d168a659f4fe597a197f3aa14c490ca2de78d0225bb664b"
   }

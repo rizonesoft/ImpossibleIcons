@@ -34,9 +34,10 @@
     }
   },
   "name": "app_soundrecorder",
-  "sheet_pixels": "50ea5b9c2d8ad06a146e49f55ef6b6352783da9ba235d9215e9c3b225f0dfcc4",
+  "sheet_pixels": "dc995d3c4ff903abd61925db1218c4779b7a61cb78c61d5f1e1cc3d0afa3eabe",
   "sources": {
     "icons/apps/soundrecorder.16.svg": "82c0e794fca2e918c2b5efb930c32bb1bc31175e7efe8c222d1f51fc105aac65",
+    "icons/apps/soundrecorder.20.svg": "99fc3b4c229e67e3b46ec0288dc5c317c8401098238f5cc98e0938c4965ef552",
     "icons/apps/soundrecorder.24.svg": "e82f3fdd4dcaedd1f394e2610b8a5440fac12fdee8ca56ccc06fc7ee0995c69b",
     "icons/apps/soundrecorder.svg": "7ea6f1d646dd95be1cb37854949bda6a6cb3f06a4dccaa33ac8b28b4fb7b457e"
   }

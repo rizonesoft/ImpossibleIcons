@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="device_mouse-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.020" /><stop offset="1" stop-color="palette:neutral.412" /></linearGradient></defs>
+<path d="M24 12L24 12C29.218 12 33.6 16.778 33.6 22.08L33.6 33.6C33.6 38.902 29.218 43.2 24 43.2L24 43.2C19.029 43.2 14.4 38.902 14.4 33.6L14.4 22.08C14.4 16.778 19.029 12 24 12Z" fill="url(#device_mouse-20-g1)" />
+<path d="M24 13.2L24 13.2C28.776 13.2 32.4 17.308 32.4 22.08L32.4 33.6C32.4 38.372 28.776 42.24 24 42.24L24 42.24C19.526 42.24 15.6 38.372 15.6 33.6L15.6 22.08C15.6 17.308 19.526 13.2 24 13.2Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="2.4" />
+<path d="M24 14.4L26.4 14.4L26.4 24L24 24Z" fill="palette:blue.600" fill-opacity="1.0" />
+<path d="M25.2 12C25.2 8 28 6 31.2 6" fill="none" stroke="palette:neutral.820" stroke-width="2.4" stroke-linecap="round" />
+</svg>

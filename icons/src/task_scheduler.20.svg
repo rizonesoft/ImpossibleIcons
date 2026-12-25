@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="task_scheduler-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.020" /><stop offset="1" stop-color="palette:neutral.244" /></linearGradient><linearGradient id="task_scheduler-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:paper.white" /><stop offset="1" stop-color="palette:paper.white" /></linearGradient></defs>
+<path d="M4.8 12L38.4 12C39.725 12 40.8 13.075 40.8 14.4L40.8 43.2C40.8 44.525 39.725 45.6 38.4 45.6L4.8 45.6C3.475 45.6 2.4 44.525 2.4 43.2L2.4 14.4C2.4 13.075 3.475 12 4.8 12Z" fill="url(#task_scheduler-20-g1)" />
+<path d="M4.8 13.2L38.4 13.2C39.063 13.2 39.6 13.737 39.6 14.4L39.6 43.2C39.6 43.863 39.063 44.4 38.4 44.4L4.8 44.4C4.137 44.4 3.6 43.863 3.6 43.2L3.6 14.4C3.6 13.737 4.137 13.2 4.8 13.2Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="2.4" />
+<path d="M2.4 12L40.8 12L40.8 19.2L2.4 19.2Z" fill="palette:blue.600" fill-opacity="1.0" />
+<path d="M7.2 21.6L12 21.6L12 26.4L7.2 26.4Z" fill="palette:blue.600" fill-opacity="1.0" />
+<path d="M14.4 21.6L36 21.6L36 24L14.4 24Z" fill="palette:neutral.508" fill-opacity="1.0" />
+<path d="M7.2 28.8L12 28.8L12 33.6L7.2 33.6Z" fill="palette:blue.600" fill-opacity="1.0" />
+<path d="M14.4 28.8L36 28.8L36 31.2L14.4 31.2Z" fill="palette:neutral.508" fill-opacity="1.0" />
+<path d="M7.2 36L12 36L12 40.8L7.2 40.8Z" fill="palette:blue.600" fill-opacity="1.0" />
+<path d="M14.4 36L36 36L36 38.4L14.4 38.4Z" fill="palette:neutral.508" fill-opacity="1.0" />
+<g>
+<path d="M21.96 13.2C21.96 20.176 26.473 25.2 32.4 25.2C40.353 25.2 45.3 20.176 45.3 13.2C45.3 7.176 40.353 2.571 32.4 2.571C26.473 2.571 21.96 7.176 21.96 13.2Z" fill="url(#task_scheduler-20-g2)" />
+<path d="M23.472 13.2C23.472 8.029 27.308 4.114 32.4 4.114C39.16 4.114 43.68 8.029 43.68 13.2C43.68 19.58 39.16 23.04 32.4 23.04C27.308 23.04 23.472 19.58 23.472 13.2Z" fill="palette:paper.white" stroke="palette:blue.600" stroke-width="2.4" />
+<path d="M32.4 13.2L32.4 7.577M32.4 13.2L38.448 16.56" stroke="palette:terminal.slate.bottom" stroke-width="2.4" stroke-linecap="round" />
+</g>
+</svg>

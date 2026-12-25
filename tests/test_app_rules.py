@@ -50,6 +50,7 @@ def test_catalogue():
         assert path == f'icons/apps/{stem}.svg'
         assert status[name]['category'] == 'app'
         assert promote.catalogue_position(guide, name, Path(path)) == number + 1
+        assert (REPO / path).with_suffix('.20.svg').is_file()     # not in the list that Impossible OS reads
         for suffix in ('.svg', '.16.svg', '.24.svg'):
             drawing = str(Path(path).with_suffix(suffix))
             assert (REPO / drawing).is_file()
@@ -75,11 +76,11 @@ def artist(root, error=None):
 def example(root):
     record = {'category': 'app', 'requested_by': [], 'status': 'hand-authored'}
     (root / 'icons/status.json').write_text(json.dumps({'app_demo': record}))
-    for suffix in ('', '.16', '.24'):
+    for suffix in ('', '.16', '.20', '.24'):
         (root / f'icons/apps/demo{suffix}.svg').write_bytes(svg(OBJECT))
 
 
-@pytest.mark.parametrize('suffix', ['', '.16', '.24'])
+@pytest.mark.parametrize('suffix', ['', '.16', '.20', '.24'])
 @pytest.mark.parametrize('body,rule', [
     (BLEED, 'app tile'), (PLATE, 'app tile'), ('<text x="9" y="24">A</text>' + OBJECT, 'app text')])
 def test_artist_and_engine_refuse(repo, suffix, body, rule):
@@ -164,7 +165,7 @@ def test_smaller_backings(body):
 
 def assert_plate_refused(body):
     data = svg(body + '<circle cx="24" cy="24" r="6" fill="#FFFFFF"/>')
-    files = {f'demo{suffix}.svg': data for suffix in ('', '.16', '.24')}
+    files = {f'demo{suffix}.svg': data for suffix in ('', '.16', '.20', '.24')}
     artist_errors = check_icons.check_family('demo', lambda key: files[key].decode(), app=True)
     engine_errors = list(validate.family('apps', 'demo', files, SPEC, LOOKUP))
     for errors in (artist_errors, engine_errors):
@@ -175,7 +176,7 @@ def assert_plate_refused(body):
 def test_square_behind_horizontal_mark():
     body = '<path d="M6 6H42V42H6Z" fill="#1B74E2"/><path d="M12 18H36V24H12Z" fill="#FFFFFF"/>'
     errors = check_icons.check_family('demo', lambda _: svg(body).decode(), app=True)
-    assert len(errors) == 3 and all('app tile' in issue for issue in errors)
+    assert len(errors) == 4 and all('app tile' in issue for issue in errors)
 
 
 @pytest.mark.parametrize('radius', [0, 3, 6, 9, 12, 15, 17.9])
@@ -202,7 +203,7 @@ def test_visible_clip(group, clip):
     body = f'<g {attr}>{body}</g>' if group else body.replace('<rect', f'<rect {attr}')
     data = svg(f'<defs><clipPath id="demo-mask">{clip}</clipPath></defs>' + body +
                '<circle cx="24" cy="24" r="6" fill="#FFFFFF"/>')
-    files = {'demo.svg': data, 'demo.16.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
+    files = {'demo.svg': data, 'demo.16.svg': svg(OBJECT), 'demo.20.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
     artist_errors = check_icons.check_family('demo', lambda key: files[key].decode(), app=True)
     engine_errors = list(validate.family('apps', 'demo', files, SPEC, LOOKUP))
     for errors in (artist_errors, engine_errors):
@@ -239,7 +240,7 @@ def test_equivalent_render(clip):
     data = svg(f'<defs><clipPath id="demo-mask">{clip}</clipPath></defs>'
                f'<g clip-path="url(#demo-mask)">{body}</g>')
     assert check_icons.render(data.decode(), 256) == check_icons.render(svg(body).decode(), 256)
-    files = {'demo.svg': data, 'demo.16.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
+    files = {'demo.svg': data, 'demo.16.svg': svg(OBJECT), 'demo.20.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
     artist_errors = check_icons.check_family('demo', lambda key: files[key].decode(), app=True)
     engine_errors = list(validate.family('apps', 'demo', files, SPEC, LOOKUP))
     for errors in (artist_errors, engine_errors):
@@ -283,14 +284,14 @@ def test_translucent_plate(opacity, kind):
 ])
 def test_folded_page(shape):
     data = svg(f'<path d="{shape}" fill="#1450C8"/><circle cx="24" cy="24" r="6" fill="#FFFFFF"/>')
-    files = {f'demo{suffix}.svg': data for suffix in ('', '.16', '.24')}
+    files = {f'demo{suffix}.svg': data for suffix in ('', '.16', '.20', '.24')}
     assert not check_icons.check_family('demo', lambda key: files[key].decode(), app=True)
     assert not list(validate.family('apps', 'demo', files, SPEC, LOOKUP))
 
 
 def test_nine_unit_fold():
     body = '<path d="M6 6H33L42 15V42H6Z" fill="#1450C8"/><circle cx="24" cy="24" r="6" fill="#FFFFFF"/>'
-    files = {'demo.svg': svg(body), 'demo.16.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
+    files = {'demo.svg': svg(body), 'demo.16.svg': svg(OBJECT), 'demo.20.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
     assert not check_icons.check_family('demo', lambda key: files[key].decode(), app=True)
     assert not list(validate.family('apps', 'demo', files, SPEC, LOOKUP))
 
@@ -314,7 +315,7 @@ def test_plate_layers(rx, ry, dx, dy, clipped):
     if clipped:
         body = ('<defs><clipPath id="demo-frame"><rect width="48" height="48"/></clipPath></defs>'
                 f'<g clip-path="url(#demo-frame)">{body}</g>')
-    files = {'demo.svg': svg(body), 'demo.16.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
+    files = {'demo.svg': svg(body), 'demo.16.svg': svg(OBJECT), 'demo.20.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
     artist_errors = check_icons.check_family('demo', lambda key: files[key].decode(), app=True)
     engine_errors = list(validate.family('apps', 'demo', files, SPEC, LOOKUP))
     for errors in (artist_errors, engine_errors):
@@ -331,7 +332,7 @@ def test_independent_layers(paint, shade, clipped, dx, dy):
     if clipped:
         body = ('<defs><clipPath id="demo-mask"><rect width="48" height="48"/></clipPath></defs>'
                 f'<g clip-path="url(#demo-mask)">{body}</g>')
-    files = {'demo.svg': svg(body), 'demo.16.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
+    files = {'demo.svg': svg(body), 'demo.16.svg': svg(OBJECT), 'demo.20.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
     artist_errors = check_icons.check_family('demo', lambda key: files[key].decode(), app=True)
     engine_errors = list(validate.family('apps', 'demo', files, SPEC, LOOKUP))
     for errors in (artist_errors, engine_errors):
@@ -367,7 +368,7 @@ def test_referenced_layers(paint, shade, kind):
         use = '<use href="#demo-outer"/>'
     data = svg(f'<defs>{definition}{art}</defs>{use}')
     assert check_icons.render(data.decode(), 256) == check_icons.render(direct.decode(), 256)
-    files = {'demo.svg': data, 'demo.16.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
+    files = {'demo.svg': data, 'demo.16.svg': svg(OBJECT), 'demo.20.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
     artist_errors = check_icons.check_family('demo', lambda key: files[key].decode(), app=True)
     engine_errors = list(validate.family('apps', 'demo', files, SPEC, LOOKUP))
     for errors in (artist_errors, engine_errors):
@@ -391,7 +392,7 @@ def test_clip_defines_plate(body, paint, shade):
                f'{shadow}<g clip-path="url(#demo-frame)" fill="#1450C8" opacity="{paint}">{body}</g>{subject}')
     if paint == '1':
         assert check_icons.render(data.decode(), 256) == check_icons.render(svg(shadow + direct + subject).decode(), 256)
-    files = {'demo.svg': data, 'demo.16.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
+    files = {'demo.svg': data, 'demo.16.svg': svg(OBJECT), 'demo.20.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
     artist_errors = check_icons.check_family('demo', lambda key: files[key].decode(), app=True)
     engine_errors = list(validate.family('apps', 'demo', files, SPEC, LOOKUP))
     for errors in (artist_errors, engine_errors):
@@ -411,7 +412,7 @@ def test_clip_defines_shadow(paint, shade, clip_face, prefix):
         body = (f'<g clip-path="url(#demo-plate)" opacity="{paint}">'
                 '<rect x="4" y="6" width="40" height="36" fill="#1450C8"/></g>')
     data = svg(defs + prefix + shade_body + body + '<circle cx="24" cy="24" r="6" fill="#FFFFFF"/>')
-    files = {'demo.svg': data, 'demo.16.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
+    files = {'demo.svg': data, 'demo.16.svg': svg(OBJECT), 'demo.20.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
     artist_errors = check_icons.check_family('demo', lambda key: files[key].decode(), app=True)
     engine_errors = list(validate.family('apps', 'demo', files, SPEC, LOOKUP))
     for errors in (artist_errors, engine_errors):
@@ -428,7 +429,7 @@ def test_surrounding_shadow(paint, shade, shadow):
     data = svg(f'<g opacity="{shade}" fill="#000000">{shadow}</g>'
                f'<rect x="6" y="6" width="36" height="36" rx="15" ry="12" fill="#1450C8" opacity="{paint}"/>'
                '<circle cx="24" cy="24" r="6" fill="#FFFFFF"/>')
-    files = {'demo.svg': data, 'demo.16.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
+    files = {'demo.svg': data, 'demo.16.svg': svg(OBJECT), 'demo.20.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
     artist_errors = check_icons.check_family('demo', lambda key: files[key].decode(), app=True)
     engine_errors = list(validate.family('apps', 'demo', files, SPEC, LOOKUP))
     for errors in (artist_errors, engine_errors):
@@ -452,7 +453,7 @@ def test_shadow_is_not_a_frame(size, paint, shade, stroke):
     data = svg(back + f'<rect x="6" y="6" width="36" height="36" rx="15" ry="12" fill="#1450C8" opacity="{paint}"/>'
                '<circle cx="24" cy="24" r="6" fill="#FFFFFF"/>')
     filename = 'demo.svg' if size == 256 else f'demo.{size}.svg'
-    files = {f'demo{suffix}.svg': svg(OBJECT) for suffix in ('', '.16', '.24')}
+    files = {f'demo{suffix}.svg': svg(OBJECT) for suffix in ('', '.16', '.20', '.24')}
     files[filename] = data
     artist_errors = check_icons.check_family('demo', lambda key: files[key].decode(), app=True)
     engine_errors = list(validate.family('apps', 'demo', files, SPEC, LOOKUP))
@@ -474,7 +475,7 @@ def test_layer_stack(paint, depth, span):
                '<rect x="8" y="9" width="36" height="35" rx="15" fill="#000" opacity=".15"/>'
                f'<rect x="6" y="6" width="36" height="36" rx="15" ry="12" fill="#1450C8" opacity="{paint}"/>'
                + fills + '<circle cx="24" cy="24" r="4" fill="#212121"/>')
-    files = {'demo.svg': data, 'demo.16.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
+    files = {'demo.svg': data, 'demo.16.svg': svg(OBJECT), 'demo.20.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
     artist_errors = check_icons.check_family('demo', lambda key: files[key].decode(), app=True)
     engine_errors = list(validate.family('apps', 'demo', files, SPEC, LOOKUP))
     for errors in (artist_errors, engine_errors):
@@ -490,7 +491,7 @@ def test_quarter_turns(angle, paint):
     body = ('<rect x="8" y="9" width="36" height="35" rx="15" opacity=".15"/>'
             f'<g transform="{transform}">{shape} fill="#1450C8" opacity="{paint}"/></g>'
             '<circle cx="24" cy="24" r="6" fill="#FFFFFF"/>')
-    files = {'demo.svg': svg(body), 'demo.16.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
+    files = {'demo.svg': svg(body), 'demo.16.svg': svg(OBJECT), 'demo.20.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
     artist_errors = check_icons.check_family('demo', lambda key: files[key].decode(), app=True)
     engine_errors = list(validate.family('apps', 'demo', files, SPEC, LOOKUP))
     for errors in (artist_errors, engine_errors):
@@ -506,7 +507,7 @@ def test_oblique_plate(angle, paint):
             f'<g transform="rotate({angle} 24 24)"><rect x="6" y="6" width="36" height="36" '
             f'rx="12" ry="15" fill="#1450C8" opacity="{paint}"/></g>'
             '<circle cx="24" cy="24" r="6" fill="#FFFFFF"/>')
-    files = {'demo.svg': svg(body), 'demo.16.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
+    files = {'demo.svg': svg(body), 'demo.16.svg': svg(OBJECT), 'demo.20.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
     artist_errors = check_icons.check_family('demo', lambda key: files[key].decode(), app=True)
     engine_errors = list(validate.family('apps', 'demo', files, SPEC, LOOKUP))
     for errors in (artist_errors, engine_errors):
@@ -526,7 +527,7 @@ def test_oblique_clip(angle, paint, clip):
     data = svg(f'<defs><clipPath id="demo-clip">{path}</clipPath></defs>'
                '<rect x="8" y="9" width="36" height="35" rx="15" opacity=".15"/>'
                + panel + '<circle cx="24" cy="24" r="6" fill="#FFFFFF"/>')
-    files = {'demo.svg': data, 'demo.16.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
+    files = {'demo.svg': data, 'demo.16.svg': svg(OBJECT), 'demo.20.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
     artist_errors = check_icons.check_family('demo', lambda key: files[key].decode(), app=True)
     engine_errors = list(validate.family('apps', 'demo', files, SPEC, LOOKUP))
     for errors in (artist_errors, engine_errors):
@@ -551,7 +552,7 @@ def test_clip_instance(paint, attribute, offset):
     data = drawing(use)
     direct = drawing(box.replace('<rect', f'<rect transform="translate({offset} 0)"'))
     assert check_icons.render(data.decode(), 256) == check_icons.render(direct.decode(), 256)
-    files = {'demo.svg': data, 'demo.16.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
+    files = {'demo.svg': data, 'demo.16.svg': svg(OBJECT), 'demo.20.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
     artist_errors = check_icons.check_family('demo', lambda key: files[key].decode(), app=True)
     engine_errors = list(validate.family('apps', 'demo', files, SPEC, LOOKUP))
     for errors in (artist_errors, engine_errors):
@@ -570,7 +571,7 @@ def test_shadow_does_not_set_minimum_size(width, paint, clipped):
                  f'<rect width="48" height="48" fill="#1450C8" opacity="{paint}" clip-path="url(#demo-panel)"/>')
     data = svg('<ellipse cx="24" cy="33" rx="20" ry="6" fill="#000" opacity=".15"/>' +
                panel + f'<circle cx="24" cy="24" r="{width / 5}" fill="#FFFFFF"/>')
-    files = {'demo.svg': data, 'demo.16.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
+    files = {'demo.svg': data, 'demo.16.svg': svg(OBJECT), 'demo.20.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
     artist_errors = check_icons.check_family('demo', lambda key: files[key].decode(), app=True)
     engine_errors = list(validate.family('apps', 'demo', files, SPEC, LOOKUP))
     for errors in (artist_errors, engine_errors):
@@ -596,7 +597,7 @@ def test_shadow_order(paint, shade, order, cx, cy, radius):
     body = {'before': shadow + plate + disc, 'between': plate + shadow + disc,
             'after': plate + disc + shadow, 'both': shadow + plate + shadow + disc}[order]
     data = svg(body)
-    files = {'demo.svg': data, 'demo.16.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
+    files = {'demo.svg': data, 'demo.16.svg': svg(OBJECT), 'demo.20.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
     artist_errors = check_icons.check_family('demo', lambda key: files[key].decode(), app=True)
     engine_errors = list(validate.family('apps', 'demo', files, SPEC, LOOKUP))
     for errors in (artist_errors, engine_errors):
@@ -614,7 +615,7 @@ def test_detached_marks_on_shadowed_plate(mark, paint):
     plate = f'<rect x="15" y="15" width="18" height="18" rx="6" fill="#1450C8" opacity="{paint}"/>'
     shadow = '<ellipse cx="24" cy="33" rx="20" ry="6" opacity=".35"/>'
     for body in (plate + mark, plate + shadow + mark):
-        files = {'demo.svg': svg(body), 'demo.16.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
+        files = {'demo.svg': svg(body), 'demo.16.svg': svg(OBJECT), 'demo.20.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
         artist = check_icons.check_family('demo', lambda key, files=files: files[key].decode(), app=True)
         engine = list(validate.family('apps', 'demo', files, SPEC, LOOKUP))
         for errors in (artist, engine):
@@ -632,7 +633,7 @@ def test_shadow_highlight_is_not_a_card(paint, shadow):
     plate = f'<rect x="15" y="15" width="18" height="18" rx="6" fill="#1450C8" opacity="{paint}"/>'
     mark = '<path d="M24 18V30 M18 24H30" stroke="#FFFFFF" fill="none" stroke-width="2"/>'
     highlight = '<circle cx="35" cy="35" r="1" fill="#FFFFFF"/>'
-    files = {'demo.svg': svg(plate + shadow + mark + highlight), 'demo.16.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
+    files = {'demo.svg': svg(plate + shadow + mark + highlight), 'demo.16.svg': svg(OBJECT), 'demo.20.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
     artist = check_icons.check_family('demo', lambda key: files[key].decode(), app=True)
     engine = list(validate.family('apps', 'demo', files, SPEC, LOOKUP))
     for errors in (artist, engine):
@@ -651,7 +652,7 @@ def test_crossing_subject_subpaths(paint, arms, width):
     if width == 2.25:  # Whole pixel edges at the diagnostic resolution.
         assert check_icons.render(separate.decode(), 256) == check_icons.render(joined.decode(), 256)
     for data in (joined, separate):
-        files = {'demo.svg': data, 'demo.16.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
+        files = {'demo.svg': data, 'demo.16.svg': svg(OBJECT), 'demo.20.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
         artist = check_icons.check_family('demo', lambda key, files=files: files[key].decode(), app=True)
         engine = list(validate.family('apps', 'demo', files, SPEC, LOOKUP))
         for errors in (artist, engine):
@@ -665,7 +666,7 @@ def test_crossing_stroke_cap(paint, cap, end):
     plate = f'<rect x="15" y="15" width="18" height="18" rx="6" fill="#1450C8" opacity="{paint}"/>'
     mark = (f'<path d="M24 18V30 M18 24H{end}" fill="none" stroke="#FFFFFF" stroke-width="4" '
             f'stroke-linecap="{cap}"/>')
-    files = {'demo.svg': svg(plate + mark), 'demo.16.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
+    files = {'demo.svg': svg(plate + mark), 'demo.16.svg': svg(OBJECT), 'demo.20.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
     artist = check_icons.check_family('demo', lambda key: files[key].decode(), app=True)
     engine = list(validate.family('apps', 'demo', files, SPEC, LOOKUP))
     for errors in (artist, engine):
@@ -688,7 +689,7 @@ def test_compound_backing(paint, reverse, relative):
     joined = svg(path(first + last) + mark)
     assert check_icons.render(separate.decode(), 256) == check_icons.render(joined.decode(), 256)
     for data in (joined, separate):
-        files = {'demo.svg': data, 'demo.16.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
+        files = {'demo.svg': data, 'demo.16.svg': svg(OBJECT), 'demo.20.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
         artist = check_icons.check_family('demo', lambda key, files=files: files[key].decode(), app=True)
         engine = list(validate.family('apps', 'demo', files, SPEC, LOOKUP))
         for errors in (artist, engine):
@@ -724,7 +725,7 @@ def test_cutout_backing(paint, subject_first, reveal):
     if reveal == "clip":
         variants.append(svg(compose(clip(shadow, plate))))
     for data in variants:
-        files = {'demo.svg': data, 'demo.16.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
+        files = {'demo.svg': data, 'demo.16.svg': svg(OBJECT), 'demo.20.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
         artist = check_icons.check_family('demo', lambda key, files=files: files[key].decode(), app=True)
         engine = list(validate.family('apps', 'demo', files, SPEC, LOOKUP))
         for errors in (artist, engine):
@@ -753,7 +754,7 @@ def test_detached_accent_order(paint, rounded):
     reference = check_icons.render(images[0].decode(), 256)
     for data in images:
         assert check_icons.render(data.decode(), 256) == reference
-        files = {'demo.svg': data, 'demo.16.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
+        files = {'demo.svg': data, 'demo.16.svg': svg(OBJECT), 'demo.20.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
         artist = check_icons.check_family('demo', lambda key, files=files: files[key].decode(), app=True)
         engine = list(validate.family('apps', 'demo', files, SPEC, LOOKUP))
         for errors in (artist, engine):
@@ -766,7 +767,7 @@ def test_alpha_only_mark(color, subject_first):
     plate = f'<rect x="6" y="6" width="36" height="36" fill="{color}" opacity=".25"/>'
     mark = f'<circle cx="24" cy="24" r="6" fill="{color}"/>'
     data = svg(mark + plate if subject_first else plate + mark)
-    files = {'demo.svg': data, 'demo.16.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
+    files = {'demo.svg': data, 'demo.16.svg': svg(OBJECT), 'demo.20.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
     artist = check_icons.check_family('demo', lambda key: files[key].decode(), app=True)
     engine = list(validate.family('apps', 'demo', files, SPEC, LOOKUP))
     for errors in (artist, engine):
@@ -783,7 +784,7 @@ def test_alpha_edge_mark(size, side, subject_first):
     x, y, w, h = (18, edge, 12, pixel) if side in ('top', 'bottom') else (edge, 18, pixel, 12)
     mark = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#808080"/>'
     name = 'demo.svg' if size == 256 else f'demo.{size}.svg'
-    files = {'demo.svg': svg(OBJECT), 'demo.16.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
+    files = {'demo.svg': svg(OBJECT), 'demo.16.svg': svg(OBJECT), 'demo.20.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
     files[name] = svg(mark + plate if subject_first else plate + mark)
     artist = check_icons.check_family('demo', lambda key: files[key].decode(), app=True)
     engine = list(validate.family('apps', 'demo', files, SPEC, LOOKUP))
@@ -808,7 +809,7 @@ def test_edge_mark_with_detached_accent(size, side):
     circle = svg(mark + path(plate) + f'<circle cx="{cx}" cy="24" r="3" fill="#FFFFFF"/>')
     name = 'demo.svg' if size == 256 else f'demo.{size}.svg'
     for data in (circle, separate, joined):
-        files = {'demo.svg': svg(OBJECT), 'demo.16.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
+        files = {'demo.svg': svg(OBJECT), 'demo.16.svg': svg(OBJECT), 'demo.20.svg': svg(OBJECT), 'demo.24.svg': svg(OBJECT)}
         files[name] = data
         artist = check_icons.check_family('demo', lambda key, files=files: files[key].decode(), app=True)
         engine = list(validate.family('apps', 'demo', files, SPEC, LOOKUP))

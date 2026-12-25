@@ -41,6 +41,12 @@ def built(tmp_path_factory):
     shutil.copytree(REPO / 'parts', root / 'parts', dirs_exist_ok=True, ignore=shutil.ignore_patterns('__pycache__'))
     # An accepted value names the section of the plan that owns it, and that is a section of today.
     shutil.copytree(REPO / 'todo', root / 'todo')
+    # So do its checks: a drawing for 20 pixels stands beside the drawing for 24 that it was made from.
+    for path in root.glob('icons/*/*.svg'):
+        if path.stem.count('.') == 0:
+            for today in (REPO / path.parent.relative_to(root)).glob(path.stem + '.[12]*.svg'):
+                shutil.copy2(today, path.parent)
+    shutil.copy2(REPO / 'design/twenty.json', root / 'design')
     command(root, ENGINE, 'build')
     command(root, 'tools/pack.py', 'build')
     accept(root)

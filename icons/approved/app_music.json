@@ -34,9 +34,10 @@
     }
   },
   "name": "app_music",
-  "sheet_pixels": "1707b85993aa038a7879d595598b90e2c608a1dadcbf4a18305137e2a7bd4b9b",
+  "sheet_pixels": "c090641d871e03d9b14ee11313760be79ceb57b52bc0b1dfae701e0068791e8f",
   "sources": {
     "icons/apps/music.16.svg": "e4f745ed37259e5f2c0596c2410798901f109d0dbfa5e771139154f2dc9a4c2b",
+    "icons/apps/music.20.svg": "cc7c04a700d41884d8d09ffc3bd575056e1c71a751ea40d4ad92d7129b7013a3",
     "icons/apps/music.24.svg": "0c175c62ba88dbd526fbf134b79801155d96bde24ca20322239fe09575f73011",
     "icons/apps/music.svg": "c2857a14088a3def921863ff1d202a334e1b735c2f06b8433e991e527bd482ec"
   }

@@ -34,9 +34,10 @@
     }
   },
   "name": "app_minesweeper",
-  "sheet_pixels": "9d6802bdf2068783a0a519c0d600de9f905e1574448f043c50ea75d1ee3c283a",
+  "sheet_pixels": "ecf20e15a86bc9e58176d7453fcb079dfa8c001f03577a601002402f49470ffa",
   "sources": {
     "icons/apps/minesweeper.16.svg": "2d1fd690737addfb5dc83a24618d81a09349a25d7d187b563172d3af0fa97c02",
+    "icons/apps/minesweeper.20.svg": "f605f4b9f15cd925dc0680ba5211f4da3b002f89e578a82660cbba1a8a9cb56a",
     "icons/apps/minesweeper.24.svg": "a1e97421855efbb9a8a7150574f11c68363b4c593fb6e1120c671b2948f5b720",
     "icons/apps/minesweeper.svg": "5a6c43f0f7a998caa37d3edb0717be60d00360f2658db735f82f29d9ba0f0d2a"
   }

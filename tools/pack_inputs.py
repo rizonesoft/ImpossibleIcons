@@ -3,6 +3,7 @@
 DIRECTORIES = ('icons', 'contract', 'pack', 'design')
 FILES = ('CREDITS.md', 'LICENSE', 'palette.json')
 INPUTS = DIRECTORIES + FILES
+SIZES = (16, 20, 24, 32, 40, 48, 60, 64, 72, 80, 96, 128, 256)  # of the PNG files that are shipped; contract/os.json names those that Impossible OS packs
 
 
 def shipped():

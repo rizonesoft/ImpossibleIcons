@@ -23,6 +23,7 @@ def read(path):
 
 
 def pack_inputs(root):
+    from tools.pack_inputs import SIZES as sizes
     root.mkdir()
     shutil.copytree(ROOT / 'tools', root / 'tools', ignore=shutil.ignore_patterns('__pycache__'))
     shutil.copytree(ROOT / 'contract', root / 'contract')
@@ -31,7 +32,7 @@ def pack_inputs(root):
     for f in ROOT.glob('icons/apps/notepad*.svg'):
         shutil.copy(f, root / 'icons/apps')
     (root / 'icons/status.json').write_text('{"app_notepad":{"status":"hand-authored","category":"app","requested_by":[]}}')
-    for size in read(root / 'contract/os.json')['sizes']:
+    for size in sizes:
         folder = root / f'icons/color/{size}'
         folder.mkdir(parents=True)
         shutil.copy(ROOT / f'icons/color/{size}/notepad.png', folder)

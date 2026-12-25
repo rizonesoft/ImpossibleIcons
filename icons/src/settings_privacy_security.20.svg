@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="settings_privacy_security-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.300" /><stop offset="1" stop-color="palette:blue.750" /></linearGradient></defs>
+<path d="M24 4.8L40.8 10.56L40.8 22.08C40.8 31.68 32.4 39.36 24 43.2C15.6 39.36 7.2 31.68 7.2 22.08L7.2 10.56Z" fill="url(#settings_privacy_security-20-g1)" />
+<path d="M15.6 24L21.9 29.76L32.4 18.24" fill="none" stroke="palette:paper.white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

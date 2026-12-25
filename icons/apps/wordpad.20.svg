@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="wordpad-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" /><stop offset="1" stop-color="#E3E9F0" /></linearGradient><linearGradient id="wordpad-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6BEBF8" /><stop offset="1" stop-color="#22B4E8" /></linearGradient></defs>
+<path d="M12 2.4L28.8 2.4L38.4 12L38.4 43.2C38.4 44.525 37.325 45.6 36 45.6L12 45.6C10.675 45.6 9.6 44.525 9.6 43.2L9.6 4.8C9.6 3.475 10.675 2.4 12 2.4Z" fill="url(#wordpad-20-g1)" />
+<path d="M13.2 3.6L28.32 3.6L37.2 12.48L37.2 42C37.2 43.325 36.125 44.4 34.2 44.4L13.2 44.4C11.875 44.4 10.8 43.325 10.8 42L10.8 7.2C10.8 4.675 11.875 3.6 13.2 3.6Z" fill="none" stroke="#33465F" stroke-opacity=".3" stroke-width="2.4" stroke-linejoin="round" />
+<path d="M28.8 2.4L28.8 12L38.4 12Z" fill="#C3CEDA" />
+<path d="M14.4 10.8L26.4 10.8" stroke="#1450C8" stroke-opacity="1.0" stroke-width="2.4" stroke-linecap="round" />
+<path d="M14.4 14.4L26.4 14.4L26.4 26.4L14.4 26.4Z" fill="url(#wordpad-20-g2)" />
+<path d="M14.4 21.6C16.2 19.2 19.2 19.2 21.6 22.8L21.6 26.4L14.4 26.4Z" fill="#1E9E50" />
+<path d="M19.2 26.4C21.6 22.2 24.4 21.6 26.4 22.8L26.4 26.4Z" fill="#2BB463" />
+<path d="M21.6 16.8L24 16.8L24 19.2L21.6 19.2Z" fill="#F5B82E" />
+<path d="M14.4 34.8L32.4 34.8" stroke="#1B74E2" stroke-opacity="1.0" stroke-width="2.4" stroke-linecap="round" />
+<path d="M14.4 42L26.4 42" stroke="#1B74E2" stroke-opacity="1.0" stroke-width="2.4" stroke-linecap="round" />
+</svg>

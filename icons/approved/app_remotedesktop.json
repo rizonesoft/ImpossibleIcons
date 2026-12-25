@@ -34,9 +34,10 @@
     }
   },
   "name": "app_remotedesktop",
-  "sheet_pixels": "1748febb7e571e9d384a39da41554b4e35402b7e9938a275f9079f359d3c166b",
+  "sheet_pixels": "4fd475fe603e0849580390ae08b03a0b2ed18376bcafc69d6a62be30a530195e",
   "sources": {
     "icons/apps/remotedesktop.16.svg": "4b3234aca7718b5a999a06c9151766500c54bcc30421d8a87009b60cc5049e98",
+    "icons/apps/remotedesktop.20.svg": "6799e78472925d28c08afcf06ebf82380981423f1a004cba8613155b4cdad6e2",
     "icons/apps/remotedesktop.24.svg": "a5fa943efe1fa0b8e5c3e7042e940d27eb77f20d8a1a65e5433beb7f1a464524",
     "icons/apps/remotedesktop.svg": "983d471d92879beb445db14cfc48b3be8930477da4a821ecd578af0d5f00ce8b"
   }

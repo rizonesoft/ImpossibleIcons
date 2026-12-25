@@ -34,9 +34,10 @@
     }
   },
   "name": "app_colophon",
-  "sheet_pixels": "6a78ef35b776b7c2c1ec8ea96c336808ac625ef8bd08cd41e71e25e3edb96a18",
+  "sheet_pixels": "3af6e3f3552623e891d930967f4cbce386768d1535b21e7935b1507454297591",
   "sources": {
     "icons/apps/colophon.16.svg": "fc95b18bb58bcf8796d39aed1117e6ed0e0f9da56e8e225506abae2f7a4463d8",
+    "icons/apps/colophon.20.svg": "e5a8aa5988c0c7756709edae7d81ba443b341eb4a62a5f2e2f04da9a31d5d4a3",
     "icons/apps/colophon.24.svg": "9de6eb779d5909d9e43f7464ef67c76f2ecf6c86e8af16ec677d4019e6df43d8",
     "icons/apps/colophon.svg": "94d3edc5654aabb1d0e1180e98636d4595fff609cc4dee5f9f79df0c49d91375"
   }

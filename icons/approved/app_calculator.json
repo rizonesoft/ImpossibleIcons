@@ -34,9 +34,10 @@
     }
   },
   "name": "app_calculator",
-  "sheet_pixels": "b60b3b578dbaa8a5fb6d7c23621959cc5510201af55d494bb042375448f4e46e",
+  "sheet_pixels": "3f126014a03e05da179bc1878897675301d6eccca8e5598e3dc175251bc60ecd",
   "sources": {
     "icons/apps/calculator.16.svg": "399f5ab80aa5edcb074d143921797b2dec48b044624ccd3613f48a6cb68e82cf",
+    "icons/apps/calculator.20.svg": "5e7cab507a0f24313127cd66867d87ae566162fc670ddb4170cfec5cf6621a00",
     "icons/apps/calculator.24.svg": "c9c0c3a9ddb908829c165c10bb819f74a67b7006ffee7b14efcc010a6c6119e4",
     "icons/apps/calculator.svg": "a04f0dabf953eae8d98dba0d31039abec953f3cb4a0e2619bbe208d86e7750de"
   }

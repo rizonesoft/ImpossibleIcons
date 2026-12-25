@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="file_document-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:paper.white" /><stop offset="1" stop-color="palette:neutral.124" /></linearGradient></defs>
+<path d="M12 2.4L28.8 2.4L38.4 12L38.4 43.2C38.4 44.525 37.325 45.6 36 45.6L12 45.6C10.675 45.6 9.6 44.525 9.6 43.2L9.6 4.8C9.6 3.475 10.675 2.4 12 2.4Z" fill="url(#file_document-20-g1)" />
+<path d="M13.2 3.6L28.32 3.6L37.2 12.48L37.2 42C37.2 43.325 36.125 44.4 34.8 44.4L13.2 44.4C11.875 44.4 10.8 43.325 10.8 42L10.8 6.6C10.8 4.675 11.875 3.6 13.2 3.6Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="2.4" stroke-linejoin="round" />
+<path d="M28.8 2.4L28.8 12L38.4 12Z" fill="palette:neutral.364" />
+<path d="M14.4 12L26.4 12L26.4 14.4L14.4 14.4Z" fill="palette:blue.750" fill-opacity="1.0" />
+<path d="M14.4 19.2L33.6 19.2L33.6 21.6L14.4 21.6Z" fill="palette:blue.600" fill-opacity="0.85" />
+<path d="M14.4 26.4L28.8 26.4L28.8 28.8L14.4 28.8Z" fill="palette:blue.600" fill-opacity="0.85" />
+<path d="M14.4 33.6L33.6 33.6L33.6 36L14.4 36Z" fill="palette:blue.600" fill-opacity="0.85" />
+<path d="M14.4 40.8L28.8 40.8L28.8 43.2L14.4 43.2Z" fill="palette:blue.600" fill-opacity="0.85" />
+</svg>

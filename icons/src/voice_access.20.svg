@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="voice_access-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.400" /><stop offset="1" stop-color="palette:blue.600" /></linearGradient><linearGradient id="voice_access-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:paper.white" /><stop offset="1" stop-color="palette:neutral.172" /></linearGradient></defs>
+<path d="M2.4 24C2.4 35.678 12.93 45.6 24 45.6C35.07 45.6 45.6 35.678 45.6 24C45.6 13.002 35.07 2.4 24 2.4C12.93 2.4 2.4 13.002 2.4 24Z" fill="url(#voice_access-20-g1)" />
+<path d="M24 9.6L24 9.6C26.651 9.6 28.8 12.286 28.8 15.6L28.8 21.6C28.8 24.251 26.651 26.4 24 26.4L24 26.4C21.349 26.4 19.2 24.251 19.2 21.6L19.2 15.6C19.2 12.286 21.349 9.6 24 9.6Z" fill="url(#voice_access-20-g2)" />
+<path d="M15.168 22.8C15.168 27.362 19.758 32.52 24 32.52C28.242 32.52 32.832 27.362 32.832 22.8" fill="none" stroke="palette:paper.white" stroke-width="2.4" stroke-linecap="round" />
+<path d="M24 33.6L26.4 33.6L26.4 38.4L24 38.4Z" fill="palette:paper.white" fill-opacity="1.0" />
+</svg>

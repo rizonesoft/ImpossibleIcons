@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="sudoku-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3E9F0"/></linearGradient></defs>
+<path d="M4.8 2.4H43.2a2.4 2.4 0 0 1 2.4 2.4V43.2a2.4 2.4 0 0 1 -2.4 2.4H4.8a2.4 2.4 0 0 1 -2.4 -2.4V4.8a2.4 2.4 0 0 1 2.4 -2.4Z" fill="url(#sudoku-20-g1)"/>
+<path d="M4.8 3.6H43.2a1.2 1.2 0 0 1 1.2 1.2V43.2a1.2 1.2 0 0 1 -1.2 1.2H4.8a1.2 1.2 0 0 1 -1.2 -1.2V4.8a1.2 1.2 0 0 1 1.2 -1.2Z" fill="none" stroke="#7F91A6" stroke-width="2.4"/>
+<path d="M16.8 4.8h2.4v38.4h-2.4ZM28.8 4.8h2.4v38.4h-2.4ZM4.8 16.8h38.4v2.4h-38.4ZM4.8 28.8h38.4v2.4h-38.4Z" fill="#C3CEDA"/>
+<path d="M7.2 7.2h7.2v2.4h-7.2ZM12 9.6h2.4v2.4h-2.4ZM9.6 12h2.4v2.4h-2.4ZM9.6 14.4h2.4v2.4h-2.4ZM33.6 7.2h2.4v2.4h-2.4ZM38.4 7.2h2.4v2.4h-2.4ZM33.6 9.6h2.4v2.4h-2.4ZM38.4 9.6h2.4v2.4h-2.4ZM33.6 12h7.2v2.4h-7.2ZM38.4 14.4h2.4v2.4h-2.4ZM9.6 31.2h2.4v2.4h-2.4ZM7.2 33.6h4.8v2.4h-4.8ZM9.6 36h2.4v2.4h-2.4ZM7.2 38.4h7.2v2.4h-7.2ZM33.6 31.2h7.2v2.4h-7.2ZM36 33.6h4.8v2.4h-4.8ZM38.4 36h2.4v2.4h-2.4ZM33.6 38.4h7.2v2.4h-7.2Z" fill="#1450C8"/>
+</svg>

@@ -34,9 +34,10 @@
     }
   },
   "name": "app_notepad",
-  "sheet_pixels": "455b68fd4e2f0bc0928ff79dad647f9e9dcc31998302f680f8baffcb8d09a68e",
+  "sheet_pixels": "31e49a9fbb101f317f9acbdf479f905818d6543b624565e213db9eb925f7b81f",
   "sources": {
     "icons/apps/notepad.16.svg": "7d4cc16b33c5178a561e911334401f9875a2f5c9fe97b2c81c02a41c7e88723b",
+    "icons/apps/notepad.20.svg": "ccf1c1dcc7966114f4c58d5d6721e7166d66c504a5334774fce737cb06c58ec8",
     "icons/apps/notepad.24.svg": "f35b2666cea206aa07205b09e417946461c13edfda9dfe0c6604078d74577b4b",
     "icons/apps/notepad.svg": "f0ab01e5c45cbb3a2585886d03560a26d5bb5bf2f91394b2d75aa701e8c1a88a"
   }

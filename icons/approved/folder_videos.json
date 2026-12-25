@@ -34,9 +34,10 @@
     }
   },
   "name": "folder_videos",
-  "sheet_pixels": "c414871fdfb26bc7a5b2ec7de1816e71dc3d9f031c70d69b85ab8fa7b8f15c63",
+  "sheet_pixels": "40a3bf0cbe8d66ff30d04ffab6a6088852bc3e1654f0192560bc12b08b112c9f",
   "sources": {
     "icons/src/folder_videos.16.svg": "dfbefdcc45c0196972b5c66dade9313f428c93a178e63a7fa36b37fa698431a9",
+    "icons/src/folder_videos.20.svg": "ee527ea5703a3157052cc741b082122442c9efcfe91f9bba3fd044ea0c9d626d",
     "icons/src/folder_videos.24.svg": "cb3278c46ba07b42116afdedccc265e5bc1e471038cea8c8b8a3d64c194113b2",
     "icons/src/folder_videos.svg": "ccd80b95e8656b50ba342ca29c9e2627302a5c7cfe3693a1db62839a5143d61f"
   }

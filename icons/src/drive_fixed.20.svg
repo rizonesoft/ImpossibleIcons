@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="drive_fixed-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.100" /><stop offset="1" stop-color="palette:neutral.532" /></linearGradient></defs>
+<path d="M8.4 12L39.6 12C41.588 12 43.2 13.612 43.2 15.3L43.2 32.4C43.2 34.388 41.588 36 39.6 36L8.4 36C6.412 36 4.8 34.388 4.8 32.4L4.8 15.3C4.8 13.612 6.412 12 8.4 12Z" fill="url(#drive_fixed-20-g1)" />
+<path d="M8.4 13.2L39.6 13.2C40.925 13.2 42 14.275 42 15.3L42 32.4C42 33.725 40.925 34.8 39.6 34.8L8.4 34.8C7.075 34.8 6 33.725 6 32.4L6 15.3C6 14.275 7.075 13.2 8.4 13.2Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="2.4" />
+<path d="M9.6 28.8L26.4 28.8L26.4 31.2L9.6 31.2Z" fill="palette:neutral.724" fill-opacity="0.7" />
+<path d="M36 28.8L38.4 28.8L38.4 31.2L36 31.2Z" fill="palette:accent.green.dark" />
+</svg>

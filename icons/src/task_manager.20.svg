@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="task_manager-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.020" /><stop offset="1" stop-color="palette:neutral.244" /></linearGradient></defs>
+<path d="M4.8 4.8L43.2 4.8C44.525 4.8 45.6 5.875 45.6 7.2L45.6 40.8C45.6 42.125 44.525 43.2 43.2 43.2L4.8 43.2C3.475 43.2 2.4 42.125 2.4 40.8L2.4 7.2C2.4 5.875 3.475 4.8 4.8 4.8Z" fill="url(#task_manager-20-g1)" />
+<path d="M4.8 6L43.2 6C43.863 6 44.4 6.537 44.4 7.2L44.4 40.8C44.4 41.463 43.863 42 43.2 42L4.8 42C4.137 42 3.6 41.463 3.6 40.8L3.6 7.2C3.6 6.537 4.137 6 4.8 6Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="2.4" />
+<path d="M2.4 4.8L45.6 4.8L45.6 12L2.4 12Z" fill="palette:accent.green.dark" fill-opacity="1.0" />
+<path d="M5.76 35.4L13.056 28.65L20.352 32.025L27.648 23.025L34.944 27.525L42.24 20.775" fill="none" stroke="palette:accent.green.dark" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+</svg>

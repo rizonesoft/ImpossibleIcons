@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="recycle_bin_empty-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:glass.body.light" /><stop offset="1" stop-color="palette:glass.body.dark" /></linearGradient></defs>
+<path d="M7.2 7.2L40.8 7.2L36.6 43.2L11.4 43.2Z" fill="url(#recycle_bin_empty-20-g1)" />
+<path d="M8.25 8.4L39.75 8.4L35.55 42L12.45 42Z" fill="none" stroke="palette:glass.rim.dark" stroke-width="2.4" stroke-linejoin="round" />
+<path d="M7.2 7.2Q24 1.8 40.8 7.2Q40.8 14.4 24 14.4Q7.2 14.4 7.2 7.2Z" fill="palette:glass.rim.dark" />
+</svg>

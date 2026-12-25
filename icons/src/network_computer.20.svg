@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="network_computer-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:terminal.slate.top" /><stop offset="1" stop-color="palette:terminal.slate.bottom" /></linearGradient><linearGradient id="network_computer-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.350" /><stop offset="1" stop-color="palette:blue.800" /></linearGradient><linearGradient id="network_computer-20-g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.400" /><stop offset="1" stop-color="palette:blue.600" /></linearGradient></defs>
+<path d="M9.6 4.8L38.4 4.8C39.725 4.8 40.8 5.875 40.8 7.2L40.8 26.4C40.8 27.725 39.725 28.8 38.4 28.8L9.6 28.8C8.275 28.8 7.2 27.725 7.2 26.4L7.2 7.2C7.2 5.875 8.275 4.8 9.6 4.8Z" fill="url(#network_computer-20-g1)" />
+<path d="M8.4 6L39.6 6L39.6 27.6L8.4 27.6Z" fill="none" stroke="palette:neutral.580" stroke-opacity=".6" stroke-width="2.4" />
+<path d="M9.6 7.2L38.4 7.2L38.4 26.4L9.6 26.4Z" fill="url(#network_computer-20-g2)" />
+<path d="M9.6 19.68C19.2 12.96 30 16.8 38.4 15.84L38.4 26.4L9.6 26.4Z" fill="palette:blue.200" fill-opacity=".45" />
+<path d="M21.6 28.8L26.4 28.8L26.4 31.2L21.6 31.2Z" fill="palette:neutral.460" />
+<path d="M14.4 31.2L33.6 31.2L33.6 33.6L14.4 33.6Z" fill="palette:neutral.460" />
+<path d="M21.6 33.6L26.4 33.6L26.4 38.4L21.6 38.4Z" fill="palette:neutral.724" />
+<path d="M16.8 38.4L31.2 38.4L31.2 43.2L16.8 43.2Z" fill="url(#network_computer-20-g3)" />
+</svg>

@@ -1,6 +1,6 @@
-# How alike are the three drawings of an icon?
+# How alike are the four drawings of an icon?
 
-Measured on 2026-12-23 over all 128 families with `python3 tools/consistency.py --table`. The rules are in [docs/icons.md](../icons.md), under "Do the three drawings look like one icon?". The command prints this table, and a test compares the two.
+Measured on 2026-12-25 over all 129 families with `python3 tools/consistency.py --table`. The rules are in [docs/icons.md](../icons.md), under "Do the four drawings look like one icon?". The command prints this table, and a test compares the two.
 
 | Rule | Limit |
 | --- | --- |
@@ -14,14 +14,19 @@ Measured on 2026-12-23 over all 128 families with `python3 tools/consistency.py 
 | Rule | Outside | Farthest | Nearest outside | Nearest inside |
 | --- | --- | --- | --- | --- |
 | margin at 16 px | 0 | none | none | windows_tools, top 0 |
+| margin at 20 px | 0 | none | none | windows_tools, top 0 |
 | margin at 24 px | 0 | none | none | windows_tools, top 0 |
 | outline at 16 px | 0 | none | none | settings_network, 0.751 |
+| outline at 20 px | 0 | none | none | settings_accounts, 0.753 |
 | outline at 24 px | 0 | none | none | settings_accounts, 0.763 |
 | shape at 16 px | 0 | none | none | network, 1.227 |
+| shape at 20 px | 0 | none | none | device_keyboard, 0.803 |
 | shape at 24 px | 0 | none | none | resource_monitor, 1.248 |
-| colour at 16 px | 1 | file_pdf, blue -35.561 | file_pdf, blue -35.561 | file_disk_image, red -29.239 |
+| colour at 16 px | 0 | none | none | file_disk_image, red -29.239 |
+| colour at 20 px | 0 | none | none | app_ssh, red 24.972 |
 | colour at 24 px | 0 | none | none | app_colophon, red -29.721 |
 | centre at 16 px | 0 | none | none | settings_personalization, down -1 |
+| centre at 20 px | 0 | none | none | settings_network, down 1 |
 | centre at 24 px | 0 | none | none | windows_tools, down 1 |
 | size | 0 | none | none | settings_accounts, 0.9 |
 
@@ -38,7 +43,7 @@ Each limit sits between drawings that look right and drawings that look wrong on
 
 ## How is a drawing measured?
 
-On the light palette: the small drawings at 16 and 24 px, and the main one at 256 px. A pixel with an alpha of 64 or more counts for the bounds. For the outline, the alpha inside the bounds is laid on a grid of 32 by 32, and the shared part is divided by the whole. The mean colour weighs each pixel by its alpha. Values are compared unrounded, and a value on its limit passes. An exception holds its value to three decimals, and no part may be worse by the last of them. Only when `rsvg-convert` is not version 2.61.3, which drew the shipped files, does `tools/consistency.py` allow a recorded part a little more, 4 levels of alpha for example. `tools/check.py` still refuses such a renderer, because the shipped files must match byte for byte.
+On the light palette: the small drawings at 16, 20 and 24 px, and the main one at 256 px. A pixel with an alpha of 64 or more counts for the bounds. For the outline, the alpha inside the bounds is laid on a grid of 32 by 32, and the shared part is divided by the whole. The mean colour weighs each pixel by its alpha. Values are compared unrounded, and a value on its limit passes. An exception holds its value to three decimals, and no part may be worse by the last of them. Only when `rsvg-convert` is not version 2.61.3, which drew the shipped files, does `tools/consistency.py` allow a recorded part a little more, 4 levels of alpha for example. `tools/check.py` still refuses such a renderer, because the shipped files must match byte for byte.
 
 The live area is 40 units for every icon. Start may fill 44, so it passes as well.
 
@@ -49,7 +54,7 @@ The live area is 40 units for every icon. Start may fill 44, so it passes as wel
 
 ## Which icons are outside?
 
-[icons/exceptions.json](../../icons/exceptions.json) names each one with the value of each part that is outside, and the section that repairs it. On 2026-12-22 there were 71 records for 36 icons. D06 T02 §17 repaired 40 of them, for 20 icons, and one for one icon is left: the colour of `file_pdf` at 16 px, where the red band fills most of so small a page. An exception accepts no worse value and no other part, and it must go once the drawing keeps the rule.
+None. [icons/exceptions.json](../../icons/exceptions.json) would name each one with the value of each part that is outside, and the section that repairs it. On 2026-12-22 there were 71 records for 36 icons. D06 T02 §17 repaired 40 of them, for 20 icons, and the last one, the colour of `file_pdf` at 16 px, went on 2026-12-25 when its red band became one pixel lower. An exception accepts no worse value and no other part, and it must go once the drawing keeps the rule.
 
 ## Which cards still read Needs review?
 

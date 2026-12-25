@@ -20,7 +20,8 @@ from pathlib import Path
 import palette
 import svg_profile
 from supervised import supervised
-from check_icons import NAME
+from check_icons import NAME, NATIVE, SMALL
+from pack_inputs import SIZES
 from PIL import Image
 
 import contract
@@ -30,7 +31,6 @@ ROOT = Path(__file__).resolve().parents[1]
 CANONICAL = ROOT / 'icons/color'
 CACHE = ROOT / 'build/render-cache'
 LIST = 'SOURCES.sha256'
-SIZES = (16, 24, 32, 48, 64, 72, 96, 128, 256)
 # Hash of the 26 source lines at Impossible Brand 0a43272, before native overrides.
 SEED = '5099cb6a00693316f865f854f1f11dda440bc315eeda6e289efa369bf827198b'
 
@@ -147,9 +147,11 @@ def inventory(theme, replacements=None):
             raise ValueError(f'duplicate icon name: {name}')
     for name, folder in owners.items():
         drawings = {}
-        for size in ([0] if seed else [0, 16, 24]):
+        for size in ([0] if seed else [0, *NATIVE]):
             suffix = f'.{size}' if size else ''
             key = f'{folder}/{name}{suffix}.svg'
+            if size in NATIVE and size not in SMALL and key not in sources:
+                key = f'{folder}/{name}.24.svg'  # until tools/snap.py has made its own, which tools/check.py asks for
             if key not in sources:
                 raise ValueError(f'missing drawing: {key}')
             raw = sources[key]
@@ -289,7 +291,8 @@ def previous_outputs(out, adopt=False):
                 continue
         raise ValueError(f'unrecognized output inventory: {path}')
     names = {NAME.fullmatch(Path(key).name)[1] for key in sources}
-    if not names or pngs.keys() != {f'{size}/{name}.png' for name in names for size in SIZES}:
+    sizes = {int(key.split('/')[0]) for key in pngs}  # a list from before a size was added has fewer
+    if not names or not sizes or not sizes <= set(SIZES) or pngs.keys() != {f'{size}/{name}.png' for name in names for size in sizes}:
         raise ValueError(f'incomplete output inventory: {path}')
     if upgrade:
         header = ''.join(line + '\n' for line in sources.values())
@@ -298,7 +301,8 @@ def previous_outputs(out, adopt=False):
                        for folder in ('apps', 'src') for name in names
                        if f'{folder}/{name}.svg' in sources
                        for suffix in ('', '.16', '.24')}
-            if sources.keys() != triples or len(sources) != 3 * len(names):
+            more = {key for key in sources if key.endswith('.20.svg')}
+            if sources.keys() - more != triples or len(triples) != 3 * len(names):
                 raise ValueError(f'incomplete source inventory: {path}')
         for name, value in pngs.items():
             try:

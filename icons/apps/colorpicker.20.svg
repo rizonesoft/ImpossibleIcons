@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="colorpicker-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" /><stop offset="1" stop-color="#E3E9F0" /></linearGradient><linearGradient id="colorpicker-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B7CF0" /><stop offset="1" stop-color="#1450C8" /></linearGradient></defs>
+<path d="M24 24L24 4.8C35.141 4.8 43.2 12.859 43.2 24Z" fill="#FFB43C" fill-opacity="1.0" />
+<path d="M24 24L24 4.8C29.974 4.8 34.552 6.697 37.928 10.072Z" fill="#FF5A5A" fill-opacity="1.0" />
+<path d="M24 24L43.2 24C43.2 35.141 35.141 43.2 24 43.2Z" fill="#4CD07A" fill-opacity="1.0" />
+<path d="M24 24L43.2 24C43.2 29.974 41.303 34.552 37.928 37.928Z" fill="#FFE14D" fill-opacity="1.0" />
+<path d="M24 24L24 43.2C12.859 43.2 4.8 35.141 4.8 24Z" fill="#3B6CF0" fill-opacity="1.0" />
+<path d="M24 24L24 43.2C18.026 43.2 13.448 41.303 10.072 37.928Z" fill="#36B4F5" fill-opacity="1.0" />
+<path d="M24 24L4.8 24C4.8 12.859 12.859 4.8 24 4.8Z" fill="#F05AC8" fill-opacity="1.0" />
+<path d="M24 24L4.8 24C4.8 18.026 6.697 13.448 10.072 10.072Z" fill="#8A5CF0" fill-opacity="1.0" />
+<path d="M16.05 24C16.05 28.928 19.072 31.95 24 31.95C28.928 31.95 31.95 28.928 31.95 24C31.95 19.072 28.928 16.05 24 16.05C19.072 16.05 16.05 19.072 16.05 24Z" fill="url(#colorpicker-20-g1)" />
+<path d="M19.2 24C19.2 26.651 21.349 28.8 24 28.8C26.651 28.8 28.8 26.651 28.8 24C28.8 21.349 26.651 19.2 24 19.2C21.349 19.2 19.2 21.349 19.2 24Z" fill="url(#colorpicker-20-g2)" />
+</svg>

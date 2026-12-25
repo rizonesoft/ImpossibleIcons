@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="mail-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" /><stop offset="1" stop-color="#E3E9F0" /></linearGradient></defs>
+<path d="M7.2 9.6L40.8 9.6C42.125 9.6 43.2 10.675 43.2 12L43.2 36C43.2 37.325 42.125 38.4 40.8 38.4L7.2 38.4C5.875 38.4 4.8 37.325 4.8 36L4.8 12C4.8 10.675 5.875 9.6 7.2 9.6Z" fill="url(#mail-20-g1)" />
+<path d="M7.2 10.8L40.8 10.8C41.463 10.8 42 11.337 42 12L42 36C42 36.663 41.463 37.2 40.8 37.2L7.2 37.2C6.537 37.2 6 36.663 6 36L6 12C6 11.337 6.537 10.8 7.2 10.8Z" fill="none" stroke="#33465F" stroke-opacity=".3" stroke-width="2.4" />
+<path d="M7.2 12L24 25.4L40.8 12" fill="none" stroke="#B8C5D3" stroke-width="1.6" stroke-linejoin="round" />
+<path d="M4.8 9.6L43.2 9.6L24 24Z" fill="#1B74E2" fill-opacity="1.0" />
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="file_pdf-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:paper.white"/><stop offset="1" stop-color="palette:neutral.124"/></linearGradient><linearGradient id="file_pdf-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:pdf.red.light"/><stop offset="1" stop-color="palette:pdf.red.dark"/></linearGradient></defs>
+<path d="M9.6 2.4L31.2 2.4L40.8 12L40.8 43.2C40.8 44.525 39.725 45.6 38.4 45.6L9.6 45.6C8.275 45.6 7.2 44.525 7.2 43.2L7.2 4.8C7.2 3.475 8.275 2.4 9.6 2.4Z" fill="url(#file_pdf-20-g1)"/>
+<path d="M10.582 3.6L30.807 3.6L39.6 12.367L39.6 42.282C39.6 43.325 38.525 44.4 37.2 44.4L10.582 44.4C9.475 44.4 8.4 43.325 8.4 42.282L8.4 6C8.4 4.675 9.475 3.6 10.582 3.6Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M31.2 2.4L31.2 12L40.8 12Z" fill="palette:neutral.364"/>
+<path d="M7.2 21.6H40.8V38.4H7.2Z" fill="url(#file_pdf-20-g2)"/>
+<path d="M9.6 24h7.2v2.4h-7.2ZM19.2 24h7.2v2.4h-7.2ZM31.2 24h7.2v2.4h-7.2ZM9.6 26.4h2.4v2.4h-2.4ZM14.4 26.4h2.4v2.4h-2.4ZM19.2 26.4h2.4v2.4h-2.4ZM26.4 26.4h2.4v2.4h-2.4ZM31.2 26.4h2.4v2.4h-2.4ZM9.6 28.8h7.2v2.4h-7.2ZM19.2 28.8h2.4v2.4h-2.4ZM26.4 28.8h2.4v2.4h-2.4ZM31.2 28.8h4.8v2.4h-4.8ZM9.6 31.2h2.4v2.4h-2.4ZM19.2 31.2h2.4v2.4h-2.4ZM26.4 31.2h2.4v2.4h-2.4ZM31.2 31.2h2.4v2.4h-2.4ZM9.6 33.6h2.4v2.4h-2.4ZM19.2 33.6h7.2v2.4h-7.2ZM31.2 33.6h2.4v2.4h-2.4Z" fill="palette:paper.white"/>
+</svg>

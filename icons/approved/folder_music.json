@@ -34,9 +34,10 @@
     }
   },
   "name": "folder_music",
-  "sheet_pixels": "0cbc0d1fe8e642b202788195bc8e9f612272bc2e076703f4a9ba1d79c4847c70",
+  "sheet_pixels": "b12212b02d95c8f45d7cf31eab16c5006ccc1ebafd62c2114d791bb3649ac465",
   "sources": {
     "icons/src/folder_music.16.svg": "f083641f1295ec33bd15aef56bb4a14813890974bf0ba13a21ad8b21bcca2bd7",
+    "icons/src/folder_music.20.svg": "715e39a0fe9516c80fec7e5d63ccd8ca23659cc7cd68061cf8d8240a85b848db",
     "icons/src/folder_music.24.svg": "48505f4b8b5b946944a5ee67aa2200df3fdf6faa7caa4c63bfafc75a175e7c4f",
     "icons/src/folder_music.svg": "4b009ede4928a07663109f889e5e114e4eda43d9729786512e904a0cf9dfe6f4"
   }

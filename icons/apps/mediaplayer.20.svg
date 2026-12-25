@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="mediaplayer-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#40AEF5" /><stop offset="1" stop-color="#1B74E2" /></linearGradient></defs>
+<path d="M4.8 24C4.8 34.604 14.01 43.2 24.8 43.2C35.109 43.2 43.2 34.604 43.2 24C43.2 13.396 35.109 4.8 24.8 4.8C14.01 4.8 4.8 13.396 4.8 24Z" fill="url(#mediaplayer-20-g1)" />
+<path d="M19.2 14.4L19.2 33.6L36 24Z" fill="#FFFFFF" fill-opacity="1.0" />
+</svg>

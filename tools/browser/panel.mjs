@@ -173,7 +173,7 @@ async function choices({browser, engine, address, say}) {
       if (back !== 'folders,64 px,light,light,64') tell(`${engine}: an address brings back ${back}`);
       await one.click('.chips [data-in=""]'); await one.focus('#size'); await one.keyboard.press('Home');
       const steps = await one.evaluate(() => JSON.parse(document.getElementById('grid').dataset.sizes));
-      if (steps.join() !== '16,24,32,48,64,72,96,128,256') tell(`${engine}: the slider has ${steps}`);
+      if (steps.join() !== '16,20,24,32,40,48,60,64,72,80,96,128,256') tell(`${engine}: the slider has ${steps}`);
       for (const s of steps) {
         await one.waitForFunction(n => { const i = document.querySelector('#grid img'); return i.complete && i.currentSrc.includes(`/png/${n}/`) && i.naturalWidth === n && i.clientWidth === n; }, s, {timeout: 6000}).catch(() => tell(`${engine}: the step ${s} does not show the drawing for ${s}`));
         await one.keyboard.press('ArrowRight');
@@ -191,7 +191,7 @@ async function pictures({browser, engine, address, say, shots}) {
   if (new URL(still.url()).pathname !== '/icons/mail/') tell(`${engine}: without scripts an icon does not lead to its page`);
   const files = (await (await still.request.get(address + '/site.json')).json()).files, wanted = Object.keys(files).filter(f => /^(ico|svg|png\/\d+)\/mail\.(.*)$/.test(f)).map(f => `${address}/${f}`).sort();
   const led = (await still.locator('.get a[download]').evaluateAll(all => all.map(a => a.href))).sort();     // where a press leads, as the browser sees it
-  if (wanted.length < 13 || wanted.join() !== led.join()) tell(`${engine}: without scripts the page of an icon leads to ${led} and not to ${wanted}`);
+  if (wanted.length < 18 || wanted.join() !== led.join()) tell(`${engine}: without scripts the page of an icon leads to ${led} and not to ${wanted}`);
   for (const file of led) {
     const answer = await still.request.get(file);
     if (!answer.ok() || createHash('sha256').update(await answer.body()).digest('hex') !== files[new URL(file).pathname.slice(1)]) tell(`${engine}: without scripts ${file} is not there or is another file`);
@@ -218,13 +218,28 @@ async function pictures({browser, engine, address, say, shots}) {
 
 /* Every step of the slider on a screen that is not plain: the drawing with just its pixels where there is one, and never one that is scaled down in place of the right one. */
 async function screens({browser, engine, address, say}) {
-  for (const [ratio, files] of [[1.25, [16, 24, 32, 48, 64, 72, 96, 128, 256]], [1.5, [24, 24, 48, 72, 96, 72, 96, 128, 256]], [2, [32, 48, 64, 96, 128, 72, 96, 256, 256]]]) {
+  for (const [ratio, start, files] of [
+    [1.25, 80, [20, 20, 24, 40, 40, 60, 60, 80, 72, 80, 96, 128, 256]], [1.5, 96, [24, 20, 24, 48, 60, 72, 60, 96, 72, 80, 96, 128, 256]],
+    [2, 128, [32, 40, 48, 64, 80, 96, 60, 128, 72, 80, 96, 256, 256]], [2.5, 128, [40, 40, 60, 80, 80, 96, 60, 128, 72, 80, 96, 256, 256]]]) {
     const other = await browser.newContext({viewport: {width: 1280, height: 900}, deviceScaleFactor: ratio}), one = await other.newPage();
-    await one.goto(address, {waitUntil: 'load'}); await one.focus('#size'); await one.keyboard.press('Home'); const got = [];
+    await one.goto(address, {waitUntil: 'load'});     // nobody has touched the slider yet
+    const before = await one.evaluate(() => +new URL(document.querySelector('#grid img').currentSrc).pathname.split('/')[2]);
+    if (before !== start) say(`${engine}: at ${ratio} pixels for one the page starts with the file for ${before} and not for ${start}`, other);
+    await one.focus('#size'); await one.keyboard.press('Home'); const got = [];
     for (const _ of files) { got.push(await one.evaluate(() => +document.querySelector('#grid img').getAttribute('src').split('/')[2])); await one.keyboard.press('ArrowRight'); }
     if (got.join() !== files.join()) say(`${engine}: at ${ratio} pixels for one the slider shows ${got}`, other);
     await other.close();
   }
+  // An address that names a size, on a sharp screen, and a window that is moved to another one.
+  const other = await browser.newContext({viewport: {width: 1280, height: 900}, deviceScaleFactor: 1.25}), one = await other.newPage();
+  await one.goto(address + '/?size=48', {waitUntil: 'load'});
+  if (!await one.evaluate(() => document.querySelector('#grid img').src.includes('/png/60/'))) say(`${engine}: an address with a size does not show the drawing for this screen`, other);
+  if (engine === 'chromium') {
+    const wire = await other.newCDPSession(one);
+    await wire.send('Emulation.setDeviceMetricsOverride', {width: 1067, height: 750, deviceScaleFactor: 1.5, mobile: false});
+    await one.waitForFunction(() => document.querySelector('#grid img').src.includes('/png/72/'), null, {timeout: 6000}).catch(() => say(`${engine}: a window on another screen keeps the drawing of the screen before`, other));
+  }
+  await other.close();
 }
 
 /* Two at a time, like the pages. */

@@ -2,6 +2,12 @@
 
 An icon that is new, redrawn or taken away gets a line here. Each version is [a release](https://github.com/rizonesoft/ImpossibleIcons/releases) with its archives and checksums, and [the guide](docs/use.md#is-what-i-downloaded-whole) says how to check one archive or all.
 
+## 1.1.0 (2026-12-25)
+
+- Every icon has a drawing of its own for 20 pixels, the size that a screen at 125 percent shows in place of 16.
+- PNG files of 20, 40, 60 and 80 pixels, and 20 and 40 in every ICO: sharp at 125 and 250 percent.
+- PDF file: at 16 pixels the red band is lower and shows more of the page.
+
 ## 1.0.0 (2026-12-25)
 
 The first release: 129 colour icons for programs, files, folders, settings and devices. Each has three drawings (SVG, with one of its own for 24 and one for 16 pixels), nine pictures (PNG from 16 to 256 pixels) and one ICO file for Windows.

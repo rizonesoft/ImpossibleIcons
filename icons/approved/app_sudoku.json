@@ -34,9 +34,10 @@
     }
   },
   "name": "app_sudoku",
-  "sheet_pixels": "6cf0cc7c1d1c435afbcbe56854909cb768d7c33d4a24baaa55249ea254556c47",
+  "sheet_pixels": "dfae675149a877020a47d1cdde709305f4febc5e2a3ff66ff090d2ec2e7fbd8d",
   "sources": {
     "icons/apps/sudoku.16.svg": "f97ff39358fc4a0bd2810f1ff61f2ebd5e8d6d4b42b251e1c25401e87235c4f3",
+    "icons/apps/sudoku.20.svg": "fba8bf2b16683918d65200ee10595961d810ddf16efc36dbed4002ee9aa07343",
     "icons/apps/sudoku.24.svg": "8b135c1946780bbded3603d05774499203093b6b58804a484a94f5e42a7298ab",
     "icons/apps/sudoku.svg": "0bdeb7a16dba666eb6858a7e28afd3ebc4f1131df6890e64158e7cf692c5f0de"
   }

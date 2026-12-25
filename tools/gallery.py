@@ -51,11 +51,12 @@ def inventory():
     records = engine.ownership(ROOT)
     paths = {}
     manifest = engine.parse(read('pack/manifest.json'))
+    sizes = engine.parse(read('contract/os.json'))['sizes']
     for item in manifest['assets']:
         if item['kind'] != 'icon':
             continue
         key = item['name']
-        if key in paths or item['sizes'] != list(SIZES):
+        if key in paths or item['sizes'] != sizes:
             raise ValueError(f'{key}: duplicate icon or unexpected sizes')
         if any(item[field] != records[key][field] for field in ('status', 'requested_by')):
             raise ValueError(f'{key}: stale pack metadata')
@@ -111,6 +112,7 @@ def approved_review(key, report, spec, cache):
             raise ValueError(f'{path}: invalid {name} judgement')
     folder, name, design = ('apps', key[4:], 'apps') if app else ('src', key, 'system-icons')
     sources = [f'icons/{folder}/{name}{suffix}.svg' for suffix in ('', '.16', '.24')]
+    judged_too = [p for p in (f'icons/{folder}/{name}.20.svg',) if p in report['inputs']]
     manifest = reconcile.read(ROOT, f'design/{design}.json')
     try:
         approved = os_probe.design_manifest(design, manifest or b'{}')['files']
@@ -122,7 +124,7 @@ def approved_review(key, report, spec, cache):
         cache = {}
     views = sheet.sources(ROOT, key, spec, validated=cache.setdefault('validated', {}))
     pixels, closest = sheet.layout(key, spec, views, cache=cache.setdefault('pictures', {}), paired_root=ROOT)
-    if (item.get('closest') != closest or item['sources'] != {p: report['inputs'][p] for p in sources}
+    if (item.get('closest') != closest or item['sources'] != {p: report['inputs'][p] for p in sources + judged_too}
             or item['sheet_pixels'] != render.digest(pixels)):
         return {}, 'Approved artwork or comparison sheet has changed. Review again.'
     return judged, 'Approved artwork reviewed at actual sizes on light and dark backgrounds.'
@@ -240,10 +242,10 @@ def card(key, record, state, images, report, judged, note, preview):
         f'''<article data-key="{key}" data-state="{state}" data-category="{record['category']}">
 <div class="heading"><h3>{escape(name)}</h3><div>{verdict or ''}<span class="badge {state}">{STATES[state]}</span></div></div>
 <code>{key}</code>
-{tiles(key, images, (128, 16, 24, 32, 48, 64))}
+{tiles(key, images, (128, 16, 20, 24, 32, 48, 64))}
 <p class="people">{label} {people}</p>{history}
-<details class="extra" open><summary>More sizes <span>72, 96, 256 px</span></summary>
-{tiles(key, images, (72, 96))}
+<details class="extra" open><summary>More sizes <span>40, 60, 72, 80, 96, 256 px</span></summary>
+{tiles(key, images, (40, 60, 72, 80, 96))}
 <p class="scroll-hint">Scroll sideways to compare both 256 px tiles.</p>
 <div class="large">{tiles(key, images, (256,))}</div></details>
 {details}

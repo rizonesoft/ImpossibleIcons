@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="network_share-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:manila.back.top" /><stop offset="1" stop-color="palette:manila.back.bottom" /></linearGradient><linearGradient id="network_share-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:manila.front.top" /><stop offset="1" stop-color="palette:manila.front.bottom" /></linearGradient><linearGradient id="network_share-20-g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.400" /><stop offset="1" stop-color="palette:blue.600" /></linearGradient></defs>
+<path d="M4.8 12L4.8 4.8Q4.8 2.4 7.2 2.4L17.76 2.4L19.68 4.8L40.8 4.8Q43.2 4.8 43.2 7.2L43.2 12Z" fill="url(#network_share-20-g1)" />
+<path d="M7.2 7.2L40.8 7.2L40.8 9.6L7.2 9.6L7.2 7.2Z" fill="palette:manila.reflected" />
+<path d="M6 9.6L42 9.6C42.663 9.6 43.2 10.137 43.2 10.8L43.2 27.867C43.2 28.382 42.663 28.8 42 28.8L6 28.8C5.337 28.8 4.8 28.382 4.8 27.867L4.8 10.8C4.8 10.137 5.337 9.6 6 9.6Z" fill="url(#network_share-20-g2)" />
+<path d="M21.6 28.8L26.4 28.8L26.4 33.6L21.6 33.6L21.6 28.8Z" fill="palette:neutral.724" />
+<path d="M7.2 33.6L40.8 33.6L40.8 36L7.2 36L7.2 33.6Z" fill="palette:neutral.724" />
+<path d="M5.52 36L11.28 36C11.678 36 12 36.322 12 36.72L12 42.48C12 42.878 11.678 43.2 11.28 43.2L5.52 43.2C5.122 43.2 4.8 42.878 4.8 42.48L4.8 36.72C4.8 36.322 5.122 36 5.52 36Z" fill="url(#network_share-20-g3)" />
+<path d="M22.32 36L28.08 36C28.478 36 28.8 36.322 28.8 36.72L28.8 42.48C28.8 42.878 28.478 43.2 28.08 43.2L22.32 43.2C21.922 43.2 21.6 42.878 21.6 42.48L21.6 36.72C21.6 36.322 21.922 36 22.32 36Z" fill="url(#network_share-20-g3)" />
+<path d="M36.72 36L42.48 36C42.878 36 43.2 36.322 43.2 36.72L43.2 42.48C43.2 42.878 42.878 43.2 42.48 43.2L36.72 43.2C36.322 43.2 36 42.878 36 42.48L36 36.72C36 36.322 36.322 36 36.72 36Z" fill="url(#network_share-20-g3)" />
+</svg>

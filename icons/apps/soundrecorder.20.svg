@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="soundrecorder-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6EBF1" /><stop offset="1" stop-color="#A9B7C7" /></linearGradient><linearGradient id="soundrecorder-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A98AA" /><stop offset="1" stop-color="#4A5768" /></linearGradient><linearGradient id="soundrecorder-20-g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A80" /><stop offset="1" stop-color="#D93A30" /></linearGradient></defs>
+<path d="M20.4 4.8L20.4 4.8C24.502 4.8 28.8 7.665 28.8 12L28.8 16.8C28.8 21.851 24.502 24 20.4 24L20.4 24C16.298 24 12 21.851 12 16.8L12 12C12 7.665 16.298 4.8 20.4 4.8Z" fill="url(#soundrecorder-20-g1)" />
+<path d="M20.4 5.6L20.4 5.6C23.839 5.6 27.6 8.107 27.6 12L27.6 16.8C27.6 21.439 23.839 23.4 20.4 23.4L20.4 23.4C16.961 23.4 13.2 21.439 13.2 16.8L13.2 12C13.2 8.107 16.961 5.6 20.4 5.6Z" fill="none" stroke="#33465F" stroke-opacity=".3" stroke-width="2.4" />
+<path d="M16.8 9.6L24 9.6L24 12L16.8 12L16.8 9.6Z" fill="#7F91A6" />
+<path d="M16.8 14.4L24 14.4L24 16.8L16.8 16.8L16.8 14.4Z" fill="#7F91A6" />
+<path d="M16.8 19.2L24 19.2L24 21.6L16.8 21.6L16.8 19.2Z" fill="#7F91A6" />
+<path d="M7.2 16.32L7.2 19.2C7.2 24.502 13.647 28.8 20.4 28.8C27.153 28.8 33.6 24.502 33.6 19.2L33.6 16.32" fill="none" stroke="url(#soundrecorder-20-g2)" stroke-width="4.8" stroke-linecap="round" />
+<path d="M19.2 28.8L21.6 28.8L21.6 38.4L19.2 38.4L19.2 28.8Z" fill="#4A5768" />
+<path d="M9.6 38.4L31.2 38.4L31.2 43.2L9.6 43.2L9.6 38.4Z" fill="#4A5768" />
+<path d="M36 8.8C36 11.714 38.149 14.4 40.8 14.4C43.451 14.4 45.6 11.714 45.6 8.8C45.6 6.591 43.451 4.8 40.8 4.8C38.149 4.8 36 6.591 36 8.8Z" fill="url(#soundrecorder-20-g3)" />
+</svg>

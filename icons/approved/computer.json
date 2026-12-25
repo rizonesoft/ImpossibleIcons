@@ -34,9 +34,10 @@
     }
   },
   "name": "computer",
-  "sheet_pixels": "73347a72594264cefb244ea8ae5adada3830af12e2ef3fdaef7c54175990c04f",
+  "sheet_pixels": "9a2655a576004579256f9d888ab68ca34a8b8890ed82ac9c340308b21dde1333",
   "sources": {
     "icons/src/computer.16.svg": "19e91ced4180c4f245127e78629aecc2b61da7610270539429129ec6b5ab4cd6",
+    "icons/src/computer.20.svg": "b8134f974dfad98f604ddaa61805ba28d89fbadf6aef3415cc532b281a8a4e2c",
     "icons/src/computer.24.svg": "2a7ee8453577436f40e06ab1ee6dfc322a72c6aa02f93a86813031856dfec386",
     "icons/src/computer.svg": "5e492ff209e1231e97bbafe47d906ad42a7efa990954c05407169878c9782fab"
   }

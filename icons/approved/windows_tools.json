@@ -34,9 +34,10 @@
     }
   },
   "name": "windows_tools",
-  "sheet_pixels": "9953cbc64b4bc650763060b8c625264875dae97bdd520aeb2ed24720d6be2bda",
+  "sheet_pixels": "3ed244548684a7b09b4df29b31e5102b09df44a56fecd80035e38a1da9528e0e",
   "sources": {
     "icons/src/windows_tools.16.svg": "76321034ca195e536d301681943e10e64f3ca51df0c3e2c186880f89ab147038",
+    "icons/src/windows_tools.20.svg": "5c1a2cf7affac2ed8e49e340b03d400fdf0b3d468f868eb3a7ee60e2d18dcd14",
     "icons/src/windows_tools.24.svg": "b510844853c8f3e3a355919ade4fe112f7b49287f421e0233124115a0ba995c0",
     "icons/src/windows_tools.svg": "715b4257ff293eb87f2b22f91cbd1cc1623de8c6cf51cafbdd1b47d3dd788adf"
   }

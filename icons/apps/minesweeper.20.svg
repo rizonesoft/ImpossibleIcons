@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="minesweeper-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6DEE8" /><stop offset="1" stop-color="#AEBCCB" /></linearGradient><linearGradient id="minesweeper-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F7FA" /><stop offset="1" stop-color="#DCE3EB" /></linearGradient><linearGradient id="minesweeper-20-g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55606E" /><stop offset="1" stop-color="#1E252E" /></linearGradient><linearGradient id="minesweeper-20-g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" /><stop offset="1" stop-color="#FFFFFF" /></linearGradient></defs>
+<path d="M7.2 2.4L40.8 2.4C43.451 2.4 45.6 4.549 45.6 7.2L45.6 40.8C45.6 43.451 43.451 45.6 40.8 45.6L7.2 45.6C4.549 45.6 2.4 43.451 2.4 40.8L2.4 7.2C2.4 4.549 4.549 2.4 7.2 2.4Z" fill="url(#minesweeper-20-g1)" />
+<path d="M7.2 3.6L40.8 3.6C42.788 3.6 44.4 5.212 44.4 7.2L44.4 40.8C44.4 42.788 42.788 44.4 40.8 44.4L7.2 44.4C5.212 44.4 3.6 42.788 3.6 40.8L3.6 7.2C3.6 5.212 5.212 3.6 7.2 3.6Z" fill="none" stroke="#33465F" stroke-opacity=".3" stroke-width="2.4" />
+<path d="M9 7.2L39 7.2C39.994 7.2 40.8 8.006 40.8 9L40.8 39C40.8 39.994 39.994 40.8 39 40.8L9 40.8C8.006 40.8 7.2 39.994 7.2 39L7.2 9C7.2 8.006 8.006 7.2 9 7.2Z" fill="url(#minesweeper-20-g2)" />
+<path d="M24 24L34.5 24" stroke="#3A4452" stroke-width="4.8" stroke-linecap="round" />
+<path d="M24 24L30.646 30.646" stroke="#3A4452" stroke-width="4.8" stroke-linecap="round" />
+<path d="M24 24L24 34.5" stroke="#3A4452" stroke-width="4.8" stroke-linecap="round" />
+<path d="M24 24L17.354 30.646" stroke="#3A4452" stroke-width="4.8" stroke-linecap="round" />
+<path d="M24 24L13.5 24" stroke="#3A4452" stroke-width="4.8" stroke-linecap="round" />
+<path d="M24 24L17.354 17.354" stroke="#3A4452" stroke-width="4.8" stroke-linecap="round" />
+<path d="M24 24L24 13.5" stroke="#3A4452" stroke-width="4.8" stroke-linecap="round" />
+<path d="M24 24L30.646 17.354" stroke="#3A4452" stroke-width="4.8" stroke-linecap="round" />
+<path d="M16.65 24C16.65 28.328 19.672 31.35 24 31.35C28.328 31.35 31.35 28.328 31.35 24C31.35 19.672 28.328 16.65 24 16.65C19.672 16.65 16.65 19.672 16.65 24Z" fill="url(#minesweeper-20-g3)" />
+<path d="M19.71 21.15C19.71 22.06 20.355 22.92 21.15 22.92C22.06 22.92 22.92 22.06 22.92 21.15C22.92 20.355 22.06 19.71 21.15 19.71C20.355 19.71 19.71 20.355 19.71 21.15Z" fill="url(#minesweeper-20-g4)" />
+</svg>

@@ -31,6 +31,11 @@ function size() {
     img.removeAttribute('srcset'); img.src = `/png/${made}/${c.dataset.name}.png`;
   }
 }
+/* Another zoom, or a window that goes to another screen, has other pixels. A zoom also changes the size of the window, a screen of the same size does not. */
+let seen = devicePixelRatio;
+const sharpen = () => { if (devicePixelRatio !== seen) { seen = devicePixelRatio; size(); } };
+const watch = () => matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener('change', () => { sharpen(); watch(); }, {once: true});
+addEventListener('resize', sharpen);
 const ground = () => { const g = document.querySelector('[name=ground]:checked').value; g === 'page' ? delete grid.dataset.ground : grid.dataset.ground = g; };
 function keepAddress() {
   const p = new URLSearchParams(), g = document.querySelector('[name=ground]:checked').value;
@@ -110,4 +115,4 @@ $('q').value = view.get('q') ?? '';
 if (document.querySelector(`.chips [data-in="${CSS.escape(view.get('in') ?? '')}"]`)) pick(view.get('in') ?? '');
 if (sizes.includes(+view.get('size'))) $('size').value = sizes.indexOf(+view.get('size'));
 const on = [...document.querySelectorAll('[name=ground]')].find(r => r.value === view.get('on')); if (on) on.checked = true;
-ground(); if ($('size').value !== $('size').defaultValue) size(); show(true); if (location.hash) openIcon(location.hash.slice(1));
+ground(); watch(); if ($('size').value !== $('size').defaultValue) size(); show(true); if (location.hash) openIcon(location.hash.slice(1));

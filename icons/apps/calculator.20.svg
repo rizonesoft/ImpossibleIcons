@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="calculator-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#546274" /><stop offset="1" stop-color="#333E4C" /></linearGradient><linearGradient id="calculator-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6BEBF8" /><stop offset="1" stop-color="#22B4E8" /></linearGradient></defs>
+<path d="M14.4 4.8L33.6 4.8C34.925 4.8 36 5.875 36 7.2L36 40.8C36 42.125 34.925 43.2 33.6 43.2L14.4 43.2C13.075 43.2 12 42.125 12 40.8L12 7.2C12 5.875 13.075 4.8 14.4 4.8Z" fill="url(#calculator-20-g1)" />
+<path d="M14.4 7.2L33.6 7.2L33.6 14.4L14.4 14.4L14.4 7.2Z" fill="url(#calculator-20-g2)" />
+<path d="M14.4 19.2L19.2 19.2L19.2 24L14.4 24L14.4 19.2Z" fill="#95A3B5" />
+<path d="M21.6 19.2L26.4 19.2L26.4 24L21.6 24L21.6 19.2Z" fill="#95A3B5" />
+<path d="M28.8 19.2L33.6 19.2L33.6 24L28.8 24L28.8 19.2Z" fill="#95A3B5" />
+<path d="M14.4 26.4L19.2 26.4L19.2 31.2L14.4 31.2L14.4 26.4Z" fill="#95A3B5" />
+<path d="M21.6 26.4L26.4 26.4L26.4 31.2L21.6 31.2L21.6 26.4Z" fill="#95A3B5" />
+<path d="M28.8 26.4L33.6 26.4L33.6 31.2L28.8 31.2L28.8 26.4Z" fill="#95A3B5" />
+<path d="M14.4 33.6L19.2 33.6L19.2 38.4L14.4 38.4L14.4 33.6Z" fill="#95A3B5" />
+<path d="M21.6 33.6L26.4 33.6L26.4 38.4L21.6 38.4L21.6 33.6Z" fill="#95A3B5" />
+<path d="M28.8 33.6L33.6 33.6L33.6 38.4L28.8 38.4L28.8 33.6Z" fill="#F07A1A" />
+</svg>

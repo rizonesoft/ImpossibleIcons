@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="user_folder-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:manila.back.top" /><stop offset="1" stop-color="palette:manila.back.bottom" /></linearGradient><linearGradient id="user_folder-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:manila.front.top" /><stop offset="1" stop-color="palette:manila.front.bottom" /></linearGradient><linearGradient id="user_folder-20-g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.700" /><stop offset="1" stop-color="palette:blue.700" /></linearGradient></defs>
+<path d="M2.4 19.2L2.4 11.2Q2.4 9.6 4 9.6L16.8 9.6L20.4 12L44 12Q45.6 12 45.6 13.6L45.6 19.2Z" fill="url(#user_folder-20-g1)" />
+<path d="M4.8 14.4L43.2 14.4L43.2 19.2L4.8 19.2Z" fill="palette:manila.reflected" />
+<path d="M3.6 16.8L44.4 16.8C45.063 16.8 45.6 17.337 45.6 18L45.6 37.2C45.6 37.863 45.063 38.4 44.4 38.4L3.6 38.4C2.937 38.4 2.4 37.863 2.4 37.2L2.4 18C2.4 17.337 2.937 16.8 3.6 16.8Z" fill="url(#user_folder-20-g2)" />
+<path d="M2.4 16.8L45.6 16.8L45.6 19.2L2.4 19.2Z" fill="palette:accent.amber" fill-opacity="1.0" />
+<path d="M20.1 23.1a3.9 3.9 0 1 0 7.8 0a3.9 3.9 0 1 0 -7.8 0Z" fill="url(#user_folder-20-g3)" />
+<path d="M16.8 36C16.8 27.2 31.2 27.2 31.2 36Z" fill="palette:blue.700" />
+</svg>

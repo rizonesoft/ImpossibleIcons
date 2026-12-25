@@ -99,7 +99,7 @@ def test_published_artifact(tmp_path, browser):
     )
     assert all(h.startswith(group) for h, group in zip(headings, groups, strict=True))
     card = page.locator('[data-key=file_default]')
-    assert card.locator('img:visible').count() == 18
+    assert card.locator('img:visible').count() == 26
     assert page.locator('article:has(.pending) .verdict').filter(has_text='Finished').count() == 0
     assert page.locator('header').evaluate('e=>getComputedStyle(e).position') == 'sticky'
     assert gallery.SIZES is render.SIZES
@@ -130,7 +130,7 @@ def fixtures(root):
     records = json.loads((root / 'icons/status.json').read_bytes())
     assets = []
     for key, row in records.items():
-        assets.append(dict(kind='icon', name=key, source=f'icons/src/{key}.svg', sizes=gallery.SIZES, **row))
+        assets.append(dict(kind='icon', name=key, source=f'icons/src/{key}.svg', sizes=[16, 24, 32, 48, 64, 72, 96, 128, 256], **row))
         for size in gallery.SIZES:
             png = root / f'icons/color/{size}/{key}.png'
             png.parent.mkdir(parents=True, exist_ok=True)

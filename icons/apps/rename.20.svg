@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="rename-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#40AEF5" /><stop offset="1" stop-color="#1B74E2" /></linearGradient></defs>
+<path d="M4.8 12C4.8 10.675 5.875 9.6 7.2 9.6L32.4 9.6L43.2 24L32.4 38.4L7.2 38.4C5.875 38.4 4.8 37.325 4.8 36Z" fill="url(#rename-20-g1)" />
+<path d="M9.6 24L19.2 24L19.2 26.4L9.6 26.4L9.6 24Z" fill="#FFFFFF" />
+<path d="M24 16.8L26.4 16.8L26.4 33.6L24 33.6L24 16.8Z" fill="#FFFFFF" />
+<path d="M21.6 14.4L28.8 14.4L28.8 16.8L21.6 16.8L21.6 14.4Z" fill="#FFFFFF" />
+<path d="M21.6 33.6L28.8 33.6L28.8 36L21.6 36L21.6 33.6Z" fill="#FFFFFF" />
+<path d="M31.2 24L36 24L36 28.8L31.2 28.8L31.2 24Z" fill="#FFFFFF" />
+</svg>

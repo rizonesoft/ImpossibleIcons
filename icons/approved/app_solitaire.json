@@ -34,9 +34,10 @@
     }
   },
   "name": "app_solitaire",
-  "sheet_pixels": "b7e9b678a17b918030edb3f8a0163be2d2f598e144bf58432e078072928b3646",
+  "sheet_pixels": "849cedf2b544992e0e5b91a6e0b66b55f3ca35645886f95ed69a65729d121e13",
   "sources": {
     "icons/apps/solitaire.16.svg": "124caac7894dbd708c1f5bbb13e161fd93ac3feb908911640e716c683c4dcb1e",
+    "icons/apps/solitaire.20.svg": "d529d463d5fa463eda2849276255c5a0188aec71e130ad82e73fce015f1291ad",
     "icons/apps/solitaire.24.svg": "f5ee9ba2329063e3db55d6ce277772875751b2f8cc4a4584ef71d0ae5ccca84b",
     "icons/apps/solitaire.svg": "9f0e5557cc225e374266ac8a5324892ad765e8c598462875bd12e19cd563679b"
   }

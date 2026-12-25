@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="control_panel-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:paper.white" /><stop offset="1" stop-color="palette:neutral.124" /></linearGradient><linearGradient id="control_panel-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.350" /><stop offset="1" stop-color="palette:blue.700" /></linearGradient><linearGradient id="control_panel-20-g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.350" /><stop offset="1" stop-color="palette:blue.700" /></linearGradient><linearGradient id="control_panel-20-g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.350" /><stop offset="1" stop-color="palette:blue.700" /></linearGradient></defs>
+<path d="M4.8 4.8L43.2 4.8C44.525 4.8 45.6 5.875 45.6 7.2L45.6 40.8C45.6 42.125 44.525 43.2 43.2 43.2L4.8 43.2C3.475 43.2 2.4 42.125 2.4 40.8L2.4 7.2C2.4 5.875 3.475 4.8 4.8 4.8Z" fill="url(#control_panel-20-g1)" />
+<path d="M4.8 6L43.2 6C43.863 6 44.4 6.537 44.4 7.2L44.4 40.8C44.4 41.463 43.863 42 43.2 42L4.8 42C4.137 42 3.6 41.463 3.6 40.8L3.6 7.2C3.6 6.537 4.137 6 4.8 6Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="2.4" />
+<path d="M7.2 12L40.8 12L40.8 14.4L7.2 14.4Z" fill="palette:neutral.724" fill-opacity="0.5" />
+<path d="M33.6 9.6L36 9.6C37.325 9.6 38.4 10.675 38.4 12L38.4 14.4C38.4 15.725 37.325 16.8 36 16.8L33.6 16.8C32.275 16.8 31.2 15.725 31.2 14.4L31.2 12C31.2 10.675 32.275 9.6 33.6 9.6Z" fill="url(#control_panel-20-g2)" />
+<path d="M7.2 24L40.8 24L40.8 26.4L7.2 26.4Z" fill="palette:neutral.724" fill-opacity="0.5" />
+<path d="M14.4 21.6L16.8 21.6C18.125 21.6 19.2 22.675 19.2 24L19.2 26.4C19.2 27.725 18.125 28.8 16.8 28.8L14.4 28.8C13.075 28.8 12 27.725 12 26.4L12 24C12 22.675 13.075 21.6 14.4 21.6Z" fill="url(#control_panel-20-g3)" />
+<path d="M7.2 36L40.8 36L40.8 38.4L7.2 38.4Z" fill="palette:neutral.724" fill-opacity="0.5" />
+<path d="M24 33.6L26.4 33.6C27.725 33.6 28.8 34.675 28.8 36L28.8 38.4C28.8 39.725 27.725 40.8 26.4 40.8L24 40.8C22.675 40.8 21.6 39.725 21.6 38.4L21.6 36C21.6 34.675 22.675 33.6 24 33.6Z" fill="url(#control_panel-20-g4)" />
+</svg>

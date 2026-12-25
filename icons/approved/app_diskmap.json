@@ -34,9 +34,10 @@
     }
   },
   "name": "app_diskmap",
-  "sheet_pixels": "ccaefbe3150c9dfc88e2611cd6444949a20adeba57f914df9f99cb717b191fa4",
+  "sheet_pixels": "b97438f60a9b7db902f7fb84ef43011661433b6fcc065c325ebdc98dd3feff32",
   "sources": {
     "icons/apps/diskmap.16.svg": "346fbd5b9c589c8a10f0516483df56a4ce6fdfcd6618a2686a71654bf4785128",
+    "icons/apps/diskmap.20.svg": "10249975cede448cc2c0dc2543879f8a95efd5ce8c85b6b45ca18897bebf5a93",
     "icons/apps/diskmap.24.svg": "a08f92d56f620768b013effdaabcbab82c8e518914db590df74bf15505b0a9cf",
     "icons/apps/diskmap.svg": "34ffa78e31f3d4e47f57c8380bacfc88b878b5bf28c2e78ce8a4f1b3d707eb05"
   }

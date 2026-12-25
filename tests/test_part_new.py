@@ -175,13 +175,13 @@ def test_polish(brand):
     module = brand / PART
     module.write_text(module.read_text().replace('logo.blue.mid', 'accent.green.dark'))
     out = invoke(brand)
-    assert 'generated: computer, network\n' in out and '18 PNGs rendered' in out
+    assert 'generated: computer, network\n' in out and '26 PNGs rendered' in out
     after = snapshot(brand)
     changed = {p for p in before if before[p][0] != after[p][0]}
     expected = {Path('icons/fingerprints.json'), Path('icons/color/SOURCES.sha256')}
     for name in ('computer', 'network'):
         expected.add(Path(f'icons/src/{name}.svg'))
-        expected.update(Path(f'icons/color/{size}/{name}.png') for size in render.SIZES if size not in (16, 24))
+        expected.update(Path(f'icons/color/{size}/{name}.png') for size in render.SIZES if size not in (16, 20, 24))
     assert changed == expected
     assert before.keys() == after.keys()
     assert '0 PNGs rendered' in invoke(brand)

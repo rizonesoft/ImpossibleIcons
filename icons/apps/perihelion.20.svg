@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="perihelion-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6BEBF8" /><stop offset="1" stop-color="#22B4E8" /></linearGradient><linearGradient id="perihelion-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFDE73" /><stop offset="1" stop-color="#F0B429" /></linearGradient><linearGradient id="perihelion-20-g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#174B79" /><stop offset="1" stop-color="#08245F" /></linearGradient></defs>
+<path d="M4.61 33.638C2.202 29.104 3.768 23.158 8.702 17.83C13.636 11.594 21.163 8.084 28.367 7.69C35.571 7.296 42.386 10.078 44.312 15.552C46.239 20.816 44.986 26.762 39.958 31.816C34.364 36.87 26.837 40.239 19.633 40.617C12.429 40.996 6.679 38.325 4.61 33.638Z" fill="url(#perihelion-20-g3)" />
+<path d="M6.06 32.995C3.948 28.96 5.486 23.628 10.082 19.014C14.677 13.294 21.613 9.842 28.22 9.383C34.827 8.923 40.888 11.312 43.128 16.356C44.841 20.96 43.611 26.292 38.302 30.869C33.323 35.445 26.387 38.552 19.78 38.993C13.173 39.434 7.927 37.14 6.06 32.995Z" fill="none" stroke="url(#perihelion-20-g1)" stroke-width="3.2" />
+<path d="M16.5 24.96C16.5 28.936 19.858 32.16 24 32.16C28.142 32.16 31.5 28.936 31.5 24.96C31.5 20.984 28.142 17.4 24 17.4C19.858 17.4 16.5 20.984 16.5 24.96Z" fill="url(#perihelion-20-g2)" />
+<path d="M36 15.6C36 17.588 37.612 19.2 39.6 19.2C41.588 19.2 43.2 17.588 43.2 15.6C43.2 13.612 41.588 12 39.6 12C37.612 12 36 13.612 36 15.6Z" fill="#FFFFFF" />
+</svg>

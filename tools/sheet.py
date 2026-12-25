@@ -58,10 +58,13 @@ def sources(root, key, spec, *, validated=None):
         source = paths[name]
         if source == draft:
             continue
-        sizes = (16, 24, None) if name == key or name in neighbours else (16,)
+        sizes = (16, 20, 24, None) if name == key or name in neighbours else (16,)
         for size in sizes:
             path = source.with_suffix(f'.{size}.svg') if size else source
             data = read(path) if size else mains[str(path.relative_to('icons'))]
+            if data is None and size == 20:
+                del files[str(path)]
+                continue
             if data is None:
                 raise ValueError(f'missing: {path}')
             files[str(path)] = data
@@ -108,10 +111,7 @@ def layout(key, spec, inputs, *, subject_pixels=None, cache=None, paired_root=No
     cache = {} if cache is None else cache
 
     def drawing(name, size):
-        source = paths[name]
-        native = score.VIEWS.get(size)
-        if native and source.parent.name != 'drafts':
-            source = source.with_suffix(f'.{native}.svg')
+        source = score.shown(paths[name], size, files)
         svg = palette.transform(files[str(source)], lookup[theme], tokens=spec['tokens'],
                                 token_theme=theme, allow_literals=source.parent.name == 'apps')
         if (svg, size) not in cache:

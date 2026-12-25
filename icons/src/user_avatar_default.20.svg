@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="user_avatar_default-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:avatar.blue.light" /><stop offset="1" stop-color="palette:avatar.blue.shade" /></linearGradient><linearGradient id="user_avatar_default-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.300" /><stop offset="1" stop-color="palette:blue.700" /></linearGradient><linearGradient id="user_avatar_default-20-g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.300" /><stop offset="1" stop-color="palette:blue.700" /></linearGradient></defs>
+<path d="M2.4 24C2.4 35.929 12.071 45.6 24 45.6C35.929 45.6 45.6 35.929 45.6 24C45.6 12.071 35.929 2.4 24 2.4C12.071 2.4 2.4 12.071 2.4 24Z" fill="url(#user_avatar_default-20-g1)" />
+<path d="M16.44 18.345C16.44 22.52 19.825 25.905 24 25.905C28.175 25.905 31.56 22.52 31.56 18.345C31.56 14.169 28.175 10.785 24 10.785C19.825 10.785 16.44 14.169 16.44 18.345Z" fill="url(#user_avatar_default-20-g2)" />
+<path d="M7.152 37.517C7.152 28.673 15.576 27.692 24 27.692C32.424 27.692 40.848 28.673 40.848 37.517C36.748 42.627 30.551 45.6 24 45.6C17.449 45.6 11.252 42.627 7.152 37.517Z" fill="url(#user_avatar_default-20-g3)" />
+</svg>

@@ -4,7 +4,9 @@
 
 23 December 2026 inspection (D06 T01 §4). The Fonts folder. I inspected each view at actual size and enlarged on #F3F3F3 and #202020, beside the other known folders.
 
-Measurement SHA-256 `55ab15df9fc67b31cdde64160eb7cdb8ce89493e706cf7adfda433fb8bfaae5a`
+25 December 2026 inspection (D01 T01 §4). Every icon has a drawing of its own for 20 px, made from its 24 or its 16 px drawing by tools/snap.py or by hand, as design/twenty.json says. I inspected each 20 px view at actual size and enlarged on #F3F3F3 and #202020, beside its 24 px drawing, and read each note against it. The PNG files for 20, 40, 60 and 80 px are exported since then.
+
+Measurement SHA-256 `9673714876e25de8ebd8dc848609b6e743f665b8933def561c2f1a1d97f25d16`
 
 - folder_fonts | 16 px | light pass | dark pass | one capital A with an open counter and two feet on the baseline
 - folder_fonts | 20 px | light pass | dark pass | Aa, soft at the diagonals, both letters apart

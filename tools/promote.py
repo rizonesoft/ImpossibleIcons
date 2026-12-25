@@ -9,7 +9,7 @@ import polish
 import render
 import score
 import sheet
-from polish import GUIDE, read, require
+from polish import GUIDE, read, require, score_note
 
 import contract
 import pack
@@ -154,12 +154,6 @@ def clear_verdict(lines, key, source):
         else:
             break
     return i
-
-
-def score_note(result):
-    count = len(result['score']['points'])
-    unit = 'round' if result['round'] == 1 else 'rounds'
-    return f'Score {count}/{count} in {result["round"]} {unit}, attempt {result["attempt"]}'
 
 
 def catalogue(guide, key, source, result):

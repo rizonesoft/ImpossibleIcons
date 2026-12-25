@@ -58,7 +58,7 @@ def batch(data, digest):
         folder = PurePosixPath(lists[0]).parent
         found = {}
         for item in json.loads(member(files, lists[0])):
-            match = re.fullmatch(r'([a-z0-9_]+)\.(16|24|main)', item['id'])
+            match = re.fullmatch(r'([a-z0-9_]+)\.(16|20|24|main)', item['id'])
             if not match:
                 raise Refused(f"{item['id']}: not a drawing id")
             name = match[1] + ('' if match[2] == 'main' else '.' + match[2]) + '.svg'

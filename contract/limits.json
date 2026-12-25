@@ -2,8 +2,8 @@
  "commit": "d4468d3ecaea09c169f308c0944fc05986fb0134",
  "run": "https://github.com/rizonesoft/ImpossibleBrand/actions/runs/51366659204",
  "shipped": {
-  "icons": 4601131,
-  "all": 4965922
+  "icons": 5725388,
+  "all": 6056425
  },
  "main": {
   "bytes": 7261,
@@ -35,8 +35,8 @@
  },
  "renders": {
   "tools/check.py": 2978,
-  "tools/check_icons.py": 1337,
-  "tools/consistency.py": 388,
+  "tools/check_icons.py": 1726,
+  "tools/consistency.py": 517,
   "tools/pack.py": 710
  },
  "processor": {
@@ -116,6 +116,34 @@
    "to": 142379978,
    "reason": "The first list left out twelve files that a release holds, such as design/apps.json. No file grew.",
    "commit": "d4468d3ecaea09c169f308c0944fc05986fb0134"
+  },
+  {
+   "limit": "shipped.icons",
+   "from": 5061245,
+   "to": 6297927,
+   "reason": "Every icon has a drawing of its own for 20 pixels, and PNG files for 20, 40, 60 and 80 pixels: screens at 125 and 250 percent show those.",
+   "commit": "165015f28fee740ac7af7c7f3700f2d07286269a"
+  },
+  {
+   "limit": "shipped.all",
+   "from": 5462515,
+   "to": 6662068,
+   "reason": "Every icon has a drawing of its own for 20 pixels, and PNG files for 20, 40, 60 and 80 pixels: screens at 125 and 250 percent show those.",
+   "commit": "165015f28fee740ac7af7c7f3700f2d07286269a"
+  },
+  {
+   "limit": "renders.tools/check_icons.py",
+   "from": 1337,
+   "to": 1726,
+   "reason": "Each of the 129 icons has a drawing for 20 pixels, and it is judged like the other three.",
+   "commit": "165015f28fee740ac7af7c7f3700f2d07286269a"
+  },
+  {
+   "limit": "renders.tools/consistency.py",
+   "from": 388,
+   "to": 517,
+   "reason": "Each of the 129 icons has a drawing for 20 pixels, and it is judged like the other three.",
+   "commit": "165015f28fee740ac7af7c7f3700f2d07286269a"
   }
  ]
 }

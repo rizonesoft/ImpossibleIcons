@@ -147,6 +147,20 @@ def annotated(guide, key, failed=None, *, filename=None, alternatives=()):
     return (before + part_new.HEADER + ''.join(rows) + tail).encode()
 
 
+def score_note(result):
+    count = len(result['score']['points'])
+    unit = 'round' if result['round'] == 1 else 'rounds'
+    return f'Score {count}/{count} in {result["round"]} {unit}, attempt {result["attempt"]}'
+
+
+def rescored(guide, key, old, new):
+    """The catalogue row of a finished icon names its last judgement."""
+    start = f'| + | {key} | '
+    text = guide.decode()
+    require(text.count(start + score_note(old)) <= 1, f'{GUIDE}: {key} has more than one score row')
+    return text.replace(start + score_note(old), start + score_note(new)).encode()
+
+
 def record(key, spec):
     root = engine.ROOT
     canonical = f'icons/polish/{key}.json'
@@ -160,7 +174,9 @@ def record(key, spec):
     guide = read(GUIDE)
     require(guide is not None, 'missing drafts table')
     record = engine.ownership(root).get(key)
-    require(record is None or record['status'] == 'draft', 'polish requires a draft')
+    # A finished icon that passed is judged again when its evidence changed, for example by a neighbour or a new size.
+    finished = record is not None and record['status'] != 'draft'
+    require(not finished or rounds and not rounds[-1]['failed'], 'polish requires a draft')
     rejection = read(REJECTIONS)
     reasons = score.reasons(key, rejection)
     attempt = len(reasons) + 1
@@ -191,7 +207,7 @@ def record(key, spec):
                     if len(live) == 1:
                         yield live[0].split('/')[-1]
 
-            recovery = annotated(
+            recovery = guide if finished else annotated(
                 guide,
                 key,
                 last['failed'] if capped else None,
@@ -226,7 +242,8 @@ def record(key, spec):
     if inputs[0][str(path)] is None:
         raise ValueError(f'missing: {recorded or path}')
     filename = path.name
-    annotated(guide, key, filename=filename)
+    if not finished:
+        annotated(guide, key, filename=filename)
     number = last['round'] + 1 if last else 1
     check_submission(item, number, score.rejection_points(reasons))
     for suffix in ('score.json', 'sheet.png'):
@@ -243,10 +260,11 @@ def record(key, spec):
     require(not last or last['subject'] != subject, 'unchanged subject, revise the drawing')
     measured = engine.parse(report)
     failed = failures(measured, item['judged'])
+    require(not finished or not failed, f'a finished icon that fails is rejected first: {annotation_names(failed)}')
     row = dict(item, score=measured, subject=subject, failed=failed, attempt=attempt)
     data = encode(key, rounds + [row])
     capped = bool(failed) and number == CAP
-    update = annotated(guide, key, failed, filename=filename) if capped else guide
+    update = annotated(guide, key, failed, filename=filename) if capped else rescored(guide, key, rounds[-1], row) if finished else guide
     require(
         score.snapshot(key, spec) == inputs
         and sheet.sources(root, key, spec) == views
@@ -258,7 +276,7 @@ def record(key, spec):
     )
     engine.publish(canonical, prior, data)
     engine.publish(mirror, copy, data)
-    if capped:
+    if update != guide:
         engine.publish(GUIDE, guide, update)
     outcome = 'capped' if capped else 'revise' if failed else 'pass'
     print(f'{key} round {number}: {outcome}', *failed)

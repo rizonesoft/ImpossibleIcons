@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="exe_default-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:paper.white" /><stop offset="1" stop-color="palette:neutral.124" /></linearGradient></defs>
+<path d="M4.8 7.2L43.2 7.2C44.525 7.2 45.6 8.275 45.6 9.6L45.6 38.4C45.6 39.725 44.525 40.8 43.2 40.8L4.8 40.8C3.475 40.8 2.4 39.725 2.4 38.4L2.4 9.6C2.4 8.275 3.475 7.2 4.8 7.2Z" fill="url(#exe_default-20-g1)" />
+<path d="M4.8 8.4L43.2 8.4C43.863 8.4 44.4 8.937 44.4 9.6L44.4 38.4C44.4 39.063 43.863 39.6 43.2 39.6L4.8 39.6C4.137 39.6 3.6 39.063 3.6 38.4L3.6 9.6C3.6 8.937 4.137 8.4 4.8 8.4Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="2.4" />
+<path d="M2.4 7.2L45.6 7.2L45.6 14.4L2.4 14.4Z" fill="palette:blue.450" fill-opacity="1.0" />
+<path d="M4.8 16.8L14.4 16.8L14.4 38.4L4.8 38.4Z" fill="palette:blue.700" fill-opacity="1.0" />
+<path d="M19.2 16.8L40.8 16.8L40.8 19.2L19.2 19.2Z" fill="palette:neutral.508" fill-opacity="1.0" />
+<path d="M19.2 21.6L40.8 21.6L40.8 24L19.2 24Z" fill="palette:neutral.508" fill-opacity="1.0" />
+<path d="M19.2 26.4L40.8 26.4L40.8 28.8L19.2 28.8Z" fill="palette:neutral.508" fill-opacity="1.0" />
+</svg>

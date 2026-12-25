@@ -34,9 +34,10 @@
     }
   },
   "name": "app_nibble",
-  "sheet_pixels": "1c0c456b069b276432f84523d13b55c52bb6dcd0bbb56d68729208b24afaa180",
+  "sheet_pixels": "66d0485da3ab5713adabb1478026d0e8b6786b95e645addf016ae0a544ad067e",
   "sources": {
     "icons/apps/nibble.16.svg": "dd743ac4adeb8f86cfdbac4e344b93af6912e63e7f71248648d1fb65e8bd941c",
+    "icons/apps/nibble.20.svg": "b9a070b8a04f9ede572ad357aa00497ceda2fa699b4c7b601105e97d321f0ea0",
     "icons/apps/nibble.24.svg": "447fa8593292a6c8f8af8c7f97d64624b46c8b3fc32a9cc077140f6cc439f313",
     "icons/apps/nibble.svg": "3bcb3a12f26205adb54ed269552e266632a665fc3f3b643d35f593eebd1e6bf9"
   }

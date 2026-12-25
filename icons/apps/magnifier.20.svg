@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="magnifier-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A98AA" /><stop offset="1" stop-color="#4A5768" /></linearGradient><linearGradient id="magnifier-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6EBF1" /><stop offset="1" stop-color="#A9B7C7" /></linearGradient><linearGradient id="magnifier-20-g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6BEBF8" /><stop offset="1" stop-color="#22B4E8" /></linearGradient></defs>
+<path d="M30.336 30.336L40.05 40.05" stroke="url(#magnifier-20-g1)" stroke-width="7" stroke-linecap="round" />
+<path d="M4.8 19.2C4.8 29.469 11.331 36 19.2 36C29.469 36 36 29.469 36 19.2C36 11.331 29.469 4.8 19.2 4.8C11.331 4.8 4.8 11.331 4.8 19.2Z" fill="url(#magnifier-20-g2)" />
+<path d="M7.2 19.2C7.2 28.478 12.214 33.6 19.2 33.6C28.478 33.6 33.6 28.478 33.6 19.2C33.6 12.214 28.478 7.2 19.2 7.2C12.214 7.2 7.2 12.214 7.2 19.2Z" fill="url(#magnifier-20-g3)" />
+<path d="M16.8 12L21.6 12L21.6 16.8L28.8 16.8L28.8 21.6L21.6 21.6L21.6 28.8L16.8 28.8L16.8 21.6L12 21.6L12 16.8L16.8 16.8Z" fill="#174B79" />
+</svg>

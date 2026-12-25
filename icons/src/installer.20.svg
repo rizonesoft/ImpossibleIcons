@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="installer-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:accent.wood.light" /><stop offset="1" stop-color="palette:accent.wood.dark" /></linearGradient><linearGradient id="installer-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:paper.white" /><stop offset="1" stop-color="palette:neutral.100" /></linearGradient></defs>
+<path d="M4.8 16.44L24 8.88L43.2 16.44L43.2 37.728L24 45.6L4.8 37.728Z" fill="url(#installer-20-g1)" />
+<path d="M4.8 16.44L24 24L43.2 16.44L24 8.88Z" fill="palette:installer.wrapping.light" />
+<path d="M24 24L43.2 16.44L43.2 37.728L24 45.6Z" fill="palette:installer.wrapping.shade" />
+<path d="M21.6 2.4L26.4 2.4L26.4 7.2L21.6 7.2Z" fill="palette:accent.green.dark" fill-opacity="1.0" />
+<path d="M18.8 7.2L30 7.2L24 14.55Z" fill="palette:accent.green.dark" fill-opacity="1.0" />
+<g>
+<path d="M36 26.4L36 26.4C40.514 26.4 45.6 31.486 45.6 36L45.6 36C45.6 40.514 40.514 45.6 36 45.6L36 45.6C31.486 45.6 26.4 40.514 26.4 36L26.4 36C26.4 31.486 31.486 26.4 36 26.4Z" fill="url(#installer-20-g2)" />
+<path d="M32.4 28.8L40.5 28.8C40.913 28.8 41.299 29.014 41.516 29.363L42.997 31.733C42.78 31.41 42.413 31.2 42 31.2L33.6 31.2L33.6 38.4L31.2 38.4L31.2 30C31.2 29.336 31.736 28.8 32.4 28.8Z" fill="palette:installer.cyan" fill-opacity="1" />
+<path d="M43.2 32.4L43.2 40.5C43.2 40.913 42.986 41.299 42.637 41.516L40.271 42.997C40.59 42.78 40.8 42.413 40.8 42L40.8 33.6L33.6 33.6L33.6 31.2L42 31.2C42.664 31.2 43.2 31.736 43.2 32.4Z" fill="palette:installer.blue.edge" fill-opacity="1" />
+<path d="M40.8 33.6L40.8 42C40.8 42.664 40.264 43.2 39.6 43.2L31.5 43.2C31.087 43.2 30.701 42.986 30.484 42.637L29.003 40.267C29.22 40.59 29.587 40.8 30 40.8L38.4 40.8L38.4 33.6Z" fill="palette:installer.blue.shadow" fill-opacity="1" />
+<path d="M38.4 38.4L38.4 40.8L30 40.8C29.336 40.8 28.8 40.264 28.8 39.6L28.8 31.5C28.8 31.087 29.014 30.701 29.363 30.484L31.733 29.003C31.41 29.22 31.2 29.587 31.2 30L31.2 38.4Z" fill="palette:installer.blue.face" fill-opacity="1" />
+<path d="M31.2 36L33.6 36L33.6 38.4L31.2 38.4Z" fill="palette:logo.shadow" fill-opacity="0.3" />
+<path d="M36 31.2L36 33.6L33.6 33.6L33.6 31.2Z" fill="palette:logo.shadow" fill-opacity="0.3" />
+<path d="M38.4 36L38.4 33.6L40.8 33.6L40.8 36Z" fill="palette:logo.shadow" fill-opacity="0.3" />
+<path d="M36 38.4L38.4 38.4L38.4 40.8L36 40.8Z" fill="palette:logo.shadow" fill-opacity="0.3" />
+</g>
+</svg>

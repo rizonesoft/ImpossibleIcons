@@ -34,9 +34,10 @@
     }
   },
   "name": "device_camera",
-  "sheet_pixels": "778fdd0e1c9bcc47a8f24e0346cd6d8f709be58ac620ecdcffc9ba53554ff2c9",
+  "sheet_pixels": "ffb231d6e38d1ce199206d6c5de560f85e9724482586ce7d7fd818aedbc51116",
   "sources": {
     "icons/src/device_camera.16.svg": "67a20d3236946088b5a98feca98191b7fa09bacc7ab3aaa4963744f7b0820ea6",
+    "icons/src/device_camera.20.svg": "c0140ae42b868220e21b3505977b8d1c268eb02e462addc6e501bddc95bf807d",
     "icons/src/device_camera.24.svg": "362b1d59767d56ffad72e82d16b7f44c321037a30a14c118bfc207584b49a8a1",
     "icons/src/device_camera.svg": "1bae7d59a1e1210c4a206e7d42c94feacdb0782827a5c21103a631388a6067ae"
   }

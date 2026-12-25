@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="settings_personalization-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:terminal.slate.top" /><stop offset="1" stop-color="palette:terminal.slate.bottom" /></linearGradient><linearGradient id="settings_personalization-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:accent.purple.light" /><stop offset="1" stop-color="palette:settings.personalize.blue" /></linearGradient><linearGradient id="settings_personalization-20-g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:accent.wood.light" /><stop offset="1" stop-color="palette:accent.wood.dark" /></linearGradient></defs>
+<g><path d="M4.8 7.2L36 7.2C37.325 7.2 38.4 8.275 38.4 9.6L38.4 33.6C38.4 34.925 37.325 36 36 36L4.8 36C3.475 36 2.4 34.925 2.4 33.6L2.4 9.6C2.4 8.275 3.475 7.2 4.8 7.2Z" fill="url(#settings_personalization-20-g1)" />
+<path d="M3.6 8.4L37.2 8.4L37.2 34.8L3.6 34.8Z" fill="none" stroke="palette:neutral.580" stroke-opacity=".6" stroke-width="2.4" />
+<path d="M5.7 9.6L34.8 9.6C35.463 9.6 36 10.048 36 10.6L36 32.6C36 33.152 35.463 33.6 34.8 33.6L5.7 33.6C5.203 33.6 4.8 33.152 4.8 32.6L4.8 10.6C4.8 10.048 5.203 9.6 5.7 9.6Z" fill="url(#settings_personalization-20-g2)" />
+<path d="M16.8 36L24 36L24 38.4L16.8 38.4Z" fill="palette:neutral.460" fill-opacity="1.0" />
+<path d="M12 38.4L28.8 38.4L28.8 40.8L12 40.8Z" fill="palette:neutral.460" fill-opacity="1.0" />
+<path d="M4.8 25.8C13.92 12.8 23.28 20.6 36 21.9L36 33.6L4.8 33.6Z" fill="palette:settings.personalize.rose" fill-opacity="0.9" /></g>
+<g><path d="M43.68 6.3L31.6 18.6" stroke="url(#settings_personalization-20-g3)" stroke-width="2.8" stroke-linecap="round" />
+<path d="M32.08 18L28.68 22.2" stroke="palette:neutral.532" stroke-width="3.8" />
+<path d="M29.92 17.9L32.16 20.7Q28.8 27.1 20.85 32.6Q23.1 25.1 29.92 17.9Z" fill="palette:logo.top.end" /></g>
+</svg>

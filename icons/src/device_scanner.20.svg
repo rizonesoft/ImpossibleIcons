@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="device_scanner-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.020" /><stop offset="1" stop-color="palette:neutral.292" /></linearGradient><linearGradient id="device_scanner-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.100" /><stop offset="1" stop-color="palette:neutral.532" /></linearGradient></defs>
+<path d="M7.2 12L40.8 12C42.125 12 43.2 13.075 43.2 14.4L43.2 16.8C43.2 18.125 42.125 19.2 40.8 19.2L7.2 19.2C5.875 19.2 4.8 18.125 4.8 16.8L4.8 14.4C4.8 13.075 5.875 12 7.2 12Z" fill="url(#device_scanner-20-g1)" />
+<path d="M7.2 13.2L40.8 13.2C41.463 13.2 42 13.737 42 14.4L42 16.8C42 17.463 41.463 18 40.8 18L7.2 18C6.537 18 6 17.463 6 16.8L6 14.4C6 13.737 6.537 13.2 7.2 13.2Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="2.4" />
+<path d="M8.4 19.2L39.6 19.2C41.588 19.2 43.2 20.812 43.2 22.2L43.2 32.4C43.2 34.388 41.588 36 39.6 36L8.4 36C6.412 36 4.8 34.388 4.8 32.4L4.8 22.2C4.8 20.812 6.412 19.2 8.4 19.2Z" fill="url(#device_scanner-20-g2)" />
+<path d="M8.4 20.4L39.6 20.4C40.925 20.4 42 21.475 42 22.2L42 32.4C42 33.725 40.925 34.8 39.6 34.8L8.4 34.8C7.075 34.8 6 33.725 6 32.4L6 22.2C6 21.475 7.075 20.4 8.4 20.4Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="2.4" />
+<path d="M9.6 24L38.4 24L38.4 26.4L9.6 26.4Z" fill="palette:logo.top.end" fill-opacity="1.0" />
+<path d="M36 28.8L38.4 28.8L38.4 31.2L36 31.2Z" fill="palette:accent.green.dark" fill-opacity="1.0" />
+</svg>

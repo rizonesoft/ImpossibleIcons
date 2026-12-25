@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="ssh-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4452" /><stop offset="1" stop-color="#1E252E" /></linearGradient><linearGradient id="ssh-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFDE73" /><stop offset="1" stop-color="#F0B429" /></linearGradient></defs>
+<path d="M4.8 4.8L36 4.8C37.325 4.8 38.4 5.875 38.4 7.2L38.4 33.6C38.4 34.925 37.325 36 36 36L4.8 36C3.475 36 2.4 34.925 2.4 33.6L2.4 7.2C2.4 5.875 3.475 4.8 4.8 4.8Z" fill="url(#ssh-20-g1)" />
+<path d="M2.4 7.2C2.4 5.875 3.475 4.8 4.8 4.8L36 4.8C37.325 4.8 38.4 5.875 38.4 7.2L38.4 12L2.4 12Z" fill="#56616F" />
+<path d="M4.8 6L36 6C36.663 6 37.2 6.537 37.2 7.2L37.2 33.6C37.2 34.263 36.663 34.8 36 34.8L4.8 34.8C4.137 34.8 3.6 34.263 3.6 33.6L3.6 7.2C3.6 6.537 4.137 6 4.8 6Z" fill="none" stroke="#8A98AA" stroke-opacity=".6" stroke-width="2.4" />
+<path d="M8.4 17.7L13.6 21.3L8.4 25.2" fill="none" stroke="#40DAF2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M16.8 24L26.4 24L26.4 26.4L16.8 26.4Z" fill="#40DAF2" fill-opacity="1.0" />
+<path d="M30 31.2L30 28C30 24.824 32.212 22.2 34.8 22.2C38.776 22.2 42 24.824 42 28L42 31.2" fill="none" stroke="#94A2B4" stroke-width="2.4" />
+<path d="M28.8 31.2L43.2 31.2C44.525 31.2 45.6 32.275 45.6 33.6L45.6 43.8C45.6 44.794 44.525 45.6 43.2 45.6L28.8 45.6C27.475 45.6 26.4 44.794 26.4 43.8L26.4 33.6C26.4 32.275 27.475 31.2 28.8 31.2Z" fill="url(#ssh-20-g2)" />
+<path d="M33.6 33.6L36 33.6L36 38.4L33.6 38.4Z" fill="#7A4A0A" fill-opacity="1.0" />
+</svg>

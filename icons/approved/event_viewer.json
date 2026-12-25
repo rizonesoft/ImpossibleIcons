@@ -34,9 +34,10 @@
     }
   },
   "name": "event_viewer",
-  "sheet_pixels": "d27bd21de967bd7378c1a17cfd50f9face0a839a37f5458e4b3c0a0d1d006658",
+  "sheet_pixels": "cec18f6cdb9518a6bf6db53ad2e976ca7ab0c2ae5e9cf0c18ed5e7217f83ecd0",
   "sources": {
     "icons/src/event_viewer.16.svg": "79960d0d7dc9cac3af5253fd1c46656bf5112e2977c86654a4723954ba3cad9f",
+    "icons/src/event_viewer.20.svg": "bd17f5df718c632478fccd25fd32abf5c3022b3b26e5356ab35f9d3794f752af",
     "icons/src/event_viewer.24.svg": "5c625fcc7e5e43df616bc16867ef0c642aafdd54121a043e5853f02765d228b7",
     "icons/src/event_viewer.svg": "c8b59b35da1f45110311e939a4b7fa7e3e5527e7dce841d74b48c2a211c9e7ff"
   }

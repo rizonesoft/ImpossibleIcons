@@ -15,7 +15,7 @@
 [![Site](https://github.com/rizonesoft/ImpossibleIcons/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/rizonesoft/ImpossibleIcons/actions/workflows/pages.yml)
 [![Drift](https://github.com/rizonesoft/ImpossibleIcons/actions/workflows/drift.yml/badge.svg?branch=main)](https://github.com/rizonesoft/ImpossibleIcons/actions/workflows/drift.yml)
 [![Icons: 129](https://img.shields.io/badge/Icons-129-0078D4)](https://icons.impossibleos.co/)
-[![Drawings: 387](https://img.shields.io/badge/Drawings-387-0078D4)](docs/sizes.md)
+[![Drawings: 516](https://img.shields.io/badge/Drawings-516-0078D4)](docs/sizes.md)
 [![Sizes: 16 to 256 px](https://img.shields.io/badge/Sizes-16%20to%20256%20px-0078D4)](https://icons.impossibleos.co/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 <!-- /made:badges -->
@@ -39,7 +39,7 @@
 ## Which icons are there?
 
 <!-- made:counts -->
-**129 icons, 387 drawings.** Each comes as three SVG files, nine PNG files from 16 to 256 pixels and one ICO.
+**129 icons, 516 drawings.** Each comes as four SVG files, 13 PNG files from 16 to 256 pixels and one ICO.
 <!-- /made:counts -->
 
 <!-- made:release -->
@@ -82,7 +82,7 @@
 | Path | What it holds |
 | --- | --- |
 | [`icons/src/`](icons/src/), [`icons/apps/`](icons/apps/) | The drawings: main, 24 and 16 |
-| [`icons/color/`](icons/color/) | The PNG files in nine sizes |
+| [`icons/color/`](icons/color/) | The PNG files in thirteen sizes |
 | [`parts/`](parts/) | Shapes that several icons share, such as the folder and the page |
 | [`catalogue.json`](catalogue.json) | Titles, categories and search words |
 | [`tools/`](tools/) | The checks, the renderer and the website |

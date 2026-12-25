@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="music-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4452" /><stop offset="1" stop-color="#1E252E" /></linearGradient><linearGradient id="music-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5AB8FA" /><stop offset="1" stop-color="#6E4FE0" /></linearGradient><linearGradient id="music-20-g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" /><stop offset="1" stop-color="#E3E9F0" /></linearGradient></defs>
+<path d="M4.8 24C4.8 34.604 13.396 43.2 24 43.2C34.604 43.2 43.2 34.604 43.2 24C43.2 13.396 34.604 4.8 24 4.8C13.396 4.8 4.8 13.396 4.8 24Z" fill="url(#music-20-g1)" />
+<path d="M5.28 24C5.28 13.661 13.661 5.28 24 5.28C34.339 5.28 42.72 13.661 42.72 24C42.72 34.339 34.339 42.72 24 42.72C13.661 42.72 5.28 34.339 5.28 24Z" fill="none" stroke="#8A98AA" stroke-opacity=".8" stroke-width="1.6" />
+<path d="M15.84 24C15.84 28.507 19.493 32.16 24 32.16C28.507 32.16 32.16 28.507 32.16 24C32.16 19.493 28.507 15.84 24 15.84C19.493 15.84 15.84 19.493 15.84 24Z" fill="url(#music-20-g2)" />
+<path d="M22.464 24C22.464 24.848 23.152 25.536 24 25.536C24.848 25.536 25.536 24.848 25.536 24C25.536 23.152 24.848 22.464 24 22.464C23.152 22.464 22.464 23.152 22.464 24Z" fill="url(#music-20-g3)" />
+</svg>

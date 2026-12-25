@@ -3,18 +3,18 @@
 
 --measure compares each validated small drawing’s blur share with the reduced main drawing. Geometry decides edge alignment. Visible paint is checked on the rendered alpha channel.
 
-Every icon, an app icon in icons/apps/ or a system icon in icons/src/, is three drawings: <name>.svg (the main
-drawing, 48 grid), <name>.24.svg (drawn for 24 px, used at 20 and 24) and <name>.16.svg (drawn for 16 px, used at
-16); from 32 px up the main drawing is used. A small drawing is
+Every icon, an app icon in icons/apps/ or a system icon in icons/src/, has three drawings: <name>.svg (the main
+drawing, 48 grid), <name>.24.svg (drawn for 24 px) and <name>.16.svg (drawn for 16 px); from 32 px up the main
+drawing is used. Beside them it may have <name>.20.svg, which tools/snap.py makes. A small drawing is
 redrawn for its size, as Windows 11 does, not the main drawing shrunk. This refuses:
 
-  name       a file in either folder that is not <name>.svg, <name>.24.svg or <name>.16.svg (no subfolders)
+  name       a file in either folder that is not <name>.svg, <name>.24.svg, <name>.20.svg or <name>.16.svg (no subfolders)
   missing    a program without all three drawings
   profile    a root that is not SVG; an element, attribute or transform outside the profile; path data or a
              transform that does not parse; a reference to an id that is not there
   grid       a viewBox other than 0 0 48 48
   empty      a drawing that paints nothing visible
-  id         an id without its drawing's prefix (<program>-, <program>-24-, <program>-16-), or used twice in a family
+  id         an id without its drawing's prefix (<program>-, <program>-24-, <program>-20-, <program>-16-), or used twice in a family
   edge       in a small drawing, a horizontal or vertical edge that does not land on a whole pixel at its size
   cap        in a small drawing, an open stroke with a butt or square cap that ends in a curve
   space      in a main drawing, art outside the live area 4 to 44 (faint shadows and glows aside; the Start mark
@@ -25,7 +25,7 @@ can be read exactly from its geometry: plain paths, rectangles, circles, ellipse
 gradients, groups, and
 `translate` transforms only (no <use>, <symbol>, clipping, nested <svg>, rotation or scaling). Its edges are every
 straight horizontal or vertical part of a filled shape (an open subpath's fill closes back to its start), both sides
-of a stroked one, and the end of a butt or square cap. At 16 px a pixel is 3 units and at 24 px it is 2; every edge
+of a stroked one, and the end of a butt or square cap. At 16 px a pixel is 3 units, at 20 px it is 2.4 and at 24 px it is 2; every edge
 must sit on a multiple of that. Diagonals, curves, arcs and gradients are anti-aliased by design, as in Windows 11's
 small icons, and are not edges here.
 
@@ -49,11 +49,12 @@ if __package__:
 else:
     import palette
 
-SMALL = (16, 24)
+SMALL = (16, 24)  # every icon has these
+NATIVE = (16, 20, 24)  # and these are drawn on the pixels of their own size where they are there
 MAX_VISITS = 2 * 4096  # One source tree plus the expanded element allowance in contract/os.json.
 SVG = "{http://www.w3.org/2000/svg}"
 XLINK = "{http://www.w3.org/1999/xlink}"
-NAME = re.compile(r"([a-z0-9]+(?:_[a-z0-9]+)*)(?:\.(16|24))?\.svg")
+NAME = re.compile(r"([a-z0-9]+(?:_[a-z0-9]+)*)(?:\.(16|20|24))?\.svg")
 FOLDERS = ("icons/apps", "icons/src")  # the app icons and the system icons
 TOLERANCE = 0.01  # of a pixel
 LIVE = (4, 44)  # the live area of the 48 grid (docs/icons.md: 2 px outer padding)
@@ -751,7 +752,7 @@ def app_silhouette(image, alpha, plates, clipped_outlines):
     width, height = right - left, bottom - top
     # Native drawings cannot rotate. Only main drawings can project a
     # square with elliptical corners to unequal screen dimensions.
-    if size in SMALL and abs(width - height) > 1:
+    if size in NATIVE and abs(width - height) > 1:
         return None
     # Source and clipping contours are both possible silhouettes. Match
     # bounds, then require the clipped result to retain the proposed edge.
@@ -764,11 +765,11 @@ def app_silhouette(image, alpha, plates, clipped_outlines):
                 break
     # Native edges already sit on whole pixels. An unmatched 5 by 4
     # rectangle remains a rectangle even when its coverage is high.
-    if not outlined and size in SMALL and width != height:
+    if not outlined and size in NATIVE and width != height:
         return None
     if not outlined and abs(width - height) > 2:
         return None
-    if not outlined and size not in SMALL:
+    if not outlined and size not in NATIVE:
         outlined = rounded_plate(alpha, bounds)
     if not outlined and (abs(width - height) > 1 or sum(alpha.tobytes()) < 255 * width * height * .90):
         return None
@@ -791,7 +792,7 @@ def app_silhouette(image, alpha, plates, clipped_outlines):
         # antialiasing can reduce coverage but cannot increase it.
         opacity = image.getchannel('A')
         low, high = opacity.crop(bounds).getextrema()
-        if size not in SMALL and min(width, height) > 2:
+        if size not in NATIVE and min(width, height) > 2:
             low = opacity.crop((left + 1, top + 1, right - 1, bottom - 1)).getextrema()[0]
         opacity_range = low, high
         if all(hi - lo < 3 for lo, hi in (*colors, opacity_range)):
@@ -1038,15 +1039,16 @@ def check_drawing(text, name, owner, size, others, *, raster=None, captures=None
 
 
 def check_family(program, read, *, app=False):
-    """Problems with one program's three drawings; `read(filename)` gives a drawing's text or None."""
+    """Problems with one program's drawings; `read(filename)` gives a drawing's text or None."""
     problems, seen = [], {}
-    drawings = [(f"{program}.svg", program, None, [f"{program}-16", f"{program}-24"])]
-    drawings += [(f"{program}.{s}.svg", f"{program}-{s}", s, []) for s in SMALL]
+    drawings = [(f"{program}.svg", program, None, [f"{program}-{s}" for s in NATIVE])]
+    drawings += [(f"{program}.{s}.svg", f"{program}-{s}", s, []) for s in NATIVE]
     for filename, owner, size, others in drawings:
         text = read(filename)
-        if text is None:
+        if text is None and size in (None, *SMALL):
             what = "the main drawing" if size is None else f"the drawing for {size} px"
             problems.append(f"missing: {filename}, {what}")
+        if text is None:
             continue
         found, ids = check_drawing(text, filename, owner, size, others, app=app)
         problems += found
@@ -1186,7 +1188,7 @@ def main(argv=None):
             match = NAME.fullmatch(f)
             if not match:
                 if f in files:
-                    problems.append(f"name: {where}/{f} is not <name>.svg, <name>.24.svg or <name>.16.svg")
+                    problems.append(f"name: {where}/{f} is not <name>.svg, <name>.24.svg, <name>.20.svg or <name>.16.svg")
                 continue
             icons.add(match[1])
         counts[where] = len(icons)
@@ -1196,12 +1198,12 @@ def main(argv=None):
         for icon in sorted(icons):
             if icon in present:  # otherwise the whole family was removed in this commit
                 drawings = {f: light(f"{where}/{f}", read(f))
-                            for f in (f"{icon}.svg", f"{icon}.16.svg", f"{icon}.24.svg")}
+                            for f in (f"{icon}.svg", *(f"{icon}.{size}.svg" for size in NATIVE))}
                 app = where == "icons/apps" or icon.startswith("app_")
                 errors = check_family(icon, drawings.get, app=app)
                 problems += errors
                 if args.measure and not errors:
-                    for size in SMALL:
+                    for size in (s for s in NATIVE if drawings[f"{icon}.{s}.svg"]):
                         try:
                             share = blur_share(drawings[f"{icon}.{size}.svg"], size)
                             shrunk = blur_share(drawings[f"{icon}.svg"], size)

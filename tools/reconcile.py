@@ -157,7 +157,7 @@ def sections(data):
 
 
 def family(name):
-    return re.sub(r'\.(16|24)$', '', Path(name).stem)
+    return re.sub(r'\.(16|20|24)$', '', Path(name).stem)
 
 
 def fingerprint(root, changed, old_manifest, incoming_manifest):

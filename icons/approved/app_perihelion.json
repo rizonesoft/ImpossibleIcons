@@ -34,9 +34,10 @@
     }
   },
   "name": "app_perihelion",
-  "sheet_pixels": "46022f9e3649adcbe946421af98dda3cb0b5948e889d4a866476896634de6162",
+  "sheet_pixels": "c0dc9f95b5f7979669bd884b947e90344d12922045ec7d58f507d77559f9b880",
   "sources": {
     "icons/apps/perihelion.16.svg": "d63a5e3aa121ab727ad45ca89611a8eb2d8aebb25955bdc9c828d55e2a28f637",
+    "icons/apps/perihelion.20.svg": "c6a6781c37ffd85f9ec96350e02e1ee510b5c2f27e06a7bf33c67ec9de51be2a",
     "icons/apps/perihelion.24.svg": "3ffebf8b192d90a327ecc056af0287f094fc726aadbfb3142284692d4d56ce20",
     "icons/apps/perihelion.svg": "df025b1e1340f6f13072e0494449ce15e015c57ba3a00096b0877622816b30ba"
   }

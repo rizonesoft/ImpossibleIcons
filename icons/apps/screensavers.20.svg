@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="screensavers-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4452" /><stop offset="1" stop-color="#1E252E" /></linearGradient><linearGradient id="screensavers-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B3F9E" /><stop offset="1" stop-color="#0B1D4F" /></linearGradient></defs>
+<path d="M4.8 4.8L43.2 4.8C44.525 4.8 45.6 5.875 45.6 7.2L45.6 31.2C45.6 32.525 44.525 33.6 43.2 33.6L4.8 33.6C3.475 33.6 2.4 32.525 2.4 31.2L2.4 7.2C2.4 5.875 3.475 4.8 4.8 4.8Z" fill="url(#screensavers-20-g1)" />
+<path d="M4.8 6L43.2 6C43.863 6 44.4 6.537 44.4 7.2L44.4 31.2C44.4 31.863 43.863 32.4 43.2 32.4L4.8 32.4C4.137 32.4 3.6 31.863 3.6 31.2L3.6 7.2C3.6 6.537 4.137 6 4.8 6Z" fill="none" stroke="#8A98AA" stroke-opacity=".7" stroke-width="2.4" />
+<path d="M5.7 7.2L42.3 7.2C42.797 7.2 43.2 7.613 43.2 8.123L43.2 30.277C43.2 30.787 42.797 31.2 42.3 31.2L5.7 31.2C5.203 31.2 4.8 30.787 4.8 30.277L4.8 8.123C4.8 7.613 5.203 7.2 5.7 7.2Z" fill="url(#screensavers-20-g2)" />
+<path d="M19.2 33.6L28.8 33.6L31.2 38.4L16.8 38.4Z" fill="#A9B7C7" fill-opacity="1.0" />
+<path d="M12 38.4L36 38.4L36 43.2L12 43.2Z" fill="#A9B7C7" fill-opacity="1.0" />
+<path d="M29.4 11.354C23.433 11.158 18.187 14.368 17.092 18.884C16.265 23.401 19.388 27.849 25.046 29.321C30.703 30.792 35.005 28.839 36.9 24.738C33.597 26.905 28.617 25.665 25.8 21.969C22.983 18.273 24.595 13.521 29.4 11.354Z" fill="#FFDE73" fill-opacity="1.0" />
+</svg>

@@ -47,7 +47,7 @@ def drawing(path, data, spec, lookup):
         kind = el.tag.removeprefix(svg_profile.SVG_NS)
         ident = el.get('id')
         if ident is not None and kind in ('linearGradient', 'radialGradient', 'clipPath'):
-            sibling = '.' not in stem and ident.startswith((stem + '-16-', stem + '-24-'))
+            sibling = '.' not in stem and ident.startswith(tuple(f'{stem}-{size}-' for size in check_icons.NATIVE))
             if sibling or not ident.startswith(prefix):
                 yield f'id: {ident} in {path} needs prefix {prefix}'
         for attr in sorted(palette.PAINT.intersection(el.attrib)):
@@ -149,12 +149,13 @@ def family(folder, name, files, spec, lookup, *, native_check=native, pictures=N
     """Check a published family using only the supplied drawing, palette and pin bytes."""
     glyph = folder == 'src' and decoration(name)
     seen = set()
-    for size in (None, *check_icons.SMALL):
+    for size in (None, *check_icons.NATIVE):
         stem = name if size is None else f'{name}.{size}'
         path = Path('icons') / folder / (stem + '.svg')
         data = files.get(path.name)
         if data is None:
-            yield f'missing: {path}'
+            if size in (None, *check_icons.SMALL):
+                yield f'missing: {path}'
             continue
         errors = list(drawing(path, data, spec, lookup))
         if errors or lookup is None:
@@ -163,7 +164,7 @@ def family(folder, name, files, spec, lookup, *, native_check=native, pictures=N
         try:
             svg = palette.transform(data, lookup, tokens=spec['tokens'], token_theme='light',
                                     allow_literals=folder == 'apps')
-            others = [] if size else [name + '-16', name + '-24']
+            others = [] if size else [f'{name}-{s}' for s in check_icons.NATIVE]
             problems, ids = check_icons.check_drawing(
                 svg.decode(), path.name, stem.replace('.', '-'), size, others,
                 app=folder == 'apps' or name.startswith('app_'), pictures=pictures,
@@ -200,7 +201,7 @@ def draft(name, raw, record, spec, lookup, *, captures=None, library=None, measu
             yield from problems
             return
         svg = palette.transform(raw, lookup, tokens=spec['tokens'], token_theme='light').decode()
-        problems, _ = check_icons.check_drawing(svg, path.name, name, None, [name + '-16', name + '-24'], captures=captures)
+        problems, _ = check_icons.check_drawing(svg, path.name, name, None, [f'{name}-{s}' for s in check_icons.NATIVE], captures=captures)
         yield from problems
         for size in check_icons.SMALL:
             try:

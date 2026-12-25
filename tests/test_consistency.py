@@ -206,7 +206,7 @@ def test_only_another_renderer_gets_slack(version, right, code, checkout, monkey
 
 @pytest.mark.parametrize('records, message', [
     ({}, 'one list'), ([{'icon': 'demo'}], 'exactly'), ([record(note='x')], 'exactly'), ([record(rule='taste')], 'unknown rule'),
-    ([record(rule='margin', size=20)], 'unknown rule or size'), ([record(size=16)], 'unknown rule or size'),
+    ([record(rule='margin', size=21)], 'unknown rule or size'), ([record(size=16)], 'unknown rule or size'),
     ([record(icon=7)], 'unknown rule or size'), ([record(value=0.7)], 'names each part'), ([record(value={})], 'names each part'),
     ([record(value={'fill': '0.7'})], 'names each part'), ([record(value={'fill': True})], 'names each part'),
     ([record(value={'fill': 0.9})], 'names each part'), ([record(value={'left': 80})], 'names each part'),
@@ -449,7 +449,7 @@ def test_the_limits_and_the_measured_rows_are_in_the_record_and_in_the_rules():
     record = (ROOT / 'docs/quality/consistency.md').read_text(encoding='utf-8')
     for row in consistency.table({icon: consistency.family(icon, consistency.source(icon)) for icon in icons}):
         assert row in record and len(row) <= 120
-    rules = (ROOT / 'docs/icons.md').read_text(encoding='utf-8').partition('### Do the three drawings look like one icon?')[2]
+    rules = (ROOT / 'docs/icons.md').read_text(encoding='utf-8').partition('### Do the four drawings look like one icon?')[2]
     low, high = consistency.SHAPE
     for text in (f'at least {consistency.OVERLAP} of what', f'{low} to {high} times', f'within {consistency.COLOUR} of 255',
                  f'at most {consistency.CENTRE} px', f'at least {consistency.SIZE} of the live area'):

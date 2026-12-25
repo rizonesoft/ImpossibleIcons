@@ -34,9 +34,10 @@
     }
   },
   "name": "app_clock",
-  "sheet_pixels": "88e33af3f8af6fe8e11ee6b0e46a8c2176ff617dbb33886c68e8c18495b0ac3d",
+  "sheet_pixels": "b4855f7ad0aa912fc27a6686657f34ebe13afec364d5060b4d182e1ff6fc243a",
   "sources": {
     "icons/apps/clock.16.svg": "6b59cea783163a76e2c336d29d8c530d4db62437c4dd312749dbc83e7137873f",
+    "icons/apps/clock.20.svg": "c464c807d10657a5e895915fdb3e0afe0182b17340d002ada4e0cfc7a85ac8cc",
     "icons/apps/clock.24.svg": "a9659b1b45b2e06334e3fa4e895db3aec826b29b0accc0a02fc91b2a40936fae",
     "icons/apps/clock.svg": "0824f8f360eb19d3367c98839ad19cf9f18f61dccdc16b8e16aeff4d19cb6b39"
   }

@@ -13,6 +13,7 @@ if __name__ == '__main__':
 import consistency
 import limits
 import palette
+import snap
 import validate
 from pack_inputs import INPUTS as PACK_INPUTS
 from pack_inputs import shipped
@@ -130,6 +131,7 @@ def verify(root, snapshot, *, website=False, required=None):
         errors.extend(str(error).splitlines())
     if website:
         errors.extend(limits.problems(root))
+        errors.extend(snap.problems(root))
     if website and not errors:
         import gallery
         try:

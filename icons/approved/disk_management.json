@@ -34,9 +34,10 @@
     }
   },
   "name": "disk_management",
-  "sheet_pixels": "126784653c963e0eee17d12eb320a1537a65e6d62f70b79f24ede0994a43f2d6",
+  "sheet_pixels": "3c080f42188527ce5b3230f3e66a63505de65f4cde59e7d251e235c255f980f0",
   "sources": {
     "icons/src/disk_management.16.svg": "4ebf8463c0281af74102b68bb7c9106114c0ef70507d341e0ab4d96e28ca53e7",
+    "icons/src/disk_management.20.svg": "4c0a1bba85168e021caa5c4eb91021bacf1cc65a9277af326732ab4392867ff4",
     "icons/src/disk_management.24.svg": "91bdc9def706370f4f03905ba9d9f2f6a81da77533f83023352c94bff90fa39b",
     "icons/src/disk_management.svg": "56bfdcb1695b6f37282eb2a57715cd96ed787e5cf4819f080e8cb9503f5f0290"
   }

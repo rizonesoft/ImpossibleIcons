@@ -19,10 +19,27 @@ They are built from the same parts. The folder, the page, the monitor and the dr
 
 ## What does a test measure?
 
-- **Contrast.** At 16 and 24 pixels an icon has to stand out on a light and on a dark ground.
-- **Edges.** Straight edges lie on whole pixels in the two small drawings.
-- **One icon in three drawings.** Outline, proportions, colour and middle of the three agree.
+- **Contrast.** At 16, 20 and 24 pixels an icon has to stand out on a light and on a dark ground.
+- **Edges.** Straight edges lie on whole pixels in the three small drawings.
+- **One icon in four drawings.** Outline, proportions, colour and middle of the four agree.
 - **No mix-ups.** Every 16 pixel drawing is compared with all others. Two that are too close are drawn again.
+
+## How is the drawing for 20 made?
+
+`tools/snap.py` makes it from the drawing for 24. Every straight edge, up and down or from side to side, moves to a whole pixel of the 20 grid, and curves and slopes move along with the edges around them. These rules decide where an edge goes:
+
+- **Nothing is lost.** Each part, each gap and each margin that was there keeps at least one pixel.
+- **What was equal stays equal.** Parts of one width keep one width, equal gaps stay equal, and parts with one middle keep it.
+- **As near as it can be.** Of all places that keep these rules the nearest wins. No edge moves more than 1.6 pixels, and a small part rather grows than shrinks.
+
+Some icons do not fit in so few pixels, or lose what tells you which icon they are. Then the 20 is made from the drawing for 16 instead, or a person draws it. [`design/twenty.json`](../design/twenty.json) says for each icon where its 20 comes from, and why when it is not the 24. When its source changes, `python3 tools/check.py` asks for a new 20:
+
+```bash
+python3 tools/snap.py --write mail
+python3 tools/snap.py --sheet sheet.png mail
+```
+
+The first makes it. The second puts the 24, both ways to a 20 and the stored one side by side, on light and on dark: look at it before you commit. With `--from 16 --why "..."` or `--hand --why "..."` you choose another way. A drawing that a person made is never written over.
 
 ## What does a person decide?
 
@@ -34,4 +51,4 @@ Everybody knows what a folder, a gear or a bin looks like, and an icon has to us
 
 ## How do I propose an icon?
 
-[Open an issue](https://github.com/rizonesoft/ImpossibleIcons/issues) and say what it stands for and where you would use it. If you draw it yourself, send the three drawings: main, 24 and 16.
+[Open an issue](https://github.com/rizonesoft/ImpossibleIcons/issues) and say what it stands for and where you would use it. If you draw it yourself, send three drawings: main, 24 and 16. The 20 is made from them.

@@ -34,9 +34,10 @@
     }
   },
   "name": "app_magnifier",
-  "sheet_pixels": "4c5c0c7c859133c064cdb57a0e629b66b44144ce1e5b6768af1ef7e4547cb93f",
+  "sheet_pixels": "e9f67e2f370de7e30763ca78a56f1524d1332d382442337740d1e2867428594a",
   "sources": {
     "icons/apps/magnifier.16.svg": "bea3f263c044bdd191f0e20479fef4939b19b6c8fa5a12010e64804872f867a6",
+    "icons/apps/magnifier.20.svg": "2bafd419d95ed4aba57fb1ac42029c484b069a8fa548e5b600a1ec3f1a243c27",
     "icons/apps/magnifier.24.svg": "30fdd437b22be6b42d9b8347a052e559045d15895bada115b2712d99812dd8c2",
     "icons/apps/magnifier.svg": "d720d82217f3523e4862e67a4b1109e13270b0c7d11018c2afbfa3af243dd933"
   }
