@@ -1,4 +1,5 @@
 /* What only this website does: search, sizes, grounds and the panel, and every picture is the drawing it says it is. */
+import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 export default async function ({browser, engine, address, say, shots}) {
   const context = await browser.newContext({viewport: {width: 1280, height: 900}}), page = await context.newPage();
@@ -43,4 +44,18 @@ export default async function ({browser, engine, address, say, shots}) {
   });
   if (made.sizes.join() !== '16,24,32,48,64,128,256' || !made.whole || !made.png) say(`${engine}: a damaged ICO ${JSON.stringify(made)}`);
   await context.close();
+  // Every archive on a phone and on a desk, by day and by night: one press, and what arrives is the file of the website.
+  for (const width of [390, 1280]) for (const theme of ['light', 'dark']) {
+    const other = await browser.newContext({viewport: {width, height: 900}, colorScheme: theme}), one = await other.newPage(), cards = one.locator('.cards a[download]');
+    await one.goto(address, {waitUntil: 'load'});
+    const names = await cards.evaluateAll(all => all.map(a => a.getAttribute('href')));
+    if (names.join() !== ['', '-svg', '-ico'].map(k => `/download/impossible-icons${k}.zip`).join()) say(`${engine}: the page offers ${names}`, other);
+    for (const [i, name] of names.entries()) {
+      const wanted = await (await one.request.get(address + name)).body();
+      await cards.nth(i).focus();
+      const [came] = await Promise.all([one.waitForEvent('download', {timeout: 8000}).catch(() => null), i ? cards.nth(i).click() : one.keyboard.press('Enter')]);
+      if (!came || came.suggestedFilename() !== name.split('/').pop() || !readFileSync(await came.path()).equals(wanted)) say(`${engine}: a press on ${name} does not bring the archive`, other);
+    }
+    await other.close();
+  }
 }

@@ -36,6 +36,28 @@ In a resource script the lowest number is the icon that Windows shows for the pr
 
 [Impossible SDK](https://sdk.impossibleos.co/) sets it in the project file, and its tools check that all sizes are inside.
 
+## Is what I downloaded whole?
+
+Each [release](https://github.com/rizonesoft/ImpossibleIcons/releases) has a file `SHA256SUMS` with the checksum of every archive. Save it beside the archives you took, one or all of them, and run this in that folder. Each archive answers `OK`, or `FAILED` when it is damaged or not ours.
+
+On Windows, in PowerShell:
+
+```powershell
+Get-ChildItem *.zip | ForEach-Object { "$($_.Name): $(if (Select-String -Quiet -SimpleMatch "$((Get-FileHash $_.FullName).Hash)  $($_.Name)" SHA256SUMS) { 'OK' } else { 'FAILED' })" }
+```
+
+On a Mac, in the Terminal:
+
+```zsh
+shasum --algorithm 256 --check --ignore-missing SHA256SUMS
+```
+
+On Linux:
+
+```bash
+sha256sum --check --ignore-missing SHA256SUMS
+```
+
 ## How does a script find an icon?
 
 [`catalogue.json`](../catalogue.json) holds every icon with its title, its category and the words people search for. The website serves it at `https://icons.impossibleos.co/catalogue.json`. Every file has a fixed address:

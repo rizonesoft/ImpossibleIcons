@@ -1,7 +1,12 @@
 """release.yml: were the archives of a release opened whole? python tests/opened.py <folder of the archives> <folder of
-what a system made of them, one folder for each archive>"""
+what a system made of them, one folder for each archive>. With --words <docs/use.md> <folder of the archives>: do the
+words of the guide for this system tell a whole archive from a damaged one, also when only one was taken?"""
 import hashlib
+import re
+import shutil
+import subprocess
 import sys
+import tempfile
 import zipfile
 from pathlib import Path
 
@@ -21,7 +26,32 @@ def faults(release, out):
     return found
 
 
+SHELLS = {"win32": ("On Windows", ["powershell", "-NoProfile", "-Command"]), "darwin": ("On a Mac", ["zsh", "-c"]), "linux": ("On Linux", ["bash", "-c"])}
+
+
+def words(guide, release, system=sys.platform):
+    title, shell = SHELLS[system]
+    command = re.search(rf"^{title}\b.*:\n\n```\w+\n(.+)\n```$", guide.read_text(encoding="utf-8"), re.M)[1]
+    found, names = [], sorted(p.name for p in release.glob("*.zip"))
+    for taken in [[name] for name in names] + [names]:
+        with tempfile.TemporaryDirectory() as folder:
+            for name in [*taken, "SHA256SUMS"]:
+                shutil.copy(release / name, folder)
+            for good in (True, False):
+                if not good:
+                    with (Path(folder) / taken[0]).open("ab") as damaged:
+                        damaged.write(b"x")
+                done = subprocess.run([*shell, command], cwd=folder, capture_output=True, text=True)
+                want = [f"{name}: {'OK' if good or name != taken[0] else 'FAILED'}" for name in taken]
+                if sorted(done.stdout.split("\n")[:-1]) != sorted(want):
+                    found.append(f"{title}, {want}: {done.stdout!r} {done.stderr!r}")
+    return found if names else ["there is no archive"]
+
+
 if __name__ == "__main__":
-    wrong = faults(Path(sys.argv[1]), Path(sys.argv[2]))
-    print("\n".join(wrong[:20]) or "every archive came out whole")
+    if sys.argv[1] == "--words":
+        wrong, right = words(Path(sys.argv[2]), Path(sys.argv[3])), "the words of the guide tell whole from damaged"
+    else:
+        wrong, right = faults(Path(sys.argv[1]), Path(sys.argv[2])), "every archive came out whole"
+    print("\n".join(wrong[:20]) or right)
     sys.exit(bool(wrong))

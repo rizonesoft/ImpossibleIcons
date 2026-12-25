@@ -182,6 +182,14 @@ class Workflow(Folder):
         one.write_bytes(one.read_bytes()[:-9])
         self.assertNotEqual(run().returncode, 0)
 
+    def test_the_guide_says_how_to_check_one_archive_or_all(self):
+        release.build(ROOT, self.root / "release", icons.archives)
+        self.assertEqual(opened.words(ROOT / "docs/use.md", self.root / "release", "linux"), [])
+        (self.root / "guide.md").write_text((ROOT / "docs/use.md").read_text().replace("--check --ignore-missing", "--check"))
+        self.assertEqual(len(opened.words(self.root / "guide.md", self.root / "release", "linux")), 6)     # one archive alone, whole and damaged
+        job = yaml.safe_load((ROOT / ".github/workflows/release.yml").read_text())["jobs"]["opens"]
+        self.assertIn("python tests/opened.py --words docs/use.md release", [s.get("run") for s in job["steps"]])
+
     def test_the_programs_need_only_what_the_workflows_install(self):
         """Only requirements.txt: no Pillow, no numpy."""
         self.assertEqual(re.findall(r"(?m)^([A-Za-z-]+)", (ROOT / "requirements.txt").read_text()), ["markdown"])

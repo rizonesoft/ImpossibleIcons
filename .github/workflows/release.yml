@@ -88,6 +88,8 @@ jobs:
           open() { ${{ matrix.open }}; }
           for zip in release/*.zip; do open "$zip" "out/$(basename "$zip" .zip)"; done
           python tests/opened.py release out
+      - name: The guide says how to check them here
+        run: python tests/opened.py --words docs/use.md release
 
   publish:
     needs: [tests, opens]
