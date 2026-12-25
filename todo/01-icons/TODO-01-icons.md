@@ -51,6 +51,8 @@ title: "TODO-01 -- Impossible Icons"
 
 The first version (2026-12-23) was built in one go: the website, the guides, the drift check, the workflows and the copy of the site kit in `tools/common/`. This section has it read by the pinned reviewer and repairs what it finds, before anything is built on it. Codex read all four new repositories once on 2026-12-23 (40 findings); the true ones about the code were repaired the same day and those about the plan are in the sections below, so this section reads the state after that.
 
+**Corrected 2026-12-25:** the outside reviews of Sounds and Wallpapers read the same kit and asked for repairs here (Heliograph 1798078785818285-a05278, 1798079822149108-db1341, 1798088641796309-bc03b7, 1798128430702616-6df4a3, 1798143274864256-ea7fc1, 1798143274925900-6cae63, 1798143274963978-173098, 1798143275025030-bb5a54, 1798145094070929-90e63d). They are the first items below, grouped by cause. Two points were already so: a member without a website is not in the README (`tools/common/readme.py`, `family` takes members with a `site`), and GitHub answers `git/trees/main` with the id of the commit, so files are asked for at that commit.
+
 **Phase:** 0
 **Needs:** none
 **Surface:** no
@@ -59,15 +61,25 @@ The first version (2026-12-23) was built in one go: the website, the guides, the
 **Build order:**
 
 1. Review `tools/`, `site/`, `tests/` and `.github/workflows/` with `scripts/review-dispatch.py`. Done when: the findings stand in `docs/reviews/`.
-2. Repair each true finding at its source. Done when: every blocking finding has a test that failed first.
+2. Repair in `tools/common/` what Impossible Sounds and Impossible Wallpapers found there. Done when: each point of their requests has a test that failed first, or evidence that it is not so.
+3. Repair each true finding of the review at its source. Done when: every blocking finding has a test that failed first.
 
+- [ ] Write every kept file whole through one `save()` in `tools/common/shell.py`: `README.md`, `family.json`, a copied file and a report. Done when: a test makes each write step raise and each old file is whole, nothing stays beside it and the next run completes; a left part file is never counted as the owner's. Cheaper substitute: `write_text` over the old file.
+- [ ] Swap the built website for the old one in one step (`RENAME_EXCHANGE`) in `write()` of `tools/common/shell.py`. Done when: a test kills the build at each step and a whole website stands at its place each time, and a folder that is not this repository's built website, or holds a file its `site.json` does not name, is refused untouched. Cheaper substitute: two renames.
+- [ ] Check every answer from outside in `tools/common/drift.py` before it is used. Done when: HTML, a list, an empty object, a path that leads away, a link, a cut-off list, an endless or cut-off answer and a list of members that is not whole each give a named state, change no file, and the other rows are still looked at. Cheaper substitute: one broad `except` that says in step.
+- [ ] Let no check of `tools/common/` pass without looking. Done when: `--live-only` without `--built` or without a live row is refused, a website passes only when all its files are right in one round, a `made` check that exits 75 is unreachable, `links()` sees scripts and relative addresses and no `data-id`, and `renew()` refuses marks that are missing, twice or crossed. Cheaper substitute: a longer regular expression.
+- [ ] Say in the issue of `tools/common/issue.py` what lasts. Done when: a source that four looks in a row could not reach is named, a website that differed closes the issue only after a publication that was read back, and `main()` is tested with a made-up `gh` for create, edit, close and nobody could look. Cheaper substitute: a test of `settle()` alone.
+- [ ] Hold a repair of `.github/workflows/drift.yml` to the paths of its rows with the program of the commit it started from (`tools/common/repairs.py`, taken from Impossible Wallpapers). Done when: a patch with a path of no row, or a link, is refused in a test. Cheaper substitute: the list that the copied program writes itself.
+- [ ] Make `tools/common/browser/check.mjs` and `serve.mjs` hold: two pages at a time, all closed after a fault, lazy pictures loaded, `/%` answers 400, one trace for each engine that found a fault, and WebKit in a container by `tools/common/browser/all.sh`. Done when: `node --test tools/common/browser/check.test.mjs` proves each in Chromium and `pages.yml` runs it. Cheaper substitute: a reading of the code.
+- [ ] Close the menu of a phone with Escape in `tools/common/site/frame.js` and give the focus back to its button. Done when: `check.test.mjs` opens it, presses Escape and finds it closed. Cheaper substitute: a click outside alone.
+- [ ] Prove the kit on Cursors, Wallpapers, Sounds and Screensavers in scratch clones before it is offered. Done when: `python3 -m unittest tests.test_site` passes in each clone and `helio ask` names the commit to copy. Cheaper substitute: the tests of this repository alone.
 - [ ] Give the reviewer the whole of `tools/website.py`, `tools/readme.py` and `tools/drift.py` with this repository's promises from `README.md`. Done when: each finding is recorded as true or false with its evidence. Cheaper substitute: a review of the last diff alone.
 - [ ] Do the same for `site/` in a browser at 390 and 1280 pixels, light and dark, with `node tools/common/browser/check.mjs build/site --every --pictures build/pictures`. Done when: the pictures of all pages are looked at and each visible fault is a finding. Cheaper substitute: the check alone, without looking.
 - [ ] Break each promise of `family.json` on purpose in a scratch clone: a changed copy, a deleted one, an old README and an old page. Done when: `tools/drift.py` names each and repairs what it may. Cheaper substitute: reading the code.
 - [ ] Prove the workflows of `.github/workflows/` on GitHub: a red test holds the site back, and a planted drift is repaired by `drift.yml`. Done when: the runs are named in the record with their links. Cheaper substitute: a run on this computer.
 - [ ] Commit: `review: faults of the first version repaired`
 
-**Test checkpoint:** `python3 -m pytest -q tests` exits 0, and the new tests fail when their production change is reverted.
+**Test checkpoint:** `python3 -m pytest -q tests` and `node --test tools/common/browser/check.test.mjs` exit 0, and the new tests fail when their production change is reverted.
 
 ## 2. Releases with a version and checksums
 
