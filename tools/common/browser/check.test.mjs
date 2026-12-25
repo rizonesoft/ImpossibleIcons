@@ -1,0 +1,86 @@
+/* The check finds what it is for: node --test tools/common/browser/check.test.mjs; ENGINES=chromium,firefox,webkit for all. */
+import assert from 'node:assert/strict';
+import {execFile} from 'node:child_process';
+import {copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {dirname, join} from 'node:path';
+import {after, test} from 'node:test';
+import {fileURLToPath} from 'node:url';
+import * as playwright from 'playwright-core';
+import {serve} from './serve.mjs';
+
+const here = dirname(fileURLToPath(import.meta.url)), names = (process.env.ENGINES || 'chromium').split(','), places = [];
+after(() => places.forEach(p => rmSync(p, {recursive: true, force: true})));
+const PICTURE = '<svg xmlns="http://www.w3.org/2000/svg" width="9" height="9"/>';
+const page = inner => `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>A page</title><link rel="icon" href="/a.svg"><main><h1>A page</h1>${inner}</main>`;
+
+/* A repository with this kit, a website of two pages and a product.mjs. */
+function repository(inner, product = 'export default async () => {};') {
+  const root = mkdtempSync(join(tmpdir(), 'kit-')), kit = join(root, 'tools/common/browser'), site = join(root, 'build/site');
+  places.push(root);
+  for (const p of [kit, site, join(root, 'tools/browser')]) mkdirSync(p, {recursive: true});
+  for (const f of ['check.mjs', 'serve.mjs', 'package.json']) copyFileSync(join(here, f), join(kit, f));
+  symlinkSync(join(here, 'node_modules'), join(kit, 'node_modules'));
+  if (product) writeFileSync(join(root, 'tools/browser/product.mjs'), product);
+  for (const [name, text] of Object.entries({'index.html': page(inner), '404.html': page(''), 'a.svg': PICTURE, 'site.json': '{"files": {"index.html": "", "404.html": "", "a.svg": ""}}'})) writeFileSync(join(site, name), text);
+  return root;
+}
+const check = root => new Promise(done => execFile(process.execPath, [join(root, 'tools/common/browser/check.mjs'), join(root, 'build/site'), ...(names.length > 1 ? ['--all'] : [])], {timeout: 240000}, (error, out, err) => done({status: error ? error.code : 0, out, err})));
+const trace = (root, name) => join(root, `build/trace-${name}.zip`);
+const opens = file => existsSync(file) && readFileSync(file).subarray(0, 2).toString() === 'PK' && readFileSync(file).includes('trace.trace');
+
+test('a right website passes, two pages at a time, and leaves no trace', async () => {
+  const root = repository('<div style="height:9000px"></div><img src="/a.svg" alt="" loading="lazy">', 'export default async ({browser, most, say}) => { if (most !== 2) say(`${most} at once`); const page = await browser.newPage(); await page.close(); };');
+  const {status, err} = await check(root);
+  assert.equal(err, ''); assert.equal(status, 0);
+  for (const name of names) assert.ok(!existsSync(trace(root, name)));
+});
+
+test('a lost lazy picture out of sight is found in each browser, and its trace opens', async () => {
+  const root = repository('<div style="height:90000px"></div><img src="/gone.svg" alt="" loading="lazy">'), {status, err} = await check(root);
+  assert.equal(status, 1);
+  for (const name of names) { assert.match(err, new RegExp(`FAIL ${name} / at 390 light: no picture .*/gone[.]svg`)); assert.ok(opens(trace(root, name))); }
+});
+
+test('one fault of the product keeps one trace of each browser', async () => {
+  const root = repository('', "export default async ({browser, engine, address, say}) => { const page = await browser.newPage(); await page.goto(address); await page.close(); say(`${engine}: a planted fault`); };"), {status, out} = await check(root);
+  assert.equal(status, 1); assert.equal(out.trim(), `${names.length} faults`);
+  for (const name of names) assert.ok(opens(trace(root, name)));
+});
+
+test('a test that breaks off is a fault, and everything is closed', async () => {
+  const root = repository('', "export default async ({browser}) => { await browser.newPage(); throw new Error('broke off here'); };"), {status, out, err} = await check(root);
+  assert.equal(status, 1); assert.match(err, /broke off here/); assert.equal(out.trim(), `${names.length} faults`);
+  for (const name of names) assert.ok(opens(trace(root, name)));
+});
+
+test('a website without its own test is a fault', async () => {
+  const {status, err} = await check(repository('', null));
+  assert.equal(status, 1); assert.match(err, /product[.]mjs is not there/);
+});
+
+test('an address that is none is refused, and the server goes on', async () => {
+  const site = await serve(join(repository(''), 'build/site'));
+  try {
+    assert.equal((await fetch(site.address + '/%')).status, 400);
+    assert.equal((await fetch(site.address + '/')).status, 200);
+    assert.equal((await fetch(site.address + '/nowhere')).status, 404);
+  } finally { site.close(); }
+});
+
+for (const name of names) test(`Escape closes the menu of a phone and gives the focus back: ${name}`, async () => {
+  const root = repository('');
+  copyFileSync(join(here, '../site/frame.js'), join(root, 'build/site/frame.js')); copyFileSync(join(here, '../site/style.css'), join(root, 'build/site/style.css'));
+  writeFileSync(join(root, 'build/site/index.html'), page('').replace('<main>', '<link rel="stylesheet" href="/style.css"><header class="top"><div class="in"><button id="menu" aria-expanded="false" aria-controls="tools">Menu</button><div class="tools" id="tools"><nav class="links"><a href="/">One</a></nav><button id="theme">Light</button></div></div></header><main><input id="other" aria-label="Other">') + '<script>const root = 1, menu = 2, tools = 3, night = 4; function show() {}</script><script src="/frame.js"></script>');     // names a website may use too
+  const site = await serve(join(root, 'build/site')), browser = await playwright[name].launch(name === 'chromium' ? {channel: process.env.BROWSER_CHANNEL, executablePath: process.env.CHROMIUM} : {});
+  try {
+    const at = await browser.newPage({viewport: {width: 390, height: 844}}), focus = () => at.evaluate(() => document.activeElement.id);
+    await at.goto(site.address);
+    for (const _ of [1, 2]) {
+      await at.click('#menu'); assert.ok(await at.isVisible('#tools')); assert.equal(await at.getAttribute('#menu', 'aria-expanded'), 'true');
+      await at.focus('#theme'); await at.keyboard.press('Escape');
+      assert.ok(!await at.isVisible('#tools')); assert.equal(await at.getAttribute('#menu', 'aria-expanded'), 'false'); assert.equal(await focus(), 'menu');
+    }
+    await at.focus('#other'); await at.keyboard.press('Escape'); assert.equal(await focus(), 'other');
+  } finally { await browser.close(); site.close(); }
+});

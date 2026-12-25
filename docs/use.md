@@ -1,6 +1,6 @@
 # Use the icons
 
-Download one icon or all of them on [the website](https://icons.impossibleos.co/), or take the files from [`icons/`](../icons/). They are free to use in anything, also in a product you sell: the [MIT licence](../LICENSE) asks only that its notice stays with the files.
+Download one icon or all of them on [the website](https://icons.impossibleos.co/), or take the PNG files from [`icons/color/`](../icons/color/). The SVG files in this repository name their colours from the palette, which no browser knows: the ones of the website have them filled in. They are free to use in anything, also in a product you sell: the [MIT licence](../LICENSE) asks only that its notice stays with the files.
 
 ## Which file do I need?
 

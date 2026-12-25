@@ -9,7 +9,7 @@ import contract
 import palette
 from common.shell import Refused, archive, main, slug
 
-SIZES = (16, 24, 32, 48, 64, 96, 128, 256)     # the steps of the slider; 72 is taken from the downloads
+SIZES = (16, 24, 32, 48, 64, 72, 96, 128, 256)     # of the PNG files and the steps of the slider
 START, PROOF = 64, ("folder_pictures", "mail", "settings")
 
 
@@ -53,12 +53,12 @@ def article(name, row, near, files):
     return (f'<article class="icon"><header><h1>{title}</h1><p>{escape(", ".join(row["words"]))}</p></header>'
             f'<section><h2>By day and by night</h2><div class="big"><div data-ground="light">{png(256)}</div><div data-ground="dark">{png(256)}</div></div></section>'
             f'<section><h2>Close up</h2><div class="near">{zoom(16, "A drawing of its own")}{zoom(24, "A drawing of its own")}{zoom(48, "The main drawing")}</div></section>'
-            '<section><h2>At its true size</h2><div class="true">' + "".join(f"<figure>{png(s)}<figcaption>{s}</figcaption></figure>" for s in (16, 24, 32, 48, 64, 96)) + "</div></section>"
+            '<section><h2>At its true size</h2><div class="true">' + "".join(f"<figure>{png(s)}<figcaption>{s}</figcaption></figure>" for s in SIZES if s < 128) + "</div></section>"
             f'<section><h2>In use</h2><div class="use"><div class="bar">{png(16)}{title}<i aria-hidden="true">&#8211;&#9633;&#10005;</i></div>'
             f'<div class="bar dark">{png(16)}{title}<i aria-hidden="true">&#8211;&#9633;&#10005;</i></div>'
             f'<div class="bar" aria-hidden="true"><img src="/png/24/start.png" width="24" height="24" alt=""><img src="/png/24/file_explorer.png" width="24" height="24" alt=""><span class="on">{png(24)}</span><img src="/png/24/settings.png" width="24" height="24" alt=""></div></div></section>'
             '<section><h2>Download</h2><div class="get">' + get(f"ico/{name}.ico", "ICO") + get(f"svg/{name}.svg", "SVG") + get(f"svg/{name}.24.svg", "SVG for 24") + get(f"svg/{name}.16.svg", "SVG for 16")
-            + "".join(get(f"png/{s}/{name}.png", f"PNG {s}") for s in (16, 24, 32, 48, 64, 72, 96, 128, 256)) + f'<button class="btn" type="button" data-copy="/svg/{name}.svg">Copy the SVG</button></div></section>'
+            + "".join(get(f"png/{s}/{name}.png", f"PNG {s}") for s in SIZES) + f'<button class="btn" type="button" data-copy="/svg/{name}.svg">Copy the SVG</button></div></section>'
             f'<section><h2>In a page</h2><div class="snip"><pre tabindex="0"><code>{escape(html)}</code></pre><button class="ib" type="button" aria-label="Copy the code" data-copy="{escape(html)}">{COPY[0]}</button></div></section>'
             '<section class="more"><h2>More like it</h2>' + "".join(f'<a href="/icons/{n}/"><img src="/png/32/{n}.png" width="32" height="32" alt="" loading="lazy">{escape(r["title"])}</a>' for n, r in near) + "</section></article>")
 
@@ -79,7 +79,7 @@ def build(site):
             drawing = coloured((folder / f"{name}{variant}.svg").read_bytes(), f"{name}{variant}.svg", lookup, tokens)
             site.add(f"svg/{name}{variant}.svg", drawing)
             everything[f"svg/{name}{variant}.svg"] = drawings[f"{name}{variant}.svg"] = drawing
-        for size in (16, 24, 32, 48, 64, 72, 96, 128, 256):
+        for size in SIZES:
             picture = (root / f"icons/color/{size}/{name}.png").read_bytes()
             site.add(f"png/{size}/{name}.png", picture)
             everything[f"png/{size}/{name}.png"] = picture
@@ -100,7 +100,7 @@ def build(site):
     cells = "".join(f'<a href="/icons/{n}/" data-name="{n}" data-category="{icons[n]["category"]}" data-title="{escape(icons[n]["title"].lower().replace(",", "").replace("-", " "))}" data-words="{escape(" ".join(icons[n]["words"] + [n.replace("_", " ")]))}">'
                     f'<img src="/png/{START}/{n}.png" srcset="/png/{START}/{n}.png 1x, /png/{START * 2}/{n}.png 2x" alt="" width="{START}" height="{START}"{" loading=lazy" if i > 40 else ""}><span>{escape(icons[n]["title"])}</span></a>' for i, n in enumerate(order))
     proof = "".join(f'<img src="/png/{s}/{n}.png" width="{s}" height="{s}" alt="">' for n in PROOF for s in (96, 48, 32, 24, 16))
-    values = dict(count=len(icons), proof=proof, search=site.icons["search"], last=len(SIZES) - 1, start=SIZES.index(START), start_px=START, cells=cells, sizes=9,
+    values = dict(count=len(icons), proof=proof, search=site.icons["search"], last=len(SIZES) - 1, start=SIZES.index(START), start_px=START, cells=cells, sizes=len(SIZES),
                   chips=chip("", "All", len(icons)) + "".join(chip(c, t, counted[c]) for c, t in listed["categories"]),
                   zip=f'{len(site.files["download/impossible-icons.zip"]) / 1e6:.0f}', svg=f'{len(site.files["download/impossible-icons-svg.zip"]) / 1e6:.1f}')
     text = (root / "site/index.html").read_text().replace('id="grid"', f'id="grid" data-sizes="{json.dumps(SIZES)}"')
