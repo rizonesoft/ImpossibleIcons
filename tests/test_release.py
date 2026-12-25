@@ -187,6 +187,8 @@ class Workflow(Folder):
         self.assertEqual(opened.words(ROOT / "docs/use.md", self.root / "release", "linux"), [])
         (self.root / "guide.md").write_text((ROOT / "docs/use.md").read_text().replace("--check --ignore-missing", "--check"))
         self.assertEqual(len(opened.words(self.root / "guide.md", self.root / "release", "linux")), 6)     # one archive alone, whole and damaged
+        short = [version for version, _, notes in release.entries((ROOT / "CHANGELOG.md").read_text()) if "sha256sum" in notes]
+        self.assertEqual(short, ["1.0.0"])     # its notes are public and stay; those of a later version lead to the guide
         job = yaml.safe_load((ROOT / ".github/workflows/release.yml").read_text())["jobs"]["opens"]
         self.assertIn("python tests/opened.py --words docs/use.md release", [s.get("run") for s in job["steps"]])
 

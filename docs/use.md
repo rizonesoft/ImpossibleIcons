@@ -58,6 +58,8 @@ On Linux:
 sha256sum --check --ignore-missing SHA256SUMS
 ```
 
+The notes of version 1.0.0 name a shorter command, `sha256sum -c SHA256SUMS`. It asks for all three archives and calls each one you did not take `FAILED open or read`: use the commands here.
+
 ## How does a script find an icon?
 
 [`catalogue.json`](../catalogue.json) holds every icon with its title, its category and the words people search for. The website serves it at `https://icons.impossibleos.co/catalogue.json`. Every file has a fixed address:
