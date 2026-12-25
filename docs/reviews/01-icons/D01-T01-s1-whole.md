@@ -35,18 +35,18 @@ Its outside review named eight faults of the kit as it was at 5b13f03. Points 1,
 
 ## The kit in the other repositories
 
-The kit of 76a49cb was copied into a scratch clone of `main` of each; `diff -r` found it equal. The whole module `python3 -m unittest tests.test_site` ran in each.
+The kit of ac15655 was copied into a scratch clone of `main` of each; `diff -r` found it equal. The whole module `python3 -m unittest tests.test_site` ran in each, and each was asked through Heliograph to copy exactly this commit, after it was on `main`.
 
-| Repository | Commit | Result |
-| --- | --- | --- |
-| Impossible Cursors | c940db9 | 57 passed |
-| Impossible Sounds | 7845be9 | 46 passed |
-| Impossible Wallpapers | 3365405 | 46 passed |
-| Impossible Screensavers | 28ca70a | 59 passed, `Engine` with them |
+| Repository | Commit | Result | Request to copy ac15655 |
+| --- | --- | --- | --- |
+| Impossible Cursors | ab54389 | 57 passed | 1798176656154813-a963f5 |
+| Impossible Sounds | 1942935 | 46 passed | 1798176656045251-536953 |
+| Impossible Wallpapers | 42ffd77 | 46 passed | 1798176656110149-8969cd |
+| Impossible Screensavers | 638e000 | 59 passed, `Engine` with them | 1798176656224804-338d1f |
 
-One test of Cursors failed before with the kit of 2f8b515, at their 89be292, also with the kit they had there. They repaired it in between. All four were asked to copy 2f8b515 (helio 1798171552837422-9a8e52, 1798171553428817-62d871, 1798171554214143-017023, 1798171574530428-51a66d) and are told of 76a49cb when it is on `main`.
+These requests replace the ones for 2f8b515. One test of Cursors failed before with the kit of 2f8b515, at their 89be292, also with the kit they had there. They repaired it in between.
 
-Impossible Sounds then measured that whole JSON of GitHub which is no answer said "changed" (405e4b): true for the box, repaired in 76a49cb. A list of the family or of values that is whole JSON and not whole was committed like that, so a person looks at once; only its words were wrong and are right now.
+Impossible Sounds measured that whole JSON of GitHub which is no answer said "changed" (405e4b): true for the box, repaired in 76a49cb. A list of the family or of values that is whole JSON and lacks something was committed like that, so a person looks at once; only its words were wrong and are right now.
 
 ## The workflows on GitHub
 
