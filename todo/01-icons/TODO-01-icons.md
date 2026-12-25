@@ -49,6 +49,8 @@ title: "TODO-01 -- Impossible Icons"
 
 ## 1. Outside review of the first version
 
+> **Started:** 2026-12-25T02:07:56Z
+
 The first version (2026-12-23) was built in one go: the website, the guides, the drift check, the workflows and the copy of the site kit in `tools/common/`. This section has it read by the pinned reviewer and repairs what it finds, before anything is built on it. Codex read all four new repositories once on 2026-12-23 (40 findings); the true ones about the code were repaired the same day and those about the plan are in the sections below, so this section reads the state after that.
 
 **Corrected 2026-12-25:** the outside reviews of Sounds and Wallpapers read the same kit and asked for repairs here (Heliograph 1798078785818285-a05278, 1798079822149108-db1341, 1798088641796309-bc03b7, 1798128430702616-6df4a3, 1798143274864256-ea7fc1, 1798143274925900-6cae63, 1798143274963978-173098, 1798143275025030-bb5a54, 1798145094070929-90e63d). They are the first items below, grouped by cause. Two points were already so: a member without a website is not in the README (`tools/common/readme.py`, `family` takes members with a `site`), and GitHub answers `git/trees/main` with the id of the commit, so files are asked for at that commit.
