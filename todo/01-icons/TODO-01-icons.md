@@ -46,7 +46,7 @@ title: "TODO-01 -- Impossible Icons"
 | 10 | §10 | Icon theme for Linux, Mac files and a Windows pack | §4 | [ ] |
 | 11 | §11 | Picture for shared links on GitHub | -- | [ ] |
 | 12 | §12 | App icons embedded by the SDK build | §1 | [ ] |
-| 13 | §13 | Panel, copying and downloads that hold | §1 | [ ] |
+| 13 | §13 | Panel, copying and downloads that hold | §1 | [x] |
 | 14 | §14 | Large copies that go on where they stopped | §1 | [ ] |
 
 ## 1. Outside review of the first version
@@ -397,9 +397,12 @@ The two plan reviews of §1 (2026-12-25) read the website and found states nobod
 - [x] Repair in `tools/common/drift.py` what Impossible Sounds and Impossible Cursors found (helio 1798176011206526-0dfbd2, 1798177394538198-baa2bb): a repair takes no file whose content git here cannot bring back, looked at again right before each write, a row of the kind `made` that is not repaired leaves its files as they were (also when the second look gets no answer; a copy that is broken off keeps the files it has whole, and the next run brings the rest), and `links()` tells the silent addresses beside the ones that are gone. Done when: `tools/common/test_common.py` fails without each. Cheaper substitute: a warning.
 - [x] Repair in `tools/common/browser/check.mjs` and `check.test.mjs` what they found (1798174732049440-4ad4f6, 1798177394538198-baa2bb): a context that cannot be closed keeps its place and its trace, `ENGINES` names the browsers of both, and a browser that does not start leaves no server open. Done when: `tools/common/browser/all.sh --test` proves the three in three browsers. Cheaper substitute: none.
 - [x] Prove the kit with `python3 tests/sisters.py --run`. Done when: `--check` ends with 0 for the final kit. Cheaper substitute: the tests of this repository alone.
-- [ ] Commit: `site: the panel, copying and the downloads hold`
+- [x] Commit: `site: the panel, copying and the downloads hold`
 
 **Test checkpoint:** `tools/common/browser/all.sh build/site --pictures build/pictures` on a fresh build with four pictures of the panel, `tools/common/browser/all.sh --test`, `python3 -m unittest tests.test_site` and `python3 tests/sisters.py --check` exit 0, and each scenario fails when its code in `site/` is taken out.
+
+> **Verified:** 2026-12-25 | §13 | b16ba45cb5bd5a2cd148d2c684758a32a5a7a093
+> **Review:** `docs/reviews/d01-t01-s13.json`
 
 ## 14. Large copies that go on where they stopped
 

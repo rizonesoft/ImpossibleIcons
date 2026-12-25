@@ -13,7 +13,7 @@ Sections: 2 | Checklist items: 25
 | Status | Reference   | Deliverable                            | Needs | Items |
 | ------ | ----------- | -------------------------------------- | ----- | ----- |
 | [x]    | D01 T01 §1  | Outside review of the first version    | none  | 14    |
-| [ ]    | D01 T01 §13 | Panel, copying and downloads that hold | none  | 11    |
+| [x]    | D01 T01 §13 | Panel, copying and downloads that hold | none  | 11    |
 
 ### Phase 1: Releases, requests, sizes and family
 
@@ -55,6 +55,6 @@ Sections: 1 | Checklist items: 2
 | ------ | ----------- | ---------------------------------- | -------- | ----- |
 | [ ]    | D01 T01 §11 | Picture for shared links on GitHub | operator | 2     |
 
-Progress: 2/14 verified sections, 5 ready to run now.
+Progress: 3/14 verified sections, 4 ready to run now.
 
-Checklist: 35/93 items completed (includes Commit items).
+Checklist: 36/93 items completed (includes Commit items).
