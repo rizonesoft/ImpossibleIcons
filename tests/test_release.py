@@ -140,6 +140,8 @@ class Row(Folder):
             code.write(text.replace("\ndef blob(data):", "\nget = given\n\n\ndef blob(data):"))
         (self.root / "release.json").write_text("{}\n")
         subprocess.run([sys.executable, "tools/readme.py", "--write"], cwd=self.root, check=True)
+        for command in (["init", "-q"], ["add", "release.json", "README.md"]):     # only what git has is made again
+            subprocess.run(["git", *command], cwd=self.root, check=True)
 
         def look(*words):
             done = subprocess.run([sys.executable, "tools/drift.py", "--report", "report", *words], cwd=self.root, capture_output=True, text=True)
