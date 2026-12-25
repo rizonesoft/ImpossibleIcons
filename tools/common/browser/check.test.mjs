@@ -54,6 +54,12 @@ test('a test that breaks off is a fault, and everything is closed', async () => 
   for (const name of names) assert.ok(opens(trace(root, name)));
 });
 
+test('the small screen is one to touch, with two pixels to one', async () => {
+  const root = repository('<script>if (innerWidth < 800 ? devicePixelRatio === 2 && "ontouchstart" in window : devicePixelRatio === 1) throw new Error("as on the desk");</script>'), {status, err} = await check(root);
+  assert.equal(status, 1);
+  for (const name of names) for (const width of [390, 1280]) assert.match(err, new RegExp(`${name} / at ${width} light: as on the desk`));
+});
+
 test('a website without its own test is a fault', async () => {
   const {status, err} = await check(repository('', null));
   assert.equal(status, 1); assert.match(err, /product[.]mjs is not there/);

@@ -1,0 +1,33 @@
+# The first version read as a whole (D01 T01 §1)
+
+An outside reviewer (GPT-6.3 Astra, medium, read only, 2026-12-25) read the website, the README and the drift check with the promises of `README.md`, `design/SPEC.md` and `AGENTS.md`, and not a diff. What it read is commit 7b36708 with the site kit of this section laid over it; the repairs are in ac6d959. Every finding was checked here before it was taken.
+
+1. True, P1: `site/icons.js` and `tools/common/site/frame.js` both named a function `show`, so the menu and the choice of light or dark were dead on the home page. The browser check named it as well. It came in with this section and was never published. The frame keeps its names to itself now; `check.test.mjs` puts it beside a script that uses the same names.
+2. True, P1: a build removed a folder `.site.building` beside its place whoever had made it. Each build makes a new folder of its own; `test_a_build_leaves_what_stands_beside_it`.
+3. True, P1: a folder that cannot be read did not count, so a website with one was still taken for ours. `test_a_folder_that_cannot_be_read_is_not_taken_for_ours`.
+4. True, P1: a list of GitHub whose kind and mode contradict each other could delete a good copy. `test_a_list_that_contradicts_itself_deletes_nothing`.
+5. Not taken, P2: a copy that breaks off between two files leaves some old and some new. The promise is that each file is whole and that the next look completes the set, and a test proves both. A repair is committed only after its tests.
+6. True, P2: a copy was written behind a folder that is a link. `test_nothing_is_written_behind_a_link`.
+7. True, P2: the issue could close after a repair whose website nobody had read back. `test_an_issue_stays_while_nobody_can_say`.
+8. True, P2: the README said that a check every six hours finds a copy elsewhere that differs. Each repository checks its own copies, so the README no longer says it.
+9. Not a fault, P2: the rule that a change of the kit passes the website tests of the others is for the one who changes it. The run of this section is recorded below.
+10. True, P2: the README and `docs/use.md` sent people to SVG files whose colours are names of the palette, which no browser shows. Both now name the website for the SVG and `icons/color/` for the PNG.
+11. True, P2: the slider had eight of the nine sizes. One list in `tools/website.py` now makes the files, the slider, the true sizes and the count.
+12. True, P3: the table of all icons in the README had rows of up to 6,560 characters. It is a paragraph for each category now.
+
+The new tests of 2, 3, 4, 6 and 7 fail with the code as it was before the repair and pass with it.
+
+## Each promise of family.json broken on purpose
+
+`tools/drift.py` in a scratch clone, 2026-12-25. Before: all rows in step. Planted: a changed wallpaper, a deleted icon file, a file too many, an old number in the README, an old page, a changed colour, another text for the box on GitHub, a member taken out and an address that is not there. Each was named. `--repair` put back the wallpaper, the icon file, the member and the README and took the file too many away (since the request of Cursors below, one that git does not know stays and is named). The second look had these in step and left the colour, the box and the address to a person.
+
+## The pictures of all pages
+
+`check.mjs build/site --every --pictures build/pictures` on the build of ac6d959, Chromium, 2026-12-25: 136 pages at 390 and 1280 pixels, light and dark, no fault in 544 looks. The pictures were looked at: the front page, the guides, the missing page and the icon pages. No visible fault; the picture of the open panel at 390 pixels belongs to §13.
+
+## What Impossible Cursors asked for (e38e7b)
+
+Its outside review named eight faults of the kit as it was at 5b13f03. Points 1, 3, 4, 5, 6 and 7 are repaired in ac6d959. Two were new:
+
+- Point 2, true: a repair deleted a file in a copied folder that nobody had committed yet. Only a file that git has is taken away now; `test_a_new_file_that_git_does_not_know_is_kept`.
+- Point 8, true: the check had no screen to touch and none with two pixels to one. The look at 390 pixels is one now; `check.test.mjs`, "the small screen is one to touch".

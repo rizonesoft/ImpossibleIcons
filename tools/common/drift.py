@@ -112,6 +112,12 @@ def tree(owner):
     return answer["sha"], {e["path"]: (e["sha"], {"100644": False, "100755": True}.get(e["mode"])) for e in listed if e["type"] != "tree"}
 
 
+def known(folders):
+    """The files that git has here. What it does not have cannot be brought back, so no repair takes it away."""
+    said = subprocess.run(["git", "ls-files", "-z", "--", *folders], cwd=ROOT, capture_output=True, text=True)
+    return set() if said.returncode else set(said.stdout.split("\0"))
+
+
 def copy(row, repair):
     """All of a row is fetched before one file of it is written, so a download that fails leaves everything as it was."""
     commit, there = tree(row["owner"])
@@ -125,7 +131,7 @@ def copy(row, repair):
         whole |= {here + p.removeprefix(source): p for p in there if p.startswith(source + "/")}
     if not any(source in there for source in (*pairs.values(), *whole.values())):
         return ["its source is gone"], [], ["its source is gone"]
-    faults, left, gone, fetch = [], [], [], {}
+    faults, left, gone, fetch, ours = [], [], [], {}, known(row.get("folders", {}))
     for here, source in sorted((whole | pairs).items()):
         path = ROOT / here
         way = next((p for p in path.parents if p != ROOT and p.is_relative_to(ROOT) and p.is_symlink()), None)
@@ -135,6 +141,9 @@ def copy(row, repair):
         elif source not in there:
             faults.append(f"{here}: the owner has it no more")
             if here in pairs:      # family.json names this file, so a person says what takes its place
+                left.append(faults[-1])
+            elif here not in ours:
+                faults[-1] = f"{here}: the owner does not have it, and git here does not know it"
                 left.append(faults[-1])
             else:
                 gone.append(here)

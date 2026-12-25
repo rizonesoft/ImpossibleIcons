@@ -70,6 +70,7 @@ def test_a_release_holds_what_is_weighed_and_nothing_else(monkeypatch):
 def test_the_staged_snapshot_holds_what_a_release_holds(tmp_path):
     check.materialize(ROOT, tmp_path)
     assert not [name for name in pack_inputs.shipped() if not (tmp_path / name).exists()]
+    assert not (tmp_path / 'tools/common').exists()  # a change of the website kit draws no icon again
 
 
 @pytest.fixture

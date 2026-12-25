@@ -22,7 +22,8 @@ import contract
 
 PLANS = ("todo/*/TODO-*.md",)  # read beside the inputs, for the owners that icons/exceptions.json names
 INPUTS = (*PACK_INPUTS, "docs/icons.md", "parts", "tools/*.py", "tools/gallery.*", "gallery",
-          *shipped())  # what a release ships is weighed, so a snapshot needs all of it
+          *shipped(),  # what a release ships is weighed, so a snapshot needs all of it
+          ":(exclude)tools/common", ":(exclude)tools/browser")  # the website: no part of the pack, and * goes into folders
 
 ROOT = Path(__file__).resolve().parents[1]
 ERRORS = (ValueError, OSError, TypeError, KeyError, AttributeError, contract.ContractError,

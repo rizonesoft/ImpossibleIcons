@@ -50,7 +50,7 @@ function watched(browser, engine) {
 }
 
 async function look(browser, engine, say, [width, height, colorScheme]) {
-  const context = await browser.newContext({viewport: {width, height}, colorScheme, reducedMotion: 'reduce'}), page = await context.newPage();
+  const context = await browser.newContext({viewport: {width, height}, colorScheme, reducedMotion: 'reduce', ...width < 800 && {hasTouch: true, deviceScaleFactor: 2}}), page = await context.newPage();
   let at = '';
   const tell = text => say(`${engine} ${at} at ${width} ${colorScheme}: ${text}`, context);
   page.on('pageerror', e => tell(e.message));

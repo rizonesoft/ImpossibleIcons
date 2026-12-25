@@ -66,9 +66,9 @@ def text_of(left):
 
 def main():
     if sys.argv[1] == "--repaired":
-        print("".join(f"{path}\n" for row in json.load(open(sys.argv[2])) for path in row["repaired"]), end="")
+        print("".join(f"{path}\n" for row in json.loads(Path(sys.argv[2]).read_text()) for path in row["repaired"]), end="")
         return
-    found, needs = [row for path in sys.argv[1:] if os.path.exists(path) for row in json.load(open(path))], json.loads(os.environ["NEEDS"])
+    found, needs = [row for path in sys.argv[1:] if os.path.exists(path) for row in json.loads(Path(path).read_text())], json.loads(os.environ["NEEDS"])
     proven = needs.get("site", {}).get("outputs", {}).get("proven") == "yes"
     left, close = settle(found, failures(needs, os.environ["RUN"]), proven, lasting({r["name"] for r in found if r["state"] == "unreachable" and r["name"] != "website"}))
     having = [i["number"] for i in json.loads(gh("issue", "list", "--state", "open", "--search", f'in:title "{TITLE}"', "--json", "number,title")) if i["title"] == TITLE]

@@ -94,13 +94,11 @@ class Pages(unittest.TestCase):
             shell.write(self.site_of(b"old"), site)
             (site / "closed").mkdir()
             (site / "closed/mine.txt").write_text("mine")
-            real = os.scandir
-            def scan(path):
-                if str(path).endswith("closed"):
-                    raise PermissionError(13, "closed", str(path))
-                return real(path)
-            with mock.patch("os.scandir", scan):
+            (site / "closed").chmod(0)
+            try:
                 self.assertFalse(shell.built_here(site, "x/y"))
+            finally:
+                (site / "closed").chmod(0o755)
 
     def test_a_build_that_is_killed_leaves_a_whole_website(self):
         """A process of its own kills itself before each of its calls to the system that changes a file."""
@@ -225,6 +223,14 @@ class Drift(unittest.TestCase):
         (self.root / "mine/a.svg").write_bytes(b"old")
         (self.root / "mine/gone.svg").write_bytes(b"gone")
         self.row = {"name": "art", "kind": "copy", "owner": "x/y", "folders": {"mine": "art"}}
+        for command in (["init", "-q"], ["add", "mine"]):
+            subprocess.run(["git", *command], cwd=self.root, check=True)
+
+    def test_a_new_file_that_git_does_not_know_is_kept(self):
+        (self.root / "mine/new.svg").write_bytes(b"drawn today")
+        faults, done, left = drift.copy(self.row, True)
+        self.assertEqual((left, (self.root / "mine/new.svg").read_bytes()), (["mine/new.svg: the owner does not have it, and git here does not know it"], b"drawn today"))
+        self.assertIn("mine/gone.svg", done)
 
     def test_an_old_a_missing_and_a_dropped_file_are_found_and_repaired(self):
         faults, done, _ = drift.copy(self.row, False)
@@ -358,7 +364,7 @@ class Drift(unittest.TestCase):
         entry = lambda path, kind="blob", mode="100644": {"path": path, "type": kind, "mode": mode, "sha": drift.blob(b"old")}
         for wrong in ([entry("art/a.svg", "tree")], [entry("art/a.svg", "blob", "040000")], [entry("art/a.svg", "tag")], [entry("art/gone.svg")]):
             listed = {"sha": "c" * 40, "truncated": False, "tree": [entry("art/gone.svg"), *wrong]}
-            with mock.patch.object(drift, "get", lambda url, **_: json.dumps(listed).encode()), mock.patch.object(drift, "tree", self.tree), self.assertRaises(drift.Unreachable):
+            with mock.patch.object(drift, "get", lambda url, **_: json.dumps(listed).encode() if "/git/trees/" in url else b"old"), mock.patch.object(drift, "tree", self.tree), self.assertRaises(drift.Unreachable):
                 drift.copy(self.row, True)
             self.assertTrue((self.root / "mine/a.svg").exists())
 
