@@ -31,3 +31,4 @@ fieldset.seg{min-width:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8
 @media(max-width:800px){.page .icon{grid-template-columns:minmax(0,1fr)}.tool .field{flex-basis:100%}.size{flex:1 1 100%}.size input{flex:1}.ground{flex:1 1 100%}.ground label{padding-inline:6px}.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:4px 16px}.chips button{flex:none}.grid{--w:max(88px,calc(var(--s) + 16px))}.grid[data-ground]{padding:8px}#panel{padding-inline:16px}.tool{position:static}}
 @media(prefers-reduced-motion:no-preference){#panel[open]{animation:in .18s ease-out}@keyframes in{from{transform:translateX(40px);opacity:0}}}
 @media(scripting:none){.tool,.chips{display:none}}
+#release{margin-top:22px}

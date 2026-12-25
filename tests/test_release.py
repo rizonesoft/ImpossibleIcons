@@ -1,0 +1,181 @@
+"""tools/release.py: the archives of the icons, the row of family.json and the order of release.yml. How a release becomes
+public is tested in tools/common/test_release.py, which runs here too."""
+import datetime
+import io
+import json
+import os
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import time
+import unittest
+import zipfile
+from functools import partial
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tests")]
+import opened
+import release as icons
+import website
+from common import release
+from common.shell import digest
+from common.test_release import Build, Calls, Folder, Newest, Publish, Version, said     # noqa: F401
+
+
+ONE = {"version": "1.0.0", "date": "2026-12-24", "address": "https://github.com/rizonesoft/ImpossibleIcons/releases/tag/v1.0.0"}
+
+
+class Archives(Folder):
+    def test_this_repository_can_be_released(self):
+        version, date, _ = release.current(ROOT)
+        self.assertLessEqual(datetime.date.fromisoformat(date), datetime.date.today() + datetime.timedelta(1))
+        self.assertEqual(release.current(ROOT, f"v{version}")[0], version)
+
+    def test_each_archive_is_complete_and_the_same_every_time(self):
+        version, files = release.build(ROOT, self.root / "one", icons.archives)
+        with mock.patch.dict(os.environ, TZ="Pacific/Kiritimati"), mock.patch.object(time, "time", lambda: 2e9):     # another day, and another place
+            time.tzset()
+            self.assertEqual(files, release.contents(ROOT, icons.archives)[1])
+        time.tzset()
+        self.assertEqual(files["notes.md"].decode().strip(), re.split(r"(?m)^## .*\n", (ROOT / "CHANGELOG.md").read_text())[1].strip())
+        names = json.loads((ROOT / "catalogue.json").read_bytes())["icons"]
+        svg = {f"{n}{v}.svg" for n in names for v in ("", ".24", ".16")}
+        ico = {f"{n}.ico" for n in names}
+        png = {f"png/{s}/{n}.png" for n in names for s in website.SIZES}
+        want = {"": {f"svg/{n}" for n in svg} | {f"ico/{n}" for n in ico} | png | {"catalogue.json"}, "svg-": svg, "ico-": ico}
+        self.assertEqual(files.keys(), {f"impossible-icons-{kind}{version}.zip" for kind in want} | {"SHA256SUMS", "notes.md"})
+        for kind, inside in want.items():
+            with zipfile.ZipFile(io.BytesIO(files[f"impossible-icons-{kind}{version}.zip"])) as held:
+                self.assertIsNone(held.testzip())
+                self.assertEqual(sorted(held.namelist()), sorted(inside | {"LICENSE.txt"}))
+                self.assertEqual(held.read("LICENSE.txt"), (ROOT / "LICENSE").read_bytes())
+                for name in held.namelist():     # a name that Windows or a Mac cannot keep apart, or cannot have
+                    self.assertRegex(name, r"\A[A-Za-z0-9_./]+\Z")
+                    self.assertNotRegex(Path(name).name, r"(?i)\A(con|prn|aux|nul|com\d|lpt\d)[.]")
+                self.assertEqual(len({n.lower() for n in held.namelist()}), len(held.namelist()))
+                held.extractall(self.root / "out" / f"impossible-icons-{kind}{version}")
+        self.assertEqual(opened.faults(self.root / "one", self.root / "out"), [])
+        self.assertIn(f"{digest(files[f'impossible-icons-{version}.zip'])}  impossible-icons-{version}.zip\n", files["SHA256SUMS"].decode())
+        one = self.root / "out" / f"impossible-icons-{version}" / "svg/mail.svg"
+        one.write_bytes(one.read_bytes()[:-1])
+        self.assertEqual(opened.faults(self.root / "one", self.root / "out"), [f"impossible-icons-{version}.zip: svg/mail.svg did not come out as it went in"])
+        archive = self.root / "one" / f"impossible-icons-svg-{version}.zip"
+        content = bytearray(archive.read_bytes())
+        content[0:0] = b" "     # it still opens, and is not what the checksums name
+        archive.write_bytes(content)
+        self.assertIn(f"{archive.name}: another checksum", opened.faults(self.root / "one", self.root / "out"))
+
+
+    def test_the_files_in_the_archives_are_the_drawings_of_this_repository(self):
+        held = {kind: zipfile.ZipFile(io.BytesIO(content)) for kind, content in website.archives(ROOT, website.drawn(ROOT, website.rows(ROOT))).items()}
+        names = json.loads((ROOT / "catalogue.json").read_bytes())["icons"]
+        self.assertEqual(held[""].read("catalogue.json"), (ROOT / "catalogue.json").read_bytes())
+        shapes = lambda drawing: re.findall(rb'\sd="([^"]+)"', drawing)     # the colours are written in, the lines stay
+        for name in names:
+            pictures = {s: (ROOT / f"icons/color/{s}/{name}.png").read_bytes() for s in website.SIZES}
+            for size, picture in pictures.items():
+                self.assertEqual(held[""].read(f"png/{size}/{name}.png"), picture)
+                self.assertEqual(struct.unpack(">II", picture[16:24]), (size, size), name)
+            for kind, path in (("", f"ico/{name}.ico"), ("ico", f"{name}.ico")):
+                made = held[kind].read(path)
+                inside = [struct.unpack_from("<BBBBHHII", made, 6 + 16 * i) for i in range(struct.unpack_from("<HHH", made)[2])]
+                self.assertEqual({w or 256: made[at:at + size] for w, *_, size, at in inside}, {s: p for s, p in pictures.items() if s not in (72, 96)}, name)
+            for variant in ("", ".24", ".16"):
+                source = next(ROOT.glob(f"icons/*/{name}{variant}.svg")).read_bytes()
+                for kind, path in (("", f"svg/{name}{variant}.svg"), ("svg", f"{name}{variant}.svg")):
+                    self.assertEqual(shapes(held[kind].read(path)), shapes(source), path)
+                    self.assertNotIn(b"palette:", held[kind].read(path))
+
+    def test_a_list_of_checksums_that_is_not_whole_is_a_fault(self):
+        release.build(ROOT, self.root / "one", icons.archives)
+        sums = self.root / "one/SHA256SUMS"
+        lines = sums.read_text().splitlines(True)
+        for name in (self.root / "one").glob("*.zip"):
+            with zipfile.ZipFile(name) as held:
+                held.extractall(self.root / "out" / name.stem)
+        self.assertEqual(opened.faults(self.root / "one", self.root / "out"), [])
+        for wrong in (lines[1:], lines + lines[:1], ["0" * 64 + lines[0][64:], *lines[1:]], lines + ["0" * 64 + "  ../x.zip\n"], []):
+            sums.write_text("".join(wrong))
+            self.assertTrue(opened.faults(self.root / "one", self.root / "out"), wrong)
+
+
+class Announce(unittest.TestCase):
+    def test_only_a_public_version_is_announced(self):
+        right = {"tag_name": "v1.0.0", "draft": False, "prerelease": False}
+        for answer, good in ((right, True), (None, False), ({}, False), ([], False), (right | {"draft": True}, False), (right | {"prerelease": True}, False), (right | {"tag_name": "v1.0.1"}, False), ("<", False)):
+            with self.subTest(answer), mock.patch.object(icons.drift, "get", lambda url: None if answer is None else answer.encode() if answer == "<" else json.dumps(answer).encode()):
+                icons.public("v1.0.0") if good else self.assertRaises(ValueError, icons.public, "v1.0.0")
+        with mock.patch.object(icons.drift, "get", side_effect=icons.drift.Unreachable("down")):
+            self.assertRaisesRegex(ValueError, "nobody can say", icons.public, "v1.0.0")
+            icons.public("one")     # an older tag, which has no release
+
+
+class Row(Folder):
+    def test_the_row_of_family_json(self):
+        """The real tools/drift.py on a copy, with an answer of GitHub that stands in a file."""
+        for name in ("tools", "catalogue.json", "palette.json", "contract", "family.json", "README.md", "release.json"):
+            (partial(shutil.copytree, ignore=shutil.ignore_patterns("node_modules", "__pycache__")) if (ROOT / name).is_dir() else shutil.copy)(ROOT / name, self.root / name)
+        family = json.loads((self.root / "family.json").read_text())
+        family["rows"] = [r for r in family["rows"] if r["name"] in ("release", "readme")]
+        self.assertEqual([r["name"] for r in family["rows"]], ["release", "readme"])     # the README is made from release.json
+        (self.root / "family.json").write_text(json.dumps(family))
+        with open(self.root / "tools/common/drift.py", "r+") as code:
+            text = code.read().replace("class Unreachable(Exception):\n    pass\n", "class Unreachable(Exception):\n    pass\n\n\ndef given(url, *more, **other):\n    from pathlib import Path\n    if not Path('answer').exists():\n        raise Unreachable(url + ': no answer')\n    return Path('answer').read_bytes()\n")
+            code.seek(0)
+            code.write(text.replace("\ndef blob(data):", "\nget = given\n\n\ndef blob(data):"))
+        (self.root / "release.json").write_text("{}\n")
+        subprocess.run([sys.executable, "tools/readme.py", "--write"], cwd=self.root, check=True)
+
+        def look(*words):
+            done = subprocess.run([sys.executable, "tools/drift.py", "--report", "report", *words], cwd=self.root, capture_output=True, text=True)
+            return done.returncode, {r["name"]: r["state"] for r in json.loads((self.root / "report").read_text())}
+        still = {"release": "in step", "readme": "in step"}
+        for answer in (None, "[]", "<html>", "{}", '[{"tag_name": 1}]', '{"message": "rate limit"}'):
+            (self.root / "answer").unlink(missing_ok=True) if answer is None else (self.root / "answer").write_text(answer)
+            self.assertEqual(look("--repair"), (0, still), answer)
+            self.assertEqual((self.root / "release.json").read_text(), "{}\n", answer)
+        self.assertNotIn("Newest release", (self.root / "README.md").read_text())
+        (self.root / "answer").write_text(json.dumps([said("v1.0.0")]))
+        self.assertEqual(look(), (1, {"release": "changed", "readme": "in step"}))
+        self.assertEqual(look("--repair"), (0, {"release": "changed", "readme": "changed"}))
+        self.assertEqual(json.loads((self.root / "release.json").read_text()), ONE)
+        self.assertIn(f"**Newest release:** [1.0.0]({ONE['address']}) of 2026-12-24", (self.root / "README.md").read_text())
+        self.assertEqual(look(), (0, still))
+        for answer in ("broken", "{}", '[{"tag_name": 1}]'):     # what was known stays
+            (self.root / "answer").write_text(answer)
+            self.assertEqual(look("--repair"), (0, still), answer)
+            self.assertEqual(json.loads((self.root / "release.json").read_text()), ONE, answer)
+
+
+class Workflow(unittest.TestCase):
+    def test_order_rights_and_commit_of_each_job(self):
+        text = (ROOT / ".github/workflows/release.yml").read_text()
+        head, jobs = text.split("\njobs:\n")
+        self.assertIn('tags: ["v*"]', head)
+        self.assertNotIn("workflow_dispatch", head)
+        self.assertIn("permissions:\n  contents: read\n", head)
+        jobs = dict(re.findall(r"(?ms)^  ([a-z]+):\n(.*?)(?=^  [a-z]+:\n|^  # |\Z)", jobs))
+        needs = {name: re.findall(r"(?m)^    needs: (.+)$", job) for name, job in jobs.items()}
+        self.assertEqual(needs, {"check": [], "tests": ["check"], "opens": ["check"], "publish": ["[tests, opens]"]})
+        rights = {name: re.findall(r"(?m)^      ([a-z-]+: write)$", job) for name, job in jobs.items()}
+        self.assertEqual(rights, {name: ["contents: write"] if name == "publish" else [] for name in jobs})
+        for job in jobs.values():
+            self.assertNotIn("\n    if:", "\n" + job)     # a job runs only when the one before it succeeded
+            self.assertNotIn("continue-on-error", job)
+            self.assertEqual(job.count("actions/checkout@"), job.count("ref: ${{ github.sha }}"))
+        self.assertIn("    uses: ./.github/workflows/tests.yml\n    with:\n      commit: ${{ github.sha }}\n", jobs["tests"])
+        self.assertEqual(re.findall(r"- system: (\w+)-latest", jobs["opens"]), ["ubuntu", "macos", "windows"])
+        self.assertIn("merge-base --is-ancestor HEAD origin/main", jobs["check"])
+        self.assertIn('--check "$TAG"', jobs["check"])
+        self.assertLess(jobs["publish"].index("--out build/release"), jobs["publish"].index('--publish "$TAG" --from build/release'))
+        others = {name: (ROOT / f".github/workflows/{name}.yml").read_text() for name in ("drift", "pages")}
+        self.assertIn("    workflows: [Release]\n    types: [completed]\n", others["drift"])
+        self.assertIn("(inputs.commit || github.event_name != 'workflow_run' ||", others["pages"])     # what drift.yml tested is published after any release
+
+
+if __name__ == "__main__":
+    unittest.main()

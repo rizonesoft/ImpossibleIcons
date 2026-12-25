@@ -1,13 +1,18 @@
-"""Announce a verified Icons tag to Impossible OS."""
+"""A release of the icons, made and published as tools/common/release.py says (--check, --out, --publish, --newest),
+and announced to Impossible OS: python3 tools/release.py <tag> <what changed>"""
 import argparse
 import hashlib
+import json
 import os
 import re
 import subprocess
+import sys
 import tarfile
 import tempfile
 from pathlib import Path
 
+import website
+from common import drift, release
 from pack import ROOT, pack, read
 from pack_inputs import shipped
 
@@ -22,6 +27,12 @@ def git(*args):
 def contents():
     """The files and folders that a release holds. The list lives where the hook can read it without Pillow."""
     return shipped()
+
+
+def archives(root, version):
+    """{name: ZIP} of a release: what the website of the same commit offers, with the version in the name."""
+    made = website.archives(root, website.drawn(root, website.rows(root)))
+    return {f'impossible-icons-{kind and kind + "-"}{version}.zip': content for kind, content in made.items()}
 
 
 def verify_archive(commit, required=None):
@@ -51,6 +62,18 @@ def verify_asset(kind, name, revision):
     print(f'Archive verified for {kind} {name} at {commit}')
 
 
+def public(tag):
+    """A version is announced when everybody can take it: GitHub shows no draft here. An older tag without a version has no release."""
+    if not release.VERSION.fullmatch(tag.removeprefix('v')):
+        return
+    try:
+        there = json.loads(drift.get(f'https://api.github.com/repos/rizonesoft/ImpossibleIcons/releases/tags/{tag}') or b'{}')
+    except (drift.Unreachable, ValueError) as error:
+        raise ValueError(f'nobody can say now whether {tag} is public: {error}') from None
+    if not isinstance(there, dict) or there.get('tag_name') != tag or there.get('draft') is not False or there.get('prerelease') is not False:
+        raise ValueError(f'{tag} is no public release')
+
+
 def announce(tag, changes):
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]*', tag) or not changes.strip() or len(changes.splitlines()) != 1:
         raise ValueError('expected a release tag and one line describing the changes')
@@ -73,6 +96,7 @@ def announce(tag, changes):
             git('ls-remote', 'origin', ref, ref + '^{}', 'refs/heads/main').decode().splitlines())}
     if refs.get('refs/heads/main') != main or refs.get(ref + '^{}', refs.get(ref)) != commit:
         raise ValueError('remote main changed or remote tag missing or different')
+    public(tag)
     subprocess.run(['helio', '--as', 'impossible/icons', 'tell', 'impossible/main',
                     subject, '--key', 'icons-release-' + hashlib.sha256(tag.encode()).hexdigest()],
                    input=body, text=True, check=True, cwd=ROOT)
@@ -80,6 +104,8 @@ def announce(tag, changes):
 
 
 if __name__ == '__main__':
+    if sys.argv[1:] and sys.argv[1].partition('=')[0] in ('--check', '--out', '--publish', '--newest'):
+        sys.exit(release.main(archives))
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('tag', nargs='?')
     parser.add_argument('changes', nargs='?')

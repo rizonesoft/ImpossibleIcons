@@ -66,28 +66,38 @@ def article(name, row, near, files):
 COPY = [""]
 
 
-def build(site):
-    root, listed = site.root, rows(site.root)
-    icons, COPY[0] = listed["icons"], site.icons["copy"]
+def drawn(root, listed):
+    """{path: bytes} of every file of an icon that people take: three drawings, nine pictures and one ICO for each."""
     lookup, tokens = palette.theme_lookup("light", palette.read(root / "palette.json")["roles"]), contract.load(root)[0]["tokens"]
-    licence, everything, drawings = (root / "LICENSE").read_bytes(), {}, {}
-    order = [n for c, _ in listed["categories"] for n in sorted((n for n, r in icons.items() if r["category"] == c), key=lambda n: icons[n]["title"].lower())]
-    for name in order:
+    files = {}
+    for name in listed["icons"]:
         folder = root / ("icons/apps" if (root / f"icons/apps/{name}.svg").exists() else "icons/src")
         pictures = []
         for variant in ("", ".24", ".16"):
-            drawing = coloured((folder / f"{name}{variant}.svg").read_bytes(), f"{name}{variant}.svg", lookup, tokens)
-            site.add(f"svg/{name}{variant}.svg", drawing)
-            everything[f"svg/{name}{variant}.svg"] = drawings[f"{name}{variant}.svg"] = drawing
+            files[f"svg/{name}{variant}.svg"] = coloured((folder / f"{name}{variant}.svg").read_bytes(), f"{name}{variant}.svg", lookup, tokens)
         for size in SIZES:
-            picture = (root / f"icons/color/{size}/{name}.png").read_bytes()
-            site.add(f"png/{size}/{name}.png", picture)
-            everything[f"png/{size}/{name}.png"] = picture
+            files[f"png/{size}/{name}.png"] = picture = (root / f"icons/color/{size}/{name}.png").read_bytes()
             pictures.append((size, picture))
-        everything[f"ico/{name}.ico"] = made = ico([p for p in pictures if p[0] not in (72, 96)])
-        site.add(f"ico/{name}.ico", made)
-    site.add("download/impossible-icons.zip", archive(everything | {"LICENSE.txt": licence, "catalogue.json": (root / "catalogue.json").read_bytes()}))
-    site.add("download/impossible-icons-svg.zip", archive(drawings | {"LICENSE.txt": licence}))
+        files[f"ico/{name}.ico"] = ico([p for p in pictures if p[0] not in (72, 96)])
+    return files
+
+
+def archives(root, files):
+    """{kind: ZIP}: "" holds everything, "svg" the drawings and "ico" the ICO files, for the website and for a release."""
+    licence = {"LICENSE.txt": (root / "LICENSE").read_bytes()}
+    some = lambda kind: {p.removeprefix(f"{kind}/"): c for p, c in files.items() if p.startswith(f"{kind}/")}
+    return {"": archive(files | licence | {"catalogue.json": (root / "catalogue.json").read_bytes()}), "svg": archive(some("svg") | licence), "ico": archive(some("ico") | licence)}
+
+
+def build(site):
+    root, listed = site.root, rows(site.root)
+    icons, COPY[0] = listed["icons"], site.icons["copy"]
+    now = json.loads((root / "release.json").read_bytes())     # {} before the first release
+    licence, files = (root / "LICENSE").read_bytes(), drawn(root, listed)
+    order = [n for c, _ in listed["categories"] for n in sorted((n for n, r in icons.items() if r["category"] == c), key=lambda n: icons[n]["title"].lower())]
+    packed = {f"download/impossible-icons{kind and '-' + kind}.zip": content for kind, content in archives(root, files).items()}
+    for path, content in (files | packed).items():
+        site.add(path, content)
     site.add("catalogue.json", (root / "catalogue.json").read_bytes())
     site.add("LICENSE.txt", licence)
     for name in ("icons.css", "icons.js", "copy.js", "silk-light.jpg", "silk-dark.jpg"):
@@ -102,7 +112,8 @@ def build(site):
     proof = "".join(f'<img src="/png/{s}/{n}.png" width="{s}" height="{s}" alt="">' for n in PROOF for s in (96, 48, 32, 24, 16))
     values = dict(count=len(icons), proof=proof, search=site.icons["search"], last=len(SIZES) - 1, start=SIZES.index(START), start_px=START, cells=cells, sizes=len(SIZES),
                   chips=chip("", "All", len(icons)) + "".join(chip(c, t, counted[c]) for c, t in listed["categories"]),
-                  zip=f'{len(site.files["download/impossible-icons.zip"]) / 1e6:.0f}', svg=f'{len(site.files["download/impossible-icons-svg.zip"]) / 1e6:.1f}')
+                  zip=f'{len(site.files["download/impossible-icons.zip"]) / 1e6:.0f}', svg=f'{len(site.files["download/impossible-icons-svg.zip"]) / 1e6:.1f}', ico=f'{len(site.files["download/impossible-icons-ico.zip"]) / 1e6:.1f}',
+                  release=f'<p id="release">To name a version that never changes, take <a href="{escape(now["address"])}">version {escape(now["version"])}</a> of <time>{escape(now["date"])}</time>, with checksums.</p>' if now else "")
     text = (root / "site/index.html").read_text().replace('id="grid"', f'id="grid" data-sizes="{json.dumps(SIZES)}"')
     for name, value in values.items():
         text = text.replace("{{" + name + "}}", str(value))

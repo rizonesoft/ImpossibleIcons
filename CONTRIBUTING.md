@@ -24,3 +24,25 @@ python3 -m http.server --directory build/site
 ```
 
 By contributing you agree that your work is under the [MIT licence](LICENSE), and to the [code of conduct](CODE_OF_CONDUCT.md).
+
+## How do I make a release?
+
+A release is a version with three archives (everything, the drawings, the ICO files) and their checksums. An icon that is new, redrawn or taken away gets one.
+
+1. Raise `version` in [`family.json`](family.json), and write what changed at the top of [`CHANGELOG.md`](CHANGELOG.md).
+2. Look at it: `python3 tools/release.py --check` and `python3 tools/release.py --out build/release`.
+3. Commit, then push the commit and its tag together:
+
+```
+git tag v1.0.0
+git push --atomic origin main v1.0.0
+```
+
+GitHub then checks the tag, tests its commit, opens the archives on Linux, a Mac and Windows, puts them into a draft, reads every file back and only then makes the release public. The website and the README name it soon after.
+
+**What do I do when it fails?** Look at [the releases](https://github.com/rizonesoft/ImpossibleIcons/releases) first.
+
+- The version is not there: nothing is public. After a fault of the network, start the failed run again: it takes its own draft away and begins anew. After a fault in the files, repair it, raise the version and tag that.
+- The version is there: it became public, and only the last look at it failed. Start the run again: it reads the release back, changes nothing and says whether it is what was built.
+
+Never move a tag, and never change a release that is public. When the last look finds a difference, raise the version and release that.

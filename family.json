@@ -1,6 +1,7 @@
 {
   "name": "Impossible Icons",
   "repository": "rizonesoft/ImpossibleIcons",
+  "version": "1.0.0",
   "line": "Colour icons for programs, files, folders and devices, drawn for every size.",
   "licence": "MIT",
   "about": {
@@ -204,6 +205,24 @@
         "site/silk-light.jpg": "web/silk-light-1920.jpg",
         "site/silk-dark.jpg": "web/silk-dark-1920.jpg"
       }
+    },
+    {
+      "name": "release",
+      "kind": "made",
+      "here": [
+        "release.json"
+      ],
+      "check": [
+        "python3",
+        "tools/release.py",
+        "--newest"
+      ],
+      "make": [
+        "python3",
+        "tools/release.py",
+        "--newest",
+        "--write"
+      ]
     },
     {
       "name": "readme",
