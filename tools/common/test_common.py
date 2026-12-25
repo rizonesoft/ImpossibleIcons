@@ -160,7 +160,7 @@ class Pages(unittest.TestCase):
                     shell.save(place, "new")
                 self.assertEqual([(p.name, p.read_text()) for p in Path(folder).iterdir()], [("a.json", "old")], name)
             target.write_text("not mine")
-            others = {".a.json.part": "somebody's", f".b.json.{'0' * 16}.site-kit-part": "of another file"}
+            others = {".a.json.part": "somebody's", f".a.json.{'0' * 16}.part": "of a killed run, or not"}
             for name, text in others.items():
                 (Path(folder) / name).write_text(text)
             real = open
@@ -178,7 +178,6 @@ class Pages(unittest.TestCase):
                 with mock.patch.object(shell, "open", full, create=True), self.assertRaisesRegex(OSError, "No space"):
                     shell.save(place, "new")
                 self.assertEqual({p.name: p.read_text() for p in Path(folder).iterdir()}, {"a.json": "old", "elsewhere": "not mine"} | others, name)
-            (Path(folder) / f".a.json.{'0' * 16}.site-kit-part").symlink_to(target)     # left by a killed run, or a link that somebody put there
             shell.save(place, "new")
             self.assertEqual((place.stat().st_mode & 0o777, {p.name: p.read_text() for p in Path(folder).iterdir()}), (0o755, {"a.json": "new", "elsewhere": "not mine"} | others))
 
@@ -310,9 +309,9 @@ class Drift(unittest.TestCase):
 
     def test_options_that_do_not_go_together_are_refused_before_anything_is_done(self):
         touched = mock.Mock()
-        alone = ["--built=x", "--repair", "--live-only", "--wait=9", "--report=x"]
+        alone = ["--built=x", "--repair", "--live-only", "--wait=9", "--wait=0", "--report=x"]
         with mock.patch.multiple(drift, about=touched, look=touched, facts=touched, save=touched), mock.patch("sys.stderr"):
-            for words in (*(["--about", one] for one in alone), ["--live-only", "--repair", "--built=x"], ["--wait=9"]):
+            for words in (*(["--about", one] for one in alone), ["--live-only", "--repair", "--built=x"], ["--wait=9"], ["--wait=0"]):
                 with mock.patch.object(sys, "argv", ["drift.py", *words]), self.assertRaises(SystemExit) as ended:
                     drift.main()
                 self.assertEqual((ended.exception.code, touched.mock_calls), (2, []), words)
@@ -419,20 +418,29 @@ class Drift(unittest.TestCase):
         def second_breaks(path, data, mode=None):
             calls.append(path)
             if len(calls) == 2:
-                (path.parent / f".{path.name}.{'a' * 16}.site-kit-part").write_bytes(b"half")     # as a kill leaves it
+                (path.parent / f".{path.name}.{'a' * 16}.part").write_bytes(b"half")     # as a kill leaves it
                 raise KeyboardInterrupt
             real(path, data, mode)
         with mock.patch.object(drift, "save", second_breaks), self.assertRaises(KeyboardInterrupt):
             drift.copy(self.row, True)
-        self.assertEqual({p.name: p.read_bytes() for p in (self.root / "mine").iterdir()}, {"a.svg": b"new", f".b.svg.{'a' * 16}.site-kit-part": b"half", "gone.svg": b"gone"})
-        self.assertEqual(len(drift.copy(self.row, False)[0]), 2)     # the part is nobody's file
-        self.assertEqual(drift.copy(self.row, True)[1:], (["mine/b.svg", "mine/gone.svg"], []))
-        self.assertEqual({p.name for p in (self.root / "mine").iterdir()}, {"a.svg", "b.svg"})
-        for name in (".a.svg.part", f".x.svg.{'a' * 16}.site-kit-part"):     # another program's beside a file of this row, and one of no file of it
-            (self.root / "mine" / name).write_bytes(b"mine")
+        self.assertEqual({p.name: p.read_bytes() for p in (self.root / "mine").iterdir()}, {"a.svg": b"new", f".b.svg.{'a' * 16}.part": b"half", "gone.svg": b"gone"})
+        said = f"mine/.b.svg.{'a' * 16}.part: the owner does not have it, and git here does not know it"     # whose it is, a person says
+        self.assertEqual(drift.copy(self.row, True)[1:], (["mine/b.svg", "mine/gone.svg"], [said]))
+        self.assertEqual({p.name: p.read_bytes() for p in (self.root / "mine").iterdir()}, {"a.svg": b"new", "b.svg": b"b", f".b.svg.{'a' * 16}.part": b"half"})
+        self.assertEqual(drift.copy(self.row, True), ([said], [], [said]))
+
+    def test_a_file_of_the_owner_that_looks_like_a_part_is_kept(self):
+        """Whatever its name: nothing beside a file is taken away because of what it is called."""
+        names = (".a.svg.part", f".a.svg.{'0' * 16}.part", f".a.svg.{'0' * 16}.site-kit-part")
+        listed = drift.tree("x/y")
+        listed[1].update({f"art/{n}": listed[1]["art/a.svg"] for n in names})
+        answer = drift.get
+        with mock.patch.object(drift, "tree", lambda owner: listed), mock.patch.object(drift, "get", lambda url, **_: b"new" if url.endswith("part") else answer(url)):
+            drift.copy(self.row, True)
             (self.root / "mine/a.svg").write_bytes(b"old")
-            self.assertEqual((drift.copy(self.row, True)[1:], (self.root / "mine" / name).read_bytes()), ((["mine/a.svg"], [f"mine/{name}: the owner does not have it, and git here does not know it"]), b"mine"))
-            (self.root / "mine" / name).unlink()
+            drift.copy(self.row, True)
+            self.assertEqual(drift.copy(self.row, False), ([], [], []))
+        self.assertEqual({p.name for p in (self.root / "mine").iterdir()}, {"a.svg", "b.svg", *names})
 
     def test_an_answer_without_an_end_is_not_waited_for(self):
         class Answer(BytesIO):
