@@ -9,6 +9,7 @@ import palette
 import render
 import svg_profile
 import validate
+from PIL import Image, ImageChops
 
 import contract
 import reconcile
@@ -21,8 +22,14 @@ REJECTIONS = 'icons/rejections.json'
 
 
 def different(first, second):
-    return sum(max(abs(a-b) for a, b in zip(p, q)) >= validate.MIN_DELTA
-               for p, q in zip(first, second, strict=True))
+    """How many pixels differ by MIN_DELTA or more in one of their colours. Each side is RGB bytes, or a list of pixels."""
+    first, second = (side if isinstance(side, bytes) else b''.join(map(bytes, side)) for side in (first, second))
+    if len(first) != len(second):
+        raise ValueError('pictures of two sizes')
+    if not first:
+        return 0
+    red, green, blue = ImageChops.difference(*(Image.frombytes('RGB', (len(side) // 3, 1), side) for side in (first, second))).split()
+    return sum(ImageChops.lighter(ImageChops.lighter(red, green), blue).histogram()[validate.MIN_DELTA:])
 
 
 def minimum(value, threshold, reason=None):
@@ -155,7 +162,6 @@ def measure(key, spec, files, families, roles, cache=None):
             else:
                 cache[resolved, size] = check_icons.render(resolved.decode(), size)
                 if pictures is not None:
-                    from PIL import Image
                     pictures[resolved, size] = Image.frombytes(
                         'RGBA', (size, size), b''.join(cache[resolved, size]))
         result = [validate.composite(row[i:i+4], GROUNDS[theme])

@@ -165,11 +165,18 @@ def test_recovery(repo, monkeypatch, failure):
 
 
 def test_thresholds():
+    import validate
     from score import different, minimum
     from validate import composite
     background = [(0, 0, 0)] * 16
     image = [composite((255, 0, 0, a), 0) for a in [31]*11 + [32]*5]
     assert different(background, image) == 5
+    assert different(bytes(48), b''.join(map(bytes, image))) == 5
+    for name, left, right in (('green', (9, 100, 9), (9, 100 + validate.MIN_DELTA, 9)), ('blue', (9, 9, 200), (9, 9, 200 - validate.MIN_DELTA))):
+        assert different([left], [right]) == 1, name
+        assert different([left], [tuple(b - (b > a) + (b < a) for a, b in zip(left, right))]) == 0, name
+    with pytest.raises(ValueError, match='two sizes'):
+        different(background, image[1:])
     assert minimum(5, 5)['status'] == 'pass'
     assert minimum(4, 5)['status'] == 'fail'
 

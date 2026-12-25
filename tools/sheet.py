@@ -131,8 +131,7 @@ def layout(key, spec, inputs, *, subject_pixels=None, cache=None, paired_root=No
         identity = (source, files[str(source)], theme)
         if identity not in cache:
             image = Image.alpha_composite(Image.new('RGBA', (16, 16), background), drawing(name, 16))
-            rgb = image.convert('RGB').tobytes()
-            cache[identity] = [rgb[i:i+3] for i in range(0, len(rgb), 3)]
+            cache[identity] = image.convert('RGB').tobytes()
         return cache[identity]
 
     rows, closest = [], {}
