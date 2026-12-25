@@ -130,24 +130,35 @@ class Drift(unittest.TestCase):
         self.assertEqual({p.name: p.read_bytes() for p in (self.root / "mine").iterdir()}, {"a.svg": b"old", "gone.svg": b"gone"})
 
     def test_only_github_gets_the_token(self):
-        """The real urllib follows the redirect; only the network under it is made up."""
-        asked = []
+        """The real urllib follows the redirect and the proxy; only the network under it is made up."""
+        asked, down = [], []
 
-        class Network(urllib.request.HTTPSHandler):
+        class Network(urllib.request.HTTPSHandler, urllib.request.HTTPHandler):
             def https_open(self, call):
-                asked.append((call.host, call.get_header("Authorization")))
+                asked.append((call.type, call.host, call.get_header("Authorization")))
+                if down:
+                    raise down.pop()
                 there = Message()
                 there["Location"] = "https://example.org/elsewhere"
-                code = 302 if call.host == "api.github.com" else 200
+                code = 302 if call.full_url.startswith("https://api.github.com/") else 200
                 answer = urllib.response.addinfourl(BytesIO(b"the answer"), there, call.full_url, code)
                 answer.msg = "made up"
                 return answer
-        with mock.patch.dict(os.environ, GH_TOKEN="made-up"), mock.patch("urllib.request.urlopen", urllib.request.build_opener(Network).open):
-            self.assertEqual(self.get("https://api.github.com/repos/x/y", tries=1), b"the answer")
-            self.assertEqual(asked, [("api.github.com", "Bearer made-up"), ("example.org", None)])
+            http_open = https_open
+
+        def ask(url, tries=1, **proxies):
             asked.clear()
-            self.get("https://example.org/first", tries=1)
-            self.assertEqual(asked, [("example.org", None)])
+            network = urllib.request.build_opener(urllib.request.ProxyHandler(proxies), Network)
+            with mock.patch.dict(os.environ, GH_TOKEN="made-up"), mock.patch("urllib.request.urlopen", network.open), mock.patch("time.sleep"):
+                self.assertEqual(self.get(url, tries), b"the answer")
+            return asked
+        first, second = ("https", "api.github.com", "Bearer made-up"), ("https", "example.org", None)
+        self.assertEqual(ask("https://api.github.com/repos/x/y"), [first, second])
+        self.assertEqual(ask("https://example.org/first"), [second])
+        down[:] = [OSError("down")]
+        self.assertEqual(ask("https://api.github.com/repos/x/y", 2), [first, first, second])
+        down[:] = [OSError("down")]     # a request that is used twice goes to the proxy without TLS the second time
+        self.assertEqual([one[0] for one in ask("https://api.github.com/repos/x/y", 2, https="http://proxy.invalid:3128")], ["https"] * 3)
 
     def test_a_named_file_that_the_owner_dropped_waits_for_a_person(self):
         row = {"name": "art", "kind": "copy", "owner": "x/y", "files": {"mine/a.svg": "art/a.svg", "mine/gone.svg": "art/gone.svg"}}
