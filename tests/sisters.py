@@ -46,7 +46,7 @@ def proved(name, work, owner):
     git(clone, "clean", "-fdq", "--", KIT)
     kit = subprocess.run(["git", "-C", ROOT, "archive", "HEAD", KIT], capture_output=True, check=True).stdout
     subprocess.run(["tar", "-x", "-C", clone], input=kit, check=True)
-    git(clone, "add", "-f", KIT)
+    git(clone, "add", KIT)     # what a sister ignores it could not copy either
     same = git(clone, "write-tree", f"--prefix={KIT}/") == git(ROOT, "rev-parse", f"HEAD:{KIT}")
     done = subprocess.run([sys.executable, "-m", "unittest", "tests.test_site"], cwd=clone, capture_output=True, text=True)
     (work / f"{name}.txt").write_text(done.stdout + done.stderr)

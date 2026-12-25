@@ -22,7 +22,7 @@ class Sisters(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.top = Path(folder.name)
         for name in sisters.SISTERS:
-            self.commit(self.top / f"Impossible{name}", {"tools/common/a.py": "old", "tools/common/gone.py": "old", "tests/__init__.py": "", "tests/test_site.py": GOOD})
+            self.commit(self.top / f"Impossible{name}", {"tools/common/a.py": "old", "tools/common/gone.py": "old", ".gitignore": "*.pyc\n", "tests/__init__.py": "", "tests/test_site.py": GOOD})
         self.root = self.top / "Icons"
         self.commit(self.root, {"tools/common/a.py": "new", "docs/reviews/x": ""})
         for name, value in (("ROOT", self.root), ("RECORD", self.root / "docs/reviews/site-kit.json")):
@@ -55,6 +55,8 @@ class Sisters(unittest.TestCase):
         self.assertEqual({r["passed"] for r in json.loads(sisters.RECORD.read_text())["sisters"].values()}, {2})
         self.assertFalse((self.top / "work/Sounds/tools/common/gone.py").exists())     # the kit as it is, not laid over the old one
         self.assertEqual(self.run_it("--check")[0], 0)
+        (self.top / "work/Sounds/tools/common/a.pyc").write_text("what Python leaves of a run")
+        self.assertEqual(self.run_it("--work", self.top / "work")[0], 0)     # and it runs again in the same folder
         code, said = self.run_it("--offered")
         self.assertEqual((code, said.count("nobody asked")), (1, 4))     # run in all four, and not yet offered
         self.assertRaises(SystemExit, self.run_it, "--asked", "5")     # to somebody else
