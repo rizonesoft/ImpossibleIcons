@@ -1,25 +1,25 @@
 {
-  "kit": "f13ee3af9a062e46b7f2f3522e37d83346907ac2",
-  "commit": "20635b31baab12c5c8507e146b4aa7039bcdc241",
+  "kit": "95668ff22ed742aab46720f0a1b6657798785c0d",
+  "commit": "e66a3765a1491dee1a2cb3afba483722fa40a97a",
   "sisters": {
     "Cursors": {
-      "commit": "1b633e737798b6b351608c93c62f2c2b4c2dd58e",
-      "passed": 57,
+      "commit": "012e5a2e7b50a28aa04531320efa54c853e1af74",
+      "passed": 64,
       "asked": null
     },
     "Screensavers": {
       "commit": "f07ecccadc3f2f6815cca7b8240fcefe3bed5eb9",
-      "passed": 59,
+      "passed": 64,
       "asked": null
     },
     "Sounds": {
-      "commit": "313db4944d17c4016882b75b428d688a0bb0ef5a",
-      "passed": 46,
+      "commit": "41eb575c78ef588f9528f22748608a0bae11d790",
+      "passed": 51,
       "asked": null
     },
     "Wallpapers": {
-      "commit": "b4f3de2f10a98e8314030ac87301064a53922539",
-      "passed": 46,
+      "commit": "7991a486f780ca53eeedbc96c02fec70420d23d2",
+      "passed": 51,
       "asked": null
     }
   }
