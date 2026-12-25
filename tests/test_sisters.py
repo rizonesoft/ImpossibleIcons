@@ -21,8 +21,8 @@ class Sisters(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.top = Path(folder.name)
-        for name in sisters.SISTERS:
-            self.commit(self.top / f"Impossible{name}", {"tools/common/a.py": "old", "tools/common/gone.py": "old", ".gitignore": "*.pyc\n", "tests/__init__.py": "", "tests/test_site.py": GOOD})
+        for name in sisters.SISTERS.values():
+            self.commit(self.top / name, {"tools/common/a.py": "old", "tools/common/gone.py": "old", ".gitignore": "*.pyc\n", "tests/__init__.py": "", "tests/test_site.py": GOOD})
         self.root = self.top / "Icons"
         self.commit(self.root, {"tools/common/a.py": "new", "docs/reviews/x": ""})
         for name, value in (("ROOT", self.root), ("RECORD", self.root / "docs/reviews/site-kit.json")):
@@ -40,7 +40,7 @@ class Sisters(unittest.TestCase):
     def run_it(self, *words):
         out = io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
-            code = sisters.main([str(w) for w in words], f"{self.top}/Impossible", self.show)
+            code = sisters.main([str(w) for w in words], str(self.top), self.show)
         return code, out.getvalue()
 
     def show(self, number):
@@ -73,7 +73,7 @@ class Sisters(unittest.TestCase):
     def test_a_sister_that_fails_or_runs_nothing_has_not_passed(self):
         self.commit(self.top / "ImpossibleSounds", {"tests/test_site.py": GOOD.replace("'new'", "'old'")})
         self.commit(self.top / "ImpossibleCursors", {"tests/test_site.py": ""})
-        self.commit(self.top / "ImpossibleScreensavers", {"tests/test_site.py": GOOD.replace("    def test_b", "    @unittest.skip('no browser')\n    def test_b")})
+        self.commit(self.top / "Screensavers", {"tests/test_site.py": GOOD.replace("    def test_b", "    @unittest.skip('no browser')\n    def test_b")})
         code, said = self.run_it("--run")
         self.assertEqual(code, 1)
         self.assertIn("Sounds: its whole", said)

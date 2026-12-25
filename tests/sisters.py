@@ -21,9 +21,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RECORD = ROOT / "docs/reviews/site-kit.json"
-SISTERS = ("Cursors", "Screensavers", "Sounds", "Wallpapers")
+SISTERS = {"Cursors": "ImpossibleCursors", "Screensavers": "Screensavers", "Sounds": "ImpossibleSounds", "Wallpapers": "ImpossibleWallpapers"}
 KIT = "tools/common"
-OWNER = "https://github.com/rizonesoft/Impossible"
+OWNER = "https://github.com/rizonesoft"
 
 
 def git(where, *words):
@@ -39,7 +39,7 @@ def said(output):
 def proved(name, work, owner):
     """The whole module of one sister, at its main, with this kit in place of its own. The clone is made here and is nobody's work."""
     clone = work / name
-    subprocess.run(["git", "clone", "-q", "--depth", "1", f"{owner}{name}", clone], check=True)
+    subprocess.run(["git", "clone", "-q", "--depth", "1", f"{owner}/{SISTERS[name]}", clone], check=True)
     git(clone, "rm", "-rq", KIT)
     kit = subprocess.run(["git", "-C", ROOT, "archive", "HEAD", KIT], capture_output=True, check=True).stdout
     subprocess.run(["tar", "-x", "-C", clone], input=kit, check=True)
