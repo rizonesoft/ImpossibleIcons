@@ -189,12 +189,12 @@ async function pictures({browser, engine, address, say, shots}) {
   await still.goto(address, {waitUntil: 'load'}); await still.click('#grid [data-name="mail"]');
   if (await still.locator('[data-copy]:visible').count()) tell(`${engine}: without scripts there is a button that does nothing`);
   if (new URL(still.url()).pathname !== '/icons/mail/') tell(`${engine}: without scripts an icon does not lead to its page`);
-  const files = (await (await still.request.get(address + '/site.json')).json()).files, wanted = Object.keys(files).filter(f => /^(ico|svg|png\/\d+)\/mail\.(.*)$/.test(f)).sort();
-  const led = (await still.locator('.get a[download]').evaluateAll(all => all.map(a => a.getAttribute('href').slice(1)))).sort();
+  const files = (await (await still.request.get(address + '/site.json')).json()).files, wanted = Object.keys(files).filter(f => /^(ico|svg|png\/\d+)\/mail\.(.*)$/.test(f)).map(f => `${address}/${f}`).sort();
+  const led = (await still.locator('.get a[download]').evaluateAll(all => all.map(a => a.href))).sort();     // where a press leads, as the browser sees it
   if (wanted.length < 13 || wanted.join() !== led.join()) tell(`${engine}: without scripts the page of an icon leads to ${led} and not to ${wanted}`);
   for (const file of led) {
-    const answer = await still.request.get(`${address}/${file}`);
-    if (!answer.ok() || createHash('sha256').update(await answer.body()).digest('hex') !== files[file]) tell(`${engine}: without scripts ${file} is not there or is another file`);
+    const answer = await still.request.get(file);
+    if (!answer.ok() || createHash('sha256').update(await answer.body()).digest('hex') !== files[new URL(file).pathname.slice(1)]) tell(`${engine}: without scripts ${file} is not there or is another file`);
   }
   await plain.close();
 
