@@ -1,14 +1,14 @@
 {
-  "kit": "4e5daee3ddb928d3b9f806bd64e366670587bef8",
-  "commit": "c4897912159896e8df08eb97a8f4ae07f81abcef",
+  "kit": "f13ee3af9a062e46b7f2f3522e37d83346907ac2",
+  "commit": "20635b31baab12c5c8507e146b4aa7039bcdc241",
   "sisters": {
     "Cursors": {
-      "commit": "ea8b45371ef91dc7d24b0ff7053f8322e1db166e",
+      "commit": "1b633e737798b6b351608c93c62f2c2b4c2dd58e",
       "passed": 57,
       "asked": null
     },
     "Screensavers": {
-      "commit": "6aeda2536b70a07c4607a84bc97ca05ea064ef75",
+      "commit": "f07ecccadc3f2f6815cca7b8240fcefe3bed5eb9",
       "passed": 59,
       "asked": null
     },
@@ -18,7 +18,7 @@
       "asked": null
     },
     "Wallpapers": {
-      "commit": "66186b81e99cbf7dcf54f8700fd6467411c0ae90",
+      "commit": "b4f3de2f10a98e8314030ac87301064a53922539",
       "passed": 46,
       "asked": null
     }
