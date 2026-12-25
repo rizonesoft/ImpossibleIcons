@@ -7,7 +7,7 @@ from html import escape
 
 import contract
 import palette
-from common.shell import Refused, archive, main, slug
+from common.shell import Refused, archive, digest, main, slug
 
 SIZES = (16, 24, 32, 48, 64, 72, 96, 128, 256)     # of the PNG files and the steps of the slider
 START, PROOF = 64, ("folder_pictures", "mail", "settings")
@@ -58,7 +58,7 @@ def article(name, row, near, files):
             f'<div class="bar dark">{png(16)}{title}<i aria-hidden="true">&#8211;&#9633;&#10005;</i></div>'
             f'<div class="bar" aria-hidden="true"><img src="/png/24/start.png" width="24" height="24" alt=""><img src="/png/24/file_explorer.png" width="24" height="24" alt=""><span class="on">{png(24)}</span><img src="/png/24/settings.png" width="24" height="24" alt=""></div></div></section>'
             '<section><h2>Download</h2><div class="get">' + get(f"ico/{name}.ico", "ICO") + get(f"svg/{name}.svg", "SVG") + get(f"svg/{name}.24.svg", "SVG for 24") + get(f"svg/{name}.16.svg", "SVG for 16")
-            + "".join(get(f"png/{s}/{name}.png", f"PNG {s}") for s in SIZES) + f'<button class="btn" type="button" data-copy="/svg/{name}.svg">Copy the SVG</button></div></section>'
+            + "".join(get(f"png/{s}/{name}.png", f"PNG {s}") for s in SIZES) + f'<button class="btn" type="button" data-copy="/svg/{name}.svg" data-is="{digest(files[f"svg/{name}.svg"])}">Copy the SVG</button></div></section>'
             f'<section><h2>In a page</h2><div class="snip"><pre tabindex="0"><code>{escape(html)}</code></pre><button class="ib" type="button" aria-label="Copy the code" data-copy="{escape(html)}">{COPY[0]}</button></div></section>'
             '<section class="more"><h2>More like it</h2>' + "".join(f'<a href="/icons/{n}/"><img src="/png/32/{n}.png" width="32" height="32" alt="" loading="lazy">{escape(r["title"])}</a>' for n, r in near) + "</section></article>")
 

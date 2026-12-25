@@ -23,7 +23,8 @@ function show(keep) {
 }
 function size() {
   // One file and no choice of two: a browser that has the larger one already shows that, scaled down.
-  const s = sizes[$('size').value], made = devicePixelRatio > 1 && sizes.includes(s * 2) ? s * 2 : s;
+  // The drawing with just the pixels of this screen, when there is one; on a sharp screen that has none the double, and else its own.
+  const s = sizes[$('size').value], real = s * devicePixelRatio, made = sizes.includes(real) ? real : devicePixelRatio >= 2 && sizes.includes(s * 2) ? s * 2 : s;
   grid.style.setProperty('--s', s + 'px'); $('px').textContent = s + ' px'; $('size').setAttribute('aria-valuetext', `${s} pixels`);
   for (const c of cells) {
     const img = c.querySelector('img');
@@ -52,8 +53,8 @@ let asked = null;
 /* A line in the place of the icon: what happens, and the way on when it does not come. */
 function tell(text, name, again) {
   const line = document.createElement('p'), ways = document.createElement('p'), link = document.createElement('a'), retry = document.createElement('button');
-  line.textContent = text; line.setAttribute('role', 'status'); line.className = 'told';
-  $('shown').replaceChildren(line);
+  line.setAttribute('role', 'status'); line.className = 'told';
+  $('shown').replaceChildren(line); line.textContent = text;     // in this order it is read out
   if (!again) return;
   link.className = retry.className = 'btn'; link.href = `/icons/${name}/`; link.textContent = 'Open its own page';
   retry.type = 'button'; retry.textContent = 'Try again'; retry.addEventListener('click', () => { $('next').focus(); openIcon(name); });
@@ -62,9 +63,9 @@ function tell(text, name, again) {
 async function openIcon(name) {
   const cell = cells.find(c => c.dataset.name === name);
   if (!cell) return;
-  asked?.abort();     // only the answer to the last press counts, also when an earlier one was for the same icon
+  document.dispatchEvent(new Event('leave')); asked?.abort();     // only the answer to the last press counts, also when an earlier one was for the same icon
   const mine = asked = new AbortController(), title = cell.querySelector('span').textContent, here = `/icons/${name}/`;
-  open = name; $('own').href = here; panel.setAttribute('aria-label', title); panel.setAttribute('aria-busy', 'true');
+  open = name; $('own').href = here; panel.setAttribute('aria-label', title);
   if (!panel.open) panel.showModal();
   keepAddress();
   const slow = setTimeout(() => tell(`${title} is loading.`), 200), end = setTimeout(() => mine.abort(), WAIT);
@@ -83,7 +84,6 @@ async function openIcon(name) {
     clearTimeout(slow); tell(`${title} could not be loaded.`, name, true);
   } finally {
     clearTimeout(slow); clearTimeout(end);
-    if (asked === mine) panel.removeAttribute('aria-busy');
   }
 }
 /* Through the icons that are shown; an icon that is not among them has its place among all. */
@@ -97,8 +97,9 @@ $('prev').addEventListener('click', () => step(-1)); $('next').addEventListener(
 panel.addEventListener('keydown', e => { if (e.target.tagName === 'TEXTAREA') return; if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
 panel.addEventListener('click', e => { if (e.target === panel && e.clientX < panel.getBoundingClientRect().left) panel.close(); });
 panel.addEventListener('close', () => {
+  if (panel.open) return;     // this word comes a moment late: another icon is open by now
   const was = open;
-  asked?.abort(); asked = null; open = ''; $('shown').replaceChildren(); keepAddress();
+  document.dispatchEvent(new Event('leave')); asked?.abort(); asked = null; open = ''; $('shown').replaceChildren(); keepAddress();
   (grid.hidden ? $('q') : grid.querySelector(`[data-name="${was}"]`) ?? $('q')).focus();
 });
 

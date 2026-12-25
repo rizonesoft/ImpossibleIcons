@@ -64,6 +64,7 @@ class Site(Pages):
         for name in names:
             page = self.files[f"icons/{name}/index.html"].decode()
             self.assertEqual([p for p in one(name) if f'href="/{p}" download' not in page], [], name)
+            self.assertIn(f'data-copy="/svg/{name}.svg" data-is="{shell.digest(self.files[f"svg/{name}.svg"])}"', page)
 
 
 del Pages     # it runs as Site, with the pages of this repository

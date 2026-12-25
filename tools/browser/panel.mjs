@@ -18,7 +18,16 @@ async function states({browser, engine, address, say}) {
   await page.route('**/icons/mail/', async r => { await held; await r.continue().catch(() => {}); });
   await cell('mail');
   await until(() => /is loading/.test(document.querySelector('#panel .told')?.textContent), 'an icon that is slow does not say that it loads');
+  if (await page.locator('#panel [role=status]').count() !== 1 || await page.locator('#panel[aria-busy]').count()) tell(`${engine}: that it loads is not read out`);
   free(); await shows(titles.mail, 'an icon that is slow does not come'); await page.unroute('**/icons/mail/');
+  const other = await browser.newContext(), clock = await other.newPage(), stands_ = () => clock.evaluate(() => document.querySelector('#panel [role=status]')?.textContent ?? '');
+  await clock.clock.install(); await clock.goto(address, {waitUntil: 'load'}); await clock.clock.pauseAt(new Date(Date.now() + 3600000));     // its time goes on only by hand
+  await clock.route('**/icons/mail/', () => {}); await clock.click('#grid [data-name="mail"]');
+  for (const [ms, wanted] of [[150, ''], [100, `${titles.mail} is loading.`], [14700, `${titles.mail} is loading.`], [100, `${titles.mail} could not be loaded.`]]) {
+    await clock.clock.runFor(ms); if (wanted.includes('not be')) await clock.waitForSelector('#panel .do', {timeout: 6000}).catch(() => {});
+    if (await stands_() !== wanted) say(`${engine}: an answer that never comes: "${await stands_()}" and not "${wanted}"`, other);
+  }
+  await other.close();
   const [mail, music] = await Promise.all(['mail', 'music'].map(async id => (await page.request.get(`${address}/icons/${id}/`)).text()));
   for (const [what, answer] of Object.entries({'a broken line': r => r.abort(), 'a refusal': r => r.fulfill({status: 503, contentType: 'text/html', body: mail}), 'half a page': r => r.fulfill({contentType: 'text/html', body: mail.slice(0, mail.indexOf('In a page'))}), 'no page of an icon': r => r.fulfill({contentType: 'text/html', body: '<p>Sign in'}), 'the page of another icon': r => r.fulfill({contentType: 'text/html', body: music})})) {
     await page.keyboard.press('Escape');
@@ -38,6 +47,9 @@ async function states({browser, engine, address, say}) {
   await shows(titles.mail, 'of three quick presses the last does not come');
   await later(1300);     // the older answers are in by now
   const stands = await name(); if (stands !== titles.mail) tell(`${engine}: an older answer takes the place of the last one: ${stands}`);
+  await page.evaluate(() => { document.getElementById('panel').close(); openIcon('settings'); });     // closed and opened in one moment
+  await shows(titles.settings, 'an icon that is opened right after closing does not come');
+  if (new URL(page.url()).hash !== '#settings') tell(`${engine}: closing takes the address of the icon after it`);
   await page.keyboard.press('Escape'); await cell('music'); await page.keyboard.press('Escape'); await later(900);
   if (await page.evaluate(() => document.getElementById('panel').open || document.getElementById('shown').childElementCount || location.hash)) tell(`${engine}: an icon that was closed while it loaded comes back`);
   await page.unroute('**/icons/mail/'); await page.unroute('**/icons/music/');
@@ -64,7 +76,7 @@ async function copying({browser, engine, address, say}) {
   if (engine === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   const until = (what, text, given) => page.waitForFunction(what, given, {timeout: 6000}).then(() => true, () => tell(`${engine}: ${text}`));
   // Copying: done, refused with the text to take by hand, not loaded, and a second try. In the panel and on the page.
-  const drawing = await (await page.request.get(address + '/svg/mail.svg')).text();
+  const [drawing, another] = await Promise.all(['mail', 'music'].map(async n => (await page.request.get(`${address}/svg/${n}.svg`)).text()));
   const said = (text, what) => until(t => [...document.querySelectorAll('.said [role=status]')].some(l => l.checkVisibility() && l.textContent.startsWith(t)), what, text);
   const clip = refuse => page.evaluate(no => { window.took = null; Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: async t => { if (no) throw new Error('refused'); window.took = t; }}}); }, refuse);
   for (const place of ['/icons/mail/', '/#mail']) {
@@ -73,6 +85,8 @@ async function copying({browser, engine, address, say}) {
     if (engine === 'chromium') {     // the real clipboard, which the others show to no script
       await page.click(svg); await said('Copied', `${place}: a copy does not say so`);
       if (await page.evaluate(() => navigator.clipboard.readText()) !== drawing) tell(`${engine}: ${place}: the clipboard does not hold the drawing`);
+      await page.click(code); await page.waitForFunction(async t => await navigator.clipboard.readText() === t, html, {timeout: 6000}).catch(() => tell(`${engine}: ${place}: the clipboard does not hold the code`));
+      if (await page.locator('.said').count() !== 1) tell(`${engine}: ${place}: two copies say that they are the one`);
     }
     await clip(false);
     for (const [button, wanted] of [[svg, drawing], [code, html]]) { await page.click(button); await until(t => window.took === t, `${place}: ${button} does not copy what it says`, wanted); }
@@ -80,8 +94,8 @@ async function copying({browser, engine, address, say}) {
     if (await page.evaluate(() => { const a = document.activeElement; return a.tagName === 'TEXTAREA' && a.value.slice(a.selectionStart, a.selectionEnd); }) !== html) tell(`${engine}: ${place}: the text is not selected to copy by hand`);
     await clip(false); await page.route('**/svg/mail.svg', r => r.abort()); await page.click(svg); await said('The file could not be loaded', `${place}: a drawing that does not come is not said`);
     await page.unroute('**/svg/mail.svg'); await page.click(svg); await said('Copied', `${place}: a second try does not copy`);
-    // Half a drawing and another page never reach the clipboard.
-    for (const body of [drawing.slice(0, -20), '<!doctype html><p>Sign in']) {
+    // Half a drawing, a broken one, another icon's and another page never reach the clipboard.
+    for (const body of [drawing.slice(0, -20), drawing.replace('</', '<'), another, '<!doctype html><p>Sign in']) {
       await clip(false); await page.route('**/svg/mail.svg', r => r.fulfill({contentType: 'image/svg+xml', body})); await page.click(svg); await said('The file could not be loaded', `${place}: a drawing that is none is not said`);
       if (await page.evaluate(() => window.took) !== null) tell(`${engine}: ${place}: what is no drawing is copied`);
       await page.unroute('**/svg/mail.svg');
@@ -92,7 +106,15 @@ async function copying({browser, engine, address, say}) {
     await page.click(svg); for (let n = 0; n < 200 && !asks; n++) await later(10);
     await page.click(code); await until(t => window.took === t, `${place}: a copy waits for the one before`, html); await later(900);
     if (await page.evaluate(() => window.took) !== html) tell(`${engine}: ${place}: an older copy takes the place of the last one`);
-    if (place === '/#mail') {     // closed while a drawing is on its way: nothing is copied
+    if (place === '/#mail') {     // another icon is asked for, and the old one still stands there: its drawing is not copied
+      asks = 0; await clip(false); await page.route('**/icons/music/', async r => { await later(1500); await r.continue().catch(() => {}); });
+      await page.unroute('**/svg/mail.svg'); await page.route('**/svg/mail.svg', async r => { asks++; await later(60); await r.continue().catch(() => {}); });
+      await page.click(svg); for (let n = 0; n < 200 && !asks; n++) await later(5);
+      await page.evaluate(() => { openIcon('music'); }); await later(150);
+      if (await page.evaluate(() => window.took) !== null) tell(`${engine}: the drawing of the icon before is copied`);
+      await page.unroute('**/icons/music/'); await page.evaluate(() => { openIcon('mail'); }); await page.waitForSelector('#own[href="/icons/mail/"]'); await page.waitForSelector(svg);
+      await page.unroute('**/svg/mail.svg'); await page.route('**/svg/mail.svg', async r => { asks++; await later(600); await r.continue().catch(() => {}); });
+      // closed while a drawing is on its way: nothing is copied
       asks = 0; await clip(false); await page.click(svg); for (let n = 0; n < 200 && !asks; n++) await later(10);
       await page.keyboard.press('Escape'); await later(900);
       if (await page.evaluate(() => window.took) !== null) tell(`${engine}: a closed panel copies`);
@@ -159,12 +181,23 @@ async function pictures({browser, engine, address, say, shots}) {
     if (shots) await one.screenshot({path: join(shots, `panel-${width}-${theme}-end.png`)});
     for (const id of ['#prev', '#next', '#own', '#close']) if (!await one.evaluate(q => { const b = document.querySelector(q), r = b.getBoundingClientRect(); return b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }, id)) tell(`${engine}: at ${width}: ${id} is out of reach when the panel scrolls`);
     const next = one.locator('#panel .more a').first(), wanted = (await next.getAttribute('href')).split('/')[2]; await next.click();
-    await one.waitForFunction(w => location.hash === '#' + w && document.querySelector('#panel .name') && document.getElementById('own').getAttribute('href') === `/icons/${w}/`, wanted, {timeout: 6000}).catch(() => tell(`${engine}: at ${width}: More like it does not open ${wanted}`));
+    await one.waitForFunction(w => location.hash === '#' + w && document.querySelector('#panel .get a')?.getAttribute('href') === `/ico/${w}.ico` && document.getElementById('own').getAttribute('href') === `/icons/${w}/`, wanted, {timeout: 6000}).catch(() => tell(`${engine}: at ${width}: More like it does not open ${wanted}`));
     await one.click('#close'); await one.waitForFunction(() => document.activeElement.closest('#grid'));     // the focus goes back a moment later, and the page with it
     if (width > 800) { await one.evaluate(() => scrollTo(0, 900)); await one.waitForFunction(() => scrollY > 890 && Math.abs(document.getElementById('tool').getBoundingClientRect().top) <= 1, null, {timeout: 6000}).catch(async () => tell(`${engine}: the tools do not stay on top while the icons scroll: ${await one.evaluate(() => [scrollY, document.getElementById('tool').getBoundingClientRect().top, innerHeight, document.documentElement.scrollHeight])}`)); }
     await other.close();
   }
 }
 
+/* Every step of the slider on a screen that is not plain: the drawing with just its pixels where there is one, and never one that is scaled down in place of the right one. */
+async function screens({browser, engine, address, say}) {
+  for (const [ratio, files] of [[1.25, [16, 24, 32, 48, 64, 72, 96, 128, 256]], [1.5, [24, 24, 48, 72, 96, 72, 96, 128, 256]], [2, [32, 48, 64, 96, 128, 72, 96, 256, 256]]]) {
+    const other = await browser.newContext({viewport: {width: 1280, height: 900}, deviceScaleFactor: ratio}), one = await other.newPage();
+    await one.goto(address, {waitUntil: 'load'}); await one.focus('#size'); await one.keyboard.press('Home'); const got = [];
+    for (const _ of files) { got.push(await one.evaluate(() => +document.querySelector('#grid img').getAttribute('src').split('/')[2])); await one.keyboard.press('ArrowRight'); }
+    if (got.join() !== files.join()) say(`${engine}: at ${ratio} pixels for one the slider shows ${got}`, other);
+    await other.close();
+  }
+}
+
 /* Two at a time, like the pages. */
-export default async given => { await Promise.all([states(given), copying(given)]); await Promise.all([choices(given), pictures(given)]); };
+export default async given => { await Promise.all([states(given), copying(given)]); await Promise.all([choices(given), pictures(given)]); await screens(given); };

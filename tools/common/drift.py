@@ -140,12 +140,19 @@ def known(paths):
     return {path: head.split()[1] for head, path in (entry.split("\t", 1) for entry in said.split("\0") if entry)}
 
 
+WROTE = {}     # what the rows before wrote in this run: a later row may write it again
+
+
+def now(path):
+    """The blob of a file or of a link as it stands here, or None."""
+    if path.is_symlink():
+        return blob(os.fsencode(os.readlink(path)))
+    return blob(path.read_bytes()) if path.exists() else None
+
+
 def kept(path, ours, there=None):
     """Whether nothing is lost when this file goes: git here has it as it is, or it is the owner's already."""
-    if not path.is_symlink() and not path.exists():
-        return True
-    now = blob(os.fsencode(os.readlink(path)) if path.is_symlink() else path.read_bytes())
-    return now in (ours.get(str(path.relative_to(ROOT))), there)
+    return now(path) in (None, ours.get(str(path.relative_to(ROOT))), there, WROTE.get(path))
 
 
 def copy(row, repair):
@@ -208,12 +215,10 @@ def copy(row, repair):
         return good
     done = []
     for here, data in new.items():
-        if not still(here, there[fetch[here]][0]):
-            continue
         path = ROOT / here
         path.parent.mkdir(parents=True, exist_ok=True)
-        save(path, data, 0o755 if there[fetch[here]][1] else 0o644)
-        done.append(here)
+        if save(path, data, 0o755 if there[fetch[here]][1] else 0o644, lambda: still(here, there[fetch[here]][0])):
+            done.append(here)
     for here in gone:
         if still(here):
             (ROOT / here).unlink()
@@ -242,16 +247,27 @@ def made(row, repair):
         raise Unreachable(faults[0])
     if not repair or "make" not in row:
         return faults, [], faults
-    before = {ROOT / here: (ROOT / here).read_bytes() if (ROOT / here).is_file() else None for here in row["here"]}
-    done = run(row["make"])
-    second = done if done.returncode else run(row["check"])
-    if not second.returncode:
+    paths, ours = [ROOT / here for here in row["here"]], known(row["here"])
+    lost = [f"{here}: git here does not have it as it is, so it is not made again" for here, path in zip(row["here"], paths) if path.is_symlink() or not kept(path, ours)]
+    if lost:
+        return faults + lost, [], faults + lost
+    before, wrote, good = {path: path.read_bytes() if path.exists() else None for path in paths}, {}, False
+    try:
+        done = run(row["make"])
+        wrote = {path: now(path) for path in paths}
+        second = done if done.returncode else run(row["check"])
+        good = not second.returncode
+    finally:
+        for path, data in before.items() if not good else ():     # not repaired: the files are what they were, so that no later row is made from half a repair
+            if now(path) != wrote.get(path):
+                continue     # somebody wrote it since: that stays
+            if data is None:
+                path.unlink(missing_ok=True)
+            elif now(path) != blob(data):
+                save(path, data, sure=lambda: now(path) == wrote.get(path))
+    if good:
+        WROTE.update(wrote)
         return faults, row["here"], []
-    for path, data in before.items():     # not repaired: the files are what they were, so that no later row is made from half a repair
-        if data is None:
-            path.unlink(missing_ok=True)
-        elif not path.is_file() or path.read_bytes() != data:
-            save(path, data)
     if second.returncode == os.EX_TEMPFAIL:
         raise Unreachable((second.stdout + second.stderr).strip() or faults[0])
     faults.append("after its repair: " + ((second.stdout + second.stderr).strip() or "its check fails"))
@@ -324,8 +340,11 @@ def family(repair):
     faults = [f"{n}: only {'there' if n in theirs else 'here'}" for n in sorted(theirs ^ mine)] or ["a line or an address differs"]
     if not repair or f["name"] not in theirs:      # a list that does not know this repository yet is not taken
         return faults, [], faults
-    f["links"] = said
-    save(ROOT / "family.json", json.dumps(f, indent=2, ensure_ascii=False) + "\n")
+    f["links"], path, ours = said, ROOT / "family.json", known(["family.json"])
+    if path.is_symlink() or not save(path, json.dumps(f, indent=2, ensure_ascii=False) + "\n", sure=lambda: kept(path, ours)):
+        faults.append("family.json: git here does not have it as it is, so the list is not taken")
+        return faults, [], faults
+    WROTE[path] = now(path)
     return faults, ["family.json"], []
 
 
