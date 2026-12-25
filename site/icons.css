@@ -15,6 +15,8 @@ fieldset.seg{min-width:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8
 .grid span{overflow-wrap:anywhere}@media(hover:hover){.grid a:hover{background:color-mix(in srgb,currentColor 8%,transparent);border-color:color-mix(in srgb,currentColor 16%,transparent)}}
 [data-ground=light]{background:#f3f3f3;color:#1b1b1b}[data-ground=dark]{background:#202020;color:#fff}[data-ground=silk]{background:#0a1a4c url(/silk-dark.jpg) 50% 50%/cover;color:#fff}[data-ground=silk] span{text-shadow:0 1px 3px #000}.grid[data-ground]{background-attachment:local}
 .none{padding:40px 0;text-align:center;color:var(--ink2)}
+/* What happens, in words. */
+.told{margin:24px 0 0;color:var(--ink2)}.said{margin-top:10px;color:var(--ink2);font-size:14px}.said p{margin:0}.said textarea{width:100%;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:13px/1.5 var(--mono)}
 /* One icon: the same on its page and in the panel. */
 .icon{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;min-width:0}.icon>*{min-width:0}.icon h1,.icon h2.name{font:700 30px/1.2 var(--disp);letter-spacing:-.02em}.icon h2.name+p,.icon h1+p{margin:6px 0 0;color:var(--ink2)}.icon h3,.icon section>h2{font:700 17px/1.3 var(--disp);margin:0 0 10px}
 .big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:14px;overflow:hidden;border:1px solid var(--line)}.big div{display:grid;place-items:center;padding:clamp(14px,3vw,34px)}.big img{width:min(256px,100%);height:auto}
@@ -30,5 +32,5 @@ fieldset.seg{min-width:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8
 .panel-bar{position:sticky;top:0;z-index:2;display:flex;gap:8px;align-items:center;padding-block:14px;background:var(--bg)}.panel-bar span{flex:1}
 @media(max-width:800px){.page .icon{grid-template-columns:minmax(0,1fr)}.tool .field{flex-basis:100%}.size{flex:1 1 100%}.size input{flex:1}.ground{flex:1 1 100%}.ground label{padding-inline:6px}.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:4px 16px}.chips button{flex:none}.grid{--w:max(88px,calc(var(--s) + 16px))}.grid[data-ground]{padding:8px}#panel{padding-inline:16px}.tool{position:static}}
 @media(prefers-reduced-motion:no-preference){#panel[open]{animation:in .18s ease-out}@keyframes in{from{transform:translateX(40px);opacity:0}}}
-@media(scripting:none){.tool,.chips{display:none}}
+@media(scripting:none){.tool,.chips,[data-copy]{display:none}}
 #release{margin-top:22px}

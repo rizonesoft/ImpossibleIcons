@@ -50,6 +50,21 @@ class Site(Pages):
                 self.assertEqual(re.findall(r'<p id="release">.*?<a href="([^"]+)">version ([^<]+)</a> of <time>([^<]+)</time>', said), [(named["address"], named["version"], named["date"])] if named else [])
                 self.assertEqual('<a href="https://github.com/a/b/releases">all releases</a>' in said, bool(named))
 
+    def test_an_archive_holds_every_file_of_every_icon(self):
+        """What the catalogue names and the page of an icon offers, byte for byte, and nothing else."""
+        one = lambda n: [f"svg/{n}.svg", f"svg/{n}.24.svg", f"svg/{n}.16.svg", f"ico/{n}.ico"] + [f"png/{s}/{n}.png" for s in (16, 24, 32, 48, 64, 72, 96, 128, 256)]
+        names = json.loads(self.files["catalogue.json"])["icons"]
+        whole = {path: path for name in names for path in one(name)} | {"LICENSE.txt": "LICENSE.txt", "catalogue.json": "catalogue.json"}
+        drawn = {path.removeprefix("svg/"): path for path in whole if path.startswith("svg/")} | {"LICENSE.txt": "LICENSE.txt"}
+        windows = {path.removeprefix("ico/"): path for path in whole if path.startswith("ico/")} | {"LICENSE.txt": "LICENSE.txt"}
+        for path, wanted in {"download/impossible-icons.zip": whole, "download/impossible-icons-svg.zip": drawn, "download/impossible-icons-ico.zip": windows}.items():
+            with zipfile.ZipFile(io.BytesIO(self.files[path])) as held:
+                self.assertEqual(sorted(held.namelist()), sorted(wanted))
+                self.assertEqual([n for n in held.namelist() if held.read(n) != self.files[wanted[n]]], [])
+        for name in names:
+            page = self.files[f"icons/{name}/index.html"].decode()
+            self.assertEqual([p for p in one(name) if f'href="/{p}" download' not in page], [], name)
+
 
 del Pages     # it runs as Site, with the pages of this repository
 

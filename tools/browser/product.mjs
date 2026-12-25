@@ -1,6 +1,7 @@
 /* What only this website does: search, sizes, grounds and the panel, and every picture is the drawing it says it is. */
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
+import panel from './panel.mjs';
 export default async function ({browser, engine, address, say, shots}) {
   const context = await browser.newContext({viewport: {width: 1280, height: 900}}), page = await context.newPage();
   page.on('pageerror', e => say(`${engine}: ${e.message}`));
@@ -62,4 +63,18 @@ export default async function ({browser, engine, address, say, shots}) {
     if (!answer || !(await answer.json().catch(() => null))?.icons?.mail) say(`${engine}: the card of the catalogue does not lead to it`, other);
     await other.close();
   }
+  // Every file of an icon, on its page on a phone and in the panel on a desk.
+  const files = ['ico/mail.ico', 'svg/mail.svg', 'svg/mail.24.svg', 'svg/mail.16.svg', ...[16, 24, 32, 48, 64, 72, 96, 128, 256].map(s => `png/${s}/mail.png`)];
+  for (const [place, width] of [['/icons/mail/', 390], ['/#mail', 1280]]) {
+    const other = await browser.newContext({viewport: {width, height: 900}}), one = await other.newPage(), links = one.locator('.icon .get a[download]');
+    await one.goto(address + place, {waitUntil: 'load'}); await links.first().waitFor({timeout: 6000}).catch(() => {});
+    if (await links.count() !== files.length) say(`${engine}: ${await links.count()} files to take and not ${files.length}`, other);
+    else for (const [i, name] of files.entries()) {
+      if (i === 8) await one.waitForTimeout(1100);     // Chromium takes ten downloads in a second and drops the next
+      const wanted = await (await one.request.get(`${address}/${name}`)).body(), [came] = await Promise.all([one.waitForEvent('download', {timeout: 8000}).catch(() => null), links.nth(i).click()]);
+      if (!came || came.suggestedFilename() !== name.split('/').pop() || !readFileSync(await came.path()).equals(wanted)) say(`${engine}: button ${i + 1} does not bring ${name}`, other);
+    }
+    await other.close();
+  }
+  await panel({browser, engine, address, say, shots});
 }

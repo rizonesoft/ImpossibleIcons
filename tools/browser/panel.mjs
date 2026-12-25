@@ -1,0 +1,170 @@
+/* The panel and the copy buttons when the line is slow, breaks or answers with something else, and what a visitor is told. */
+import {join} from 'node:path';
+const later = ms => new Promise(done => setTimeout(done, ms));
+
+async function states({browser, engine, address, say}) {
+  const context = await browser.newContext({viewport: {width: 1280, height: 900}}), page = await context.newPage(), tell = text => say(text, context);
+  page.on('pageerror', e => tell(`${engine}: ${e.message}`));
+  const until = (what, text, given) => page.waitForFunction(what, given, {timeout: 6000}).then(() => true, () => tell(`${engine}: ${text}`));
+  const name = () => page.textContent('#panel .name', {timeout: 5000}).catch(() => '');
+  const shows = (title, text) => until(t => document.querySelector('#panel .name')?.textContent === t, text, title);
+  const failed = text => until(() => /could not be loaded/.test(document.querySelector('#panel .told')?.textContent) && document.querySelector('#panel .told + .do a')?.getAttribute('href') === '/icons/mail/', text);
+  const cell = id => page.click(`#grid [data-name="${id}"]`), titles = {};
+  await page.goto(address, {waitUntil: 'load'}); const order = await page.locator('#grid a').evaluateAll(all => all.map(a => a.dataset.name));
+  for (const id of ['mail', 'music', 'settings']) titles[id] = await page.textContent(`#grid [data-name="${id}"] span`);
+
+  // Held back: it says so. Broken, refused or another page: the way on, and the next press works.
+  let free; const held = new Promise(done => free = done);
+  await page.route('**/icons/mail/', async r => { await held; await r.continue().catch(() => {}); });
+  await cell('mail');
+  await until(() => /is loading/.test(document.querySelector('#panel .told')?.textContent), 'an icon that is slow does not say that it loads');
+  free(); await shows(titles.mail, 'an icon that is slow does not come'); await page.unroute('**/icons/mail/');
+  const [mail, music] = await Promise.all(['mail', 'music'].map(async id => (await page.request.get(`${address}/icons/${id}/`)).text()));
+  for (const [what, answer] of Object.entries({'a broken line': r => r.abort(), 'a refusal': r => r.fulfill({status: 503, contentType: 'text/html', body: mail}), 'half a page': r => r.fulfill({contentType: 'text/html', body: mail.slice(0, mail.indexOf('In a page'))}), 'no page of an icon': r => r.fulfill({contentType: 'text/html', body: '<p>Sign in'}), 'the page of another icon': r => r.fulfill({contentType: 'text/html', body: music})})) {
+    await page.keyboard.press('Escape');
+    await page.route('**/icons/mail/', answer); await cell('mail'); await failed(`${what} is not said`); await page.unroute('**/icons/mail/');
+    await page.click('#panel .told + .do button'); await shows(titles.mail, `after ${what} a second try does not work`);
+  }
+  await page.keyboard.press('Escape');
+
+  // A, B and A again, answered in the wrong order: the last press counts. Closed while it loads: it stays closed and empty.
+  let calls = 0, others = 0;
+  await page.route('**/icons/mail/', async r => { const first = !calls++; await later(first ? 900 : 100); await (first ? r.fulfill({contentType: 'text/html', body: music}) : r.continue()).catch(() => {}); });
+  await page.route('**/icons/music/', async r => { others++; await later(500); await r.continue().catch(() => {}); });
+  const sent = async there => { for (let n = 0; n < 200 && !there(); n++) await later(10); if (!there()) tell(`${engine}: a press asks for nothing`); };     // Firefox drops a request that is taken back before it left
+  await page.evaluate(() => { openIcon('mail'); }); await sent(() => calls === 1);
+  await page.evaluate(() => { openIcon('music'); }); await sent(() => others === 1);
+  await page.evaluate(() => { openIcon('mail'); });     // without waiting for its answer, like a press
+  await shows(titles.mail, 'of three quick presses the last does not come');
+  await later(1300);     // the older answers are in by now
+  const stands = await name(); if (stands !== titles.mail) tell(`${engine}: an older answer takes the place of the last one: ${stands}`);
+  await page.keyboard.press('Escape'); await cell('music'); await page.keyboard.press('Escape'); await later(900);
+  if (await page.evaluate(() => document.getElementById('panel').open || document.getElementById('shown').childElementCount || location.hash)) tell(`${engine}: an icon that was closed while it loaded comes back`);
+  await page.unroute('**/icons/mail/'); await page.unroute('**/icons/music/');
+
+  // An address whose icon is not among the shown: it opens, both arrows lead on, and the focus ends on something that is there.
+  await page.goto(address + '/?q=folder&in=files&size=32&on=dark#folder_music', {waitUntil: 'load'});
+  await shows('Music Folder', 'an address whose icon is not shown does not open it');
+  const opened = id => until(i => location.hash === '#' + i && document.querySelector('#shown .get a')?.getAttribute('href') === `/ico/${i}.ico`, `${id} does not come when an arrow leads there`, id);
+  let at = order.indexOf('folder_music');
+  for (const [button, by] of [['#next', 1], ['#next', 1], ['#prev', -1]]) { await page.click(button); await opened(order[at += by]); }
+  await page.keyboard.press('Escape');
+  await until(() => !document.getElementById('panel').open && document.activeElement !== document.body && document.activeElement.checkVisibility(), 'after closing the focus is nowhere');
+  if (new URL(page.url()).search !== '?q=folder&in=files&size=32&on=dark') tell(`${engine}: the address lost its view: ${page.url()}`);
+  await page.goto(address + '/?in=files#mail', {waitUntil: 'load'}); await shows(titles.mail, 'an address whose icon is of another category does not open it'); await page.keyboard.press('Escape');
+  await until(() => !document.getElementById('panel').open && document.activeElement.id === 'q', 'after closing an icon that is not shown the focus is not in the search');
+  await page.goto(`${address}/?q=#${order[0]}`, {waitUntil: 'load'}); await opened(order[0]);
+  await page.click('#prev'); await opened(order.at(-1)); await page.click('#next'); await opened(order[0]);     // from one end to the other
+  await context.close();
+}
+
+async function copying({browser, engine, address, say}) {
+  const context = await browser.newContext({viewport: {width: 1280, height: 900}}), page = await context.newPage(), tell = text => say(text, context);
+  page.on('pageerror', e => tell(`${engine}: ${e.message}`));
+  if (engine === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const until = (what, text, given) => page.waitForFunction(what, given, {timeout: 6000}).then(() => true, () => tell(`${engine}: ${text}`));
+  // Copying: done, refused with the text to take by hand, not loaded, and a second try. In the panel and on the page.
+  const drawing = await (await page.request.get(address + '/svg/mail.svg')).text();
+  const said = (text, what) => until(t => [...document.querySelectorAll('.said [role=status]')].some(l => l.checkVisibility() && l.textContent.startsWith(t)), what, text);
+  const clip = refuse => page.evaluate(no => { window.took = null; Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: async t => { if (no) throw new Error('refused'); window.took = t; }}}); }, refuse);
+  for (const place of ['/icons/mail/', '/#mail']) {
+    await page.goto('about:blank'); await page.goto(address + place, {waitUntil: 'load'}); await page.waitForSelector('.icon .get [data-copy]', {timeout: 6000});
+    const svg = '.icon .get [data-copy]', code = '.icon .snip [data-copy]', html = await page.textContent('.icon .snip code');
+    if (engine === 'chromium') {     // the real clipboard, which the others show to no script
+      await page.click(svg); await said('Copied', `${place}: a copy does not say so`);
+      if (await page.evaluate(() => navigator.clipboard.readText()) !== drawing) tell(`${engine}: ${place}: the clipboard does not hold the drawing`);
+    }
+    await clip(false);
+    for (const [button, wanted] of [[svg, drawing], [code, html]]) { await page.click(button); await until(t => window.took === t, `${place}: ${button} does not copy what it says`, wanted); }
+    await clip(true); await page.click(code); await said('The browser does not let', `${place}: a refused copy is not said`);
+    if (await page.evaluate(() => { const a = document.activeElement; return a.tagName === 'TEXTAREA' && a.value.slice(a.selectionStart, a.selectionEnd); }) !== html) tell(`${engine}: ${place}: the text is not selected to copy by hand`);
+    await clip(false); await page.route('**/svg/mail.svg', r => r.abort()); await page.click(svg); await said('The file could not be loaded', `${place}: a drawing that does not come is not said`);
+    await page.unroute('**/svg/mail.svg'); await page.click(svg); await said('Copied', `${place}: a second try does not copy`);
+    // Half a drawing and another page never reach the clipboard.
+    for (const body of [drawing.slice(0, -20), '<!doctype html><p>Sign in']) {
+      await clip(false); await page.route('**/svg/mail.svg', r => r.fulfill({contentType: 'image/svg+xml', body})); await page.click(svg); await said('The file could not be loaded', `${place}: a drawing that is none is not said`);
+      if (await page.evaluate(() => window.took) !== null) tell(`${engine}: ${place}: what is no drawing is copied`);
+      await page.unroute('**/svg/mail.svg');
+    }
+    // A slow drawing, and the code asked for after it: the code stays, and nothing more is said.
+    let asks = 0;
+    await page.route('**/svg/mail.svg', async r => { asks++; await later(600); await r.continue().catch(() => {}); });
+    await page.click(svg); for (let n = 0; n < 200 && !asks; n++) await later(10);
+    await page.click(code); await until(t => window.took === t, `${place}: a copy waits for the one before`, html); await later(900);
+    if (await page.evaluate(() => window.took) !== html) tell(`${engine}: ${place}: an older copy takes the place of the last one`);
+    if (place === '/#mail') {     // closed while a drawing is on its way: nothing is copied
+      asks = 0; await clip(false); await page.click(svg); for (let n = 0; n < 200 && !asks; n++) await later(10);
+      await page.keyboard.press('Escape'); await later(900);
+      if (await page.evaluate(() => window.took) !== null) tell(`${engine}: a closed panel copies`);
+    }
+    await page.unroute('**/svg/mail.svg');
+  }
+  await context.close();
+}
+
+async function choices({browser, engine, address, say}) {
+  // What stays when the storage refuses, and the choice of light or dark after a reload.
+  for (const refuses of [false, true]) {
+    const other = await browser.newContext({viewport: {width: 1280, height: 900}, colorScheme: 'light'}), one = await other.newPage(), tell = text => say(text, other);
+    one.on('pageerror', e => tell(`${engine}: ${refuses ? 'without storage: ' : ''}${e.message}`));
+    if (refuses) await one.addInitScript(() => Object.defineProperty(window, 'localStorage', {get() { throw new DOMException('no', 'SecurityError'); }}));
+    await one.goto(address, {waitUntil: 'load'}); await one.click('#theme');
+    const dark = () => one.evaluate(() => getComputedStyle(document.documentElement).colorScheme);
+    if (await dark() !== 'dark') tell(`${engine}: the button does not make it dark${refuses ? ' without storage' : ''}`);
+    await one.reload({waitUntil: 'load'});
+    if (await dark() !== (refuses ? 'light' : 'dark')) tell(`${engine}: a reload forgets the choice of light or dark`);
+    // The key for the search, the chips with their counts, each step of the slider with the drawing made for it.
+    await one.keyboard.press('/');
+    if (await one.evaluate(() => document.activeElement.id) !== 'q' || await one.inputValue('#q')) tell(`${engine}: / does not lead to the search`);
+    if (!refuses) {
+      for (const chip of await one.locator('.chips button').all()) {
+        await chip.click(); const count = +await chip.locator('small').textContent(), there = await one.locator('#grid a').count();
+        if (count !== there || !(await one.textContent('#found')).startsWith(`${count} `)) tell(`${engine}: a category says ${count} and shows ${there}`);
+      }
+      const grounds = new Set();
+      for (const on of ['light', 'dark', 'silk', 'page']) { await one.click(`.ground label:has([value=${on}])`); grounds.add(await one.evaluate(() => { const s = getComputedStyle(document.getElementById('grid')); return s.backgroundColor + s.backgroundImage; })); if (new URL(one.url()).searchParams.get('on') !== (on === 'page' ? null : on)) tell(`${engine}: the address does not name the ground ${on}`); }
+      if (grounds.size !== 4) tell(`${engine}: there are ${grounds.size} grounds and not four`);
+      await one.goto(address + '/?in=folders&size=64&on=light', {waitUntil: 'load'});
+      const back = await one.evaluate(() => [document.querySelector('.chips [aria-pressed=true]').dataset.in, document.getElementById('px').textContent, document.querySelector('[name=ground]:checked').value, document.getElementById('grid').dataset.ground, document.querySelector('#grid img').clientWidth].join());
+      if (back !== 'folders,64 px,light,light,64') tell(`${engine}: an address brings back ${back}`);
+      await one.click('.chips [data-in=""]'); await one.focus('#size'); await one.keyboard.press('Home');
+      const steps = await one.evaluate(() => JSON.parse(document.getElementById('grid').dataset.sizes));
+      if (steps.join() !== '16,24,32,48,64,72,96,128,256') tell(`${engine}: the slider has ${steps}`);
+      for (const s of steps) {
+        await one.waitForFunction(n => { const i = document.querySelector('#grid img'); return i.complete && i.currentSrc.includes(`/png/${n}/`) && i.naturalWidth === n && i.clientWidth === n; }, s, {timeout: 6000}).catch(() => tell(`${engine}: the step ${s} does not show the drawing for ${s}`));
+        await one.keyboard.press('ArrowRight');
+      }
+    }
+    await other.close();
+  }
+}
+
+async function pictures({browser, engine, address, say, shots}) {
+  // Without scripts every icon has its page and its files.
+  const plain = await browser.newContext({javaScriptEnabled: false}), still = await plain.newPage(), tell = text => say(text, plain);
+  await still.goto(address, {waitUntil: 'load'}); await still.click('#grid [data-name="mail"]');
+  if (await still.locator('[data-copy]:visible').count()) tell(`${engine}: without scripts there is a button that does nothing`);
+  if (new URL(still.url()).pathname !== '/icons/mail/') tell(`${engine}: without scripts an icon does not lead to its page`);
+  for (const link of await still.locator('.get a[download]').all()) if (!(await still.request.get(address + await link.getAttribute('href'))).ok()) tell(`${engine}: without scripts ${await link.getAttribute('href')} is not there`);
+  await plain.close();
+
+  // The open panel on a phone and on a desk, by day and by night: its buttons stay while it scrolls, and what it leads to is right.
+  if (engine !== 'chromium') return;
+  for (const width of [390, 1280]) for (const theme of ['light', 'dark']) {
+    const other = await browser.newContext({viewport: {width, height: 900}, colorScheme: theme}), one = await other.newPage(), tell = text => say(text, other);
+    await one.goto(address + '/#mail', {waitUntil: 'networkidle'}); await one.waitForSelector('#panel .icon', {timeout: 6000});
+    if (shots) await one.screenshot({path: join(shots, `panel-${width}-${theme}.png`)});
+    if (await one.getAttribute('#own', 'href') !== '/icons/mail/') tell(`${engine}: at ${width}: the own page of an icon is another`);
+    await one.evaluate(() => { const p = document.getElementById('panel'); p.scrollTop = p.scrollHeight; });
+    if (shots) await one.screenshot({path: join(shots, `panel-${width}-${theme}-end.png`)});
+    for (const id of ['#prev', '#next', '#own', '#close']) if (!await one.evaluate(q => { const b = document.querySelector(q), r = b.getBoundingClientRect(); return b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }, id)) tell(`${engine}: at ${width}: ${id} is out of reach when the panel scrolls`);
+    const next = one.locator('#panel .more a').first(), wanted = (await next.getAttribute('href')).split('/')[2]; await next.click();
+    await one.waitForFunction(w => location.hash === '#' + w && document.querySelector('#panel .name') && document.getElementById('own').getAttribute('href') === `/icons/${w}/`, wanted, {timeout: 6000}).catch(() => tell(`${engine}: at ${width}: More like it does not open ${wanted}`));
+    await one.click('#close'); await one.waitForFunction(() => document.activeElement.closest('#grid'));     // the focus goes back a moment later, and the page with it
+    if (width > 800) { await one.evaluate(() => scrollTo(0, 900)); await one.waitForFunction(() => scrollY > 890 && Math.abs(document.getElementById('tool').getBoundingClientRect().top) <= 1, null, {timeout: 6000}).catch(async () => tell(`${engine}: the tools do not stay on top while the icons scroll: ${await one.evaluate(() => [scrollY, document.getElementById('tool').getBoundingClientRect().top, innerHeight, document.documentElement.scrollHeight])}`)); }
+    await other.close();
+  }
+}
+
+/* Two at a time, like the pages. */
+export default async given => { await Promise.all([states(given), copying(given)]); await Promise.all([choices(given), pictures(given)]); };

@@ -22,11 +22,12 @@ function show(keep) {
   if (!keep) keepAddress();
 }
 function size() {
-  const s = sizes[$('size').value], twice = sizes.includes(s * 2) ? `, /png/${s * 2}/` : '';
+  // One file and no choice of two: a browser that has the larger one already shows that, scaled down.
+  const s = sizes[$('size').value], made = devicePixelRatio > 1 && sizes.includes(s * 2) ? s * 2 : s;
   grid.style.setProperty('--s', s + 'px'); $('px').textContent = s + ' px'; $('size').setAttribute('aria-valuetext', `${s} pixels`);
   for (const c of cells) {
-    const img = c.querySelector('img'), n = c.dataset.name;
-    img.srcset = `/png/${s}/${n}.png` + (twice && ` 1x${twice}${n}.png 2x`); img.src = `/png/${s}/${n}.png`;
+    const img = c.querySelector('img');
+    img.removeAttribute('srcset'); img.src = `/png/${made}/${c.dataset.name}.png`;
   }
 }
 const ground = () => { const g = document.querySelector('[name=ground]:checked').value; g === 'page' ? delete grid.dataset.ground : grid.dataset.ground = g; };
@@ -46,30 +47,64 @@ document.querySelector('.chips').addEventListener('click', e => { const b = e.ta
 $('clear').addEventListener('click', () => { $('q').value = ''; pick(''); show(); $('q').focus(); });
 addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $('q').focus(); } });
 
-const panel = $('panel');
+const panel = $('panel'), WAIT = 15000;
+let asked = null;
+/* A line in the place of the icon: what happens, and the way on when it does not come. */
+function tell(text, name, again) {
+  const line = document.createElement('p'), ways = document.createElement('p'), link = document.createElement('a'), retry = document.createElement('button');
+  line.textContent = text; line.setAttribute('role', 'status'); line.className = 'told';
+  $('shown').replaceChildren(line);
+  if (!again) return;
+  link.className = retry.className = 'btn'; link.href = `/icons/${name}/`; link.textContent = 'Open its own page';
+  retry.type = 'button'; retry.textContent = 'Try again'; retry.addEventListener('click', () => { $('next').focus(); openIcon(name); });
+  ways.className = 'do'; ways.append(retry, link); $('shown').append(ways);
+}
 async function openIcon(name) {
-  if (!cells.some(c => c.dataset.name === name)) return;
-  open = name;
-  const text = await (await fetch(`/icons/${name}/`)).text();
-  if (open !== name) return;
-  const article = new DOMParser().parseFromString(text, 'text/html').querySelector('.icon'), title = article.querySelector('h1'), small = document.createElement('h2');
-  small.className = 'name'; small.textContent = title.textContent; title.replaceWith(small);
-  article.querySelectorAll('section>h2').forEach(h => { const n = document.createElement('h3'); n.textContent = h.textContent; h.replaceWith(n); });
-  $('shown').replaceChildren(article); $('own').href = `/icons/${name}/`; panel.setAttribute('aria-label', small.textContent); panel.scrollTop = 0;
+  const cell = cells.find(c => c.dataset.name === name);
+  if (!cell) return;
+  asked?.abort();     // only the answer to the last press counts, also when an earlier one was for the same icon
+  const mine = asked = new AbortController(), title = cell.querySelector('span').textContent, here = `/icons/${name}/`;
+  open = name; $('own').href = here; panel.setAttribute('aria-label', title); panel.setAttribute('aria-busy', 'true');
   if (!panel.open) panel.showModal();
   keepAddress();
+  const slow = setTimeout(() => tell(`${title} is loading.`), 200), end = setTimeout(() => mine.abort(), WAIT);
+  try {
+    const answer = await fetch(here, {signal: mine.signal});
+    if (!answer.ok) throw new Error(`answers ${answer.status}`);
+    const text = await answer.text(), page = new DOMParser().parseFromString(text, 'text/html'), article = page.querySelector('.icon'), own = page.querySelector('link[rel=canonical]');
+    if (asked !== mine) return;
+    if (!article || !/<\/html>\s*$/.test(text) || !own || new URL(own.href).pathname !== here) throw new Error('is another page, or a part of one');
+    const head = article.querySelector('h1'), small = document.createElement('h2');
+    small.className = 'name'; small.textContent = head.textContent; head.replaceWith(small);
+    article.querySelectorAll('section>h2').forEach(h => { const n = document.createElement('h3'); n.textContent = h.textContent; h.replaceWith(n); });
+    clearTimeout(slow); $('shown').replaceChildren(article); panel.scrollTop = 0;
+  } catch {
+    if (asked !== mine) return;     // another icon was asked for, or the panel was closed
+    clearTimeout(slow); tell(`${title} could not be loaded.`, name, true);
+  } finally {
+    clearTimeout(slow); clearTimeout(end);
+    if (asked === mine) panel.removeAttribute('aria-busy');
+  }
 }
-const step = by => { const now = [...grid.children], at = now.findIndex(c => c.dataset.name === open); if (now.length) openIcon(now[(at + by + now.length) % now.length].dataset.name); };
+/* Through the icons that are shown; an icon that is not among them has its place among all. */
+const step = by => {
+  const shown = [...grid.children], now = shown.some(c => c.dataset.name === open) ? shown : cells, at = now.findIndex(c => c.dataset.name === open);
+  openIcon(now[(at + by + now.length) % now.length].dataset.name);
+};
 grid.addEventListener('click', e => { const a = e.target.closest('a'); if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); openIcon(a.dataset.name); } });
 $('shown').addEventListener('click', e => { const a = e.target.closest('.more a'); if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); openIcon(a.pathname.split('/')[2]); } });
 $('prev').addEventListener('click', () => step(-1)); $('next').addEventListener('click', () => step(1)); $('close').addEventListener('click', () => panel.close());
-panel.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+panel.addEventListener('keydown', e => { if (e.target.tagName === 'TEXTAREA') return; if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
 panel.addEventListener('click', e => { if (e.target === panel && e.clientX < panel.getBoundingClientRect().left) panel.close(); });
-panel.addEventListener('close', () => { const was = open; open = ''; keepAddress(); grid.querySelector(`[data-name="${was}"]`)?.focus(); });
+panel.addEventListener('close', () => {
+  const was = open;
+  asked?.abort(); asked = null; open = ''; $('shown').replaceChildren(); keepAddress();
+  (grid.hidden ? $('q') : grid.querySelector(`[data-name="${was}"]`) ?? $('q')).focus();
+});
 
-const asked = new URLSearchParams(location.search);
-$('q').value = asked.get('q') ?? '';
-if (document.querySelector(`.chips [data-in="${CSS.escape(asked.get('in') ?? '')}"]`)) pick(asked.get('in') ?? '');
-if (sizes.includes(+asked.get('size'))) $('size').value = sizes.indexOf(+asked.get('size'));
-const on = [...document.querySelectorAll('[name=ground]')].find(r => r.value === asked.get('on')); if (on) on.checked = true;
+const view = new URLSearchParams(location.search);
+$('q').value = view.get('q') ?? '';
+if (document.querySelector(`.chips [data-in="${CSS.escape(view.get('in') ?? '')}"]`)) pick(view.get('in') ?? '');
+if (sizes.includes(+view.get('size'))) $('size').value = sizes.indexOf(+view.get('size'));
+const on = [...document.querySelectorAll('[name=ground]')].find(r => r.value === view.get('on')); if (on) on.checked = true;
 ground(); if ($('size').value !== $('size').defaultValue) size(); show(true); if (location.hash) openIcon(location.hash.slice(1));
