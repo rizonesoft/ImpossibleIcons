@@ -847,7 +847,7 @@ def produce_preview(repo, legacy):
     if legacy:
         original = 'fb58c3b2ea805db302a1bdd2c59402f9f8be7441'
         tool.write_text(git(REPO, 'show', original + ':tools/render.py'))
-    assert '39 PNGs rendered' in invoke(repo, '--out', 'preview')
+    assert f'{27 if legacy else 39} PNGs rendered' in invoke(repo, '--out', 'preview')     # it knew nine sizes
     if legacy:
         shutil.copy2(REPO / 'tools/render.py', tool)
     else:
@@ -876,7 +876,12 @@ def test_elf_preview_adoption(repo, legacy, partial, old, monkeypatch, capsys):
     assert calls == expected_calls(names)
     count = 39 if legacy else (13 if partial else 0)
     assert result.strip() == f'3 families, {count} PNGs rendered'
-    assert snapshot(repo / 'preview') == before
+    after = snapshot(repo / 'preview')
+    if legacy:
+        assert set(before.pop(LIST).splitlines()) <= set(after[LIST].splitlines())
+        assert before.items() <= after.items() and len(after) == 39 + 1
+    else:
+        assert after == before
     calls.clear()
     render.render(repo / 'preview', 'light', shutil.which('rsvg-convert'))
     assert not calls

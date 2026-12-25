@@ -46,7 +46,8 @@ def built(tmp_path_factory):
         if path.stem.count('.') == 0:
             for today in (REPO / path.parent.relative_to(root)).glob(path.stem + '.[12]*.svg'):
                 shutil.copy2(today, path.parent)
-    shutil.copy2(REPO / 'design/twenty.json', root / 'design')
+    chosen, there = result(REPO, 'design/twenty.json'), {path.stem.split('.')[0] for path in root.glob('icons/*/*.svg')}
+    (root / 'design/twenty.json').write_text(json.dumps({name: said for name, said in chosen.items() if name in there}))
     command(root, ENGINE, 'build')
     command(root, 'tools/pack.py', 'build')
     accept(root)

@@ -142,7 +142,7 @@ def copy_inputs(root, inventory_root=REPO):
 def test_cold_identity(tmp_path, inventory_root):
     baseline(tmp_path)
     expected = assets(tmp_path)
-    assert len([p for p in expected if p.suffix == '.png']) == 1152
+    assert len([p for p in expected if p.suffix == '.png']) == 128 * 13
     # Preserve every historical byte and fingerprint. Compare the entire
     # expanded inventory, including new hashes and their order, to a cold build.
     hashes = Path('icons/color/SOURCES.sha256')
@@ -155,7 +155,7 @@ def test_cold_identity(tmp_path, inventory_root):
     count = len(read(inventory_root / 'icons/status.json'))
     root = tmp_path / 'cold'
     copy_inputs(root, inventory_root)
-    assert invoke(root).splitlines()[-1] == f'{count} families, {count * 9} PNGs rendered'
+    assert invoke(root).splitlines()[-1] == f'{count} families, {count * 13} PNGs rendered'
     # The renderer owns drawings, exports and their inventory. The pack also
     # ships a license and empty-directory markers, checked against Git above.
     for path in [Path('icons/color/LICENSE.md'), *(Path(f'icons/color/{size}/.gitkeep')
@@ -185,7 +185,7 @@ def check_family_edits(root):
         dependents = {name for name, record in ledger.items() if f'parts/{file}' in record['inputs']['code']}
         assert dependents & NAMES == names
         assert sum(p.suffix == '.svg' for p in before) == 3 * count
-        assert sum(p.suffix == '.png' for p in before) == 9 * count
+        assert sum(p.suffix == '.png' for p in before) == 13 * count
         path = root / 'parts' / file
         assert old in path.read_text()
         path.write_text(path.read_text().replace(old, new))

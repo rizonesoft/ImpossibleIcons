@@ -100,7 +100,7 @@ def test_build(repo, tmp_path):
     assert {p: v[0] for p, v in after.items()} == {p: v[0] for p, v in snapshot(other).items()}
     assert '0 PNGs rendered' in invoke(repo)
     assert after == snapshot(repo)
-    small = {16: drawing('accent.amber'), 24: drawing('paper.white')}
+    small = {16: drawing('accent.amber'), 20: drawing('paper.white'), 24: drawing('paper.white')}     # no 20 yet: its 24
     for name, parts in [('network', [Part('monitor', network=True), Part('badge', corner='bottom_left')]),
                         ('computer', [Part('monitor')]), ('disk', [Part('drive')])]:
         expected = compose(name, *parts, generated=True).encode()

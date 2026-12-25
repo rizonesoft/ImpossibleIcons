@@ -362,19 +362,19 @@ def staged(root, *args):
 def test_the_exit_status_of_the_hook_follows_the_index(whole_pack):
     path = whole_pack / consistency.EXCEPTIONS
     before = path.read_text(encoding='utf-8')
+    assert json.loads(before) == []
     path.write_text(before + '\n', encoding='utf-8')
     git(whole_pack, 'add', '.')
     drawing, sound = shift(whole_pack)
     code, lines = checked(whole_pack)
     assert code == 0, lines
     drawing.write_text(sound, encoding='utf-8')
-    records = json.loads(before)
-    gone = records.pop()
-    path.write_text(json.dumps(records), encoding='utf-8')
+    needless = {'icon': 'app_clock', 'rule': 'centre', 'size': 24, 'value': {'across': 1.5}, 'owner': 'D01 T01 §4', 'reason': 'a test'}
+    path.write_text(json.dumps([needless]), encoding='utf-8')
     git(whole_pack, 'add', '.')
     path.write_text(before, encoding='utf-8')
     code, lines = checked(whole_pack)
-    assert code == 1 and lines and all(line.startswith(f"consistency: {gone['icon']}: {gone['rule']}") for line in lines), lines
+    assert code == 1 and lines and all(line.startswith('consistency: app_clock: centre') for line in lines), lines
     git(whole_pack, 'reset', '-q', '--hard')
     drawing, sound = shift(whole_pack)
     git(whole_pack, 'add', '.')

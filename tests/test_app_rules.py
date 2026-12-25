@@ -1,5 +1,6 @@
 """Application catalogue, shared drawing checks and native family entry points."""
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -176,7 +177,7 @@ def assert_plate_refused(body):
 def test_square_behind_horizontal_mark():
     body = '<path d="M6 6H42V42H6Z" fill="#1B74E2"/><path d="M12 18H36V24H12Z" fill="#FFFFFF"/>'
     errors = check_icons.check_family('demo', lambda _: svg(body).decode(), app=True)
-    assert len(errors) == 4 and all('app tile' in issue for issue in errors)
+    assert sum('app tile' in issue for issue in errors) == 4     # one in each drawing
 
 
 @pytest.mark.parametrize('radius', [0, 3, 6, 9, 12, 15, 17.9])
@@ -284,7 +285,9 @@ def test_translucent_plate(opacity, kind):
 ])
 def test_folded_page(shape):
     data = svg(f'<path d="{shape}" fill="#1450C8"/><circle cx="24" cy="24" r="6" fill="#FFFFFF"/>')
-    files = {f'demo{suffix}.svg': data for suffix in ('', '.16', '.20', '.24')}
+    files = {f'demo{suffix}.svg': data for suffix in ('', '.16', '.24')}
+    whole = {'6': '7.2', '18': '16.8', '30': '31.2', '42': '40.8'}     # the same page on whole pixels of 20
+    files['demo.20.svg'] = data.replace(shape.encode(), re.sub(r'\d+', lambda number: whole[number[0]], shape).encode())
     assert not check_icons.check_family('demo', lambda key: files[key].decode(), app=True)
     assert not list(validate.family('apps', 'demo', files, SPEC, LOOKUP))
 
