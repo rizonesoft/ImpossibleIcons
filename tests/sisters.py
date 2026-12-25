@@ -2,7 +2,8 @@
 
     python3 tests/sisters.py --work <folder>     copies tools/common into a clone of each and runs its whole tests.test_site
     python3 tests/sisters.py --asked <id> ...    notes the requests to copy it (helio ask), after reading each back
-    python3 tests/sisters.py --check             0 when the record is of the kit as it is committed here, whole
+    python3 tests/sisters.py --check             0 when the record is of the kit as it is committed here, and all four passed
+    python3 tests/sisters.py --offered           the same, and each of the four was asked to copy exactly this kit
 
 The record, docs/reviews/site-kit.json, is written by this program alone. It holds the tree of the kit in git, so it is
 refused by itself when one byte of the kit has changed.
@@ -53,7 +54,7 @@ def proved(name, work, owner):
     return {"commit": git(clone, "rev-parse", "HEAD"), "passed": passed, "asked": None}
 
 
-def faults(record):
+def faults(record, offered):
     kit = git(ROOT, "rev-parse", f"HEAD:{KIT}")
     if record.get("kit") != kit:
         return [f"the record is of another kit than the one committed here ({kit[:12]}): run tests/sisters.py --work <folder>"]
@@ -62,7 +63,7 @@ def faults(record):
         row = record.get("sisters", {}).get(name) or {}
         if not row.get("passed"):
             found.append(f"{name}: its whole tests.test_site has not passed with this kit")
-        if not row.get("asked"):
+        if offered and not row.get("asked"):
             found.append(f"{name}: nobody asked it to copy this kit")
     return found
 
@@ -83,6 +84,7 @@ def main(words=None, owner=OWNER, show=None):
     way.add_argument("--work", type=Path)
     way.add_argument("--asked", nargs="+")
     way.add_argument("--check", action="store_true")
+    way.add_argument("--offered", action="store_true")
     given = parser.parse_args(words)
     record = json.loads(RECORD.read_text()) if RECORD.exists() else {}
     if given.work:
@@ -95,15 +97,13 @@ def main(words=None, owner=OWNER, show=None):
     for number in given.asked or ():
         show = show or (lambda n: subprocess.run(["helio", "--as", "impossible/icons", "show", n], capture_output=True, text=True).stdout)
         record["sisters"][asked(record, number, show)]["asked"] = number
-    if not given.check:
+    if given.work or given.asked:
         part = RECORD.with_suffix(".part")
         part.write_text(json.dumps(record, indent=2) + "\n")
         os.replace(part, RECORD)
     for name, row in record.get("sisters", {}).items():
         print(f"{name} {row['commit'][:7]}: {row['passed'] or 'NOT'} passed, asked {row['asked']}")
-    found = faults(record)
-    if given.asked or given.work:     # what the other step still has to do is no fault of this one
-        found = [fault for fault in found if ("nobody asked" in fault) == bool(given.asked)]
+    found = faults(record, bool(given.asked or given.offered))
     for fault in found:
         print("sisters:", fault, file=sys.stderr)
     return 1 if found else 0

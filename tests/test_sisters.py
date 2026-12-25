@@ -54,12 +54,13 @@ class Sisters(unittest.TestCase):
         self.assertEqual(code, 0, said)
         self.assertEqual({r["passed"] for r in json.loads(sisters.RECORD.read_text())["sisters"].values()}, {2})
         self.assertFalse((self.top / "work/Sounds/tools/common/gone.py").exists())     # the kit as it is, not laid over the old one
-        code, said = self.run_it("--check")
+        self.assertEqual(self.run_it("--check")[0], 0)
+        code, said = self.run_it("--offered")
         self.assertEqual((code, said.count("nobody asked")), (1, 4))     # run in all four, and not yet offered
         self.assertRaises(SystemExit, self.run_it, "--asked", "5")     # to somebody else
         self.assertEqual(self.run_it("--asked", "1", "2", "3")[0], 1)     # three of four
         self.assertEqual(self.run_it("--asked", "4")[0], 0)
-        self.assertEqual(self.run_it("--check")[0], 0)
+        self.assertEqual(self.run_it("--offered")[0], 0)
         self.commit(self.root, {"tools/common/a.py": "newer"})     # one change of the kit, and every word of it is old
         code, said = self.run_it("--check")
         self.assertEqual(code, 1)
