@@ -1,10 +1,15 @@
 """The site kit itself, the same tests in each of its four repositories. tests/test_site.py runs them."""
 import json
+import os
 import re
 import subprocess
 import sys
 import tempfile
 import unittest
+import urllib.request
+import urllib.response
+from email.message import Message
+from io import BytesIO
 from pathlib import Path
 from unittest import mock
 
@@ -92,6 +97,8 @@ class Pages(unittest.TestCase):
 
 
 class Drift(unittest.TestCase):
+    get = staticmethod(drift.get)     # the real one: setUp puts another in its place
+
     def setUp(self):
         self.place = tempfile.TemporaryDirectory()
         self.addCleanup(self.place.cleanup)
@@ -121,6 +128,26 @@ class Drift(unittest.TestCase):
         with mock.patch.object(drift, "get", lambda url, **_: b"new" if url.endswith("a.svg") else None), self.assertRaises(drift.Unreachable):
             drift.copy(self.row, True)
         self.assertEqual({p.name: p.read_bytes() for p in (self.root / "mine").iterdir()}, {"a.svg": b"old", "gone.svg": b"gone"})
+
+    def test_only_github_gets_the_token(self):
+        """The real urllib follows the redirect; only the network under it is made up."""
+        asked = []
+
+        class Network(urllib.request.HTTPSHandler):
+            def https_open(self, call):
+                asked.append((call.host, call.get_header("Authorization")))
+                there = Message()
+                there["Location"] = "https://example.org/elsewhere"
+                code = 302 if call.host == "api.github.com" else 200
+                answer = urllib.response.addinfourl(BytesIO(b"the answer"), there, call.full_url, code)
+                answer.msg = "made up"
+                return answer
+        with mock.patch.dict(os.environ, GH_TOKEN="made-up"), mock.patch("urllib.request.urlopen", urllib.request.build_opener(Network).open):
+            self.assertEqual(self.get("https://api.github.com/repos/x/y", tries=1), b"the answer")
+            self.assertEqual(asked, [("api.github.com", "Bearer made-up"), ("example.org", None)])
+            asked.clear()
+            self.get("https://example.org/first", tries=1)
+            self.assertEqual(asked, [("example.org", None)])
 
     def test_a_named_file_that_the_owner_dropped_waits_for_a_person(self):
         row = {"name": "art", "kind": "copy", "owner": "x/y", "files": {"mine/a.svg": "art/a.svg", "mine/gone.svg": "art/gone.svg"}}
