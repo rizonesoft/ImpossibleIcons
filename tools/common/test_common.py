@@ -149,7 +149,7 @@ class Drift(unittest.TestCase):
         def ask(url, tries=1, **proxies):
             asked.clear()
             network = urllib.request.build_opener(urllib.request.ProxyHandler(proxies), Network)
-            with mock.patch.dict(os.environ, GH_TOKEN="made-up"), mock.patch("urllib.request.urlopen", network.open), mock.patch("time.sleep"):
+            with mock.patch.dict(os.environ, GH_TOKEN="made-up"), mock.patch("urllib.request.urlopen", network.open), mock.patch("time.sleep"), mock.patch("urllib.request.proxy_bypass", return_value=False):
                 self.assertEqual(self.get(url, tries), b"the answer")
             return asked
         first, second = ("https", "api.github.com", "Bearer made-up"), ("https", "example.org", None)
@@ -159,6 +159,10 @@ class Drift(unittest.TestCase):
         self.assertEqual(ask("https://api.github.com/repos/x/y", 2), [first, first, second])
         down[:] = [OSError("down")]     # a request that is used twice goes to the proxy without TLS the second time
         self.assertEqual([one[0] for one in ask("https://api.github.com/repos/x/y", 2, https="http://proxy.invalid:3128")], ["https"] * 3)
+
+    def test_an_address_that_is_none_is_said(self):
+        for url in ("https://[invalid/", "no address"):
+            self.assertRaisesRegex(drift.Unreachable, re.escape(url), self.get, url, 1)
 
     def test_a_named_file_that_the_owner_dropped_waits_for_a_person(self):
         row = {"name": "art", "kind": "copy", "owner": "x/y", "files": {"mine/a.svg": "art/a.svg", "mine/gone.svg": "art/gone.svg"}}
