@@ -376,6 +376,14 @@ class Drift(unittest.TestCase):
             self.assertEqual(states[:3], ["unreachable"] * 3, answer[:60])
             self.assertNotEqual(states[3], "in step", answer[:60])
         self.assertEqual({p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}, before)
+        about = {"description": "x", "homepage": None, "topics": ["a"]}     # whole JSON, and still no answer
+        for change in ({"topics": None}, {"topics": "x"}, {"topics": [1, 2]}, {"topics": [{"a": 1}]}, {"topics": [1, "a"]}, {"description": 5}, {"homepage": []}, {}):
+            with mock.patch.object(drift, "told", lambda url: about | change), mock.patch.object(drift, "facts", shell.facts):
+                found = drift.look(rows[2], given)
+            self.assertEqual((found["state"], next(iter(change), "GitHub") in found["faults"][0]), ("unreachable" if change else "changed", True), change)
+        for answer, what in ((None, "its source is gone"), *((a, "p.json of the owner has no values under 'roles'") for a in ({}, {"roles": None}, {"roles": []}))):     # a file that was committed like that waits for a person
+            with mock.patch.object(drift, "told", lambda url: answer):
+                self.assertEqual((drift.look(rows[3], given)["state"], drift.look(rows[3], given)["left"]), ("changed", [what]))
         with mock.patch.object(drift, "copy", side_effect=KeyError("a fault of ours")), mock.patch("traceback.print_exc"):
             found = drift.look(self.row, given)
         self.assertEqual((found["state"], found["left"]), ("changed", ["its look broke off: KeyError: 'a fault of ours'"]))

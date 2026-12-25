@@ -193,10 +193,13 @@ def copy(row, repair):
 
 
 def values(row):
-    theirs = (told(f"https://raw.githubusercontent.com/{row['owner']}/main/{quote(row['source'])}") or {}).get(row["under"])
+    said = told(f"https://raw.githubusercontent.com/{row['owner']}/main/{quote(row['source'])}")
     ours = json.loads((ROOT / row["here"]).read_bytes())[row["under"]]
-    if not theirs or not isinstance(theirs, dict):
+    if said is None:
         return ["its source is gone"]
+    theirs = said.get(row["under"])
+    if not theirs or not isinstance(theirs, dict):     # whole JSON, so it was committed like that: a person looks, and no later answer mends it
+        return [f"{row['source']} of the owner has no values under {row['under']!r}"]
     return [f"{k}: {v} here, and the owner has {theirs.get(k, 'it no more')}" for k, v in ours.items() if theirs.get(k) != v]
 
 
@@ -257,9 +260,10 @@ def about(write=False):
         if not os.environ.get("GH_TOKEN"):
             os.environ["GH_TOKEN"] = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, check=True).stdout.strip()
     has = told(f"https://api.github.com/repos/{f['repository']}") or {}
-    if not want.keys() <= has.keys():
-        raise Unreachable("GitHub does not say what its box holds")
-    return [f"{k} on GitHub is {has.get(k)!r}, not {v!r}" for k, v in want.items() if (sorted(has.get(k) or []) if k == "topics" else has.get(k)) != v]
+    strange = [k for k in want if k not in has or not (isinstance(has[k], list) and all(isinstance(t, str) for t in has[k]) if k == "topics" else has[k] is None or isinstance(has[k], str))]
+    if strange:
+        raise Unreachable(f"GitHub does not say what its box holds: {', '.join(strange)}")
+    return [f"{k} on GitHub is {has[k]!r}, not {v!r}" for k, v in want.items() if (sorted(has[k]) if k == "topics" else has[k]) != v]
 
 
 def member(m):
