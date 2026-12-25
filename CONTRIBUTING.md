@@ -25,6 +25,10 @@ python3 -m http.server --directory build/site
 
 By contributing you agree that your work is under the [MIT licence](LICENSE), and to the [code of conduct](CODE_OF_CONDUCT.md).
 
+## Who asks for which icon?
+
+`python3 tools/asked.py` reads what Impossible OS and the programs of the family ask for and names each icon that is not here, with the place that asks. It runs every six hours, and what it finds becomes an issue. Answer a missing icon by drawing it, or by its owner in `design/asked.json` when another repository keeps it. `python3 tools/asked.py --unused` lists the icons that nobody asks for and why each stays; a new icon that nobody asks for yet needs its reason in the same file.
+
 ## How do I make a release?
 
 A release is a version with three archives (everything, the drawings, the ICO files) and their checksums. An icon that is new, redrawn or taken away gets one.

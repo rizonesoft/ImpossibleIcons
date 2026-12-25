@@ -1,0 +1,113 @@
+{
+ "elsewhere": {
+  "heliograph": {
+   "owner": "rizonesoft/Heliograph",
+   "files": [
+    "brand/icon/icon.svg",
+    "brand/icon/icon-24.svg",
+    "brand/icon/icon-16.svg"
+   ],
+   "why": "Heliograph keeps its own icon in its repository (design/apps.json, docs/icons.md)."
+  }
+ },
+ "unused": [
+  {
+   "why": "The pages of Settings come as a whole set: a page without its own icon would stand among the others with a stand-in.",
+   "icons": [
+    "settings_accessibility",
+    "settings_accounts",
+    "settings_apps",
+    "settings_devices",
+    "settings_gaming",
+    "settings_network",
+    "settings_personalization",
+    "settings_privacy_security",
+    "settings_system",
+    "settings_time_language",
+    "settings_update"
+   ]
+  },
+  {
+   "why": "Each kind of device and drive is shown by a file manager and a device manager as soon as one is plugged in.",
+   "icons": [
+    "device_camera",
+    "device_generic",
+    "device_keyboard",
+    "device_mouse",
+    "device_printer",
+    "device_scanner",
+    "device_speakers",
+    "drive_fixed",
+    "drive_network",
+    "drive_optical"
+   ]
+  },
+  {
+   "why": "Each kind of file is shown in a folder as soon as somebody has one.",
+   "icons": [
+    "cloud_files",
+    "file_audio",
+    "file_calendar",
+    "file_code",
+    "file_disk_image",
+    "file_email",
+    "file_font",
+    "file_package",
+    "file_pdf",
+    "file_video"
+   ]
+  },
+  {
+   "why": "The folders and places that a file manager lists beside those that Impossible OS shows already.",
+   "icons": [
+    "folder_fonts",
+    "folder_libraries",
+    "folder_screenshots",
+    "gallery",
+    "home",
+    "network_computer",
+    "network_share",
+    "user_avatar_default"
+   ]
+  },
+  {
+   "why": "The system tools of Windows and of Impossible OS: a list of tools shows them side by side.",
+   "icons": [
+    "computer_management",
+    "device_manager",
+    "disk_management",
+    "event_viewer",
+    "file_recovery",
+    "installer",
+    "obbrowse",
+    "optimize_drives",
+    "registry_editor",
+    "resource_monitor",
+    "security",
+    "services",
+    "snapshot_manager",
+    "system_information",
+    "task_manager",
+    "task_scheduler",
+    "windows_tools"
+   ]
+  },
+  {
+   "why": "The aids for people who hear, see or move in another way, which stand together on one page.",
+   "icons": [
+    "live_captions",
+    "narrator",
+    "voice_access"
+   ]
+  },
+  {
+   "why": "Programs that every desktop has and that the family has not made yet.",
+   "icons": [
+    "camera",
+    "fonts",
+    "store",
+    "widgets"
+   ]
+  }
+ ]
+}

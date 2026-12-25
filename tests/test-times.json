@@ -17,6 +17,7 @@
  "scripts/tests/test_writer_scorecard.py": 1,
  "tests/test_app_rules.py": 151,
  "tests/test_approved.py": 340,
+ "tests/test_asked.py": 5,
  "tests/test_check.py": 347,
  "tests/test_check_icons.py": 58,
  "tests/test_consistency.py": 246,

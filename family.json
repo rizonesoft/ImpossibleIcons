@@ -241,6 +241,15 @@
       ]
     },
     {
+      "name": "asked for",
+      "kind": "made",
+      "here": [],
+      "check": [
+        "python3",
+        "tools/asked.py"
+      ]
+    },
+    {
       "name": "website",
       "kind": "live"
     },

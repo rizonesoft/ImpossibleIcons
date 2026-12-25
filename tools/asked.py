@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""What Impossible OS and the programs of the family ask for, held against the icons that are here.
+
+  python3 tools/asked.py            what is wrong: exit code 1, and 75 when GitHub does not answer and nothing else is wrong
+  python3 tools/asked.py --unused   the same, and first each icon that nobody asks for, with the reason why it stays
+
+Wrong is: an icon that is asked for and is not here with its three drawings, a program that says nothing of its icon, a
+table or list that cannot be read, and an entry of design/asked.json that is no longer so.
+
+The names come from GitHub, each repository at the one commit that its main has now, and each file is the one that this
+commit names: the colour icons that Impossible OS packs and has, the copies that family.json of Impossible SDK lists, and
+the programs of consumers.json, which take the file of their own name. design/asked.json says which icon another
+repository owns, where its files are looked for, and why an icon stays that nobody asks for. Nothing is written.
+"""
+import argparse
+import json
+import os
+import re
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+from common import drift
+
+ROOT = Path(__file__).resolve().parents[1]
+SYSTEM, SDK, OURS = "rizonesoft/impossible-os", "rizonesoft/ImpossibleSDK", "ImpossibleIcons"
+TABLE, PICTURES, LIST = "tools/irespack.c", "resources/icons/color/", "site/family.json"
+CATALOGUE, CONSUMERS, OWN = "catalogue.json", "consumers.json", "design/asked.json"
+NAME = "[a-z0-9]+(?:_[a-z0-9]+)*"
+TAKEN = re.compile(rf"icons/(?:color/\d+/({NAME})\.png|(?:apps|src)/({NAME})(?:\.\d+)?\.svg)")
+
+
+class Look:
+    """One look at everything: who asks for a name, what is wrong, what did not answer, and which commits were read."""
+
+    def __init__(self):
+        self.asks, self.faults, self.silent, self.read = defaultdict(set), [], [], {}
+
+    def tree(self, owner):
+        if owner not in self.read:
+            self.read[owner] = drift.tree(owner)
+        return self.read[owner][1]
+
+    def file(self, owner, path):
+        """The text of a file as the commit has it, or None when it has no such file."""
+        digest, run = self.tree(owner).get(path, (None, None))
+        if run is None:     # not there, or a link
+            return None
+        data = drift.get(f"https://raw.githubusercontent.com/{owner}/{self.read[owner][0]}/{path}")
+        if data is None or drift.blob(data) != digest:
+            raise drift.Unreachable(f"{owner}: {path} did not come as its commit has it")
+        return data.decode("utf-8", "replace")
+
+
+def packed(look):
+    """The table of the program that packs the icons of Impossible OS."""
+    place = f"{SYSTEM} {TABLE}"
+    source = re.sub(r"/\*.*?\*/|//[^\n]*", "", look.file(SYSTEM, TABLE) or "", flags=re.S)
+    tables = re.findall(r"\baccepted_icons\s*\[\s*\]\s*=\s*\{(.*?)\}\s*;", source, re.S)
+    words = [word.strip() for word in tables[0].split(",") if word.strip()] if len(tables) == 1 else []
+    if len(words) < 2 or words[-1] != "NULL":
+        look.faults.append(f"{place}: accepted_icons[] does not stand there as a list of names, so nobody knows what the system packs")
+    for word in words[:-1]:
+        if re.fullmatch(f'"{NAME}"', word):
+            look.asks[word[1:-1]].add(place)
+        else:
+            look.faults.append(f"{place}: accepted_icons[] holds {word!a}, which is no name")
+
+
+def pictures(look):
+    """The pictures that Impossible OS has, also those that no table names yet."""
+    found = [path for path in look.tree(SYSTEM) if path.startswith(PICTURES) and re.fullmatch(r"\d+/(?!\.gitkeep$).*", path.removeprefix(PICTURES))]
+    if not found:
+        look.faults.append(f"{SYSTEM} {PICTURES}: no picture is there")
+    for path in found:
+        name = re.fullmatch(rf"\d+/({NAME})\.png", path.removeprefix(PICTURES))
+        if name:
+            look.asks[name[1]].add(f"{SYSTEM} {PICTURES}")
+        else:
+            look.faults.append(f"{SYSTEM} {path!a}: is no picture of an icon")
+
+
+def family(look, elsewhere):
+    """The copies that the list of the family names, and the programs in it without one."""
+    place, programs, served = f"{SDK} {LIST}", {}, set()
+    try:
+        said = json.loads(look.file(SDK, LIST) or "")
+        members, rows = list(said["members"]), list(said["rows"])
+    except (ValueError, KeyError, TypeError, RecursionError):
+        look.faults.append(f"{place}: is no list of members and rows, so nobody knows what the programs show")
+        return
+    for member in members:
+        try:
+            if member["kind"] == "program":
+                programs[re.fullmatch(r"https://github\.com/rizonesoft/([\w.-]+)", member["repository"])[1]] = member["name"].lower()
+        except (KeyError, TypeError, AttributeError):
+            look.faults.append(f"{place}: the member {member!a:.150} cannot be read")
+    if not programs:
+        look.faults.append(f"{place}: no program is in it")
+    for row in rows:
+        try:
+            if row["kind"] != "copy" or row["owner"] != OURS:
+                continue
+            consumer, path = row["consumer"], row["from"]
+            name = TAKEN.fullmatch(path)
+        except (KeyError, TypeError):
+            look.faults.append(f"{place}: the row {row!a:.150} cannot be read")
+            continue
+        if name:
+            look.asks[name[1] or name[2]].add(f"{place}, {consumer}")
+            served.add(consumer)
+        elif consumer in programs:
+            look.faults.append(f"{place}: the row of {consumer!a} takes {path!a}, which is no icon")
+    for consumer, name in sorted(programs.items()):
+        if consumer in served and name in elsewhere:
+            look.faults.append(f"{OWN}: gives {name} to {elsewhere[name]['owner']}, and {place} has a row that takes it from here")
+        if consumer not in served and name not in elsewhere:
+            look.faults.append(f"{place}: {consumer} has no row for its icon. Add one there, or name the owner of its icon in {OWN}")
+
+
+def owners(look, elsewhere):
+    """An icon that another repository owns has to stand there."""
+    for name, own in sorted(elsewhere.items()):
+        there = look.tree(own["owner"])
+        look.faults += [f"{name}: {own['owner']} owns it, and has no {path}" for path in own["files"] if there.get(path, (None, None))[1] is None]
+
+
+def load(path, right):
+    """A list of this repository: what is wrong with it is said with its name, and never read as an empty one."""
+    try:
+        said = json.loads((ROOT / path).read_bytes())
+        if right(said):
+            return said
+        why = "it has not the form it should have"
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError) as error:
+        why = f"{type(error).__name__}: {error}"
+    raise SystemExit(f"{path}: cannot be read ({why})")
+
+
+def words(*values):
+    return all(isinstance(value, str) and value.strip() for value in values)
+
+
+def lists():
+    here = load(CATALOGUE, lambda said: said["icons"] and words(*said["icons"]))["icons"]
+    programs = [entry["name"] for entry in load(CONSUMERS, lambda said: words(*(entry["name"] for entry in said["consumers"] if entry["kind"] == "program"))
+                                                and any(entry["kind"] == "program" for entry in said["consumers"]))["consumers"] if entry["kind"] == "program"]
+    known = load(OWN, lambda said: all(words(name, own["owner"], *own["files"]) and own["files"] for name, own in said["elsewhere"].items())
+                 and all(words(group["why"], *group["icons"]) and group["icons"] for group in said["unused"]))
+    return here, programs, known["elsewhere"], known["unused"]
+
+
+def whole(name):
+    """What an icon lacks here of its three drawings."""
+    ways = [[f"icons/{folder}/{name}{small}.svg" for small in ("", ".24", ".16")] for folder in ("apps", "src")]
+    lacks = [[path for path in way if not (ROOT / path).is_file()] for way in ways]
+    return min(lacks, key=len)
+
+
+def main(given=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
+    parser.add_argument("--unused", action="store_true")
+    show = parser.parse_args(given).unused
+    here, programs, elsewhere, groups = lists()
+    look = Look()
+    for name in programs:
+        look.asks[name.lower()].add(f"{CONSUMERS}, {name}")
+    for part in (packed, pictures, lambda look: family(look, elsewhere), lambda look: owners(look, elsewhere)):
+        try:
+            part(look)
+        except drift.Unreachable as error:     # what the others say still holds
+            if str(error) not in look.silent:
+                look.silent.append(str(error))
+    faults, stays = look.faults, Counter(name for group in groups for name in group["icons"])
+    for name, places in sorted(look.asks.items()):
+        if name in elsewhere:
+            continue
+        by = f"asked for by {'; '.join(sorted(places))}"
+        if name not in here:
+            faults.append(f"{name}: is not here, {by}. Draw it, or name its owner in {OWN}")
+        elif whole(name):
+            faults.append(f"{name}: is in {CATALOGUE} without {', '.join(whole(name))}, {by}")
+        if name in stays:
+            faults.append(f"{OWN}: says why {name} stays, and it is {by}. Take it out there")
+    faults += [f"{OWN}: gives {name} to {own['owner']}, and it is in {CATALOGUE} too" for name, own in elsewhere.items() if name in here]
+    faults += [f"{OWN}: names {name}, which is not in {CATALOGUE}" for name in stays if name not in here]
+    faults += [f"{OWN}: names {name} {count} times" for name, count in stays.items() if count > 1]
+    unused = [name for name in here if name not in look.asks]
+    if not look.silent:     # with a part unread, an icon may look unused that is not
+        faults += [f"{name}: nobody asks for it. Say in {OWN} why it stays, or take it out" for name in unused if name not in stays]
+        faults += [f"{OWN}: gives {name} to {own['owner']}, and nobody asks for it" for name, own in elsewhere.items() if name not in look.asks]
+        for group in groups if show else ():
+            print(f"{group['why']}\n" + "".join(f"  {name}\n" for name in group["icons"] if name in unused), end="")
+    print("\n".join([*faults, *(f"not looked at: {why}" for why in look.silent)]) or f"{len(look.asks)} icons are asked for, all are answered; {len(unused)} of the {len(here)} here stay for a reason")
+    print("read: " + ", ".join(f"{owner} {commit[:9]}" for owner, (commit, _) in look.read.items()))
+    return 1 if faults else os.EX_TEMPFAIL if look.silent else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
