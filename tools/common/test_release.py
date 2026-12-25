@@ -2,6 +2,7 @@
 commit. A repository runs these with `from common.test_release import *` in its own tests/test_release.py."""
 import io
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -87,6 +88,25 @@ class Build(Folder):
         self.assertRaisesRegex(Refused, "exists already", release.build, self.root, self.root / "empty", ARCHIVES)
         self.assertEqual({p: p.read_bytes() for p in out.iterdir()}, before)
 
+    def test_a_build_that_is_refused_or_killed_is_in_nobody_s_way(self):
+        self.say()
+        before, out = sorted(self.root.iterdir()), self.root / "out"
+        with mock.patch.object(Path, "rename", side_effect=PermissionError(13, "Permission denied")), self.assertRaises(PermissionError):
+            release.build(self.root, out, ARCHIVES)
+        self.assertEqual(sorted(self.root.iterdir()), before)
+        child = os.fork()
+        if not child:
+            with mock.patch.object(Path, "rename", lambda *_: os._exit(9)):     # killed with everything written and nothing in its place
+                release.build(self.root, out, ARCHIVES)
+            os._exit(0)
+        self.assertEqual(os.waitstatus_to_exitcode(os.waitpid(child, 0)[1]), 9)
+        self.assertFalse(out.exists())
+        self.assertEqual(len(list(self.root.glob(".release-*"))), 1)
+        release.build(self.root, out, ARCHIVES)
+        release.build(self.root, self.root / "again", ARCHIVES)
+        self.assertEqual(*({p.name: p.read_bytes() for p in f.iterdir()} for f in (out, self.root / "again")))
+
+
 class Hub:
     """GitHub as far as a release needs it. "fault" changes one thing."""
     def __init__(self, fault=None):
@@ -99,7 +119,7 @@ class Hub:
         return self.tags.pop(0) if len(self.tags) > 1 else self.tags[0]
 
     def draft(self, tag, title, notes, login=release.US):
-        made = {"id": self.next, "tag_name": tag, "name": title, "body": notes.replace("\n", "\r\n"), "draft": True, "author": {"login": login}, "html_url": ADDRESS, "files": []}
+        made = {"id": self.next, "tag_name": tag, "name": title, "body": notes.replace("\n", "\r\n"), "draft": True, "prerelease": False, "author": {"login": login}, "html_url": ADDRESS, "files": []}
         self.all[self.next], self.next = made, self.next + 1
         return made
 
@@ -128,8 +148,13 @@ class Hub:
             self.opened += 1
         if self.fault == "moved":
             self.tags = [OTHER]
+        if self.fault == "early":
+            self.all[made["id"]]["prerelease"] = True
         if self.fault == "lost":
             raise urllib.error.URLError("no answer")
+
+    def close(self, made):
+        self.all[made["id"]]["draft"] = True
 
 
 class Publish(Folder):
@@ -155,7 +180,7 @@ class Publish(Folder):
 
     def test_nothing_becomes_public_after_a_fault_and_the_next_run_repairs_it(self):
         for fault, what in (("upload", "connection reset"), ("missing", "SHA256SUMS is missing"), ("unexpected", "other.zip is not a file"), ("twice", "SHA256SUMS is there twice"),
-                            ("changed", "SHA256SUMS came back changed"), ("text", "the text came back changed"), ("refused", "the server is busy"), ("ignored", "is still a draft")):
+                            ("changed", "SHA256SUMS came back changed"), ("text", "the text came back changed"), ("refused", "the server is busy"), ("ignored", "draft is True and not False")):
             hub = Hub(fault)
             with self.assertRaisesRegex((Refused, OSError), what):
                 self.go(hub)
@@ -178,8 +203,24 @@ class Publish(Folder):
             self.assertRaisesRegex(Refused, f"names ({OTHER}|nothing)", self.go, hub)
             self.assertEqual(self.public(hub), [])
 
-    def test_a_tag_that_moves_in_the_last_moment_is_not_reported_as_success(self):
-        self.assertRaisesRegex(Refused, f"names {OTHER}", self.go, Hub("moved"))
+    def test_what_goes_wrong_in_the_last_moment_does_not_stay_public(self):
+        for fault, what in (("moved", f"names {OTHER}"), ("early", "prerelease is True")):
+            hub = Hub(fault)
+            self.assertRaisesRegex(Refused, what, self.go, hub)
+            self.assertEqual((self.public(hub), len(hub.all)), ([], 1), fault)
+
+    def test_a_record_of_another_release_is_refused(self):
+        for key, wrong in (("id", 99), ("tag_name", "v9.9.9"), ("prerelease", True), ("draft", None)):
+            hub = Hub()
+            read = hub.read
+            hub.read = lambda made: (read(made)[0] | {key: wrong}, read(made)[1])
+            self.assertRaisesRegex(Refused, f"GitHub's {key} is", self.go, hub)
+            self.assertEqual((self.public(hub), hub.opened), ([], 0))
+        hub = Hub()     # a person made an early version of this tag public
+        hub.draft(self.tag, "Mine", "Mine", "somebody") | {}
+        hub.all[1] |= {"draft": False, "prerelease": True}
+        self.assertRaisesRegex(Refused, "prerelease is True", self.go, hub)
+        self.assertEqual((len(hub.all), hub.opened), (1, 0))
 
     def test_a_good_folder_of_another_commit_is_refused(self):
         """Its checksums fit its archives, and its names, notes and version are the same."""
@@ -210,6 +251,9 @@ class Publish(Folder):
         hub.draft(self.tag, "Old", "Old")
         self.assertRaisesRegex(Refused, "somebody has a draft", self.go, hub)
         self.assertEqual(len(hub.all), 2)
+        del hub.all[1]     # its owner took it away, as the sentence asks
+        self.go(hub)
+        self.assertEqual((len(hub.all), hub.opened), (1, 1))
         other = Hub()
         other.draft("v0.9.0", "Another", "Another", "somebody")
         self.go(other)
@@ -312,6 +356,15 @@ class Newest(Folder):
             entry = said(more.pop("tag", "v8.0.0"), more.pop("date", "2026-12-24T10:00:00Z"), **more)
             with mock.patch.object(drift, "get", return_value=json.dumps([said("v1.0.0"), entry]).encode()):
                 self.assertRaises(drift.Unreachable, release.newest, "some/where")
+
+    def test_a_known_release_is_not_lost_through_a_short_answer(self):
+        self.say()
+        place = self.root / "release.json"
+        with mock.patch("builtins.print"):
+            for known, shown, code, want in ((None, ["v1.0.0"], 0, "1.0.0"), ("1.1.0", [], 1, "1.1.0"), ("1.1.0", ["v1.0.0"], 1, "1.1.0"), ("1.9.0", ["v1.0.0", "v1.10.0"], 0, "1.10.0")):
+                place.write_text("{}" if known is None else json.dumps(self.ONE | {"version": known}))
+                with mock.patch.object(drift, "get", return_value=json.dumps([said(v) for v in shown]).encode()):
+                    self.assertEqual((release.renew(self.root, True), json.loads(place.read_text())["version"]), (code, want))
 
     def test_a_link_is_not_written_through(self):
         self.say()

@@ -165,12 +165,16 @@ class GitHub:
         # "legacy": GitHub calls the highest version the latest, so a release of an older one never becomes it
         self.ask(f"/releases/{release['id']}", "PATCH", json.dumps({"draft": False, "make_latest": "legacy"}).encode())
 
+    def close(self, release):
+        self.ask(f"/releases/{release['id']}", "PATCH", json.dumps({"draft": True}).encode())
 
-def same(hub, release, title, notes, wanted):
-    """Refuses unless GitHub gives back what was built; the release as GitHub has it."""
+
+def same(hub, release, tag, title, notes, wanted, draft):
+    """Refuses unless GitHub gives back what was built, as the release it is meant to be; the release as GitHub has it."""
     now, files = hub.read(release)
     got = dict(files)
-    faults = [f"{n} is missing" for n in sorted(wanted.keys() - got.keys())] + [f"{n} is not a file of this release" for n in sorted(got.keys() - wanted.keys())]
+    faults = [f"GitHub's {what} is {now.get(what)!r} and not {right!r}" for what, right in (("id", release["id"]), ("tag_name", tag), ("prerelease", False), ("draft", draft)) if now.get(what) != right]
+    faults += [f"{n} is missing" for n in sorted(wanted.keys() - got.keys())] + [f"{n} is not a file of this release" for n in sorted(got.keys() - wanted.keys())]
     faults += [f"{n} is there twice" for n in sorted(got) if sum(name == n for name, _ in files) > 1]
     faults += [f"{n} came back changed" for n in sorted(wanted.keys() & got.keys()) if got[n] != wanted[n]]
     faults += [f"the {what} came back changed" for what, a, b in (("title", now["name"], title), ("text", (now["body"] or "").replace("\r\n", "\n").strip(), notes.strip())) if a != b]
@@ -196,7 +200,7 @@ def publish(root, tag, folder, hub, commit, archives):
     there = hub.releases(tag)
     public, drafts = [r for r in there if not r["draft"]], [r for r in there if r["draft"]]
     if public:
-        same(hub, public[0], title, notes, built)
+        same(hub, public[0], tag, title, notes, built, False)
         return f"{title} is public already, and is what was built: {public[0]['html_url']}"
     strange = [r["author"]["login"] for r in drafts if r["author"]["login"] != US]
     if strange:
@@ -206,13 +210,15 @@ def publish(root, tag, folder, hub, commit, archives):
     new = hub.draft(tag, title, notes)
     for name in sorted(built):
         hub.add(new, name, built[name])
-    same(hub, new, title, notes, built)
+    same(hub, new, tag, title, notes, built, True)
     still()
     hub.open(new)
-    now = same(hub, new, title, notes, built)
-    if now["draft"]:
-        raise Refused(f"{title} is still a draft")
-    still()     # moved in this very moment: the release is public, and the run says so in red
+    try:
+        now = same(hub, new, tag, title, notes, built, False)
+        still()     # moved in this very moment
+    except Refused:
+        hub.close(new)     # it was public for a moment, and does not stay so
+        raise
     return f"{title} is public: {now['html_url']}"
 
 
@@ -253,6 +259,10 @@ def renew(root, write):
     text, place = json.dumps(want, indent=2) + "\n", root / "release.json"
     if place.exists() and place.read_text(encoding="utf-8") == text:
         return 0
+    known = json.loads(place.read_text(encoding="utf-8")).get("version") if place.exists() else None
+    if known and (not want or order(want["version"]) < order(known)):     # an answer that is not whole looks the same
+        print(f"release.json names {known}, and GitHub shows {want.get('version', 'no release')}: if {known} was really taken back, a person writes {{}} into release.json and runs this again")
+        return 1
     if not write:
         print(f"release.json is not the newest release, {want.get('version', 'none')}: python3 tools/release.py --newest --write")
         return 1

@@ -124,6 +124,7 @@ sys.exit(int(os.getenv('FAIL') == 'after'))
     # Isolate the production origin policy while exercising the same Git and delivery code.
     entry = ("import sys; sys.path.insert(0, 'tools'); import release; "
              "import re; release.ORIGIN = re.compile(re.escape(" + repr(str(remote)) + ")); "
+             "import os; release.drift.get = lambda url: os.environ.get('SHOWN', '').encode() or None; "
              "release.announce(*sys.argv[1:])")
 
     def release(tag, ok=False, fail=''):
@@ -151,3 +152,16 @@ sys.exit(int(os.getenv('FAIL') == 'after'))
     assert all(len(k.encode()) <= 100 and len(v[0][-1].encode()) <= 120 for k, v in events.items())
     assert 'é' * 100 in list(events.values())[-1][1]
 
+    # A version is announced when it is public, once, and not a moment before.
+    git(small, 'tag', 'v1.0.0', pin)
+    git(small, 'push', 'origin', 'v1.0.0')
+    right = {'tag_name': 'v1.0.0', 'draft': False, 'prerelease': False}
+    for shown in ('', '{}', json.dumps(right | {'draft': True}), json.dumps(right | {'prerelease': True}), json.dumps(right | {'tag_name': 'v1.0.1'})):
+        monkeypatch.setenv('SHOWN', shown)
+        release('v1.0.0')
+        assert read(log) == events, shown
+    monkeypatch.setenv('SHOWN', json.dumps(right))
+    release('v1.0.0', fail='after')     # sent, and the answer was lost
+    release('v1.0.0', True)
+    more = [v for k, v in read(log).items() if k not in events]
+    assert more == [[['--as', 'impossible/icons', 'tell', 'impossible/main', 'Icons release v1.0.0: Icon set'], f'v1.0.0 {pin}\nIcon set\n']]

@@ -101,7 +101,10 @@ jobs:
         with:
           python-version: "3.13"
       - run: python3 -m pip install --quiet -r requirements.txt
-      - run: python3 tools/release.py --out build/release
+      - uses: actions/download-artifact@v8     # the very files that were opened on the three systems; --publish builds the commit again and compares
+        with:
+          name: release
+          path: build/release
       - name: A draft, read back, then public
         env:
           GH_TOKEN: ${{ github.token }}

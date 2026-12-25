@@ -43,6 +43,7 @@ GitHub then checks the tag, tests its commit, opens the archives on Linux, a Mac
 **What do I do when it fails?** Look at [the releases](https://github.com/rizonesoft/ImpossibleIcons/releases) first.
 
 - The version is not there: nothing is public. After a fault of the network, start the failed run again: it takes its own draft away and begins anew. After a fault in the files, repair it, raise the version and tag that.
-- The version is there: it became public, and only the last look at it failed. Start the run again: it reads the release back, changes nothing and says whether it is what was built.
+- The run names a draft of a person: whoever made it takes it away, then start the run again.
+- The version is there: it became public, and only the last answer was lost. Start the run again: it reads the release back, changes nothing and says whether it is what was built.
 
 Never move a tag, and never change a release that is public. When the last look finds a difference, raise the version and release that.

@@ -19,6 +19,7 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tests")]
 import opened
+from PIL import Image
 import release as icons
 import website
 from common import release
@@ -74,7 +75,8 @@ class Archives(Folder):
         held = {kind: zipfile.ZipFile(io.BytesIO(content)) for kind, content in website.archives(ROOT, website.drawn(ROOT, website.rows(ROOT))).items()}
         names = json.loads((ROOT / "catalogue.json").read_bytes())["icons"]
         self.assertEqual(held[""].read("catalogue.json"), (ROOT / "catalogue.json").read_bytes())
-        shapes = lambda drawing: re.findall(rb'\sd="([^"]+)"', drawing)     # the colours are written in, the lines stay
+        light = {role.encode(): colours["light"].encode() for role, colours in json.loads((ROOT / "palette.json").read_bytes())["roles"].items()}
+        real = lambda drawing: re.sub(rb"palette:([a-z0-9.]+)", lambda m: light[m[1]], drawing)
         for name in names:
             pictures = {s: (ROOT / f"icons/color/{s}/{name}.png").read_bytes() for s in website.SIZES}
             for size, picture in pictures.items():
@@ -83,12 +85,18 @@ class Archives(Folder):
             for kind, path in (("", f"ico/{name}.ico"), ("ico", f"{name}.ico")):
                 made = held[kind].read(path)
                 inside = [struct.unpack_from("<BBBBHHII", made, 6 + 16 * i) for i in range(struct.unpack_from("<HHH", made)[2])]
+                self.assertEqual(struct.unpack_from("<HH", made), (0, 1))
+                self.assertTrue(all(w == h and (colours, zero, planes, bits) == (0, 0, 1, 32) for w, h, colours, zero, planes, bits, _, _ in inside))
+                with Image.open(io.BytesIO(made)) as icon:     # and a reader of ICO files that is not ours finds the same pictures
+                    self.assertEqual({w for w, _ in icon.info["sizes"]}, set(website.SIZES) - {72, 96})
+                    icon.size = (32, 32)
+                    with Image.open(io.BytesIO(pictures[32])) as same:
+                        self.assertEqual(icon.convert("RGBA").tobytes(), same.convert("RGBA").tobytes())
                 self.assertEqual({w or 256: made[at:at + size] for w, *_, size, at in inside}, {s: p for s, p in pictures.items() if s not in (72, 96)}, name)
             for variant in ("", ".24", ".16"):
                 source = next(ROOT.glob(f"icons/*/{name}{variant}.svg")).read_bytes()
                 for kind, path in (("", f"svg/{name}{variant}.svg"), ("svg", f"{name}{variant}.svg")):
-                    self.assertEqual(shapes(held[kind].read(path)), shapes(source), path)
-                    self.assertNotIn(b"palette:", held[kind].read(path))
+                    self.assertEqual(held[kind].read(path), real(source), path)
 
     def test_a_list_of_checksums_that_is_not_whole_is_a_fault(self):
         release.build(ROOT, self.root / "one", icons.archives)
@@ -171,7 +179,7 @@ class Workflow(unittest.TestCase):
         self.assertEqual(re.findall(r"- system: (\w+)-latest", jobs["opens"]), ["ubuntu", "macos", "windows"])
         self.assertIn("merge-base --is-ancestor HEAD origin/main", jobs["check"])
         self.assertIn('--check "$TAG"', jobs["check"])
-        self.assertLess(jobs["publish"].index("--out build/release"), jobs["publish"].index('--publish "$TAG" --from build/release'))
+        self.assertLess(jobs["publish"].index("actions/download-artifact@v8"), jobs["publish"].index('--publish "$TAG" --from build/release'))
         others = {name: (ROOT / f".github/workflows/{name}.yml").read_text() for name in ("drift", "pages")}
         self.assertIn("    workflows: [Release]\n    types: [completed]\n", others["drift"])
         self.assertIn("(inputs.commit || github.event_name != 'workflow_run' ||", others["pages"])     # what drift.yml tested is published after any release
