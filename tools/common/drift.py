@@ -21,8 +21,10 @@ import http.client
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import traceback
@@ -237,13 +239,27 @@ def values(row):
     return [f"{k}: {v} here, and the owner has {theirs.get(k, 'it no more')}" for k, v in ours.items() if theirs.get(k) != v]
 
 
+def twin(place):
+    """The files of this folder as they stand, in another one: what is made there touches nothing here."""
+    listed = subprocess.run(["git", "ls-files", "-coz", "--exclude-standard"], cwd=ROOT, capture_output=True, check=True).stdout
+    for name in {os.fsdecode(path) for path in listed.split(b"\0") if path}:
+        here, there = ROOT / name, place / name
+        if here.is_symlink() or here.is_file():     # not one that is deleted here, and no module
+            there.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(here, there, follow_symlinks=False)
+
+
 def made(row, repair):
-    run = lambda command: subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
-    first = run(row["check"])
-    if not first.returncode:
+    """Made and checked in a copy of the folder, so that nothing there is anybody's but the generator's. Then each file
+    comes here, as long as the one here is still what it was at the start."""
+    def run(command, folder=ROOT):
+        done = subprocess.run(command, cwd=folder, capture_output=True, text=True)
+        return done.returncode, (done.stdout + done.stderr).strip()
+    code, words = run(row["check"])
+    if not code:
         return [], [], []
-    faults = [(first.stdout + first.stderr).strip() or "its check fails"]
-    if first.returncode == os.EX_TEMPFAIL:
+    faults = [words or "its check fails"]
+    if code == os.EX_TEMPFAIL:
         raise Unreachable(faults[0])
     if not repair or "make" not in row:
         return faults, [], faults
@@ -251,27 +267,48 @@ def made(row, repair):
     lost = [f"{here}: git here does not have it as it is, so it is not made again" for here, path in zip(row["here"], paths) if path.is_symlink() or not kept(path, ours)]
     if lost:
         return faults + lost, [], faults + lost
-    before, wrote, good = {path: path.read_bytes() if path.exists() else None for path in paths}, {}, False
+    before = {path: path.read_bytes() if path.exists() else None for path in paths}
+    with tempfile.TemporaryDirectory() as place:
+        twin(Path(place))
+        code, words = run(row["make"], place)
+        if not code:
+            code, words = run(row["check"], place)
+        if code == os.EX_TEMPFAIL:
+            raise Unreachable(words or faults[0])
+        new = {path: Path(place, here) for here, path in zip(row["here"], paths)}
+        absent = [here for here, path in zip(row["here"], paths) if new[path].is_symlink() or not new[path].is_file()]
+        if code or absent:
+            faults.append("after its repair: " + (words or (f"{absent[0]} is no file" if absent else "its check fails")))
+            return faults, [], faults
+        new = {path: (made.read_bytes(), made.stat().st_mode & 0o777) for path, made in new.items()}
+    was, wrote = {path: None if data is None else blob(data) for path, data in before.items()}, []
     try:
-        done = run(row["make"])
-        wrote = {path: now(path) for path in paths}
-        second = done if done.returncode else run(row["check"])
-        good = not second.returncode
-    finally:
-        for path, data in before.items() if not good else ():     # not repaired: the files are what they were, so that no later row is made from half a repair
-            if now(path) != wrote.get(path):
-                continue     # somebody wrote it since: that stays
-            if data is None:
-                path.unlink(missing_ok=True)
-            elif now(path) != blob(data):
-                save(path, data, sure=lambda: now(path) == wrote.get(path))
-    if good:
-        WROTE.update(wrote)
-        return faults, row["here"], []
-    if second.returncode == os.EX_TEMPFAIL:
-        raise Unreachable((second.stdout + second.stderr).strip() or faults[0])
-    faults.append("after its repair: " + ((second.stdout + second.stderr).strip() or "its check fails"))
+        for path, (data, mode) in new.items():
+            if now(path) == was[path] == blob(data):
+                continue
+            path.parent.mkdir(parents=True, exist_ok=True)
+            if not save(path, data, mode, lambda: now(path) == was[path]):
+                break
+            wrote.append(path)
+        else:
+            WROTE.update({path: blob(data) for path, (data, _) in new.items()})
+            return faults, row["here"], []
+    except BaseException:
+        back(wrote, new, before)
+        raise
+    back(wrote, new, before)
+    faults.append(f"{path.relative_to(ROOT)}: it was changed here while the repair was made")
     return faults, [], faults
+
+
+def back(wrote, new, before):
+    """Half a repair is taken back, but only where what it wrote still stands."""
+    for path in wrote:
+        if now(path) == blob(new[path][0]):
+            if before[path] is None:
+                path.unlink()
+            else:
+                save(path, before[path], sure=lambda: now(path) == blob(new[path][0]))
 
 
 def live(row, built, wait=0):
