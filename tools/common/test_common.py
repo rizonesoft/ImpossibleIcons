@@ -160,7 +160,11 @@ class Pages(unittest.TestCase):
                     shell.save(place, "new")
                 self.assertEqual([(p.name, p.read_text()) for p in Path(folder).iterdir()], [("a.json", "old")], name)
             target.write_text("not mine")
-            others = {".a.json.part": "somebody's", f".a.json.{'0' * 16}.part": "of a killed run, or not"}
+            others = {".a.json.part": "somebody's", f".{'0' * 16}.site-kit-part": "of a killed run, or not"}
+            with mock.patch.object(shell.secrets, "token_hex", return_value="0" * 16):     # the name is taken, by whomever
+                (Path(folder) / f".{'0' * 16}.site-kit-part").write_text("of a killed run, or not")
+                self.assertRaises(FileExistsError, shell.save, place, "new")
+                self.assertEqual(place.read_text(), "old")
             for name, text in others.items():
                 (Path(folder) / name).write_text(text)
             real = open
@@ -426,24 +430,23 @@ class Drift(unittest.TestCase):
         def second_breaks(path, data, mode=None):
             calls.append(path)
             if len(calls) == 2:
-                (path.parent / f".{path.name}.{'a' * 16}.part").write_bytes(b"half")     # as a kill leaves it
+                (path.parent / f".{'a' * 16}.site-kit-part").write_bytes(b"half")     # as a kill leaves it
                 raise KeyboardInterrupt
             real(path, data, mode)
         with mock.patch.object(drift, "save", second_breaks), self.assertRaises(KeyboardInterrupt):
             drift.copy(self.row, True)
-        self.assertEqual({p.name: p.read_bytes() for p in (self.root / "mine").iterdir()}, {"a.svg": b"new", f".b.svg.{'a' * 16}.part": b"half", "gone.svg": b"gone"})
-        said = f"mine/.b.svg.{'a' * 16}.part: the owner does not have it, and git here does not know it"     # whose it is, a person says
-        self.assertEqual(drift.copy(self.row, True)[1:], (["mine/b.svg", "mine/gone.svg"], [said]))
-        self.assertEqual({p.name: p.read_bytes() for p in (self.root / "mine").iterdir()}, {"a.svg": b"new", "b.svg": b"b", f".b.svg.{'a' * 16}.part": b"half"})
-        self.assertEqual(drift.copy(self.row, True), ([said], [], [said]))
+        self.assertEqual({p.name: p.read_bytes() for p in (self.root / "mine").iterdir()}, {"a.svg": b"new", f".{'a' * 16}.site-kit-part": b"half", "gone.svg": b"gone"})
+        self.assertEqual(drift.copy(self.row, True)[1:], (["mine/b.svg", "mine/gone.svg"], []))
+        self.assertEqual({p.name: p.read_bytes() for p in (self.root / "mine").iterdir()}, {"a.svg": b"new", "b.svg": b"b", f".{'a' * 16}.site-kit-part": b"half"})
+        self.assertEqual(drift.copy(self.row, True), ([], [], []))
 
     def test_a_file_of_the_owner_that_looks_like_a_part_is_kept(self):
         """Whatever its name: nothing beside a file is taken away because of what it is called."""
-        names = (".a.svg.part", f".a.svg.{'0' * 16}.part", f".a.svg.{'0' * 16}.site-kit-part")
+        names = (".a.svg.part", f".{'0' * 16}.site-kit-part", "n" * 255)     # and the longest name there is
         listed = drift.tree("x/y")
         listed[1].update({f"art/{n}": listed[1]["art/a.svg"] for n in names})
         answer = drift.get
-        with mock.patch.object(drift, "tree", lambda owner: listed), mock.patch.object(drift, "get", lambda url, **_: b"new" if url.endswith("part") else answer(url)):
+        with mock.patch.object(drift, "tree", lambda owner: listed), mock.patch.object(drift, "get", lambda url, **_: b"new" if url.endswith(("part", "nnn")) else answer(url)):
             drift.copy(self.row, True)
             (self.root / "mine/a.svg").write_bytes(b"old")
             drift.copy(self.row, True)

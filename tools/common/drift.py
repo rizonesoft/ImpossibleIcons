@@ -35,7 +35,7 @@ from pathlib import Path, PurePosixPath
 from queue import Empty, SimpleQueue
 from urllib.parse import quote
 
-from common.shell import MARK, ROOT, digest, facts, save
+from common.shell import MARK, PART, ROOT, digest, facts, save
 
 SDK = "rizonesoft/ImpossibleSDK"
 KEYS = ("name", "short", "header", "kind", "line", "site", "repository")
@@ -148,6 +148,7 @@ def copy(row, repair):
         own = sorted(p for p in (ROOT / here).rglob("*") if (p.is_file() or p.is_symlink() and not p.is_dir()) and "__pycache__" not in p.parts and "node_modules" not in p.parts)
         whole |= {str(p.relative_to(ROOT)): f"{source}/{p.relative_to(ROOT / here)}" for p in own}
         whole |= {here + p.removeprefix(source): p for p in there if p.startswith(source + "/")}
+    whole = {here: source for here, source in whole.items() if source in there or here in ours or not PART.fullmatch(PurePosixPath(here).name)}     # what a killed run left is no fault and is not deleted
     if not any(source in there for source in (*pairs.values(), *whole.values())):
         return ["its source is gone"], [], ["its source is gone"]
     faults, left, gone, fetch, links = [], [], [], {}, []
