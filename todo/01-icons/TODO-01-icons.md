@@ -46,6 +46,7 @@ title: "TODO-01 -- Impossible Icons"
 | 10 | §10 | Icon theme for Linux, Mac files and a Windows pack | §4 | [ ] |
 | 11 | §11 | Picture for shared links on GitHub | -- | [ ] |
 | 12 | §12 | App icons embedded by the SDK build | §1 | [ ] |
+| 13 | §13 | Panel, copying and downloads that hold | §1 | [ ] |
 
 ## 1. Outside review of the first version
 
@@ -55,7 +56,7 @@ title: "TODO-01 -- Impossible Icons"
 
 The first version (2026-12-23) was built in one go: the website, the guides, the drift check, the workflows and the copy of the site kit in `tools/common/`. This section has it read by the pinned reviewer and repairs what it finds, before anything is built on it. Codex read all four new repositories once on 2026-12-23 (40 findings); the true ones about the code were repaired the same day and those about the plan are in the sections below, so this section reads the state after that.
 
-**Corrected 2026-12-25:** the plan review found fourteen gaps; the items below hold their answers.
+**Corrected 2026-12-25:** two plan reviews found the gaps that the items below answer; what they found in the panel, the copying and the downloads of the website is §13. `git/trees/main` answers with the id of the commit (measured on two repositories against `git ls-remote`), and every file is compared with the digest of that list wherever it came from.
 
 **Corrected 2026-12-25:** the outside reviews of Sounds and Wallpapers read the same kit and asked for repairs here (Heliograph 1798078785818285-a05278, 1798079822149108-db1341, 1798088641796309-bc03b7, 1798128430702616-6df4a3, 1798143274864256-ea7fc1, 1798143274925900-6cae63, 1798143274963978-173098, 1798143275025030-bb5a54, 1798145094070929-90e63d). They are the first items below, grouped by cause. Two points were already so: a member without a website is not in the README (`tools/common/readme.py`, `family` takes members with a `site`), and GitHub answers `git/trees/main` with the id of the commit, so files are asked for at that commit.
 
@@ -70,24 +71,22 @@ The first version (2026-12-23) was built in one go: the website, the guides, the
 2. Repair in `tools/common/` what Impossible Sounds and Impossible Wallpapers found there. Done when: each point of their requests has a test that failed first, or evidence that it is not so.
 3. Repair each true finding of the review at its source. Done when: every blocking finding has a test that failed first.
 
-- [ ] Write every kept file whole through one `save()` in `tools/common/shell.py`: `README.md`, `family.json`, a copied file and a report. Done when: a test makes each write step raise and (full disk, no right, failed replace) each old file is whole, the error is said, nothing stays beside it and the next run completes; a left part file is never counted as the owner's. Cheaper substitute: `write_text` over the old file.
+- [ ] Write every kept file whole through one `save()` in `tools/common/shell.py`: `README.md`, `family.json`, a copied file and a report. Done when: a test makes each write step raise and (full disk, no right, failed replace) each old file is whole, the error is said, nothing stays beside it and the next run completes, also when a copy of many files breaks off between two of them (the set is whole again after that run, and each file is whole all the time); a left part file is never counted as the owner's. Cheaper substitute: `write_text` over the old file.
 - [ ] Swap the built website for the old one in one step (`RENAME_EXCHANGE`) in `write()` of `tools/common/shell.py`. Done when: a test kills the build at each step and a whole website stands at its place each time, each failed operation keeps the old one and the next build completes, and a folder that is not this repository's built website, or holds a link, a file its `site.json` does not name or one whose content is not the recorded digest, is refused untouched. Cheaper substitute: two renames.
 - [ ] Check every answer from outside in `tools/common/drift.py` before it is used. Done when: HTML, a list, an empty object, a path that leads away, a link, a cut-off list, an endless or cut-off answer and a list of members that is not whole each give a named state, change no file, and the other rows are still looked at. Cheaper substitute: one broad `except` that says in step.
 - [ ] Let no check of `tools/common/` pass without looking. Done when: `--live-only` without `--built` or without a live row is refused, a website passes only when all its files are right in one round, a `made` check that exits 75 is unreachable, `links()` sees scripts and relative addresses and no `data-id`, and `renew()` refuses marks that are missing, twice or crossed. Cheaper substitute: a longer regular expression.
-- [ ] Say in the issue of `tools/common/issue.py` what lasts. The reports of the last three finished runs of `drift.yml` are the memory (their artifact `drift`, read with `gh run download`); a run without a report, or one that reached the source, ends the row of misses. Done when: a source that four looks in a row could not reach is named, three or a broken row are not, one that answers again closes the issue, a website that differed closes the issue only when `needs.site.outputs.proven` says that this commit was read back (tested for superseded, skipped, failed and proven), and `main()` is tested with a made-up `gh` for create, edit, close and nobody could look. Cheaper substitute: a test of `settle()` alone.
+- [ ] Say in the issue of `tools/common/issue.py` what lasts. The reports of the last three finished runs of `drift.yml` are the memory (their artifact `drift`, read with `gh run download`); a run without a report, or one that reached the source, ends the row of misses. Done when: a source that four looks in a row could not reach is named, three or a broken row are not, a memory that cannot be read names nothing, closes nothing and is said as a warning, one that answers again closes the issue, a website that differed closes the issue only when `needs.site.outputs.proven` says that this commit was read back (tested for superseded, skipped, failed and proven, and the way of that word from the step to the issue in `tests/test_workflows.py`), and `main()` is tested with a made-up `gh` for create, edit, close and nobody could look. Cheaper substitute: a test of `settle()` alone.
 - [ ] Hold a repair of `.github/workflows/drift.yml` to the paths of its rows with the program of the commit it started from (`tools/common/repairs.py`, taken from Impossible Wallpapers). Done when: a test runs the steps of the job `propose` as they stand in `drift.yml` in a scratch repository, and a patch that widens its own rows, a mixed one and a link are refused before a commit, and a right one is committed. Cheaper substitute: the list that the copied program writes itself.
-- [ ] Make `tools/common/browser/check.mjs` and `serve.mjs` hold: two pages at a time, all closed after a fault, lazy pictures loaded, `/%` answers 400, one trace for each engine that found a fault, each fault with its engine, page, width and theme, and WebKit in a container by `tools/common/browser/all.sh`. Done when: `node --test tools/common/browser/check.test.mjs` proves each in every engine of `ENGINES` (Chromium alone without it), `pages.yml` runs it in all three and keeps the traces of a red run, and `all.sh` ran here. Cheaper substitute: a reading of the code.
+- [ ] Make `tools/common/browser/check.mjs` and `serve.mjs` hold: two pages at a time, all closed after a fault, lazy pictures loaded, `/%` answers 400, a missing `tools/browser/product.mjs` is a fault, one trace for each engine that found a fault, each fault with its engine, page, width and theme, and WebKit in a container by `tools/common/browser/all.sh`. Done when: `node --test tools/common/browser/check.test.mjs` proves each in every engine of `ENGINES` (Chromium alone without it), `pages.yml` runs it in all three and keeps the traces of a red run, and `all.sh` ran here. Cheaper substitute: a reading of the code.
 - [ ] Close the menu of a phone with Escape in `tools/common/site/frame.js` and give the focus back to its button. Done when: `check.test.mjs` opens it, moves the focus inside, presses Escape and finds it hidden, `aria-expanded` false and the focus on the button, opens it again, and Escape with a closed menu moves no focus. Cheaper substitute: a click outside alone.
 - [ ] Prove the kit on Cursors, Wallpapers, Sounds and Screensavers in scratch clones before it is offered. Done when: the kit is copied into each clone, `diff -r` finds it equal to the candidate, `python3 -m unittest tests.test_site` passes there, the record names both commits, and `helio ask` names the commit to copy. Cheaper substitute: the tests of this repository alone.
 - [ ] Give the reviewer the whole of `tools/website.py`, `tools/readme.py` and `tools/drift.py` with this repository's promises from `README.md`. Done when: each finding is recorded with the commit it was read at, as true or false with its evidence, and the repair of each true one. Cheaper substitute: a review of the last diff alone.
 - [ ] Do the same for `site/` in a browser at 390 and 1280 pixels, light and dark, with `node tools/common/browser/check.mjs build/site --every --pictures build/pictures`. Done when: the pictures of all pages are looked at and each visible fault is a finding. Cheaper substitute: the check alone, without looking.
-- [ ] Say in the panel of `site/icons.js` that an icon loads, and lead to its own page when it cannot be loaded. Done when: `tools/browser/product.mjs` holds back, breaks and garbles the answer, and finds the status, the link and a panel that works at the next click. Cheaper substitute: a panel that stays empty.
-- [ ] Prove in `tools/browser/product.mjs` what `design/SPEC.md` promises: `/`, the arrows, categories with their counts, every size, an address that brings all of it back, light or dark after a reload and without storage, and pages and downloads without scripts. Done when: each has an assertion that fails when its code is taken out. Cheaper substitute: the ends of the slider alone.
 - [ ] Break each promise of `family.json` on purpose in a scratch clone: a changed copy, a deleted one, an old README, an old page, a colour, the box on GitHub, a member and an address. Done when: `tools/drift.py` names each, repairs what it may, leaves the rest to a person, and a second look finds the repaired ones in step. Cheaper substitute: reading the code.
-- [ ] Prove the workflows of `.github/workflows/` on GitHub: a red test holds the site back, also when `pages.yml` is started by hand, and a planted drift is repaired by `drift.yml`. Done when: the record names each run with its commit, the result of each job, the content after the repair and a clean second look. Cheaper substitute: a run on this computer.
+- [ ] Prove the workflows of `.github/workflows/` on GitHub: a red test holds the site back, also when `pages.yml` is started by hand (`tests/test_workflows.py` runs that step for failed, pending, absent and passed tests), and a planted drift is repaired by `drift.yml`. Done when: the record names each run with its commit, the result of each job, the content after the repair and a clean second look. Cheaper substitute: a run on this computer.
 - [ ] Commit: `review: faults of the first version repaired`
 
-**Test checkpoint:** `python3 -m pytest -q tests` and `node --test tools/common/browser/check.test.mjs` exit 0, and the new tests fail when their production change is reverted.
+**Test checkpoint:** `python3 -m pytest -q tests`, `tools/common/browser/all.sh --test` and `tools/common/browser/all.sh build/site` on a fresh build exit 0, and the new tests fail when their production change is reverted.
 
 ## 2. Releases with a version and checksums
 
@@ -339,6 +338,35 @@ Decided on 2026-12-24 (Oliver Grant, on Impossible Brand's answer 17980858049775
 - [ ] Commit: `consumers: app icons in the SDK build`
 
 **Test checkpoint:** `gh pr view --repo rizonesoft/ImpossibleSDK impossible-icons/app-icon --json state -q .state` prints `OPEN` or `MERGED`.
+
+## 13. Panel, copying and downloads that hold
+
+The two plan reviews of §1 (2026-12-25) read the website and found states nobody had planned: an answer that does not come, an address whose icon is not in the shown list, a clipboard that refuses, an archive that lacks files.
+
+**Phase:** 0
+**Needs:** none
+**Surface:** yes
+**Fidelity:** `design/SPEC.md`
+**Job:** A visitor opens an icon, copies or takes it, and always knows what happened, also on a phone and on a bad line.
+**Treatment:** the same page and panel, with a line that says what happens and a way on.
+**Chrome:** the frame of `tools/common/site/`, the panel and the buttons of `site/icons.css`.
+**Threat model:** Chromium, Firefox and WebKit as `tools/common/browser/package.json` names them, on Linux; one visitor, many quick presses; the network may be slow, broken or answer with another page; the clipboard and the storage may refuse; scripts may be off.
+
+**Build order:**
+
+1. Repair `site/icons.js` and `site/copy.js`. Done when: the scenarios below pass in three browsers.
+2. Prove the archives in `tests/test_site.py`. Done when: a dropped file fails it.
+
+- [ ] Say in the panel of `site/icons.js` that an icon loads, and lead to its own page when it cannot be loaded. Done when: `tools/browser/product.mjs` holds back, breaks and garbles the answer, and finds the status, the link and a panel that works at the next click. Cheaper substitute: a panel that stays empty.
+- [ ] Take only the answer to the last press in `site/icons.js`: end the one before (`AbortController`), and check that the page is of the icon asked for. Done when: `tools/browser/product.mjs` holds answers back so that they come in the wrong order (A, B, A), closes while one loads and answers with another icon's page, and the panel shows the last one asked or the fault. Cheaper substitute: a comparison of names.
+- [ ] Walk through all icons in `site/icons.js` when the open one is not among the shown, and give the focus to the search when its cell is not there. Done when: `/?q=folder&in=files&size=32&on=dark#folder_music` opens, both arrows lead on, closing leaves the focus on something visible, and the address keeps its view. Cheaper substitute: buttons that do nothing.
+- [ ] Say in `site/copy.js` what happened, to see and to hear: copied, refused by the browser, or not loaded, with the text selected to copy by hand when the clipboard refuses. Done when: `product.mjs` reads the clipboard after a copy of the SVG and of the code, on the page and in the panel, and finds each of the three words and a second try that works. Cheaper substitute: a changed `aria-label`.
+- [ ] Compare the archives with `catalogue.json` in `tests/test_site.py`: every name, drawing, size and licence, byte for byte the single download. Done when: one file left out of `build()` in `tools/website.py` fails the test. Cheaper substitute: the test for real colours alone.
+- [ ] Prove in `tools/browser/product.mjs` what `design/SPEC.md` promises: `/`, the arrows, categories with their counts, every size, an address that brings all of it back, light or dark after a reload and without storage, and pages and downloads without scripts. Done when: each has an assertion that fails when its code is taken out. Cheaper substitute: the ends of the slider alone.
+- [ ] Look at the open panel at 390 and 1280 pixels, light and dark: pictures by `product.mjs` in the folder of `--pictures`, and its buttons, `More like it`, own page and tools that stay on top while the icons scroll. Done when: each has an assertion on the icon that is asked for and the pictures are looked at. Cheaper substitute: the one picture at 1280.
+- [ ] Commit: `site: the panel, copying and the downloads hold`
+
+**Test checkpoint:** `tools/common/browser/all.sh build/site` on a fresh build and `python3 -m unittest tests.test_site` exit 0, and each scenario fails when its code in `site/` is taken out.
 
 ## Verification
 

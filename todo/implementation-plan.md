@@ -8,11 +8,12 @@ Format and rules: `todo/README.md`. Run sections with the `process-plan`, `proce
 
 ### Phase 0: First version proven
 
-Sections: 1 | Checklist items: 16
+Sections: 2 | Checklist items: 22
 
-| Status | Reference  | Deliverable                         | Needs | Items |
-| ------ | ---------- | ----------------------------------- | ----- | ----- |
-| [ ]    | D01 T01 §1 | Outside review of the first version | none  | 16    |
+| Status | Reference   | Deliverable                            | Needs | Items |
+| ------ | ----------- | -------------------------------------- | ----- | ----- |
+| [ ]    | D01 T01 §1  | Outside review of the first version    | none  | 14    |
+| [ ]    | D01 T01 §13 | Panel, copying and downloads that hold | none  | 8     |
 
 ### Phase 1: Releases, requests, sizes and family
 
@@ -53,6 +54,6 @@ Sections: 1 | Checklist items: 2
 | ------ | ----------- | ---------------------------------- | -------- | ----- |
 | [ ]    | D01 T01 §11 | Picture for shared links on GitHub | operator | 2     |
 
-Progress: 0/12 verified sections, 1 ready to run now.
+Progress: 0/13 verified sections, 1 ready to run now.
 
-Checklist: 0/73 items completed (includes Commit items).
+Checklist: 0/79 items completed (includes Commit items).
