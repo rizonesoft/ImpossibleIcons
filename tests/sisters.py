@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RECORD = ROOT / "docs/reviews/site-kit.json"
 SISTERS = {"Cursors": "ImpossibleCursors", "Screensavers": "Screensavers", "Sounds": "ImpossibleSounds", "Wallpapers": "ImpossibleWallpapers"}
 KIT = "tools/common"
-ASK = re.compile(r"impossible/icons to impossible/(\w+)  request (?:open|taken by \S+|done by \S+): Site kit: copy tools/common of Icons ([0-9a-f]{7,40})(?: \(newer than [0-9a-f]+\))?$", re.M)
+ASK = re.compile(r"\| (\S+)  \S+Z  impossible/icons to impossible/(\w+)  request (?:open|taken by \S+|done by \S+): Site kit: copy tools/common of Icons ([0-9a-f]{7,40})(?: \(newer than [0-9a-f]+\))?")
 OWNER = "https://github.com/rizonesoft"
 
 
@@ -70,9 +70,10 @@ def faults(record, offered):
 
 def asked(record, number, show):
     """The sister that a request is for, read back. Its subject, and nothing else, says which commit is to be copied."""
-    ask = ASK.search(show(number))
-    name = ask and ask[1].capitalize()
-    if name not in SISTERS or not record["commit"].startswith(ask[2]):
+    lines = [line for line in show(number).splitlines() if line.startswith("|")]     # the first is its header; what follows it, it may quote
+    ask = ASK.fullmatch(lines[0]) if lines else None
+    name = ask and ask[2].capitalize()
+    if name not in SISTERS or ask[1] != number or not record["commit"].startswith(ask[3]):
         raise SystemExit(f"sisters: {number} is no request with the subject 'Site kit: copy tools/common of Icons {record['commit'][:7]}'")
     return name
 
