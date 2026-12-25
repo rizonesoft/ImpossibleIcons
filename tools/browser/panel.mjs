@@ -192,7 +192,10 @@ async function pictures({browser, engine, address, say, shots}) {
   const files = (await (await still.request.get(address + '/site.json')).json()).files, wanted = Object.keys(files).filter(f => /^(ico|svg|png\/\d+)\/mail\.(.*)$/.test(f)).sort();
   const led = (await still.locator('.get a[download]').evaluateAll(all => all.map(a => a.getAttribute('href').slice(1)))).sort();
   if (wanted.length < 13 || wanted.join() !== led.join()) tell(`${engine}: without scripts the page of an icon leads to ${led} and not to ${wanted}`);
-  for (const file of led) if (createHash('sha256').update(await (await still.request.get(`${address}/${file}`)).body()).digest('hex') !== files[file]) tell(`${engine}: without scripts ${file} is another file`);
+  for (const file of led) {
+    const answer = await still.request.get(`${address}/${file}`);
+    if (!answer.ok() || createHash('sha256').update(await answer.body()).digest('hex') !== files[file]) tell(`${engine}: without scripts ${file} is not there or is another file`);
+  }
   await plain.close();
 
   // The open panel on a phone and on a desk, by day and by night: its buttons stay while it scrolls, and what it leads to is right.

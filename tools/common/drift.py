@@ -264,10 +264,11 @@ def made(row, repair):
     if not repair or "make" not in row:
         return faults, [], faults
     paths, ours = [ROOT / here for here in row["here"]], known(row["here"])
-    lost = [f"{here}: git here does not have it as it is, so it is not made again" for here, path in zip(row["here"], paths) if path.is_symlink() or not kept(path, ours)]
+    before = {path: path.read_bytes() if path.exists() else None for path in paths}     # read once: what git is asked about is what may be replaced
+    was = {path: None if data is None else blob(data) for path, data in before.items()}
+    lost = [f"{here}: git here does not have it as it is, so it is not made again" for here, path in zip(row["here"], paths) if path.is_symlink() or was[path] not in (None, ours.get(here), WROTE.get(path))]
     if lost:
         return faults + lost, [], faults + lost
-    before = {path: path.read_bytes() if path.exists() else None for path in paths}
     with tempfile.TemporaryDirectory() as place:
         twin(Path(place))
         code, words = run(row["make"], place)
@@ -281,7 +282,7 @@ def made(row, repair):
             faults.append("after its repair: " + (words or (f"{absent[0]} is no file" if absent else "its check fails")))
             return faults, [], faults
         new = {path: (made.read_bytes(), made.stat().st_mode & 0o777) for path, made in new.items()}
-    was, wrote = {path: None if data is None else blob(data) for path, data in before.items()}, []
+    wrote = []
     try:
         for path, (data, mode) in new.items():
             if now(path) == was[path] == blob(data):

@@ -576,6 +576,11 @@ class Drift(unittest.TestCase):
             found = drift.look(now, mock.Mock(repair=True))
             self.assertEqual((found["repaired"], made.read_text()), ([], "mine"), (code, first))
         made.write_text("old")
+        for name in ("known", "blob"):     # somebody writes at once after git was asked, or after the file was looked at
+            made.write_text("old")
+            with mock.patch.object(drift, name, lambda *all, step=getattr(drift, name): (step(*all), made.write_text("mine"))[0]):
+                self.assertEqual((drift.look(row(""), mock.Mock(repair=True))["repaired"], made.read_text()), ([], "mine"), name)
+        made.write_text("old")
         # Nobody writes: what is wrong or half done in the copy never comes here, and a second file that was changed takes the first one back.
         seen = row(f"raise SystemExit(Path({str(made)!r}).read_text() != 'old')")
         self.assertEqual((drift.look(seen, mock.Mock(repair=True))["repaired"], made.read_text()), (["made"], "new"), "the file here changes before the copy is right")
