@@ -47,6 +47,7 @@ title: "TODO-01 -- Impossible Icons"
 | 11 | §11 | Picture for shared links on GitHub | -- | [ ] |
 | 12 | §12 | App icons embedded by the SDK build | §1 | [ ] |
 | 13 | §13 | Panel, copying and downloads that hold | §1 | [ ] |
+| 14 | §14 | Large copies that go on where they stopped | §1 | [ ] |
 
 ## 1. Outside review of the first version
 
@@ -367,6 +368,26 @@ The two plan reviews of §1 (2026-12-25) read the website and found states nobod
 - [ ] Commit: `site: the panel, copying and the downloads hold`
 
 **Test checkpoint:** `tools/common/browser/all.sh build/site` on a fresh build and `python3 -m unittest tests.test_site` exit 0, and each scenario fails when its code in `site/` is taken out.
+
+## 14. Large copies that go on where they stopped
+
+The completion review of §1 (2026-12-25, gaps 5 and 6) held `tools/common/drift.py` against rsync: a repair that breaks off fetches all again, and says nothing while it works. The lists of the family are a few megabytes, so this costs seconds today.
+
+**Phase:** 3
+**Needs:** none
+**Surface:** no
+**Threat model:** Linux (WSL and GitHub's runner), Python 3.13 or newer. One run writes at a time; a run killed at any point leaves the old files whole. What an earlier run kept is checked like an answer from outside before it is used.
+
+**Build order:**
+
+1. Keep what was fetched and checked. Done when: a second run asks only for the rest.
+2. Say what is being done. Done when: a line comes within a second.
+
+- [ ] Keep each fetched file under its Git digest in `build/drift/` in `copy()` of `tools/common/drift.py`, check it again before it is used, and take the folder away when the row is done. Done when: a test breaks off the third of five downloads, the next run asks only for the last three, and a kept file that was changed is fetched again. Cheaper substitute: writing half of a list.
+- [ ] Say on the error stream of `tools/common/drift.py` which row is looked at, and how many of its files have come. Done when: a test with slow answers reads the name of the row before the first answer and a count while files come. Cheaper substitute: a dot for each file.
+- [ ] Commit: `Site kit: a large copy goes on where it stopped`
+
+**Test checkpoint:** `python3 -m unittest tests.test_site` exits 0 and the new tests fail with the old `copy()`.
 
 ## Verification
 

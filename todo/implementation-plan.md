@@ -39,12 +39,13 @@ Sections: 3 | Checklist items: 15
 
 ### Phase 3: Own folders and whole systems
 
-Sections: 2 | Checklist items: 10
+Sections: 3 | Checklist items: 13
 
 | Status | Reference   | Deliverable                                        | Needs | Items |
 | ------ | ----------- | -------------------------------------------------- | ----- | ----- |
 | [ ]    | D01 T01 §9  | Folder of your own                                 | none  | 5     |
 | [ ]    | D01 T01 §10 | Icon theme for Linux, Mac files and a Windows pack | none  | 5     |
+| [ ]    | D01 T01 §14 | Large copies that go on where they stopped         | none  | 3     |
 
 ### Phase 99: Manual, operator only
 
@@ -54,6 +55,6 @@ Sections: 1 | Checklist items: 2
 | ------ | ----------- | ---------------------------------- | -------- | ----- |
 | [ ]    | D01 T01 §11 | Picture for shared links on GitHub | operator | 2     |
 
-Progress: 0/13 verified sections, 1 ready to run now.
+Progress: 0/14 verified sections, 1 ready to run now.
 
-Checklist: 13/79 items completed (includes Commit items).
+Checklist: 13/82 items completed (includes Commit items).

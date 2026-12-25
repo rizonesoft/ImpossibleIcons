@@ -35,16 +35,16 @@ Its outside review named eight faults of the kit as it was at 5b13f03. Points 1,
 
 ## The kit in the other repositories
 
-The kit of 2f8b515 was copied into a scratch clone of each; `diff -r` found it equal.
+The kit of bb6f038 was copied into a scratch clone of `main` of each; `diff -r` found it equal.
 
-| Repository | Commit | Tests of the website |
+| Repository | Commit | `python3 -m unittest` |
 | --- | --- | --- |
-| Impossible Sounds | 701a176 | 44 passed |
-| Impossible Wallpapers | 260d659 | 44 passed |
-| Impossible Screensavers | f08f554 | 51 passed (`Drift`, `Site`, `Flash`) |
-| Impossible Cursors | 89be292 | 53 of 54 passed |
+| Impossible Cursors | 9dafbbd | `tests.test_site`: 55 passed |
+| Impossible Sounds | e71788a | `tests.test_site`: 45 passed |
+| Impossible Wallpapers | d3058eb | `tests.test_site`: 45 passed |
+| Impossible Screensavers | d43b6c7 | `Drift`, `Site` and `Flash` of `tests.test_site`: 52 passed |
 
-The one of Cursors, `test_the_archive_for_windows_holds_what_its_installer_names`, fails in the same way in a clone of 89be292 with the kit it had, so it is not from here; Cursors was told. At 6ffc85d all 44 passed with the kit of b5d0585. All four were asked to copy 2f8b515 (helio 1798171552837422-9a8e52, 1798171553428817-62d871, 1798171554214143-017023 and the one to Screensavers).
+One test of Cursors failed before with the kit of 2f8b515, at their 89be292, also with the kit they had there. They repaired it in between. All four were asked to copy 2f8b515 (helio 1798171552837422-9a8e52, 1798171553428817-62d871, 1798171554214143-017023, 1798171574530428-51a66d), and then told of bb6f038.
 
 ## The workflows on GitHub
 
