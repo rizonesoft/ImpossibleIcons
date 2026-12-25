@@ -3,7 +3,7 @@
   "commit": "ac15655e716ea3ff76dedbe07aae3d60cee29d3a",
   "sisters": {
     "Cursors": {
-      "commit": "ab543896880881528a8d9c94013fcc061275f2ff",
+      "commit": "9f8b1ef5d57c50b9851c61d41b758019735e488b",
       "passed": 57,
       "asked": "1798176656154813-a963f5"
     },
@@ -18,7 +18,7 @@
       "asked": "1798176656045251-536953"
     },
     "Wallpapers": {
-      "commit": "ce3b3ccc0f6e18dcb7447de94c57a1f7dd5a11f4",
+      "commit": "7ca7cc37c482e3168f6090f6c9d13779286d064e",
       "passed": 46,
       "asked": "1798176656110149-8969cd"
     }
