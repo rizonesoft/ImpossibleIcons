@@ -18,6 +18,7 @@ import os
 import re
 import sys
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from common import drift
@@ -30,6 +31,12 @@ CATALOGUE, CONSUMERS, OWN = "catalogue.json", "consumers.json", "design/asked.js
 NAME = "[a-z0-9]+(?:_[a-z0-9]+)*"
 SIZES = {"large", "24", "16"}     # the three drawings that every icon has, wherever it is owned
 TAKEN = re.compile(rf"icons/(?:color/\d+/({NAME})\.png|(?:apps|src)/({NAME})(?:\.\d+)?\.svg)")
+
+
+def tell(words):
+    """How far it is, for a person who waits. tools/drift.py keeps what a check prints, so it hears nothing of this."""
+    if sys.stderr.isatty():
+        print(words, file=sys.stderr, flush=True)
 
 
 class Look:
@@ -46,12 +53,20 @@ class Look:
             if str(error) not in self.silent:
                 self.silent.append(str(error))
 
-    def tree(self, owner):
-        if owner not in self.read:
+    def ask(self, repositories):
+        """All at once, and each one once: a silent one takes long to give up, and the others do not wait for it."""
+        def one(owner):
+            tell(f"asking {owner}")
             try:
-                self.read[owner] = drift.tree(owner)
-            except drift.Unreachable as error:     # asked once: a second try would wait as long again
-                self.read[owner] = error
+                seen = drift.tree(owner)
+            except drift.Unreachable as error:
+                seen = error
+            tell(f"{owner}: {'no answer' if isinstance(seen, Exception) else 'read'}")
+            return owner, seen
+        with ThreadPoolExecutor(8) as pool:
+            self.read.update(pool.map(one, dict.fromkeys(repositories)))
+
+    def tree(self, owner):
         if isinstance(self.read[owner], drift.Unreachable):
             raise self.read[owner]
         return self.read[owner][1]
@@ -128,7 +143,7 @@ def family(look, elsewhere):
                 continue
             consumer, path = row["consumer"], row["from"]
             name = TAKEN.fullmatch(path)
-            asks = f"{place}, {consumer}" if isinstance(consumer, str) else None
+            asks = f"{place}, {consumer}" if isinstance(consumer, str) and re.fullmatch(r"[\w.-]+", consumer) else None
         except (KeyError, TypeError):
             look.faults.append(f"{place}: the row {row!a:.150} cannot be read")
             continue
@@ -146,11 +161,10 @@ def family(look, elsewhere):
             look.faults.append(f"{place}: {consumer} has no row for its icon. Add one there, or name the owner of its icon in {OWN}")
 
 
-def owners(look, elsewhere):
+def owned(look, name, own):
     """An icon that another repository owns has to stand there."""
-    for name, own in sorted(elsewhere.items()):
-        there = look.tree(own["owner"])
-        look.faults += [f"{name}: {own['owner']} owns it, and has no {path}" for path in own["files"].values() if there.get(path, (None, None))[1] is None]
+    there = look.tree(own["owner"])
+    look.faults += [f"{name}: {own['owner']} owns it, and has no {path}" for path in own["files"].values() if there.get(path, (None, None))[1] is None]
 
 
 def load(path, right):
@@ -170,7 +184,7 @@ def words(*values):
 
 
 def lists():
-    here = load(CATALOGUE, lambda said: said["icons"] and words(*said["icons"]))["icons"]
+    here = load(CATALOGUE, lambda said: said["icons"] and words(*said["icons"]) and all(isinstance(row, dict) for row in said["icons"].values()))["icons"]
     said = load(CONSUMERS, lambda said: any(entry["kind"] == "program" for entry in parse_consumers(json.dumps(said))))
     programs = [entry["name"] for entry in said["consumers"] if entry["kind"] == "program"]
     known = load(OWN, lambda said: all(words(name, own["owner"], own["why"], *own["files"].values()) and set(own["files"]) == SIZES and len(set(own["files"].values())) == len(SIZES) for name, own in said["elsewhere"].items())
@@ -193,11 +207,13 @@ def main(given=None):
     look = Look()
     for name in programs:
         look.asks[name.lower()].add(f"{CONSUMERS}, {name}")
+    look.ask([SYSTEM, SDK, *(own["owner"] for own in elsewhere.values())])
     look.at(packed)
     look.at(pictures)
     look.at(family, elsewhere)
     everybody = not look.silent     # who asks is known: an owner that is silent asks for nothing
-    look.at(owners, elsewhere)
+    for name, own in sorted(elsewhere.items()):
+        look.at(owned, name, own)
     faults, stays = look.faults, Counter(name for group in groups for name in group["icons"])
     for name, places in sorted(look.asks.items()):
         if name in elsewhere:

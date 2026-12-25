@@ -4,6 +4,7 @@ import os
 import shutil
 import subprocess
 import sys
+import threading
 from pathlib import Path
 
 import pytest
@@ -104,7 +105,7 @@ LIST = f'{asked.SDK} {asked.LIST}'
     ('start', ['consumers.json, Start']), ('mail', [f'{asked.SYSTEM} {asked.PICTURES}{{48,256}}/mail.png', f'{asked.SYSTEM} {asked.TABLE}']),
     ('calculator', ['consumers.json, Calculator', f'{LIST}, Calculator'])])
 def test_a_missing_icon_is_named_with_each_place(world, capsys, name, places):
-    icons = dict.fromkeys(n for n in NAMES if n != name)
+    icons = {n: {} for n in NAMES if n != name}
     world.write(asked.CATALOGUE, {'icons': icons})
     code, said = look(capsys)
     assert (code, said[:-1]) == (1, [f"{name}: is not here, asked for by {'; '.join(places)}. Draw it, or name its owner in design/asked.json"])
@@ -136,7 +137,7 @@ def rows(world, change):
     (lambda w: w.files[asked.SYSTEM].update({asked.PICTURES + '16/a b.png': ''}), "16/a b.png': is no picture of an icon"),
     (lambda w: w.files[asked.SDK].update({asked.LIST: '{"members": '}), 'is no list of members and rows'),
     (lambda w: w.swap(asked.SDK, asked.LIST, '{"members":', '{"members": [], "members":'), 'is no list of members and rows'),
-    (lambda w: rows(w, lambda s: s['rows'].insert(0, ROWS[0] | {'consumer': []})), 'names no program'),
+    *((lambda w, consumer=consumer: rows(w, lambda s: s['rows'].insert(0, ROWS[0] | {'consumer': consumer})), 'names no program') for consumer in ([], '', ' ', 'a b')),
     (lambda w: rows(w, lambda s: s['rows'].append(ROWS[0] | {'from': 'icons/color/64/heliograph.png'})), 'gives heliograph to rizonesoft/Heliograph, and ' + asked.SDK),
     (lambda w: rows(w, lambda s: s.update(members=[])), 'no program is in it'),
     (lambda w: rows(w, lambda s: s['members'].append({'kind': 'program'})), "the member {'kind': 'program'} cannot be read"),
@@ -178,6 +179,32 @@ def test_an_owner_that_is_silent_hides_no_icon_that_nobody_asks_for(world, capsy
     assert code == 1 and said[0].startswith('home: nobody asks for it') and len(said) == 3
 
 
+def test_an_owner_that_is_silent_hides_no_other_owner(world, capsys):
+    own = OWN['elsewhere']['heliograph']
+    world.write(asked.OWN, OWN | {'elsewhere': {'heliograph': own, 'start': own | {'owner': 'rizonesoft/Start'}}})
+    world.write(asked.CATALOGUE, {'icons': {n: {} for n in NAMES if n != 'start'}})
+    world.silent.add('rizonesoft/Heliograph')
+    world.files['rizonesoft/Start'] = {'icon.svg': 'x', 'icon-24.svg': 'x'}
+    code, said = look(capsys)
+    assert (code, said[:-1]) == (1, ['start: rizonesoft/Start owns it, and has no icon-16.svg', 'not looked at: rizonesoft/Heliograph: no answer'])
+
+
+def test_the_repositories_are_asked_side_by_side(world, capsys, monkeypatch):
+    all_here = threading.Barrier(len(world.files), timeout=20)     # breaks when they come one after the other
+    monkeypatch.setattr(drift, 'tree', lambda owner: all_here.wait() is None or world.tree(owner))
+    assert look(capsys)[0] == 0
+
+
+def test_a_person_who_waits_is_told_and_drift_is_not(world, capsys, monkeypatch):
+    world.silent.add(asked.SDK)
+    asked.main([])
+    assert capsys.readouterr().err == ''
+    monkeypatch.setattr(sys.stderr, 'isatty', lambda: True, raising=False)
+    asked.main([])
+    said = capsys.readouterr().err.splitlines()
+    assert said[0].startswith('asking ') and f'{asked.SDK}: no answer' in said and f'{asked.SYSTEM}: read' in said and len(said) == 2 * len(world.files)
+
+
 def test_a_silent_source_is_asked_once(world, monkeypatch):
     asks = []
     monkeypatch.setattr(drift, 'tree', lambda owner: asks.append(owner) or world.tree(owner))
@@ -196,10 +223,17 @@ def test_a_fault_is_a_fault_when_another_source_is_silent(world, capsys, owner):
 
 
 @pytest.mark.parametrize('path', [asked.CATALOGUE, asked.CONSUMERS, asked.OWN])
-@pytest.mark.parametrize('text', [None, '', '{', '[]', '{"icons": {}, "consumers": [], "elsewhere": {"x": {}}, "unused": [{"why": " ", "icons": ["home"]}]}', '{"icons": {"home": 1}, "icons": {"mail": 1}}'])
+@pytest.mark.parametrize('text', [None, '', '{', '[]', '{"icons": {}, "consumers": [], "elsewhere": {"x": {}}, "unused": [{"why": " ", "icons": ["home"]}]}', '{"icons": {"home": {}}, "icons": {"mail": {}}}'])
 def test_a_list_of_ours_that_cannot_be_read_is_named(world, path, text):
     (world.root / path).unlink() if text is None else world.write(path, text)
     with pytest.raises(SystemExit, match=f'^{path}: cannot be read'):
+        asked.main([])
+
+
+@pytest.mark.parametrize('icons', [['mail'], {'mail': 1}, {'mail': {}, ' ': {}}, {}])
+def test_a_catalogue_of_another_form_is_refused(world, icons):
+    world.write(asked.CATALOGUE, {'icons': icons})
+    with pytest.raises(SystemExit, match='^catalogue.json: cannot be read'):
         asked.main([])
 
 
