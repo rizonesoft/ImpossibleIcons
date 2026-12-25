@@ -36,7 +36,7 @@ title: "TODO-01 -- Impossible Icons"
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | Outside review of the first version | -- | [x] |
 | 2 | §2 | Releases with a version and checksums | §1 | [x] |
-| 3 | §3 | Everything Impossible OS and the programs ask for | §1 | [ ] |
+| 3 | §3 | Everything Impossible OS and the programs ask for | §1 | [x] |
 | 4 | §4 | Sizes for screens at 125 and 250 percent | §1 | [ ] |
 | 5 | §5 | Rows of the family list and proof of every importer | §1 | [ ] |
 | 6 | §6 | Icons for high contrast | §3 | [ ] |
@@ -158,9 +158,12 @@ Read on 2026-12-25 at `origin/main`: Impossible OS (`rizonesoft/impossible-os`) 
 - [x] Write in `design/asked.json` why each icon stays that nobody asks for, and list them with their reasons in `python3 tools/asked.py --unused`. Done when: a test reads the names and reasons of that list, and each run, also the one of `tools/drift.py`, ends with 1 for an icon without a reason, for a reason of an icon that is asked for by now, for an empty reason and for a name that is not in `catalogue.json`. Cheaper substitute: leaving them unnamed.
 - [x] Answer every name that `tools/asked.py` calls missing: by a drawing with its 24 and 16 in `icons/apps/` or `icons/src/` that `python3 tools/check.py` passes, or by its owner in `design/asked.json`. Done when: `python3 tools/asked.py` exits 0, and a test in which one of the three drawings is gone while the name stays in `catalogue.json` ends with 1. Cheaper substitute: an icon that stands for two things.
 - [x] Run `tools/asked.py` as the row `asked for` of `family.json`, which `tools/drift.py` looks at every six hours. Done when: a test of `tools/drift.py` with an icon taken out shows the row as changed and with the missing name, and with no answer as unreachable. Cheaper substitute: a run by hand.
-- [ ] Commit: `icons: everything that is asked for is drawn`
+- [x] Commit: `icons: everything that is asked for is drawn`
 
 **Test checkpoint:** `python3 tools/asked.py` exits 0, `python3 -m pytest tests/test_asked.py` passes, and the program exits 1 with the name and each place when `calculator` is taken out of `catalogue.json`.
+
+> **Verified:** 2026-12-25 | §3 | f535139ef94a2c11bce0c483e41c2f01f8178a2c
+> **Review:** `docs/reviews/d01-t01-s3.json`
 
 ## 4. Sizes for screens at 125 and 250 percent
 
