@@ -38,7 +38,7 @@ In a resource script the lowest number is the icon that Windows shows for the pr
 
 ## Is what I downloaded whole?
 
-Each [release](https://github.com/rizonesoft/ImpossibleIcons/releases) has a file `SHA256SUMS` with the checksum of every archive. Save it beside the archives you took, one or all of them, and run this in that folder. Each archive answers `OK`, or `FAILED` when it is damaged or not ours.
+Each [release](https://github.com/rizonesoft/ImpossibleIcons/releases) has a file `SHA256SUMS` with the checksum of every archive. Save it beside the archives you took, one or all of them, and run this in that folder. Each archive answers `OK`, or `FAILED` when it is damaged or not ours. An archive that your browser renamed, such as `impossible-icons-1.0.0 (1).zip`, is not checked: give it its name back first.
 
 On Windows, in PowerShell:
 

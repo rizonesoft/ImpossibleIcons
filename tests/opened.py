@@ -45,6 +45,10 @@ def words(guide, release, system=sys.platform):
                 want = [f"{name}: {'OK' if good or name != taken[0] else 'FAILED'}" for name in taken]
                 if sorted(done.stdout.split("\n")[:-1]) != sorted(want):
                     found.append(f"{title}, {want}: {done.stdout!r} {done.stderr!r}")
+            (Path(folder) / taken[0]).rename(Path(folder) / f"{taken[0][:-4]} (1).zip")     # as a browser names a second download
+            done = subprocess.run([*shell, command], cwd=folder, capture_output=True, text=True)
+            if f"{taken[0]}: OK" in done.stdout or " (1).zip: OK" in done.stdout:
+                found.append(f"{title}, renamed {taken[0]}: {done.stdout!r}")
     return found if names else ["there is no archive"]
 
 

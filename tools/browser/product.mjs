@@ -56,6 +56,10 @@ export default async function ({browser, engine, address, say, shots}) {
       const [came] = await Promise.all([one.waitForEvent('download', {timeout: 8000}).catch(() => null), i ? cards.nth(i).click() : one.keyboard.press('Enter')]);
       if (!came || came.suggestedFilename() !== name.split('/').pop() || !readFileSync(await came.path()).equals(wanted)) say(`${engine}: a press on ${name} does not bring the archive`, other);
     }
+    const list = one.locator('.cards a[href="/catalogue.json"]');
+    await list.focus();
+    const [answer] = await Promise.all([one.waitForResponse(r => r.url().endsWith('/catalogue.json'), {timeout: 8000}).catch(() => null), one.keyboard.press('Enter')]);
+    if (!answer || !(await answer.json().catch(() => null))?.icons?.mail) say(`${engine}: the card of the catalogue does not lead to it`, other);
     await other.close();
   }
 }

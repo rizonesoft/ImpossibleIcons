@@ -10,6 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
+import release
 import website
 from common import shell
 from common.test_common import Drift, Pages     # noqa: F401  the tests of the site kit
@@ -32,6 +33,10 @@ class Site(Pages):
         taken = re.findall(r'<a href="/(download/[^"]+)" download>', page)
         self.assertEqual(taken, [f"download/impossible-icons{kind}.zip" for kind in ("", "-svg", "-ico")])
         self.assertLessEqual({*taken, "catalogue.json"}, self.files.keys())
+        for name, content in release.archives(shell.ROOT, "1.2.3").items():     # each address has its own archive, the one of a release
+            self.assertEqual(self.files["download/" + name.replace("-1.2.3", "")], content, name)
+        self.assertIn('<a href="/catalogue.json">', page)
+        self.assertEqual(self.files["catalogue.json"], (shell.ROOT / "catalogue.json").read_bytes())
         now = json.loads((shell.ROOT / "release.json").read_bytes())
         self.assertEqual(page.count('id="release"'), bool(now))     # before the first release the page says nothing of one
         with tempfile.TemporaryDirectory() as folder:

@@ -41,6 +41,8 @@ git push --atomic origin main v1.0.0
 
 GitHub then checks the tag, tests its commit, opens the archives on Linux, a Mac and Windows, puts them into a draft, reads every file back and only then makes the release public. The website and the README name it soon after.
 
+5. When it is public, tell Impossible OS: `python3 tools/release.py v1.0.0 "<what changed, in one line>"`. It refuses a version that is not public, and ends with `Announced`. When its answer is lost, run it again: a message that arrived is not sent twice.
+
 **What do I do when it fails?** Look at [the releases](https://github.com/rizonesoft/ImpossibleIcons/releases) first.
 
 - The version is not there: nothing is public. After a fault of the network, start the failed run again: it takes its own draft away and begins anew. After a fault in the files, repair it, raise the version and tag that.
