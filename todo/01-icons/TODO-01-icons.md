@@ -98,16 +98,21 @@ Who installs or imports the icons by hand needs one file with a version. A relea
 **Surface:** no
 **Threat model:** Linux (WSL and GitHub's runner), Python 3.13 or newer. One run writes at a time; a run killed at any point leaves the old files whole. Files of other repositories and answers of GitHub are input from outside and are checked before use. People who may push here are trusted, but slip.
 
+**Corrected 2026-12-25:** `tools/release.py` exists already and announces a tag to Impossible OS; this section adds the archives and their publication to it. The part that is the same for every repository goes into the site kit, taken from Impossible Sounds, where it has published its releases since 1.0.0.
+
 **Build order:**
 
 1. Build the archives with `tools/release.py`. Done when: two builds give the same bytes.
-2. Publish with `.github/workflows/release.yml` on a version tag. Done when: the release and the website offer the same files.
+2. Publish with `.github/workflows/release.yml` on a version tag. Done when: the release holds the bytes that `--out` made of its commit.
 
-- [ ] Write `tools/release.py --out build/release`: one archive of everything, one of the drawings and one of the ICO files, each with the licences, and `SHA256SUMS` over all. Done when: two builds of one commit are equal byte by byte and every archive opens on Windows, Mac and Linux. Cheaper substitute: an archive GitHub makes of the whole repository.
-- [ ] Keep the version in `family.json` and the notes in `CHANGELOG.md`; refuse a tag that differs from it in `tools/release.py --check`. Done when: a wrong tag stops the release in a test. Cheaper substitute: a version typed by hand in three places.
-- [ ] Publish from `.github/workflows/release.yml` on a tag, after the tests, and read every file back. Done when: the digests of the published files equal `SHA256SUMS`. Cheaper substitute: an upload that is not read back.
-- [ ] Show version, date and downloads on the front page and in `README.md` through `tools/readme.py`. Done when: the page and the README name the newest release and a stale one is a fault of `tools/drift.py`. Cheaper substitute: a link to the list of releases.
-- [ ] Publish 1.0.0. Done when: it can be downloaded and `sha256sum -c SHA256SUMS` passes on it. Cheaper substitute: a draft.
+- [ ] Make one list of the files that people take in `drawn()` and `archives()` of `tools/website.py`, used by the website and by a release. Done when: `tests/test_release.py` finds in each of the three archives (everything, the drawings, the ICO files) exactly the files of `catalogue.json`, the licence, no name that Windows or a Mac refuses or cannot keep apart, and the website offers the same three. Cheaper substitute: a second list for releases.
+- [ ] Build a release with `python3 tools/release.py --out build/release` through `tools/common/release.py`: the archives, `SHA256SUMS` over them, and `notes.md`. Done when: two builds are equal byte by byte, a full disk leaves no folder, a folder that exists is refused with exit 1, and each fault is one sentence that starts with `release:`. Cheaper substitute: an archive GitHub makes of the whole repository.
+- [ ] Keep the version in `family.json` and the notes in `CHANGELOG.md`; hold a tag against both in `python3 tools/release.py --check v1.0.0`. Done when: a wrong tag, a version that is not three numbers, an entry without a real date, without text or out of order each end with exit 1 in a test. Cheaper substitute: a version typed by hand in three places.
+- [ ] Open every archive on Linux, a Mac and Windows in the job `opens` of `.github/workflows/release.yml` with what the system brings, and compare each file with `tests/opened.py`. Done when: the job passes on the three for the tag, and a test finds one changed byte. Cheaper substitute: Python's own reader.
+- [ ] Publish in the job `publish` after the tests: a draft, read back, then public. Done when: with a made-up GitHub, a lost upload, a changed, missing, doubled or strange file, a changed text, a tag that moved, a draft of a person and a lost answer each publish nothing wrong, and the next run ends with one right release; the token goes to no other host; a public release is never changed. Cheaper substitute: an upload that is not read back.
+- [ ] Name the newest release in `release.json` (a row of `family.json`, renewed by `.github/workflows/drift.yml` when the workflow Release ends), on the front page and in `README.md`. Done when: a test runs the real `tools/drift.py` with an answer from a file: a newer release is a fault and is repaired, a broken answer changes nothing. Cheaper substitute: a link to the list of releases.
+- [ ] Say in `CONTRIBUTING.md` how a release is made and what to do when it fails. Done when: 1.0.0 was made with these words alone. Cheaper substitute: a comment in the workflow.
+- [ ] Publish 1.0.0 and announce it with `python3 tools/release.py v1.0.0 "<what>"`. Done when: it is downloaded without an account, `sha256sum -c SHA256SUMS` passes on it, the website and the README name it, and Impossible OS has the message. Cheaper substitute: a draft.
 - [ ] Commit: `release: archives with a version and checksums`
 
 **Test checkpoint:** `python3 -m unittest tests.test_release` exits 0 and fails when one byte of an archive is changed.
