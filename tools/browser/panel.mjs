@@ -1,4 +1,5 @@
 /* The panel and the copy buttons when the line is slow, breaks or answers with something else, and what a visitor is told. */
+import {createHash} from 'node:crypto';
 import {join} from 'node:path';
 const later = ms => new Promise(done => setTimeout(done, ms));
 
@@ -34,6 +35,21 @@ async function states({browser, engine, address, say}) {
     await page.route('**/icons/mail/', answer); await cell('mail'); await failed(`${what} is not said`); await page.unroute('**/icons/mail/');
     await page.click('#panel .told + .do button'); await shows(titles.mail, `after ${what} a second try does not work`);
   }
+  await page.keyboard.press('Escape');
+
+  // The icon before still stands there for a moment: no press and no key takes its file for the new one.
+  await cell('mail'); await shows(titles.mail, 'an icon does not come');
+  await page.route('**/icons/music/', async r => { await later(1500); await r.continue().catch(() => {}); });
+  if (!await page.evaluate(async () => {
+    await Promise.all(document.getAnimations().map(a => a.finished.catch(() => {}))); document.querySelector('#shown .get a').scrollIntoView({block: 'center'});
+    const link = document.querySelector('#shown .get a'), box = link.getBoundingClientRect(), there = () => document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)?.closest('#shown a');
+    link.focus();
+    if (there() !== link || document.activeElement !== link) return false;     // until now a press and a key reach it
+    openIcon('music');
+    return document.querySelector('#shown .get a') === link && !there() && document.activeElement.closest('#panel') && !document.activeElement.closest('#shown');
+  })) tell(`${engine}: the file of the icon before is taken for the new one`);
+  await shows(titles.music, 'an icon after another does not come'); await page.unroute('**/icons/music/');
+  if (await page.evaluate(() => document.getElementById('shown').inert)) tell(`${engine}: an icon that came cannot be used`);
   await page.keyboard.press('Escape');
 
   // A, B and A again, answered in the wrong order: the last press counts. Closed while it loads: it stays closed and empty.
@@ -100,6 +116,12 @@ async function copying({browser, engine, address, say}) {
       if (await page.evaluate(() => window.took) !== null) tell(`${engine}: ${place}: what is no drawing is copied`);
       await page.unroute('**/svg/mail.svg');
     }
+    // A drawing on its way: what the copy before said is gone at once, and that it loads is said.
+    await clip(false); await page.click(code); await said('Copied', `${place}: a copy does not say so`);
+    let come; const held = new Promise(done => { come = done; });
+    await page.route('**/svg/mail.svg', async r => { await held; await r.continue().catch(() => {}); }); await page.click(svg);
+    if (await page.evaluate(() => [...document.querySelectorAll('.said')].some(l => l.textContent.startsWith('Copied')))) tell(`${engine}: ${place}: a copy on its way says that it is done`);
+    await said('The drawing is loading', `${place}: a slow drawing does not say that it loads`); come(); await said('Copied', `${place}: a slow drawing is not copied`); await page.unroute('**/svg/mail.svg');
     // A slow drawing, and the code asked for after it: the code stays, and nothing more is said.
     let asks = 0;
     await page.route('**/svg/mail.svg', async r => { asks++; await later(600); await r.continue().catch(() => {}); });
@@ -167,7 +189,10 @@ async function pictures({browser, engine, address, say, shots}) {
   await still.goto(address, {waitUntil: 'load'}); await still.click('#grid [data-name="mail"]');
   if (await still.locator('[data-copy]:visible').count()) tell(`${engine}: without scripts there is a button that does nothing`);
   if (new URL(still.url()).pathname !== '/icons/mail/') tell(`${engine}: without scripts an icon does not lead to its page`);
-  for (const link of await still.locator('.get a[download]').all()) if (!(await still.request.get(address + await link.getAttribute('href'))).ok()) tell(`${engine}: without scripts ${await link.getAttribute('href')} is not there`);
+  const files = (await (await still.request.get(address + '/site.json')).json()).files, wanted = Object.keys(files).filter(f => /^(ico|svg|png\/\d+)\/mail\.(.*)$/.test(f)).sort();
+  const led = (await still.locator('.get a[download]').evaluateAll(all => all.map(a => a.getAttribute('href').slice(1)))).sort();
+  if (wanted.length < 13 || wanted.join() !== led.join()) tell(`${engine}: without scripts the page of an icon leads to ${led} and not to ${wanted}`);
+  for (const file of led) if (createHash('sha256').update(await (await still.request.get(`${address}/${file}`)).body()).digest('hex') !== files[file]) tell(`${engine}: without scripts ${file} is another file`);
   await plain.close();
 
   // The open panel on a phone and on a desk, by day and by night: its buttons stay while it scrolls, and what it leads to is right.

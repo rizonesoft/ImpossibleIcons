@@ -54,10 +54,10 @@ let asked = null;
 function tell(text, name, again) {
   const line = document.createElement('p'), ways = document.createElement('p'), link = document.createElement('a'), retry = document.createElement('button');
   line.setAttribute('role', 'status'); line.className = 'told';
-  $('shown').replaceChildren(line); line.textContent = text;     // in this order it is read out
+  $('shown').inert = false; $('shown').replaceChildren(line); line.textContent = text;     // in this order it is read out
   if (!again) return;
   link.className = retry.className = 'btn'; link.href = `/icons/${name}/`; link.textContent = 'Open its own page';
-  retry.type = 'button'; retry.textContent = 'Try again'; retry.addEventListener('click', () => { $('next').focus(); openIcon(name); });
+  retry.type = 'button'; retry.textContent = 'Try again'; retry.addEventListener('click', () => openIcon(name));
   ways.className = 'do'; ways.append(retry, link); $('shown').append(ways);
 }
 async function openIcon(name) {
@@ -66,6 +66,8 @@ async function openIcon(name) {
   document.dispatchEvent(new Event('leave')); asked?.abort();     // only the answer to the last press counts, also when an earlier one was for the same icon
   const mine = asked = new AbortController(), title = cell.querySelector('span').textContent, here = `/icons/${name}/`;
   open = name; $('own').href = here; panel.setAttribute('aria-label', title);
+  if ($('shown').contains(document.activeElement)) $('next').focus();
+  $('shown').inert = true;     // the icon before may stand there a moment longer, but nothing of it is taken for this one
   if (!panel.open) panel.showModal();
   keepAddress();
   const slow = setTimeout(() => tell(`${title} is loading.`), 200), end = setTimeout(() => mine.abort(), WAIT);
@@ -78,7 +80,7 @@ async function openIcon(name) {
     const head = article.querySelector('h1'), small = document.createElement('h2');
     small.className = 'name'; small.textContent = head.textContent; head.replaceWith(small);
     article.querySelectorAll('section>h2').forEach(h => { const n = document.createElement('h3'); n.textContent = h.textContent; h.replaceWith(n); });
-    clearTimeout(slow); $('shown').replaceChildren(article); panel.scrollTop = 0;
+    clearTimeout(slow); $('shown').inert = false; $('shown').replaceChildren(article); panel.scrollTop = 0;
   } catch {
     if (asked !== mine) return;     // another icon was asked for, or the panel was closed
     clearTimeout(slow); tell(`${title} could not be loaded.`, name, true);
