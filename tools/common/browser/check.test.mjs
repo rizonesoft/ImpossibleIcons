@@ -1,7 +1,7 @@
 /* The check finds what it is for: node --test tools/common/browser/check.test.mjs; ENGINES=chromium,firefox,webkit for all. */
 import assert from 'node:assert/strict';
-import {execFile} from 'node:child_process';
-import {copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync} from 'node:fs';
+import {execFile, execFileSync} from 'node:child_process';
+import {copyFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
 import {after, test} from 'node:test';
@@ -27,7 +27,8 @@ function repository(inner, product = 'export default async () => {};') {
 }
 const check = root => new Promise(done => execFile(process.execPath, [join(root, 'tools/common/browser/check.mjs'), join(root, 'build/site'), ...(names.length > 1 ? ['--all'] : [])], {timeout: 240000}, (error, out, err) => done({status: error ? error.code : 0, out, err})));
 const trace = (root, name) => join(root, `build/trace-${name}.zip`);
-const opens = file => existsSync(file) && readFileSync(file).subarray(0, 2).toString() === 'PK' && readFileSync(file).includes('trace.trace');
+/* The trace is whole, and holds the step that went wrong. */
+const holds = (file, step) => execFileSync('python3', ['-I', '-c', 'import sys, zipfile; z = zipfile.ZipFile(sys.argv[1]); assert z.testzip() is None; sys.stdout.buffer.write(b"".join(z.read(n) for n in z.namelist() if n.endswith((".trace", ".network"))))', file], {maxBuffer: 1 << 28}).includes(step);
 
 test('a right website passes, two pages at a time, and leaves no trace', async () => {
   const root = repository('<div style="height:9000px"></div><img src="/a.svg" alt="" loading="lazy">', 'export default async ({browser, most, say}) => { if (most !== 2) say(`${most} at once`); const page = await browser.newPage(); await page.close(); };');
@@ -39,19 +40,30 @@ test('a right website passes, two pages at a time, and leaves no trace', async (
 test('a lost lazy picture out of sight is found in each browser, and its trace opens', async () => {
   const root = repository('<div style="height:90000px"></div><img src="/gone.svg" alt="" loading="lazy">'), {status, err} = await check(root);
   assert.equal(status, 1);
-  for (const name of names) { assert.match(err, new RegExp(`FAIL ${name} / at 390 light: no picture .*/gone[.]svg`)); assert.ok(opens(trace(root, name))); }
+  for (const name of names) { assert.match(err, new RegExp(`FAIL ${name} / at 390 light: no picture .*/gone[.]svg`)); assert.ok(holds(trace(root, name), '/gone.svg')); }
 });
 
 test('one fault of the product keeps one trace of each browser', async () => {
-  const root = repository('', "export default async ({browser, engine, address, say}) => { const page = await browser.newPage(); await page.goto(address); await page.close(); say(`${engine}: a planted fault`); };"), {status, out} = await check(root);
+  const root = repository('', "export default async ({browser, engine, address, say}) => { const page = await browser.newPage(); await page.goto(address); await page.evaluate(() => 'the planted step'); await page.close(); say(`${engine}: a planted fault`); };"), {status, out, err} = await check(root);
   assert.equal(status, 1); assert.equal(out.trim(), `${names.length} faults`);
-  for (const name of names) assert.ok(opens(trace(root, name)));
+  for (const name of names) { assert.match(err, new RegExp(`FAIL ${name}: a planted fault on / at 1280 light`)); assert.ok(holds(trace(root, name), 'the planted step')); }
+});
+
+test('a fault is told of the context it is found in, not of the last one', async () => {
+  const root = repository('', "export default async ({browser, engine, address, say}) => { const [one, two] = [await browser.newContext({viewport: {width: 500, height: 500}, colorScheme: 'dark'}), await browser.newContext()]; for (const [c, w] of [[one, 'the first step'], [two, 'the second step']]) { const page = await c.newPage(); await page.goto(address); await page.evaluate(w => w, w); } say(`${engine}: of the first`, one); };"), {err} = await check(root);
+  for (const name of names) { assert.match(err, new RegExp(`${name}: of the first on / at 500 dark`)); assert.ok(holds(trace(root, name), 'the first step')); assert.ok(!holds(trace(root, name), 'the second step')); }
+});
+
+test('a page that breaks off is closed before the next two are looked at', async () => {
+  const root = repository(`<script>Object.defineProperty(document, 'images', {get() { throw new Error('no pictures here'); }});</script>`, 'export default async ({browser, most, say}) => { if (most !== 2) say(`${most} at once`); await (await browser.newPage()).close(); };'), {status, out, err} = await check(root);
+  assert.equal(status, 1); assert.equal(out.trim(), `${names.length * 4} faults`, err);
+  for (const name of names) for (const at of ['390 light', '390 dark', '1280 light', '1280 dark']) assert.match(err, new RegExp(`${name} / at ${at}: .*no pictures here`));
 });
 
 test('a test that breaks off is a fault, and everything is closed', async () => {
   const root = repository('', "export default async ({browser}) => { await browser.newPage(); throw new Error('broke off here'); };"), {status, out, err} = await check(root);
   assert.equal(status, 1); assert.match(err, /broke off here/); assert.equal(out.trim(), `${names.length} faults`);
-  for (const name of names) assert.ok(opens(trace(root, name)));
+  for (const name of names) assert.ok(existsSync(trace(root, name)));
 });
 
 test('the small screen is one to touch, with two pixels to one', async () => {

@@ -5,6 +5,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 import urllib.request
 import urllib.response
@@ -357,8 +358,17 @@ class Drift(unittest.TestCase):
         listed = {"sha": "c" * 40, "truncated": False, "tree": [{"path": "art", "type": "tree", "mode": "040000", "sha": "d" * 40}] + [{"path": f"art/{n}", "type": "blob", "mode": m, "sha": drift.blob(b"old")} for n, m in (("a.svg", "120000"), ("gone.svg", "100644"))]}
         with mock.patch.object(drift, "get", lambda url, **_: json.dumps(listed).encode() if "/git/trees/" in url else b"old"), mock.patch.object(drift, "tree", self.tree):
             faults, done, left = drift.copy(self.row, True)
-        self.assertEqual((done, left), (["mine/gone.svg"], ["mine/a.svg: the owner has a link there, and no file"]))
-        self.assertEqual((self.root / "mine/a.svg").read_bytes(), b"old")
+        self.assertEqual((done, left), ([], faults))     # nothing of such a list is taken
+        self.assertIn("mine/a.svg: the owner has a link there, and no file", left)
+        self.assertEqual({p.name: p.read_bytes() for p in (self.root / "mine").iterdir()}, {"a.svg": b"old", "gone.svg": b"gone"})
+
+    def test_a_link_in_the_place_of_a_copy_is_no_copy(self):
+        (self.root / "same.svg").write_bytes(b"new")
+        (self.root / "mine/a.svg").unlink()
+        (self.root / "mine/a.svg").symlink_to(self.root / "same.svg")
+        self.assertIn("mine/a.svg: not the file of the owner", drift.copy(self.row, False)[0])
+        drift.copy(self.row, True)
+        self.assertEqual(((self.root / "mine/a.svg").is_symlink(), (self.root / "mine/a.svg").read_bytes(), (self.root / "same.svg").read_bytes()), (False, b"new", b"new"))
 
     def test_a_list_that_contradicts_itself_deletes_nothing(self):
         entry = lambda path, kind="blob", mode="100644": {"path": path, "type": kind, "mode": mode, "sha": drift.blob(b"old")}
@@ -391,8 +401,8 @@ class Drift(unittest.TestCase):
         self.assertEqual(len(drift.copy(self.row, False)[0]), 2)     # the part is nobody's file
         self.assertEqual(drift.copy(self.row, True)[1:], (["mine/b.svg", "mine/gone.svg"], []))
         self.assertEqual({p.name for p in (self.root / "mine").iterdir()}, {"a.svg", "b.svg"})
-        (self.root / "mine/.x.svg.part").write_bytes(b"half")
-        self.assertEqual((drift.copy(self.row, True), (self.root / "mine/.x.svg.part").exists()), (([], [], []), False))
+        (self.root / "mine/.x.svg.part").write_bytes(b"mine")     # of no file of this row, so somebody else's
+        self.assertEqual((drift.copy(self.row, True)[1:], (self.root / "mine/.x.svg.part").read_bytes()), (([], ["mine/.x.svg.part: the owner does not have it, and git here does not know it"]), b"mine"))
 
     def test_an_answer_without_an_end_is_not_waited_for(self):
         class Answer(BytesIO):
@@ -405,10 +415,9 @@ class Drift(unittest.TestCase):
             drift.whole(broken)
         with mock.patch.object(drift, "LIMIT", 10), self.assertRaisesRegex(OSError, "no end"):
             drift.whole(Answer(b"x" * 100))
-        clock = iter((0, 10, 400))
-        slow = mock.Mock(read1=lambda size: b"x")
-        with mock.patch("time.monotonic", lambda: next(clock)), self.assertRaisesRegex(OSError, "no end"):
-            drift.whole(slow)
+        for opened in (lambda call, timeout: time.sleep(5), lambda call, timeout: mock.MagicMock(__enter__=lambda s: mock.Mock(read1=lambda size: time.sleep(0.1) or b"x"))):     # before its first line, and in it
+            with mock.patch("urllib.request.urlopen", opened), mock.patch.object(drift, "WHOLE", 0.3), self.assertRaisesRegex(drift.Unreachable, "no whole answer"):
+                self.get("https://x.co/")
 
     def test_a_check_may_say_that_nobody_can_say(self):
         row = lambda code: {"name": "release", "kind": "made", "here": ["x"], "check": [sys.executable, "-c", f"print('GitHub is silent' + 'x' * 900); raise SystemExit({code})"]}
@@ -418,6 +427,21 @@ class Drift(unittest.TestCase):
             self.assertEqual([len(f) for f in found["faults"]], [916] if code else [])     # the report holds the whole text
         self.assertLess(len("".join(drift.brief(found["faults"]))), 410)
         self.assertEqual(drift.brief(list("abcdefghij"))[-1], "and 2 more")
+
+    def test_a_second_check_may_say_so_too(self):
+        for code, state, said in ((75, "unreachable", "GitHub is silent"), (1, "changed", "after its repair: GitHub is silent")):
+            check = f"import os; p = 'made'; there = os.path.exists(p); print('GitHub is silent' if there else 'old'); raise SystemExit({code} if there else 1)"
+            row = {"name": "release", "kind": "made", "here": ["made"], "check": [sys.executable, "-c", check], "make": [sys.executable, "-c", "open('made', 'w')"]}
+            found = drift.look(row, mock.Mock(repair=True))
+            self.assertEqual((found["state"], found["repaired"], found["faults"][-1]), (state, [], said))
+            (self.root / "made").unlink()
+
+    def test_a_long_list_of_members_takes_no_time(self):
+        many = [{"name": f"m{i}", "short": "x", "header": False, "kind": "family", "line": "x", "site": None, "repository": "https://github.com/x/y"} for i in range(20000)]
+        with mock.patch.object(drift, "told", lambda url: {"members": many}):
+            begun = time.process_time()
+            self.assertEqual(len(drift.family(False)[0]), 20000 + len(shell.facts()["links"]))
+            self.assertLess(time.process_time() - begun, 5)     # 200 seconds when each is compared with each
 
     def test_an_address_that_answers_with_nothing_is_not_in_step(self):
         links = {"links": [{"site": "https://a.co/", "repository": "https://b.co/"}]}
@@ -446,7 +470,8 @@ class Drift(unittest.TestCase):
     def test_a_repair_keeps_to_its_rows(self):
         rows = [{"kind": "copy", "files": {"a.jpg": "x"}, "folders": {"identity": "i"}}, {"kind": "made", "here": ["README.md"], "make": ["x"]}, {"kind": "made", "here": ["later.md"]}, {"kind": "family"}]
         line = lambda path, mode="100644": f":100644 {mode} {'a' * 40} {'b' * 40} M\0{path}\0"
-        self.assertEqual(repairs.refused("".join(map(line, ("a.jpg", "identity/x/y.png", "README.md", "family.json"))) + line("identity/z", "000000"), rows), [])
+        self.assertEqual(repairs.refused("".join(map(line, ("a.jpg", "identity/x/y.png", "README.md", "family.json"))) + line("identity/z", "000000"), rows, lambda name: {}), [])
+        self.assertEqual(repairs.refused(line("family.json"), rows, lambda name: {"rows": name}), ["family.json: more than its links is changed"])
         for raw in (line("tools/drift.py"), line("a.jpg") + line("later.md"), line("identity"), line("identity/link", "120000"), "", "x\0"):
             self.assertEqual(len(repairs.refused(raw, rows)), 1, raw)
 
@@ -483,6 +508,8 @@ class Drift(unittest.TestCase):
                     return json.dumps([{"databaseId": n} for n in range(len(before))][:int(words[words.index("--limit") + 1])])
                 if words[:2] == ("run", "download"):
                     state = before[int(words[2])]
+                    if state == "full":
+                        raise OSError(28, "No space left on device")
                     if state is None:
                         raise subprocess.CalledProcessError(1, "gh", stderr="no artifact")
                     (Path(words[words.index("--dir") + 1]) / "sources.json").write_text(state if state == "damaged" else json.dumps([{"name": "art", "state": state}]))
@@ -503,6 +530,8 @@ class Drift(unittest.TestCase):
         self.assertEqual(run({"state": "changed", "name": "website"}, [7], site=site(outputs={"proven": "yes"}))[0], ["close"])
         self.assertIn("the part site", run({"state": "changed", "name": "website"}, [7], site=site(result="failure"))[1])
         away = "unreachable"
+        self.assertEqual(run({"state": away}, [7], (away, "full", away))[0], [])     # the memory cannot be read, and what is found now is still looked at
+        self.assertEqual(run({"state": "changed"}, [7], ("full",) * 3)[0], ["edit"])
         self.assertIn("4 looks in a row", run({"state": away}, [], [away] * 3)[1])
         for before in ([], [away] * 2, [away, "in step", away], [away, None, away], [away, "damaged", away]):
             self.assertEqual(run({"state": away}, [7], before)[0], [], before)     # nothing is named, and nothing is closed

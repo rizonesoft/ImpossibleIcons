@@ -23,13 +23,16 @@ import os
 import re
 import subprocess
 import sys
+import threading
 import time
 import traceback
 import urllib.error
 import urllib.request
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha1
 from pathlib import Path, PurePosixPath
+from queue import Empty, SimpleQueue
 from urllib.parse import quote
 
 from common.shell import MARK, ROOT, digest, facts, save
@@ -47,15 +50,35 @@ class Unreachable(Exception):
 
 
 def whole(answer):
-    until, parts, size = time.monotonic() + WHOLE, [], 0
-    while part := answer.read1(1 << 16):     # what one step of the network brings, so a slow answer cannot hold on for ever
+    parts, size = [], 0
+    while part := answer.read1(1 << 16):
         parts.append(part)
         size += len(part)
-        if size > LIMIT or time.monotonic() > until:
+        if size > LIMIT:
             raise OSError("its answer has no end")
     if getattr(answer, "length", 0):
         raise OSError("its answer broke off")
     return b"".join(parts)
+
+
+def fetch(call):
+    """One answer from the first step to the last in WHOLE seconds: a slow one cannot hold on for ever, whatever part of it is slow."""
+    said = SimpleQueue()
+
+    def work():
+        try:
+            with urllib.request.urlopen(call, timeout=40) as answer:
+                said.put((whole(answer), None))
+        except Exception as error:
+            said.put((None, error))
+    threading.Thread(target=work, daemon=True).start()
+    try:
+        data, error = said.get(timeout=WHOLE)
+    except Empty:
+        raise Unreachable(f"{call.full_url}: no whole answer in {WHOLE} seconds") from None
+    if error:
+        raise error
+    return data
 
 
 def get(url, tries=4, method="GET"):
@@ -65,8 +88,7 @@ def get(url, tries=4, method="GET"):
             call = urllib.request.Request(url, headers=head, method=method)     # a new one each time: urllib leaves its proxy and its redirects in it
             if url.startswith("https://api.github.com/") and os.environ.get("GH_TOKEN"):
                 call.add_unredirected_header("Authorization", "Bearer " + os.environ["GH_TOKEN"])     # an ordinary header goes along to any host an answer sends to
-            with urllib.request.urlopen(call, timeout=40) as answer:
-                return whole(answer)
+            return fetch(call)
         except urllib.error.HTTPError as error:
             if error.code in (404, 410):
                 return None
@@ -121,17 +143,19 @@ def known(folders):
 def copy(row, repair):
     """All of a row is fetched before one file of it is written, so a download that fails leaves everything as it was."""
     commit, there = tree(row["owner"])
-    pairs, whole = dict(row.get("files", {})), {}
+    pairs, whole, parts, ours = dict(row.get("files", {})), {}, [], known(row.get("folders", {}))
     for here, source in row.get("folders", {}).items():
-        parts = [p for p in (ROOT / here).rglob(".*.part")]     # a killed run left them
-        for part in parts if repair else ():
-            part.unlink()
-        own = sorted(p for p in (ROOT / here).rglob("*") if p.is_file() and p not in parts and "__pycache__" not in p.parts and "node_modules" not in p.parts)
+        own = sorted(p for p in (ROOT / here).rglob("*") if (p.is_file() or p.is_symlink() and not p.is_dir()) and "__pycache__" not in p.parts and "node_modules" not in p.parts)
         whole |= {str(p.relative_to(ROOT)): f"{source}/{p.relative_to(ROOT / here)}" for p in own}
         whole |= {here + p.removeprefix(source): p for p in there if p.startswith(source + "/")}
+    for here in [h for h, source in whole.items() if h not in ours and source not in there]:     # save() was killed: its part stands beside a file of this row
+        path = PurePosixPath(here)
+        if path.name[0] == "." and path.suffix == ".part" and str(path.with_name(path.name[1:-5])) in whole:
+            parts.append(ROOT / here)
+            del whole[here]
     if not any(source in there for source in (*pairs.values(), *whole.values())):
         return ["its source is gone"], [], ["its source is gone"]
-    faults, left, gone, fetch, ours = [], [], [], {}, known(row.get("folders", {}))
+    faults, left, gone, fetch, links = [], [], [], {}, []
     for here, source in sorted((whole | pairs).items()):
         path = ROOT / here
         way = next((p for p in path.parents if p != ROOT and p.is_relative_to(ROOT) and p.is_symlink()), None)
@@ -149,11 +173,11 @@ def copy(row, repair):
                 gone.append(here)
         elif there[source][1] is None:
             faults.append(f"{here}: the owner has a link there, and no file")
-            left.append(faults[-1])
-        elif not path.is_file() or (blob(path.read_bytes()), bool(path.stat().st_mode & 0o100)) != there[source]:
+            links.append(here)
+        elif path.is_symlink() or not path.is_file() or (blob(path.read_bytes()), bool(path.stat().st_mode & 0o100)) != there[source]:
             faults.append(f"{here}: not the file of the owner")
             fetch[here] = source
-    if not repair:
+    if not repair or links:     # a list with a link in it is not taken, no part of it
         return faults, [], faults
     new = {}
     for here, source in fetch.items():
@@ -164,6 +188,8 @@ def copy(row, repair):
                 break
         else:
             raise Unreachable(f"{source}: what came is not what the owner lists")
+    for part in parts:
+        part.unlink()
     for here, data in new.items():
         path = ROOT / here
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -192,7 +218,13 @@ def made(row, repair):
     if not repair or "make" not in row:
         return faults, [], faults
     done = run(row["make"])
-    return (faults, row["here"], []) if not done.returncode and not run(row["check"]).returncode else (faults, [], faults)
+    second = done if done.returncode else run(row["check"])
+    if second.returncode == os.EX_TEMPFAIL:
+        raise Unreachable((second.stdout + second.stderr).strip() or faults[0])
+    if not second.returncode:
+        return faults, row["here"], []
+    faults.append("after its repair: " + ((second.stdout + second.stderr).strip() or "its check fails"))
+    return faults, [], faults
 
 
 def live(row, built, wait=0):
@@ -249,16 +281,16 @@ def family(repair):
     if not said or not isinstance(said, list):
         raise Unreachable("Impossible SDK shows no members")
     wrong = [str(m.get("name") if isinstance(m, dict) else m)[:60] for m in said if not member(m)]
-    wrong = wrong or sorted({m["name"] for m in said if sum(n["name"] == m["name"] for n in said) > 1})
+    wrong = wrong or sorted(n for n, many in Counter(m["name"] for m in said).items() if many > 1)
     if wrong:
         faults = [f"{n}: its row in the list of Impossible SDK is not whole, or an address is not one" for n in wrong]
         return faults, [], faults
     said, f = [{k: m.get(k) for k in KEYS} for m in said], facts()
     if said == f["links"]:
         return [], [], []
-    names = lambda members: {m["name"] for m in members}
-    faults = [f"{n}: only {'there' if n in names(said) else 'here'}" for n in sorted(names(said) ^ names(f["links"]))] or ["a line or an address differs"]
-    if not repair or f["name"] not in names(said):      # a list that does not know this repository yet is not taken
+    theirs, mine = ({m["name"] for m in members} for members in (said, f["links"]))
+    faults = [f"{n}: only {'there' if n in theirs else 'here'}" for n in sorted(theirs ^ mine)] or ["a line or an address differs"]
+    if not repair or f["name"] not in theirs:      # a list that does not know this repository yet is not taken
         return faults, [], faults
     f["links"] = said
     save(ROOT / "family.json", json.dumps(f, indent=2, ensure_ascii=False) + "\n")

@@ -39,7 +39,7 @@ def lasting(names):
             with tempfile.TemporaryDirectory() as place:
                 gh("run", "download", str(run["databaseId"]), "--name", "drift", "--dir", place)
                 names = names & silent(place)
-    except (subprocess.CalledProcessError, ValueError, KeyError, TypeError) as error:
+    except (OSError, subprocess.CalledProcessError, ValueError, KeyError, TypeError) as error:
         print(f"::warning::how long {', '.join(sorted(names))} is out of reach cannot be said: {getattr(error, 'stderr', None) or error}")
         return set()     # what is out of reach closes no issue either way
     return names

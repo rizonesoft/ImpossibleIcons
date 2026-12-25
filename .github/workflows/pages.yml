@@ -48,8 +48,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ -z "$TESTED" ]; then
-            passed=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow tests.yml --branch main --commit "$COMMIT" --status success --json databaseId --jq length)
-            if [ "$passed" = 0 ]; then echo "::error::the tests of $COMMIT have not passed, so it is not published"; exit 1; fi
+            last=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow tests.yml --branch main --commit "$COMMIT" --json conclusion,updatedAt --jq 'sort_by(.updatedAt) | last | .conclusion')
+            if [ "$last" != success ]; then echo "::error::the last tests of $COMMIT have not passed, so it is not published"; exit 1; fi
           fi
           newest=$(git ls-remote "https://github.com/$GITHUB_REPOSITORY" refs/heads/main | cut -f1)
           test -n "$newest"

@@ -51,6 +51,10 @@ class Propose(unittest.TestCase):
         code, log, there = self.propose(lambda r: (r / "a.txt").write_text("new\n"))
         self.assertEqual((code, len(log), there), (0, 2, "new\n"))
 
+    def test_the_links_of_the_family_are_proposed(self):
+        code, log, _ = self.propose(lambda r: (r / "family.json").write_text(json.dumps(json.loads((r / "family.json").read_text()) | {"links": [{"name": "A"}]})))
+        self.assertEqual((code, len(log)), (0, 2))
+
     def test_a_repair_that_leaves_its_rows_is_refused(self):
         def widened(r):     # it brings its own permission, and its own judge
             (r / "family.json").write_text(json.dumps({"rows": [{"kind": "copy", "folders": {"tools": "t"}}]}))
@@ -64,17 +68,20 @@ class Propose(unittest.TestCase):
         def linked(r):
             (r / "a.txt").unlink()
             (r / "a.txt").symlink_to("/etc/hosts")
-        for change in (widened, mixed, linked):
+
+        def rows_alone(r):
+            (r / "family.json").write_text(json.dumps({"rows": [{"kind": "copy", "folders": {"tools": "t"}}, {"kind": "family"}], "links": []}))
+        for change in (widened, mixed, linked, rows_alone, lambda r: (r / "family.json").unlink(), lambda r: (r / "family.json").write_text("[]")):
             code, log, there = self.propose(change)
             self.assertEqual((bool(code), len(log), there), (True, 1, ""), change.__name__)
 
 
 class Publish(unittest.TestCase):
-    def which(self, passed, tested="", newest="c" * 40):
-        """The first job of pages.yml, with a made-up git and gh. passed: {commit: how many green runs}."""
+    def which(self, runs, tested="", newest="c" * 40):
+        """The first job of pages.yml, with a made-up git and gh. runs: {commit: its runs as gh lists them}."""
         with tempfile.TemporaryDirectory() as place:
-            tools = {"git": f'echo "{newest}\trefs/heads/main"', "gh": 'while [ $# -gt 0 ]; do case "$1" in --commit) commit=$2;; --status) status=$2;; --workflow) flow=$2;; esac; shift; done; [ "$status" = success ] && [ "$flow" = tests.yml ] || exit 9\n'
-                     + "case $commit in " + " ".join(f"{c}) echo {n};;" for c, n in passed.items()) + " *) echo 0;; esac"}
+            tools = {"git": f'echo "{newest}\trefs/heads/main"', "gh": 'while [ $# -gt 0 ]; do case "$1" in --commit) commit=$2;; --jq) asked=$2;; --status) exit 9;; --workflow) flow=$2;; esac; shift; done; [ "$flow" = tests.yml ] || exit 9\n'
+                     + "case $commit in " + " ".join(f"{c}) runs='{json.dumps(r)}';;" for c, r in runs.items()) + """ *) runs='[]';; esac\njq -r "$asked" <<< "$runs" """}
             for name, text in tools.items():
                 (Path(place) / name).write_text("#!/bin/bash\n" + text + "\n")
                 (Path(place) / name).chmod(0o755)
@@ -85,9 +92,11 @@ class Publish(unittest.TestCase):
             return done.returncode, out.read_text(), done.stdout
 
     def test_by_hand_only_a_commit_whose_tests_passed(self):
-        self.assertEqual(self.which({"c" * 40: 1})[:2], (0, f"commit={'c' * 40}\n"))
-        for passed in ({}, {"c" * 40: 0}, {"d" * 40: 1}):     # failed and pending runs are not listed as a success
-            code, out, said = self.which(passed)
+        run = lambda conclusion, hour: {"conclusion": conclusion, "updatedAt": f"2026-12-25T{hour:02}:00:00Z"}
+        for right in ([run("success", 1)], [run("success", 3), run("failure", 1)], [run("failure", 1), run("success", 3)]):
+            self.assertEqual(self.which({"c" * 40: right})[:2], (0, f"commit={'c' * 40}\n"))
+        for runs in ({}, {"c" * 40: []}, {"d" * 40: [run("success", 1)]}, *({"c" * 40: r} for r in ([run("failure", 1)], [run("", 1)], [run("success", 1), run("failure", 3)], [run("failure", 3), run("success", 1)], [run("", 3), run("success", 1)]))):
+            code, out, said = self.which(runs)
             self.assertEqual((code, out), (1, ""))
             self.assertIn("have not passed", said)
         self.assertEqual(self.which({}, "c" * 40)[:2], (0, f"commit={'c' * 40}\n"))     # started by its tests

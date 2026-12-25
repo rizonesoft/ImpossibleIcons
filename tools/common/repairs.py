@@ -2,14 +2,21 @@
 
 A repair is made by programs that came from another repository, so the job of drift.yml that may write asks here, with the
 family.json and the program of the commit it started from: every path has to belong to a row that a machine repairs, and be
-a plain file.
+a plain file. Of family.json itself only the links may change: its rows say what the next repair may do.
 """
 import json
+import subprocess
 import sys
 from pathlib import Path, PurePosixPath
 
 
-def refused(raw, rows):
+def version(name):
+    """family.json without its links: of HEAD, or as the repair brings it."""
+    said = json.loads(subprocess.run(["git", "show", name + ":family.json"], capture_output=True, check=True).stdout)
+    return {k: v for k, v in said.items() if k != "links"}
+
+
+def refused(raw, rows, version=version):
     files, folders = set(), []
     for row in rows:
         if row["kind"] == "copy":
@@ -27,6 +34,13 @@ def refused(raw, rows):
             found.append(f"{path} belongs to no row that is repaired")
         elif mode not in ("100644", "100755", "000000"):     # 000000: deleted
             found.append(f"{path} is no plain file ({mode})")
+        elif path == "family.json":
+            try:
+                same = mode != "000000" and version("HEAD") == version("")
+            except (ValueError, AttributeError, subprocess.CalledProcessError):
+                same = False
+            if not same:
+                found.append("family.json: more than its links is changed")
     return found
 
 
