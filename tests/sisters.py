@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RECORD = ROOT / "docs/reviews/site-kit.json"
 SISTERS = {"Cursors": "ImpossibleCursors", "Screensavers": "Screensavers", "Sounds": "ImpossibleSounds", "Wallpapers": "ImpossibleWallpapers"}
 KIT = "tools/common"
+ASK = re.compile(r"impossible/icons to impossible/(\w+)  request (?:open|taken by \S+|done by \S+): Site kit: copy tools/common of Icons ([0-9a-f]{7,40})(?: \(newer than [0-9a-f]+\))?$", re.M)
 OWNER = "https://github.com/rizonesoft"
 
 
@@ -68,12 +69,11 @@ def faults(record, offered):
 
 
 def asked(record, number, show):
-    """The sister that a request is for, read back: it has to name the commit that the record is of."""
-    text = show(number)
-    to = re.search(r"impossible/icons to impossible/(\w+)\s+request ", text)
-    name = to and to[1].capitalize()
-    if name not in SISTERS or record["commit"][:7] not in text:
-        raise SystemExit(f"sisters: {number} is no request to copy {record['commit'][:7]}")
+    """The sister that a request is for, read back. Its subject, and nothing else, says which commit is to be copied."""
+    ask = ASK.search(show(number))
+    name = ask and ask[1].capitalize()
+    if name not in SISTERS or not record["commit"].startswith(ask[2]):
+        raise SystemExit(f"sisters: {number} is no request with the subject 'Site kit: copy tools/common of Icons {record['commit'][:7]}'")
     return name
 
 

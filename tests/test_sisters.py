@@ -46,7 +46,7 @@ class Sisters(unittest.TestCase):
     def show(self, number):
         name = {"1": "cursors", "2": "screensavers", "3": "sounds", "4": "wallpapers"}.get(number, "brand")
         commit = json.loads(sisters.RECORD.read_text())["commit"][:7]
-        return f"| {number}  impossible/icons to impossible/{name}  request open: copy {'2f8b515' if number == '9' else commit}"
+        return f"| {number}  impossible/icons to impossible/{name}  request open: Site kit: copy tools/common of Icons {commit} (newer than 2f8b515)"
 
     def test_the_record_is_whole_or_refused(self):
         self.assertEqual(self.run_it("--check")[0], 1)     # there is none
@@ -67,8 +67,11 @@ class Sisters(unittest.TestCase):
 
     def test_a_request_that_names_another_commit_is_refused(self):
         self.run_it("--run")
-        with mock.patch.object(self, "show", lambda number: "| 1  impossible/icons to impossible/cursors  request open: copy 2f8b515"):
-            self.assertRaises(SystemExit, self.run_it, "--asked", "1")
+        right, right_words = json.loads(sisters.RECORD.read_text())["commit"][:7], "Site kit: copy tools/common of Icons"
+        for state, words in (("open", f"{right_words} 2f8b515"), ("open", f"{right_words} 2f8b515 instead of {right}"), ("open", f"{right_words} {right} no more"),
+                             ("open", f"{right_words} 2f8b515\n| not {right}"), ("withdrawn by impossible/icons", f"{right_words} {right}")):
+            with self.subTest(words), mock.patch.object(self, "show", lambda number: f"| 1  impossible/icons to impossible/cursors  request {state}: {words}"):
+                self.assertRaises(SystemExit, self.run_it, "--asked", "1")
 
     def test_a_sister_that_fails_or_runs_nothing_has_not_passed(self):
         self.commit(self.top / "ImpossibleSounds", {"tests/test_site.py": GOOD.replace("'new'", "'old'")})
