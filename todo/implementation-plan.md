@@ -21,7 +21,7 @@ Sections: 5 | Checklist items: 35
 
 | Status | Reference   | Deliverable                                         | Needs       | Items |
 | ------ | ----------- | --------------------------------------------------- | ----------- | ----- |
-| [ ]    | D01 T01 §2  | Releases with a version and checksums               | none        | 11    |
+| [x]    | D01 T01 §2  | Releases with a version and checksums               | none        | 11    |
 | [ ]    | D01 T01 §3  | Everything Impossible OS and the programs ask for   | none        | 5     |
 | [ ]    | D01 T01 §4  | Sizes for screens at 125 and 250 percent            | none        | 7     |
 | [ ]    | D01 T01 §5  | Rows of the family list and proof of every importer | third-party | 7     |
@@ -55,6 +55,6 @@ Sections: 1 | Checklist items: 2
 | ------ | ----------- | ---------------------------------- | -------- | ----- |
 | [ ]    | D01 T01 §11 | Picture for shared links on GitHub | operator | 2     |
 
-Progress: 1/14 verified sections, 6 ready to run now.
+Progress: 2/14 verified sections, 5 ready to run now.
 
-Checklist: 24/91 items completed (includes Commit items).
+Checklist: 25/91 items completed (includes Commit items).

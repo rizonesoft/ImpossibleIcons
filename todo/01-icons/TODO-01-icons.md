@@ -35,7 +35,7 @@ title: "TODO-01 -- Impossible Icons"
 | Order | Section | Deliverable | Depends On | Status |
 | ----- | ------- | ----------- | ---------- | ------ |
 | 1 | §1 | Outside review of the first version | -- | [x] |
-| 2 | §2 | Releases with a version and checksums | §1 | [ ] |
+| 2 | §2 | Releases with a version and checksums | §1 | [x] |
 | 3 | §3 | Everything Impossible OS and the programs ask for | §1 | [ ] |
 | 4 | §4 | Sizes for screens at 125 and 250 percent | §1 | [ ] |
 | 5 | §5 | Rows of the family list and proof of every importer | §1 | [ ] |
@@ -128,9 +128,12 @@ Who installs or imports the icons by hand needs one file with a version. A relea
 - [x] Prove the kit with `python3 tests/sisters.py --run`. Done when: `--check` ends with 0 for the final kit. Cheaper substitute: the tests of this repository alone.
 - [x] Announce only what is public: `public()` in `tools/release.py`. Done when: a test runs the command with a made-up Heliograph and finds no message for a draft, an early version, another tag, no answer and a broken one, one message for the public version also after a lost answer, and an older tag without a version is announced as before. Cheaper substitute: the tag in git alone.
 - [x] Publish 1.0.0 and announce it with `python3 tools/release.py v1.0.0 "<what>"`. Done when: it is downloaded without an account, `sha256sum -c SHA256SUMS` passes on it, the live website and the README name it through `drift.yml` without a hand, and Impossible OS has the message. Cheaper substitute: a draft.
-- [ ] Commit: `release: archives with a version and checksums`
+- [x] Commit: `release: archives with a version and checksums`
 
 **Test checkpoint:** `python3 -m unittest tests.test_release` exits 0 and fails when one byte of an archive is changed.
+
+> **Verified:** 2026-12-25 | §2 | 9c4c83fe84dff9c1c2fcfe0dcc80083b9c7c2919
+> **Review:** `docs/reviews/d01-t01-s2.json`
 
 ## 3. Everything Impossible OS and the programs ask for
 
