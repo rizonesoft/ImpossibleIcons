@@ -48,6 +48,7 @@ class Site(Pages):
                 website.build(site)
                 said = site.finish()["index.html"].decode()
                 self.assertEqual(re.findall(r'<p id="release">.*?<a href="([^"]+)">version ([^<]+)</a> of <time>([^<]+)</time>', said), [(named["address"], named["version"], named["date"])] if named else [])
+                self.assertEqual('<a href="https://github.com/a/b/releases">all releases</a>' in said, bool(named))
 
 
 del Pages     # it runs as Site, with the pages of this repository

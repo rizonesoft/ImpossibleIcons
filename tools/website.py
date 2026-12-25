@@ -113,7 +113,7 @@ def build(site):
     values = dict(count=len(icons), proof=proof, search=site.icons["search"], last=len(SIZES) - 1, start=SIZES.index(START), start_px=START, cells=cells, sizes=len(SIZES),
                   chips=chip("", "All", len(icons)) + "".join(chip(c, t, counted[c]) for c, t in listed["categories"]),
                   zip=f'{len(site.files["download/impossible-icons.zip"]) / 1e6:.0f}', svg=f'{len(site.files["download/impossible-icons-svg.zip"]) / 1e6:.1f}', ico=f'{len(site.files["download/impossible-icons-ico.zip"]) / 1e6:.1f}',
-                  release=f'<p id="release">To name a version that never changes, take <a href="{escape(now["address"])}">version {escape(now["version"])}</a> of <time>{escape(now["date"])}</time>, with <a href="/docs/use/#is-what-i-downloaded-whole">checksums</a>.</p>' if now else "")
+                  release=f'<p id="release">To name a version that never changes, take <a href="{escape(now["address"])}">version {escape(now["version"])}</a> of <time>{escape(now["date"])}</time>, with <a href="/docs/use/#is-what-i-downloaded-whole">checksums</a>, or one of <a href="{escape(now["address"].rpartition("/tag/")[0])}">all releases</a>.</p>' if now else "")
     text = (root / "site/index.html").read_text().replace('id="grid"', f'id="grid" data-sizes="{json.dumps(SIZES)}"')
     for name, value in values.items():
         text = text.replace("{{" + name + "}}", str(value))
