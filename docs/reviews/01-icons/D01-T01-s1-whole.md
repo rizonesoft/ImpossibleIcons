@@ -32,3 +32,30 @@ Its outside review named eight faults of the kit as it was at 5b13f03. Points 1,
 - Point 2, true: a repair deleted a file in a copied folder that nobody had committed yet. Only a file that git has is taken away now; `test_a_new_file_that_git_does_not_know_is_kept`.
 - Point 8, true: the check had no screen to touch and none with two pixels to one. The look at 390 pixels is one now; `check.test.mjs`, "the small screen is one to touch".
 - Point 9 (6b3113), true: the server of the check answered a folder without its last stroke with the missing page, and GitHub Pages leads on to the folder. `serve.mjs` does so too; `check.test.mjs`, "a folder leads on".
+
+## The kit in the other repositories
+
+The kit of 2f8b515 was copied into a scratch clone of each; `diff -r` found it equal.
+
+| Repository | Commit | Tests of the website |
+| --- | --- | --- |
+| Impossible Sounds | 701a176 | 44 passed |
+| Impossible Wallpapers | 260d659 | 44 passed |
+| Impossible Screensavers | f08f554 | 51 passed (`Drift`, `Site`, `Flash`) |
+| Impossible Cursors | 89be292 | 53 of 54 passed |
+
+The one of Cursors, `test_the_archive_for_windows_holds_what_its_installer_names`, fails in the same way in a clone of 89be292 with the kit it had, so it is not from here; Cursors was told. At 6ffc85d all 44 passed with the kit of b5d0585. All four were asked to copy 2f8b515 (helio 1798171552837422-9a8e52, 1798171553428817-62d871, 1798171554214143-017023 and the one to Screensavers).
+
+## The workflows on GitHub
+
+| Run | Commit | What happened |
+| --- | --- | --- |
+| [51717158759](https://github.com/rizonesoft/ImpossibleIcons/actions/runs/51717158759) | 2eee1b2 | `pages.yml` by hand while the tests ran: `which` failed, the rest was skipped |
+| [51717379818](https://github.com/rizonesoft/ImpossibleIcons/actions/runs/51717379818) | b3cb3aa | Planted drift: a part of the tests failed, `land` and `site` skipped, issue 2 opened |
+| [51718139344](https://github.com/rizonesoft/ImpossibleIcons/actions/runs/51718139344) | 2f8b515 | The same drift: every job passed, the repair is fa6a8ff, issue 2 closed |
+
+The test that failed in the second run asks for `jq`, which the container did not have: 2f8b515 adds it. So a red test held the repair and the website back for real, not only in a test.
+
+`identity/png/icon-20.png` had the SHA-256 aff9aec28ea7eb29... before b3cb3aa and has it again in fa6a8ff. `proven` read the website of that commit back.
+
+The second look, [51721651690](https://github.com/rizonesoft/ImpossibleIcons/actions/runs/51721651690) at fa6a8ff, found all in step: `look` and `issue` passed, the other jobs had nothing to do. `tools/common/browser/all.sh --test` ran here at fa6a8ff in Chromium, Firefox and WebKit: 12 passed.
