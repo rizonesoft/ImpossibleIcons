@@ -2,11 +2,11 @@
  "elsewhere": {
   "heliograph": {
    "owner": "rizonesoft/Heliograph",
-   "files": [
-    "brand/icon/icon.svg",
-    "brand/icon/icon-24.svg",
-    "brand/icon/icon-16.svg"
-   ],
+   "files": {
+    "large": "brand/icon/icon.svg",
+    "24": "brand/icon/icon-24.svg",
+    "16": "brand/icon/icon-16.svg"
+   },
    "why": "Heliograph keeps its own icon in its repository (design/apps.json, docs/icons.md)."
   }
  },

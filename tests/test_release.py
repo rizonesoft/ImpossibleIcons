@@ -159,7 +159,8 @@ class Row(Folder):
         self.assertEqual(json.loads((self.root / "release.json").read_text()), ONE)
         self.assertIn(f"**Newest release:** [1.0.0]({ONE['address']}) of 2026-12-24", (self.root / "README.md").read_text())
         self.assertEqual(look(), (0, still))
-        for answer in ("broken", "{}", '[{"tag_name": 1}]'):     # what was known stays
+        twice = json.dumps([said("v1.0.0")])[:-2] + ', "tag_name": "v2.0.0"}]'
+        for answer in ("broken", "{}", '[{"tag_name": 1}]', twice):     # what was known stays
             (self.root / "answer").write_text(answer)
             self.assertEqual(look("--repair"), (0, silent), answer)
             self.assertEqual(json.loads((self.root / "release.json").read_text()), ONE, answer)

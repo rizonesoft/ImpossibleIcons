@@ -11,7 +11,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import asked  # noqa: E402
-from common import drift  # noqa: E402
+from common import drift, issue  # noqa: E402
 
 TABLE = '''static int other[] = {1};
 static const char *accepted_icons[] = {
@@ -25,7 +25,7 @@ PAGE = 'https://github.com/rizonesoft/'
 PROGRAMS = [{'kind': 'program', 'name': n, 'repository': PAGE + n} for n in ('Calculator', 'Heliograph')]
 ROWS = [{'kind': 'copy', 'owner': 'ImpossibleIcons', 'consumer': 'Calculator', 'from': f'icons/{f}'} for f in ('color/64/calculator.png', 'apps/music.24.svg')]
 ROWS += [{'kind': 'copy', 'owner': 'ImpossibleIcons', 'consumer': 'ImpossibleBrand', 'from': 'icons/color'}, {'kind': 'pin', 'owner': 'ImpossibleSDK', 'consumer': 'Heliograph'}]
-OWN = {'elsewhere': {'heliograph': {'owner': 'rizonesoft/Heliograph', 'files': ['icon.svg', 'icon-16.svg'], 'why': 'its own'}}, 'unused': [{'why': 'the set is whole', 'icons': ['camera', 'home']}]}
+OWN = {'elsewhere': {'heliograph': {'owner': 'rizonesoft/Heliograph', 'files': {'large': 'icon.svg', '24': 'icon-24.svg', '16': 'icon-16.svg'}, 'why': 'its own'}}, 'unused': [{'why': 'the set is whole', 'icons': ['camera', 'home']}]}
 NAMES = ['calculator', 'camera', 'folder_open', 'home', 'mail', 'music', 'settings', 'start']
 
 
@@ -35,13 +35,13 @@ class World:
     def __init__(self, root):
         self.root = root
         self.files = {asked.SYSTEM: {asked.TABLE: TABLE, asked.PICTURES + '16/.gitkeep': '', asked.PICTURES + 'SOURCES.sha256': '',
-                                     asked.PICTURES + '16/settings.png': 'x', asked.PICTURES + '48/mail.png': 'x'},
+                                     asked.PICTURES + '16/settings.png': 'x', asked.PICTURES + '48/mail.png': 'x', asked.PICTURES + '256/mail.png': 'x'},
                       asked.SDK: {asked.LIST: json.dumps({'members': [{'kind': 'family'}, *PROGRAMS], 'rows': ROWS})},
-                      'rizonesoft/Heliograph': {'icon.svg': 'x', 'icon-16.svg': 'x'}}
+                      'rizonesoft/Heliograph': {'icon.svg': 'x', 'icon-24.svg': 'x', 'icon-16.svg': 'x'}}
         self.links, self.silent, self.other = set(), set(), {}
         (root / 'design').mkdir()
         self.write(asked.CATALOGUE, {'icons': dict.fromkeys(NAMES, {})})
-        self.write(asked.CONSUMERS, {'consumers': [{'kind': 'os', 'name': 'OS'}, *({'kind': 'program', 'name': n} for n in ('Calculator', 'Heliograph', 'Start'))]})
+        self.write(asked.CONSUMERS, {'consumers': [{'kind': 'os', 'name': 'OS', 'remote': 'x/OS'}, *({'kind': 'program', 'name': n, 'remote': f'x/{n}'} for n in ('Calculator', 'Heliograph', 'Start'))]})
         self.write(asked.OWN, OWN)
         for name in NAMES:
             folder = root / 'icons' / ('apps' if name in ('calculator', 'music') else 'src')
@@ -100,8 +100,8 @@ LIST = f'{asked.SDK} {asked.LIST}'
 
 
 @pytest.mark.parametrize('name, places', [     # each source alone, and one name that three of them say
-    ('folder_open', [f'{asked.SYSTEM} {asked.TABLE}']), ('settings', [f'{asked.SYSTEM} {asked.PICTURES}']), ('music', [f'{LIST}, Calculator']),
-    ('start', ['consumers.json, Start']), ('mail', [f'{asked.SYSTEM} {asked.PICTURES}', f'{asked.SYSTEM} {asked.TABLE}']),
+    ('folder_open', [f'{asked.SYSTEM} {asked.TABLE}']), ('settings', [f'{asked.SYSTEM} {asked.PICTURES}16/settings.png']), ('music', [f'{LIST}, Calculator']),
+    ('start', ['consumers.json, Start']), ('mail', [f'{asked.SYSTEM} {asked.PICTURES}{{48,256}}/mail.png', f'{asked.SYSTEM} {asked.TABLE}']),
     ('calculator', ['consumers.json, Calculator', f'{LIST}, Calculator'])])
 def test_a_missing_icon_is_named_with_each_place(world, capsys, name, places):
     icons = dict.fromkeys(n for n in NAMES if n != name)
@@ -125,19 +125,25 @@ def rows(world, change):
 
 @pytest.mark.parametrize('change, words', [
     (lambda w: w.swap(asked.SYSTEM, asked.TABLE, 'accepted_icons', 'icons'), 'accepted_icons[] does not stand there'),
-    (lambda w: w.swap(asked.SYSTEM, asked.TABLE, 'NULL', '"start"'), 'accepted_icons[] does not stand there'),
+    (lambda w: w.swap(asked.SYSTEM, asked.TABLE, 'NULL', '"lost"'), 'accepted_icons[] does not stand there'),
+    (lambda w: w.swap(asked.SYSTEM, asked.TABLE, 'NULL', '"lost"'), f'lost: is not here, asked for by {asked.SYSTEM} {asked.TABLE}'),
+    (lambda w: w.swap(asked.SYSTEM, asked.TABLE, '    NULL', ', NULL'), "accepted_icons[] holds '', which is no name"),
+    (lambda w: w.swap(asked.SYSTEM, asked.TABLE, TABLE[TABLE.index('    "folder'):TABLE.index('    NULL')], ''), 'accepted_icons[] names no icon'),
     (lambda w: w.swap(asked.SYSTEM, asked.TABLE, '"mail"', 'MAIL'), "accepted_icons[] holds 'MAIL', which is no name"),
     (lambda w: w.links.add(asked.TABLE), 'accepted_icons[] does not stand there'),
     (lambda w: w.files[asked.SYSTEM].pop(asked.TABLE), 'accepted_icons[] does not stand there'),
-    (lambda w: [w.files[asked.SYSTEM].pop(asked.PICTURES + p) for p in ('16/settings.png', '48/mail.png')], 'no picture is there'),
+    (lambda w: [w.files[asked.SYSTEM].pop(asked.PICTURES + p) for p in ('16/settings.png', '48/mail.png', '256/mail.png')], 'no picture is there'),
     (lambda w: w.files[asked.SYSTEM].update({asked.PICTURES + '16/a b.png': ''}), "16/a b.png': is no picture of an icon"),
     (lambda w: w.files[asked.SDK].update({asked.LIST: '{"members": '}), 'is no list of members and rows'),
+    (lambda w: w.swap(asked.SDK, asked.LIST, '{"members":', '{"members": [], "members":'), 'is no list of members and rows'),
+    (lambda w: rows(w, lambda s: s['rows'].insert(0, ROWS[0] | {'consumer': []})), 'names no program'),
+    (lambda w: rows(w, lambda s: s['rows'].append(ROWS[0] | {'from': 'icons/color/64/heliograph.png'})), 'gives heliograph to rizonesoft/Heliograph, and ' + asked.SDK),
     (lambda w: rows(w, lambda s: s.update(members=[])), 'no program is in it'),
     (lambda w: rows(w, lambda s: s['members'].append({'kind': 'program'})), "the member {'kind': 'program'} cannot be read"),
     (lambda w: rows(w, lambda s: s['rows'].insert(0, {'kind': 'copy', 'owner': 'ImpossibleIcons'})), "the row {'kind': 'copy', 'owner': 'ImpossibleIcons'} cannot be read"),
     (lambda w: rows(w, lambda s: s['rows'][0].update({'from': 'icons/logo.png'})), "the row of 'Calculator' takes 'icons/logo.png', which is no icon"),
     (lambda w: rows(w, lambda s: s['members'].append({'kind': 'program', 'name': 'Start', 'repository': PAGE + 'Start'})), 'Start has no row for its icon'),
-    (lambda w: rows(w, lambda s: s['rows'].append(ROWS[0] | {'consumer': 'Heliograph'})), 'has a row that takes it from here'),
+    (lambda w: rows(w, lambda s: s['rows'].append(ROWS[0] | {'consumer': 'Heliograph', 'from': 'icons/apps/heliograph.svg'})), 'Heliograph takes icons/apps/heliograph.svg from here'),
     (lambda w: w.files['rizonesoft/Heliograph'].pop('icon-16.svg'), 'heliograph: rizonesoft/Heliograph owns it, and has no icon-16.svg'),
     (lambda w: w.links.add('icon.svg'), 'heliograph: rizonesoft/Heliograph owns it, and has no icon.svg'),
     (lambda w: w.change(asked.CATALOGUE, '"home"', '"heliograph"'), 'gives heliograph to rizonesoft/Heliograph, and it is in catalogue.json too'),
@@ -152,7 +158,7 @@ def test_what_is_wrong_is_named_and_the_rest_is_still_read(world, capsys, change
     change(world)
     code, said = look(capsys)
     assert code == 1 and any(words in line for line in said), said
-    if 'members and rows' not in words:
+    if 'members and rows' not in words:     # that list alone asks for it
         assert any(line.startswith('music: is not here') for line in said), said
 
 
@@ -165,6 +171,21 @@ def test_another_file_than_the_one_of_the_commit_is_no_answer(world, capsys, pat
     assert not any('nobody asks' in line for line in said)     # what looks unused may be asked for there
 
 
+def test_an_owner_that_is_silent_hides_no_icon_that_nobody_asks_for(world, capsys):
+    world.silent.add('rizonesoft/Heliograph')
+    world.change(asked.OWN, ', "home"', '')
+    code, said = look(capsys)
+    assert code == 1 and said[0].startswith('home: nobody asks for it') and len(said) == 3
+
+
+def test_a_silent_source_is_asked_once(world, monkeypatch):
+    asks = []
+    monkeypatch.setattr(drift, 'tree', lambda owner: asks.append(owner) or world.tree(owner))
+    world.silent.add(asked.SYSTEM)
+    asked.main([])
+    assert sorted(asks) == sorted(world.files)
+
+
 @pytest.mark.parametrize('owner', [asked.SYSTEM, asked.SDK, 'rizonesoft/Heliograph'])
 def test_a_fault_is_a_fault_when_another_source_is_silent(world, capsys, owner):
     world.silent.add(owner)
@@ -175,18 +196,30 @@ def test_a_fault_is_a_fault_when_another_source_is_silent(world, capsys, owner):
 
 
 @pytest.mark.parametrize('path', [asked.CATALOGUE, asked.CONSUMERS, asked.OWN])
-@pytest.mark.parametrize('text', [None, '', '{', '[]', '{"icons": {}, "consumers": [], "elsewhere": {"x": {}}, "unused": [{"why": " ", "icons": ["home"]}]}'])
+@pytest.mark.parametrize('text', [None, '', '{', '[]', '{"icons": {}, "consumers": [], "elsewhere": {"x": {}}, "unused": [{"why": " ", "icons": ["home"]}]}', '{"icons": {"home": 1}, "icons": {"mail": 1}}'])
 def test_a_list_of_ours_that_cannot_be_read_is_named(world, path, text):
     (world.root / path).unlink() if text is None else world.write(path, text)
     with pytest.raises(SystemExit, match=f'^{path}: cannot be read'):
         asked.main([])
 
 
-@pytest.mark.parametrize('old, new', [('the set is whole', ' '), ('"home"', '""'), ('["camera", "home"]', '[]'), ('["icon.svg", "icon-16.svg"]', '[]')])
+@pytest.mark.parametrize('old, new', [('the set is whole', ' '), ('"home"', '""'), ('["camera", "home"]', '[]'), (', "16": "icon-16.svg"', ''), ('"icon-16.svg"', '"icon.svg"'), ('"24"', '"48"'), ('"its own"', '""')])
 def test_an_empty_reason_name_or_list_is_refused(world, old, new):
     world.change(asked.OWN, old, new)
     with pytest.raises(SystemExit, match='design/asked.json: cannot be read'):
         asked.main([])
+
+
+@pytest.mark.parametrize('old, new', [('"program", "name": "Start"', '"programm", "name": "Start"'), (', "remote": "x/Start"', ''), ('"Start"', '"a/b"')])
+def test_a_consumer_that_the_other_reader_refuses_is_refused_here(world, old, new):
+    world.change(asked.CONSUMERS, old, new)
+    with pytest.raises(SystemExit, match='^consumers.json: cannot be read .*consumers.json is invalid'):
+        asked.main([])
+
+
+def test_heliograph_owns_three_drawings():
+    own = json.loads((ROOT / asked.OWN).read_text())['elsewhere']['heliograph']
+    assert (own['owner'], sorted(own['files'].values())) == ('rizonesoft/Heliograph', ['brand/icon/icon-16.svg', 'brand/icon/icon-24.svg', 'brand/icon/icon.svg'])
 
 
 def test_what_is_asked_after_a_silent_source_is_still_read(world, capsys):
@@ -209,7 +242,7 @@ def test_the_row_of_family_json(tmp_path):
     stays = {n for g in known['unused'] for n in g['icons']}
     packs = [n for n in json.loads((ROOT / asked.CATALOGUE).read_text())['icons'] if n not in stays and n not in programs]
     files = {asked.SYSTEM: {asked.TABLE: 'char *accepted_icons[] = {%s, NULL};' % ', '.join(f'"{n}"' for n in packs), asked.PICTURES + '16/mail.png': ''},
-             asked.SDK: {asked.LIST: json.dumps({'members': PROGRAMS, 'rows': ROWS[:1]})}, **{own['owner']: dict.fromkeys(own['files'], '') for own in known['elsewhere'].values()}}
+             asked.SDK: {asked.LIST: json.dumps({'members': PROGRAMS, 'rows': ROWS[:1]})}, **{own['owner']: dict.fromkeys(own['files'].values(), '') for own in known['elsewhere'].values()}}
     code = (tmp_path / 'tools/common/drift.py').read_text()
     given = '''
 def tree(owner):
@@ -237,5 +270,11 @@ def known('''
     (tmp_path / asked.CATALOGUE).write_text((ROOT / asked.CATALOGUE).read_text().replace('"calculator": {', '"calculator_new": {', 1))
     code, now, faults = state()
     assert (code, now) == (1, 'changed') and 'calculator: is not here, asked for by consumers.json, Calculator' in faults
+    catalogue = json.loads((ROOT / asked.CATALOGUE).read_text())
+    gone = ['calculator', 'minesweeper', 'sudoku', 'folder_open', 'start']
+    (tmp_path / asked.CATALOGUE).write_text(json.dumps(catalogue | {'icons': {n: v for n, v in catalogue['icons'].items() if n not in gone}}))
+    state()
+    text = issue.text_of(issue.settle(json.loads((tmp_path / 'report').read_text()))[0])     # as the issue names them
+    assert [n for n in gone if f'\n  - {n}: is not here, asked for by ' not in text] == []
     (tmp_path / 'answers').unlink()     # and now nobody answers
     assert state()[1] == 'changed'
