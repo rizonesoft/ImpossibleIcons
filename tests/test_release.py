@@ -168,7 +168,9 @@ class Workflow(Folder):
         job = yaml.safe_load((ROOT / ".github/workflows/release.yml").read_text())["jobs"]["opens"]
         step = next(s["run"] for s in job["steps"] if "matrix.open" in s.get("run", ""))
         way = next(m["open"] for m in job["strategy"]["matrix"]["include"] if m["system"].startswith("ubuntu"))
-        self.assertTrue(shutil.which("unzip"))
+        if not shutil.which("unzip"):
+            self.assertFalse(os.environ.get("CI"), "GitHub has to have unzip, or nothing proves the step")
+            self.skipTest("this computer has no unzip")
         release.build(ROOT, self.root / "release", icons.archives)
         (self.root / "tests").mkdir()
         shutil.copy(ROOT / "tests/opened.py", self.root / "tests")
@@ -191,22 +193,21 @@ class Workflow(Folder):
     def test_order_rights_and_commit_of_each_job(self):
         text = (ROOT / ".github/workflows/release.yml").read_text()
         head, jobs = text.split("\njobs:\n")
-        self.assertIn('tags: ["v*"]', head)
-        self.assertNotIn("workflow_dispatch", head)
+        self.assertIn('\non:\n  push:\n    tags: ["v*"]\n  workflow_dispatch:\n\n', head)     # nothing else starts it
         self.assertIn("permissions:\n  contents: read\n", head)
         jobs = dict(re.findall(r"(?ms)^  ([a-z]+):\n(.*?)(?=^  [a-z]+:\n|^  # |\Z)", jobs))
         needs = {name: re.findall(r"(?m)^    needs: (.+)$", job) for name, job in jobs.items()}
         self.assertEqual(needs, {"check": [], "tests": ["check"], "opens": ["check"], "publish": ["[tests, opens]"]})
         rights = {name: re.findall(r"(?m)^      ([a-z-]+: write)$", job) for name, job in jobs.items()}
         self.assertEqual(rights, {name: ["contents: write"] if name == "publish" else [] for name in jobs})
-        for job in jobs.values():
-            self.assertNotIn("\n    if:", "\n" + job)     # a job runs only when the one before it succeeded
+        for name, job in jobs.items():     # a job runs only when the one before it succeeded, and a rehearsal never publishes
+            self.assertEqual(re.findall(r"(?m)^    if: (.+?)(?: +#.*)?$", job), ["github.event_name == 'push'"] if name == "publish" else [])
             self.assertNotIn("continue-on-error", job)
             self.assertEqual(job.count("actions/checkout@"), job.count("ref: ${{ github.sha }}"))
         self.assertIn("    uses: ./.github/workflows/tests.yml\n    with:\n      commit: ${{ github.sha }}\n", jobs["tests"])
         self.assertEqual(re.findall(r"- system: (\w+)-latest", jobs["opens"]), ["ubuntu", "macos", "windows"])
         self.assertIn("merge-base --is-ancestor HEAD origin/main", jobs["check"])
-        self.assertIn('--check "$TAG"', jobs["check"])
+        self.assertIn("TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}\n        run: python3 tools/release.py --check ${TAG:+\"$TAG\"}\n", jobs["check"])
         self.assertLess(jobs["publish"].index("actions/download-artifact@v8"), jobs["publish"].index('--publish "$TAG" --from build/release'))
         others = {name: (ROOT / f".github/workflows/{name}.yml").read_text() for name in ("drift", "pages")}
         self.assertIn("    workflows: [Release]\n    types: [completed]\n", others["drift"])

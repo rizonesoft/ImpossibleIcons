@@ -31,7 +31,8 @@ A release is a version with three archives (everything, the drawings, the ICO fi
 
 1. Raise `version` in [`family.json`](family.json), and write what changed at the top of [`CHANGELOG.md`](CHANGELOG.md).
 2. Look at it: `python3 tools/release.py --check` and `python3 tools/release.py --out build/release`.
-3. Commit, then push the commit and its tag together:
+3. Commit and push. When `release.yml`, `tools/release.py` or `tools/common/release.py` changed since the last release, rehearse first: `gh workflow run release.yml --ref main` does everything but the publication.
+4. Tag the commit and push the tag:
 
 ```
 git tag v1.0.0
