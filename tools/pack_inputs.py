@@ -6,14 +6,12 @@ INPUTS = DIRECTORIES + FILES
 SIZES = (16, 20, 24, 32, 40, 48, 60, 64, 72, 80, 96, 128, 256)  # of the PNG files that are shipped; contract/os.json names those that Impossible OS packs
 
 
-ICONS = ('apps', 'approved', 'color', 'defs', 'exceptions.json', 'fingerprints.json', 'src', 'status.json')
+UNSHIPPED = 'icons/polish'  # how each drawing was judged, about 100 KB an icon, which nobody can use: it stays in the repository
 
 
 def shipped():
-    """The files and folders that a release holds: what tools/release.py archives and tools/limits.py weighs.
-
-    icons/polish stays in the repository: how each drawing was judged, about 100 KB an icon, which nobody can use."""
-    return [*(f'icons/{name}' for name in ICONS), 'contract', 'palette.json', 'pack/manifest.json', 'design/apps.json', 'design/system-icons.json',
+    """The files and folders that a release holds: what tools/release.py archives and tools/limits.py weighs, less UNSHIPPED."""
+    return ['icons', 'contract', 'palette.json', 'pack/manifest.json', 'design/apps.json', 'design/system-icons.json',
             'LICENSE', 'CREDITS.md']
 
 

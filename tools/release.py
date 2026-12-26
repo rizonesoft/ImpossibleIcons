@@ -14,7 +14,7 @@ from pathlib import Path
 import website
 from common import drift, release
 from common.shell import ROOT
-from pack_inputs import shipped
+from pack_inputs import UNSHIPPED, shipped
 
 ORIGIN = re.compile(r'(?:https://github[.]com/|git@github[.]com:|ssh://git@github[.]com/)'
                     r'rizonesoft/impossibleicons(?:[.]git)?', re.IGNORECASE)
@@ -40,7 +40,7 @@ def verify_archive(commit, required=None):
     commit = git('rev-parse', '--verify', f'{commit}^{{commit}}').decode().strip()
     with tempfile.TemporaryDirectory() as directory:
         archive = Path(directory) / 'release.tar'
-        git('archive', '--format=tar', f'--output={archive}', commit, *contents())
+        git('archive', '--format=tar', f'--output={archive}', commit, *contents(), f':(exclude){UNSHIPPED}')
         with tarfile.open(archive) as files:
             if any(not (entry.isfile() or entry.isdir()) for entry in files):
                 raise ValueError('release assets must be regular files')

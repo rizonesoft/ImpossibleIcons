@@ -1,5 +1,6 @@
 """tools/limits.py: what the pack and its checks may weigh and cost, and one planted fault for each limit."""
 import copy
+import io
 import json
 import os
 from pathlib import Path
@@ -7,6 +8,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import tarfile
 import time
 
 import pytest
@@ -62,13 +64,20 @@ def test_a_release_holds_what_is_weighed_and_nothing_else(monkeypatch):
     monkeypatch.setattr(release, 'git', git)
     with pytest.raises(InterruptedError):
         release.verify_archive(HEAD, HEAD)
+    assert packed.pop() == f':(exclude){pack_inputs.UNSHIPPED}'
     assert sorted(packed) == sorted(release.contents()) == sorted(pack_inputs.shipped()) and len(set(packed)) == len(packed)
     assert not [(a, b) for a in packed for b in packed if a.startswith(b + '/')]  # so each path counts once
     assert all((ROOT / name).exists() for name in packed)
 
 
-def test_a_release_holds_every_part_of_the_icons_but_how_they_were_judged():
-    assert {path.name for path in (ROOT / 'icons').iterdir()} - set(pack_inputs.ICONS) == {'polish'}
+def test_how_an_icon_was_judged_is_neither_shipped_nor_weighed(tree):
+    root, write = tree
+    (root / 'icons/polish').mkdir()
+    (root / 'icons/polish/a.json').write_bytes(b'x' * 99999)
+    assert write() == []
+    shipped = release.git('archive', '--format=tar', 'HEAD', *release.contents(), f':(exclude){pack_inputs.UNSHIPPED}')
+    names = tarfile.open(fileobj=io.BytesIO(shipped)).getnames()
+    assert 'icons/status.json' in names and not [name for name in names if name.startswith('icons/polish/')]
 
 
 def test_the_staged_snapshot_holds_what_a_release_holds(tmp_path):
@@ -137,7 +146,7 @@ def test_a_drawing_over_one_limit_is_named_for_that_limit(tree, name, inside, sa
 
 
 @pytest.mark.parametrize('place, size, said', [
-    *((f'{folder}/src', 9500, f'shipped.{folder}: ') for folder in limits.FOLDERS),
+    *((folder, 9500, f'shipped.{folder}: 1') for folder in limits.FOLDERS),
     ('contract', 45000, 'shipped.all: '),  # outside pack/ and outside the four folders
     ('design/apps.json', 45000, 'shipped.all: '),
     ('CREDITS.md', 45000, 'shipped.all: '),
@@ -171,7 +180,7 @@ def test_a_file_that_is_gone_weighs_nothing(tree):
 @pytest.mark.skipif(os.geteuid() == 0, reason='nothing is closed to root')
 def test_a_folder_that_cannot_be_read_is_an_error(tree):
     root, _ = tree
-    folder = root / 'icons/src/closed'
+    folder = root / 'icons/closed'
     folder.mkdir()
     (folder / 'large').write_bytes(b'x' * 90000)
     folder.chmod(0)
@@ -179,7 +188,7 @@ def test_a_folder_that_cannot_be_read_is_an_error(tree):
         found = list(limits.problems(root))
     finally:
         folder.chmod(0o700)
-    assert len(found) == 1 and 'Permission denied' in found[0] and 'icons/src/closed' in found[0]
+    assert len(found) == 1 and 'Permission denied' in found[0] and 'icons/closed' in found[0]
 
 
 def test_an_exception_without_its_drawing_is_an_error(tree):

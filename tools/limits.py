@@ -156,10 +156,12 @@ def problems(root):
         return
     try:
         sizes = {name: weight(root / name) for name in pack_inputs.shipped() if (root / name).exists()}  # tools/release.py misses a file, not this
+        if (root / pack_inputs.UNSHIPPED).exists():
+            sizes["icons"] -= weight(root / pack_inputs.UNSHIPPED)
     except OSError as error:
         yield f"limits: {error}"
         return
-    for name, value in [*((name, sum(size for path, size in sizes.items() if path.startswith(f"{name}/"))) for name in FOLDERS), ("all", sum(sizes.values()))]:
+    for name, value in [*((name, sizes.get(name, 0)) for name in FOLDERS), ("all", sum(sizes.values()))]:
         if value > limits[f"shipped.{name}"]:
             yield f"limits: shipped.{name}: {value} bytes, where the limit is {limits[f'shipped.{name}']}"
     try:
