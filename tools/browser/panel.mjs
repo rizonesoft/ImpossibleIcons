@@ -132,7 +132,9 @@ async function copying({browser, engine, address, say}) {
       asks = 0; await clip(false); await page.route('**/icons/music/', async r => { await later(1500); await r.continue().catch(() => {}); });
       await page.unroute('**/svg/mail.svg'); let send; const asked = new Promise(r => { send = r; }); await page.route('**/svg/mail.svg', async r => { asks++; await asked; await r.continue().catch(() => {}); });
       await page.click(svg); for (let n = 0; n < 200 && !asks; n++) await later(5);
-      await page.evaluate(() => { openIcon('music'); }); const came = page.waitForResponse('**/svg/mail.svg'); send(); await (await came).finished(); await later(150);  // the drawing comes after the other icon was asked for, however slow this computer is
+      // The drawing comes after the other icon was asked for, however slow this computer is: it is over when it has come whole, or when the page gave it up.
+      const mine = r => r.url().endsWith('/svg/mail.svg'), over = Promise.race([page.waitForEvent('requestfinished', mine), page.waitForEvent('requestfailed', mine)]);
+      await page.evaluate(() => { openIcon('music'); }); send(); await over; await later(150);
       if (await page.evaluate(() => window.took) !== null) tell(`${engine}: the drawing of the icon before is copied`);
       await page.unroute('**/icons/music/'); await page.evaluate(() => { openIcon('mail'); }); await page.waitForSelector('#own[href="/icons/mail/"]'); await page.waitForSelector(svg);
       await page.unroute('**/svg/mail.svg'); await page.route('**/svg/mail.svg', async r => { asks++; await later(600); await r.continue().catch(() => {}); });

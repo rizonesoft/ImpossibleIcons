@@ -146,9 +146,9 @@
    "title": "Command Prompt",
    "category": "tools",
    "words": [
+    "cmd",
     "console",
-    "shell",
-    "cmd"
+    "shell"
    ]
   },
   "compare": {
