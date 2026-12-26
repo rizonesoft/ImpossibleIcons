@@ -4,6 +4,7 @@ import runpy
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 if __name__ == '__main__':
@@ -110,8 +111,10 @@ def verify(root, snapshot, *, website=False, required=None):
             errors.extend(consistency.strays((('app_' if folder == 'apps' else '') + name for folder, name in families), accepted))
         except ERRORS as error:
             errors.append(f'consistency: {error}')
-    for (folder, name), files in families.items():
-        found = list(validate.family(folder, name, files, spec, lookup, pictures=pictures))
+    # Most of the time goes into starting the renderer, once for each size, and no family needs another one.
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        checked = list(pool.map(lambda one: list(validate.family(*one[0], one[1], spec, lookup, pictures=pictures)), families.items()))
+    for ((folder, name), files), found in zip(families.items(), checked):
         if website and not found:  # a family that is broken otherwise says so first
             icon = ('app_' if folder == 'apps' else '') + name
             try:
