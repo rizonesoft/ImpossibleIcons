@@ -37,7 +37,7 @@ title: "TODO-01 -- Impossible Icons"
 | 1 | §1 | Outside review of the first version | -- | [x] |
 | 2 | §2 | Releases with a version and checksums | §1 | [x] |
 | 3 | §3 | Everything Impossible OS and the programs ask for | §1 | [x] |
-| 4 | §4 | Sizes for screens at 125 and 250 percent | §1 | [ ] |
+| 4 | §4 | Sizes for screens at 125 and 250 percent | §1 | [x] |
 | 5 | §5 | Rows of the family list and proof of every importer | §1 | [ ] |
 | 6 | §6 | Icons for high contrast | §3 | [ ] |
 | 7 | §7 | Files of every kind | §3 | [ ] |
@@ -195,6 +195,9 @@ Measured on 2026-12-25 with `blur_share` of `tools/check_icons.py`: at 20 pixels
 - [x] Commit: `icons: sharp at 125 and 250 percent`
 
 **Test checkpoint:** `python3 tools/snap.py`, `python3 tools/check.py` and `python3 -m pytest tests/test_snap.py` exit 0; the third fails when a 20, a 40, a 60 or an 80 is replaced by a scaled 256, and the first when one edge of a 20 is moved.
+
+> **Verified:** 2026-12-26 | §4 | a50bff7db9b0a841ddbc2d369b2daadfcaad0cfa
+> **Review:** `docs/reviews/d01-t01-s4.json`
 
 ## 5. Rows of the family list and proof of every importer
 

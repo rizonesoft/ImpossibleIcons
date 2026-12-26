@@ -23,7 +23,7 @@ Sections: 5 | Checklist items: 38
 | ------ | ----------- | --------------------------------------------------- | ----------- | ----- |
 | [x]    | D01 T01 §2  | Releases with a version and checksums               | none        | 11    |
 | [x]    | D01 T01 §3  | Everything Impossible OS and the programs ask for   | none        | 6     |
-| [ ]    | D01 T01 §4  | Sizes for screens at 125 and 250 percent            | none        | 9     |
+| [x]    | D01 T01 §4  | Sizes for screens at 125 and 250 percent            | none        | 9     |
 | [ ]    | D01 T01 §5  | Rows of the family list and proof of every importer | third-party | 7     |
 | [ ]    | D01 T01 §12 | App icons embedded by the SDK build                 | none        | 5     |
 
@@ -55,6 +55,6 @@ Sections: 1 | Checklist items: 2
 | ------ | ----------- | ---------------------------------- | -------- | ----- |
 | [ ]    | D01 T01 §11 | Picture for shared links on GitHub | operator | 2     |
 
-Progress: 4/14 verified sections, 6 ready to run now.
+Progress: 5/14 verified sections, 6 ready to run now.
 
 Checklist: 51/97 items completed (includes Commit items).
