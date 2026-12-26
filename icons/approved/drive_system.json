@@ -34,10 +34,10 @@
     }
   },
   "name": "drive_system",
-  "sheet_pixels": "6b0ea10a8ea549467d5385207f828d6c6a3f30e73752e4e9a7bb46a267e95b3e",
+  "sheet_pixels": "f76e8085a2a0d59aa04e2b491e598668ce3b9113358a6614297893162a8a2bb6",
   "sources": {
     "icons/src/drive_system.16.svg": "e3670c31cad38b784faa41317cb059ecffebc87f33fd2c66ffe987b0a5ccd1e3",
-    "icons/src/drive_system.20.svg": "6773231de9f9aae1f94765291599911ae46d58af099b2c56cc1f23b2c4d0b27d",
+    "icons/src/drive_system.20.svg": "a44dc512f314b5bb9adabe55ded1393c2b256a99898ba2ca5666798e59478e52",
     "icons/src/drive_system.24.svg": "a3293939e81e73c8eaa45190f9f7774a8ce6f638e1a0fa9e940071614da2ebae",
     "icons/src/drive_system.svg": "0d7e8d2dd3b505e6fc1d9a83620795649e5563f32dab9f302b0c14263fd7ac2c"
   }

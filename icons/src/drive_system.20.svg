@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
 <defs><linearGradient id="drive_system-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.100" /><stop offset="1" stop-color="palette:neutral.532" /></linearGradient></defs>
-<path d="M8.4 12L39.6 12C41.588 12 43.2 13.612 43.2 15.6L43.2 32.4C43.2 34.388 41.588 36 39.6 36L8.4 36C6.412 36 4.8 34.388 4.8 32.4L4.8 15.6C4.8 13.612 6.412 12 8.4 12Z" fill="url(#drive_system-20-g1)" />
-<path d="M8.4 13.2L39.6 13.2C40.925 13.2 42 14.275 42 15.6L42 32.4C42 33.725 40.925 34.8 39.6 34.8L8.4 34.8C7.075 34.8 6 33.725 6 32.4L6 15.6C6 14.275 7.075 13.2 8.4 13.2Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="2.4" />
-<path d="M9.6 28.8L26.4 28.8L26.4 31.2L9.6 31.2Z" fill="palette:drive.system.edge" />
-<path d="M36 28.8L38.4 28.8L38.4 31.2L36 31.2Z" fill="palette:drive.led" />
-<path d="M9.6 16.8L16.8 16.8L16.8 19.2L9.6 19.2Z" fill="palette:logo.top.end" />
-<path d="M16.8 16.8L19.2 16.8L19.2 24L16.8 24Z" fill="palette:drive.system.mid" />
-<path d="M12 24L19.2 24L19.2 26.4L12 26.4Z" fill="palette:drive.system.blue" />
-<path d="M9.6 19.2L12 19.2L12 26.4L9.6 26.4Z" fill="palette:drive.system.light" />
+<path d="M4.8 12L43.2 12C44.525 12 45.6 13.075 45.6 14.4L45.6 33.6C45.6 34.925 44.525 36 43.2 36L4.8 36C3.475 36 2.4 34.925 2.4 33.6L2.4 14.4C2.4 13.075 3.475 12 4.8 12Z" fill="url(#drive_system-20-g1)" />
+<path d="M4.8 13.2L43.2 13.2C43.863 13.2 44.4 13.737 44.4 14.4L44.4 33.6C44.4 34.263 43.863 34.8 43.2 34.8L4.8 34.8C4.137 34.8 3.6 34.263 3.6 33.6L3.6 14.4C3.6 13.737 4.137 13.2 4.8 13.2Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="2.4" />
+<path d="M9.6 31.2L26.4 31.2L26.4 33.6L9.6 33.6Z" fill="palette:drive.system.edge" />
+<path d="M36 31.2L38.4 31.2L38.4 33.6L36 33.6Z" fill="palette:drive.led" />
+<path d="M9.6 14.4L19.2 14.4L19.2 16.8L9.6 16.8Z" fill="palette:logo.top.end" />
+<path d="M19.2 14.4L21.6 14.4L21.6 24L19.2 24Z" fill="palette:drive.system.mid" />
+<path d="M12 24L21.6 24L21.6 26.4L12 26.4Z" fill="palette:drive.system.blue" />
+<path d="M9.6 16.8L12 16.8L12 26.4L9.6 26.4Z" fill="palette:drive.system.light" />
 </svg>

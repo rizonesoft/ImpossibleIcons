@@ -4,9 +4,8 @@
 <path d="M4.8 6L24 6C24.663 6 25.2 6.537 25.2 7.2L25.2 40.8C25.2 41.463 24.663 42 24 42L4.8 42C4.137 42 3.6 41.463 3.6 40.8L3.6 7.2C3.6 6.537 4.137 6 4.8 6Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="2.4" />
 <path d="M7.2 12L21.6 12L21.6 14.4L7.2 14.4Z" fill="palette:blue.500" fill-opacity="1.0" />
 <path d="M7.2 19.2L19.2 19.2L19.2 21.6L7.2 21.6Z" fill="palette:blue.500" fill-opacity="1.0" />
-<path d="M7.2 24L21.6 24L21.6 26.4L7.2 26.4Z" fill="palette:blue.500" fill-opacity="1.0" />
-<path d="M7.2 28.8L19.2 28.8L19.2 31.2L7.2 31.2Z" fill="palette:blue.500" fill-opacity="1.0" />
-<path d="M7.2 36L21.6 36L21.6 38.4L7.2 38.4Z" fill="palette:blue.500" fill-opacity="1.0" />
-<path d="M30 18C33.657 18 36.343 21.68 36.343 24C36.343 27.52 33.657 30 30 30" fill="none" stroke="palette:blue.600" stroke-width="2.4" stroke-linecap="round" />
-<path d="M30 9.6C36.97 9.6 42.343 17.122 42.343 24C42.343 30.878 36.97 38.4 30 38.4" fill="none" stroke="palette:blue.600" stroke-width="2.4" stroke-linecap="round" />
+<path d="M7.2 26.4L21.6 26.4L21.6 28.8L7.2 28.8Z" fill="palette:blue.500" fill-opacity="1.0" />
+<path d="M7.2 33.6L19.2 33.6L19.2 36L7.2 36Z" fill="palette:blue.500" fill-opacity="1.0" />
+<path d="M30 16.8C33.657 16.8 36.343 20.024 36.343 24C36.343 27.976 33.657 31.2 30 31.2" fill="none" stroke="palette:blue.600" stroke-width="2.4" stroke-linecap="round" />
+<path d="M30 9.6C36.97 9.6 42.343 16.047 42.343 24C42.343 31.953 36.97 38.4 30 38.4" fill="none" stroke="palette:blue.600" stroke-width="2.4" stroke-linecap="round" />
 </svg>

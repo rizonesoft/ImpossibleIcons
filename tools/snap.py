@@ -144,9 +144,9 @@ def outline(e):
     raise ValueError(f"<{kind}> is no shape that can be moved to another grid")
 
 
-def bounds(shape):
-    """The least and the greatest x, and y."""
-    points, now, start = [], None, None
+def points(shape):
+    """The points it runs through, those of a curve close together."""
+    found, now, start = [], None, None
     for kind, *p in shape:
         if kind == "Z":
             now = start
@@ -154,11 +154,38 @@ def bounds(shape):
         if kind == "Q":     # the same curve with two handles
             a, b = p
             p = [tuple(s[i] + 2 / 3 * (a[i] - s[i]) for i in (0, 1)) for s in (now, b)] + [b]
-        points += check_icons.bezier(now, *p, steps=24) if kind in "CQ" else p
+        found += check_icons.bezier(now, *p, steps=24) if kind in "CQ" else p
         now = p[-1]
         if kind == "M":
             start = now
-    return [(min(p[a] for p in points), max(p[a] for p in points)) for a in (0, 1)]
+    return found
+
+
+def tips(shape, more):
+    """{(axis, point): edge} where an open line ends flat, upright or level, `more` further than its last point."""
+    found, now, run = {}, None, []
+    for kind, *p in [*shape, ("M", None)]:
+        if kind in "MZ":
+            if kind == "M" and run:     # the first step and the last, each seen from its end
+                for (step, end, toward) in (run[0], (run[-1][0], *run[-1][:0:-1])):
+                    for a in (0, 1):
+                        if step == "L" and abs(end[1 - a] - toward[1 - a]) < 1e-6 < abs(end[a] - toward[a]):
+                            found[a, end] = end[a] + math.copysign(more, end[a] - toward[a])
+            run = []
+        elif p[-1] != now:
+            run.append((kind, now, p[-1]))
+        now = p[-1] if p else now
+    return found
+
+
+def bounds(shape, reach=0, flat=()):
+    """The least and the greatest x, and y, of what is painted: a line reaches half its width to each side, but where it
+    ends flat it ends there."""
+    flat, box = dict(flat), []
+    for a in (0, 1):
+        at = [v for p in points(shape) for v in ([flat[a, p]] if (a, p) in flat else [p[a] - reach, p[a] + reach])]
+        box.append((min(at), max(at)))
+    return box
 
 
 def straight(shape):
@@ -213,12 +240,9 @@ def places(marks, spans, fixed, size, target):
         if ends[-1] != target:
             continue
         at = dict(zip(marks, ends, strict=True))
-        for row in equal:
-            now = [at[b] - at[a] for a, b in row]
-            cost += 1.2 * (max(now) - min(now)) ** 2
-        for s, t in middle:
-            cost += .5 * (at[s[0]] + at[s[1]] - at[t[0]] - at[t[1]]) ** 2
-        ways.append((cost, ends, at))
+        widths = [[at[b] - at[a] for a, b in row] for row in equal]
+        if all(len(set(now)) == 1 for now in widths) and all(at[s[0]] + at[s[1]] == at[t[0]] + at[t[1]] for s, t in middle):
+            ways.append((cost, ends, at))
     return [(cost, at) for cost, _, at in sorted(ways, key=lambda way: way[:2])[:HEIGHT]]
 
 
@@ -253,18 +277,20 @@ def snap(text, name, size, target=SIZE):
             return
         *_, dx, dy = check_icons.parse_transform(e.attrib.pop("transform", None), True)
         off = off[0] + dx, off[1] + dy
-        line = {**line, **{k: e.get(k) for k in ("stroke", "stroke-width") if e.get(k)}}
+        line = {**line, **{k: e.get(k) for k in ("stroke", "stroke-width", "stroke-linecap") if e.get(k)}}
         if kind in ("svg", "g"):
             for child in e:
                 visit(child, off, line)
             return
         shape = [(k, *((x + off[0], y + off[1]) for x, y in p)) for k, *p in outline(e)]
         width = float(line.get("stroke-width", 1)) if line.get("stroke", "none") != "none" else 0
-        box = bounds(shape)
+        cap = line.get("stroke-linecap", "butt")
+        flat = tips(shape, width / 2 if cap == "square" else 0) if width and cap != "round" else {}
+        box, painted = bounds(shape), bounds(shape, width / 2, flat)
         shapes.append((e, shape, width, box))
         for a, found in enumerate(straight(shape)):
             edges = [(v - width / 2, v + width / 2) for v in sorted(found)] if width else [(v,) for v in sorted(found)]
-            edges += [(box[a][0] - width / 2,), (box[a][1] + width / 2,)]
+            edges += [(v,) for v in (*painted[a], *(v for (axis, _), v in flat.items() if axis == a))]
             lines = []
             for edge in edges:
                 at = [v / unit for v in edge]
@@ -287,7 +313,7 @@ def snap(text, name, size, target=SIZE):
         ways.append(places(marks[a], spans[a], free, size, target))
         if not ways[a]:
             raise NoGrid(f"{name}: the {len(marks[a])} {'level' if a else 'upright'} lines of its drawing for {size} "
-                         f"do not fit in {target} pixels with one between them")
+                         f"do not fit in {target} pixels with one between them and with all equal and centred that was")
     squares = [box for _, _, _, box in shapes
                if abs((box[0][1] - box[0][0]) - (box[1][1] - box[1][0])) < .05 and box[0][1] - box[0][0] > 2]
     best = None
@@ -362,6 +388,18 @@ def load(root):
     return record
 
 
+def judged(text, name, size, target=SIZE):
+    """The drawing that the rule makes, read back by the checks that every drawing has to pass."""
+    made = snap(text, name, size, target)
+    return passed(made, name, target)
+
+
+def passed(text, name, target=SIZE):
+    if wrong := check_icons.check_drawing(text, f"{name}.{target}.svg", f"{name}-{target}", target, [], geometry_only=True)[0]:
+        raise ValueError(f"{name}: its drawing for {target} is not right: " + "; ".join(wrong))
+    return text
+
+
 def files(main, way):
     """The drawing that a 20 comes from, or was drawn after, and the 20."""
     return main.with_suffix(".16.svg" if way == "16" else ".24.svg"), main.with_suffix(f".{SIZE}.svg")
@@ -373,7 +411,7 @@ def problems(root, deep=False):
         record, mains = load(root), drawings(root)
     except (OSError, ValueError) as error:
         return str(error).splitlines()
-    found = [f"{RECORD}: {name}: there is no such icon" for name in sorted(record.keys() - mains.keys())]
+    found = strangers(record, mains)
     for name, main in mains.items():
         entry = record.get(name)
         source, target = files(main, entry["from"] if entry else "24")
@@ -398,6 +436,20 @@ def problems(root, deep=False):
     return found
 
 
+def strangers(record, mains):
+    return [f"{RECORD}: {name}: there is no such icon" for name in sorted(record.keys() - mains.keys())]
+
+
+def begin(root):
+    """The record and the drawings to write by, and nothing that a run which was killed left beside them."""
+    record, mains = load(root), drawings(root)
+    if wrong := strangers(record, mains):
+        raise ValueError("\n".join(wrong))
+    for folder in {(root / RECORD).parent, *(main.parent for main in mains.values())}:
+        palette.sweep(folder)
+    return record, mains
+
+
 def known(mains, names):
     if strange := sorted(set(names) - mains.keys()):
         raise ValueError(f"no such icon: {', '.join(strange)}")
@@ -412,7 +464,7 @@ def store(root, record):
 
 def write(root, names=()):
     """Make each drawing that is missing or old. Everything is made and judged before the first file changes."""
-    record, mains = load(root), drawings(root)
+    record, mains = begin(root)
     ready, refused = {}, []
     for name in known(mains, names):
         entry = record.get(name, {"from": "24"})
@@ -424,7 +476,7 @@ def write(root, names=()):
             continue
         data = source.read_bytes()
         try:
-            new = snap(data.decode(), name, int(entry["from"])).encode()
+            new = judged(data.decode(), name, int(entry["from"])).encode()
         except ValueError as error:
             refused.append(str(error))
             continue
@@ -443,16 +495,16 @@ def write(root, names=()):
 
 def choose(root, name, way, why):
     """Record where the drawing of one icon comes from, and make it when it is not drawn by hand."""
-    record, mains = load(root), drawings(root)
+    record, mains = begin(root)
     known(mains, [name])
     if way != "24" and not (why and why.strip()):
         raise ValueError(f"{name}: say with --why what is wrong with the drawing that its 24 gives")
     source, target = files(mains[name], way)
     data = source.read_bytes()
     if way == "hand":
-        new = target.read_bytes()
+        new = passed(target.read_bytes().decode(), name).encode()
     else:
-        new = snap(data.decode(), name, int(way)).encode()
+        new = judged(data.decode(), name, int(way)).encode()
         if not target.is_file() or target.read_bytes() != new:
             palette.save(target, new)
     entry = {"from": way, "source": digest(data), "drawing": digest(new)}

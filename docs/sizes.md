@@ -27,7 +27,7 @@ Windows makes everything larger on a screen with many pixels. A program that sho
 | 200 percent | 32 | 64 |
 | 250 percent | 40 | 80 |
 
-There is a file for each of them. An icon of 24 pixels becomes 60 at 250 percent, which is there too, and 30 at 125 percent, which is not: take the 32 and let the screen make it smaller.
+There is a file for each of them. An icon of 24 pixels becomes 60 at 250 percent, which is there too, and 30 at 125 percent, which is not: take the 32 and let the screen make it smaller. The website does the same.
 
 ## How do they stay one icon?
 

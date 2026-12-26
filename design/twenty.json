@@ -62,9 +62,10 @@
   "drawing": "4c8691632f8fc2890f402416e60963f32036baf12cc7c4e01281ec8e32d5c658"
  },
  "compare": {
-  "from": "24",
+  "from": "hand",
   "source": "501cbd6eed2b56d12505ba5286aba00109506bac78e5d4eb824168a760cc8fbe",
-  "drawing": "b16b78f9a387b42f8adca2eda38f58bdf755de8900a0e58df1947186ab5004b1"
+  "drawing": "1957d0f23a87248e2281c03fd4f9c12e83bbb1827831086c1f4083d81bc455a7",
+  "why": "The four lines of a page are equally far apart; its 24 has two sorts of gap there, which 20 pixels do not hold."
  },
  "computer": {
   "from": "24",
@@ -98,9 +99,10 @@
   "why": "The keys of its 24 are more than 20 pixels hold, and those of its 16 get unequal gaps."
  },
  "device_manager": {
-  "from": "24",
+  "from": "hand",
   "source": "a9e9d327468f8708edf0a27f2fbac1f16206f1e8201c77c5a39e06d1299d9c60",
-  "drawing": "f0d6d9bb2597b4ba456c66353c8eda455e28931b62d80dae47cdff684ecaa815"
+  "drawing": "7253a52b88e0ef7a35a10247e4f626c6ffc5ae33f24175958e68f43fd5ee359f",
+  "why": "The square lies in the middle of the chip, and the chip is as high as it is wide; the lines of its 24 do not hold that in 20 pixels."
  },
  "device_mouse": {
   "from": "24",
@@ -108,9 +110,10 @@
   "drawing": "4a151248a111c7bd5064b070276f69f501dba047b7d762f818795e78e100f9cb"
  },
  "device_printer": {
-  "from": "24",
+  "from": "hand",
   "source": "ce06774206ed8d4a745e7607f6995a3f8b9bd1341e8759fde7a4e1b07fcaf4e1",
-  "drawing": "ab125177d19c3114b85e8c410fcb638cbd114d8d0cbf29916e6ecfe3894489ff"
+  "drawing": "ab125177d19c3114b85e8c410fcb638cbd114d8d0cbf29916e6ecfe3894489ff",
+  "why": "As its 24, but the slot is one pixel further from the first line on the paper than the two lines are from each other."
  },
  "device_scanner": {
   "from": "24",
@@ -120,7 +123,7 @@
  "device_speakers": {
   "from": "24",
   "source": "7aadbe192ac601277c573dfc3b480ccce8f9563d81b5d71cf9ffd2047becca3f",
-  "drawing": "a816f89c7b3108619fbea4e7a0d4570efb129ca917b5be8568fc00ea785973b9"
+  "drawing": "ddeeabd31fdfa2fd8cd4dc3b375864a6b9b0bc21ef6e86021ffde2300d6a41bc"
  },
  "disk_management": {
   "from": "24",
@@ -130,7 +133,7 @@
  "diskmap": {
   "from": "24",
   "source": "a08f92d56f620768b013effdaabcbab82c8e518914db590df74bf15505b0a9cf",
-  "drawing": "10249975cede448cc2c0dc2543879f8a95efd5ce8c85b6b45ca18897bebf5a93"
+  "drawing": "2a286ad70ec9d8e80589f88458db6b6002fe2e8416e320520a3317bbaa7959d3"
  },
  "dll_default": {
   "from": "hand",
@@ -151,7 +154,7 @@
  "drive_optical": {
   "from": "24",
   "source": "11c4e31f38399fd8d34fdf25a0c2d1649215472bb937206e28437da726f308bc",
-  "drawing": "5dd7fe1fd1b9eff1f328d59dffa961cb8cc7553ad2a5aee13177e314a475b5b7"
+  "drawing": "9053edbc7d4c97aa020cacf0c0f9d6542104a461fa1f67d5fa9c53dd168a9aa1"
  },
  "drive_removable": {
   "from": "24",
@@ -159,14 +162,16 @@
   "drawing": "e8d1ee644a5af4746a87cafa317ebc8eb27bfcfef415873bc467d182635dccc2"
  },
  "drive_system": {
-  "from": "24",
-  "source": "a3293939e81e73c8eaa45190f9f7774a8ce6f638e1a0fa9e940071614da2ebae",
-  "drawing": "6773231de9f9aae1f94765291599911ae46d58af099b2c56cc1f23b2c4d0b27d"
+  "from": "16",
+  "source": "e3670c31cad38b784faa41317cb059ecffebc87f33fd2c66ffe987b0a5ccd1e3",
+  "drawing": "a44dc512f314b5bb9adabe55ded1393c2b256a99898ba2ca5666798e59478e52",
+  "why": "The logo of the 24 gets higher than it is wide here."
  },
  "event_viewer": {
-  "from": "24",
+  "from": "hand",
   "source": "5c625fcc7e5e43df616bc16867ef0c642aafdd54121a043e5853f02765d228b7",
-  "drawing": "bd17f5df718c632478fccd25fd32abf5c3022b3b26e5356ab35f9d3794f752af"
+  "drawing": "bd17f5df718c632478fccd25fd32abf5c3022b3b26e5356ab35f9d3794f752af",
+  "why": "As its 24, but its fourth line is no longer level with the middle of the warning."
  },
  "exe_default": {
   "from": "24",
@@ -174,10 +179,10 @@
   "drawing": "c02eb979f87084a5329cd5897bb80987ab63393796715f1577f5138b994c11f8"
  },
  "file_archive": {
-  "from": "16",
-  "source": "725c4d120371b505cd2918157e99b7cbe590781e7bd494234d6d75d74e1d2517",
-  "drawing": "eafc4363a42c885605954a3d9b50417129b3e2337dd10718af81fd7b0cc22694",
-  "why": "The lines of its 24 are more than 20 pixels hold."
+  "from": "hand",
+  "source": "19e722834b61e42f0210c6b2df16e9663b59e3f8979d5dc26f90f408f25c1d46",
+  "drawing": "d5a78d9822ae1b6ab526d6d04d4a72e9ee8a98cda836b174706de2bb4a2fc61c",
+  "why": "The teeth of the zip are one pixel each; its 24 has more of them than 20 pixels hold, and those of its 16 get unequal."
  },
  "file_audio": {
   "from": "24",
@@ -272,7 +277,7 @@
  "folder_downloads": {
   "from": "24",
   "source": "c94ef2df6b30141758a5d16aea5cd26ea649fe1fe5511a03d066b2de0d1de48e",
-  "drawing": "5ccb5f64df6c69a4485f2f24c0406337a043ac345c634a5678e48561af6a7762"
+  "drawing": "abc080a706fd5f695e4bff1a1528af72e987fa29e05576e10381078f67ac9169"
  },
  "folder_fonts": {
   "from": "24",
@@ -282,7 +287,7 @@
  "folder_libraries": {
   "from": "24",
   "source": "c3fd05b81245a118f8d3df721b3f7bd605e1b87ebd2a538e9f6a1b925e53109e",
-  "drawing": "b3c008c2c12df310db2a0f0eeb3a75df4ffa2cfff42de7d372c27b496bad9415"
+  "drawing": "e4061f7fe9f187e0eb03c7f1d8fc70278c6b704db307725adcd70e8b8cd435fe"
  },
  "folder_music": {
   "from": "24",
@@ -312,12 +317,12 @@
  "fonts": {
   "from": "24",
   "source": "e41eb37139fe7d697795814f371a3d0620dd70ff8681a4f60fb8299ef5bec818",
-  "drawing": "ad417268fb2461c460d5eac03411a724e47aba4d8b796f03462a2905464ed321"
+  "drawing": "838e0832e4e492487ebe1593f3e98552a9cfa05a8d8f8307660b85c139962990"
  },
  "ftp": {
   "from": "24",
   "source": "6a03560f8eac4dc9df9e30448281739e5ae8fd031eb432b45f2a499a565f4916",
-  "drawing": "03f92309298d25397d0050b49a4226e2f04a19d111a6b07f57119c04f449f7b5"
+  "drawing": "c194c66f6e7c22b0a57115a3a20ffaf843cbf8144a4361032b59b6f64065368b"
  },
  "gallery": {
   "from": "24",
@@ -341,9 +346,10 @@
   "why": "The drive of the 24 gets too wide for its height here."
  },
  "installer": {
-  "from": "24",
+  "from": "hand",
   "source": "29186f4c70215a0975bcf378f9e14f55ad24b30bbf43bf104ab41b4758327728",
-  "drawing": "68dd9fe9940d470077034bf060145d6d4c77cbc8b76dba18e46707f557d25f46"
+  "drawing": "68dd9fe9940d470077034bf060145d6d4c77cbc8b76dba18e46707f557d25f46",
+  "why": "As its 24, but the arrow keeps two pixels while the parts of the disc have one."
  },
  "live_captions": {
   "from": "24",
@@ -376,9 +382,10 @@
   "drawing": "cc7c04a700d41884d8d09ffc3bd575056e1c71a751ea40d4ad92d7129b7013a3"
  },
  "narrator": {
-  "from": "24",
+  "from": "hand",
   "source": "2a28b1fd9a01cb74113139a39f3b55bf1cab25560a1b4b5d1afa854cb22f70e7",
-  "drawing": "1e516d5acd8fd6a41435c345818292c971138aec4a66645c62064187c26f23c3"
+  "drawing": "21256b51fd40e546505231116d6691a2f722e5e6032f75680e58a866a9943495",
+  "why": "Four lines in place of five, equally far apart and in the middle of the page; with the five of its 24 the page gets too high."
  },
  "network": {
   "from": "hand",
@@ -420,7 +427,7 @@
  "onscreenkeyboard": {
   "from": "24",
   "source": "e249828866b32e9439c9cdb018e43c6f7687a9994b6f1005e10ae751c2108b35",
-  "drawing": "3e4565ec6be390c319bc93afdc3dec1dba8a8cd7429686dda17bfdaf520dffa2"
+  "drawing": "c9126b064985e1a5ac2aadfa482aa38fa64875a3758988ec18e31f97ae597d82"
  },
  "optimize_drives": {
   "from": "hand",
@@ -565,9 +572,10 @@
   "drawing": "99fc3b4c229e67e3b46ec0288dc5c317c8401098238f5cc98e0938c4965ef552"
  },
  "ssh": {
-  "from": "24",
+  "from": "hand",
   "source": "9049ca86d857136142cfe22cb3a30099a7a15151e21d29461d71e15690b529a2",
-  "drawing": "8008cfd0eeaae2d893dc90bcf956a6a78f52f3a9e6bbc090877d04313bcb0701"
+  "drawing": "f86c3fb0e7a86f19f9d93fe949bd145a8ad9c73a9c0347c926365487bd335fee",
+  "why": "The keyhole lies in the middle of the lock, and the bow too; the lines of its 24 do not hold that in 20 pixels."
  },
  "start": {
   "from": "24",
@@ -610,7 +618,7 @@
  "task_scheduler": {
   "from": "24",
   "source": "df12ecba5d5a3f4939922de20c5f93d1b30a3b5e5e3470de6cf3b0159548ca22",
-  "drawing": "81024a64257237c44fc6d6df194acb79152ba5b9e70f108ffd4d313c507d80c3"
+  "drawing": "6055f7969cb9ed8786dac26379dec2c22c449228f0042bce1d78e3dbf169bc31"
  },
  "terminal": {
   "from": "24",
@@ -620,7 +628,7 @@
  "text_file": {
   "from": "24",
   "source": "c524322644e33c18d7c27f398fc2070ab72043ff5dcacd35d18667a03d9804cf",
-  "drawing": "16845201f04cef6ea035fde341a6210c2f167b46a27dd0f55bb8bbad2480dff4"
+  "drawing": "ce8c4c89f0db108bdfa4202fcca1efe54a38b53f0d7c7d9340b90372a5ab21b1"
  },
  "user_avatar_default": {
   "from": "24",

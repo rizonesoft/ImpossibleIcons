@@ -87,6 +87,54 @@ def test_a_stroke_covers_whole_pixels():
     assert round(wide, 2) == 1 and abs((middle - wide / 2) - round(middle - wide / 2)) < 0.01
 
 
+def stroke(d, cap='', size=24):
+    return snap.judged(svg(f'<path d="{d}" fill="none" stroke="#1B74E2" stroke-width="2"{cap}/>'), 'demo', size)
+
+
+@pytest.mark.parametrize('d', ['M4 13H40', 'M40 13H4', 'M13 4V40', 'M4 13H18M30 13H40', 'M4 13H19V32', 'M13 40V21H32'])
+def test_a_line_that_ends_flat_starts_and_stops_on_a_whole_pixel(d):
+    """judged() refuses a drawing with an end between two pixels, so the ends are looked at by the checks and here."""
+    text = stroke(d)
+    points = [(float(x) / PIXEL, float(y) / PIXEL) for x, y in re.findall(r'(-?[\d.]+) (-?[\d.]+)', re.search(r' d="([^"]*)"', text)[1])]
+    for (x, y), (u, v) in ((points[0], points[1]), (points[-1], points[-2])):
+        end = x if abs(y - v) < 0.01 else y
+        assert abs(end - round(end)) < 0.01
+
+
+def test_a_round_end_may_lie_between_two_pixels():
+    assert stroke('M5 13H39', ' stroke-linecap="round"')
+
+
+def test_a_made_drawing_that_the_checks_refuse_is_never_written(tree, monkeypatch):
+    (tree / 'icons/src/one.24.svg').write_text(svg(box(3, 3, 18, 18)))
+    before = state(tree)
+    monkeypatch.setattr(snap, 'snap', lambda *args: svg('<path d="M5 5H31V31H5Z" fill="#1B74E2"/>'))
+    with pytest.raises(ValueError, match='one: its drawing for 20 is not right: edge'):
+        snap.write(tree)
+    assert state(tree) == before
+    monkeypatch.undo()
+    (tree / 'icons/src/one.20.svg').write_text(svg('<path d="M4 4H33V33H4Z" fill="#1B74E2"/>'))
+    with pytest.raises(ValueError, match='one: its drawing for 20 is not right: edge'):
+        snap.choose(tree, 'one', 'hand', 'Mine.')
+
+
+def test_what_cannot_stay_equal_or_centred_is_refused_and_never_bent():
+    """No place within 1.6 pixels keeps all of it in these three, so a person draws them."""
+    for name in ('compare', 'device_manager', 'ssh'):
+        with pytest.raises(snap.NoGrid, match='equal and centred'):
+            snap.snap(snap.drawings(ROOT)[name].with_suffix('.24.svg').read_text(encoding='utf-8'), name, 24)
+
+
+@pytest.mark.parametrize('name,axis', [('diskmap', 0), ('fonts', 1)])
+def test_a_drawing_that_filled_the_middle_of_24_has_equal_margins_in_20(name, axis):
+    for size in (24, 20):
+        root = check_icons.ElementTree.fromstring(snap.drawings(ROOT)[name].with_suffix(f'.{size}.svg').read_text(encoding='utf-8'))
+        first = next(e for e in root.iter() if e.tag.endswith('}path') and e.get('fill') != 'none')
+        spans = [snap.bounds(snap.outline(e)) for e in root.iter() if e.tag.endswith(('}path', '}rect'))]
+        low, high = min(s[axis][0] for s in spans), max(s[axis][1] for s in spans)
+        assert first is not None and low == pytest.approx(48 - high, abs=0.02)
+
+
 def test_a_drawing_for_16_grows_to_20():
     unit = 3
     rows = edges(snap.snap(svg(f'<path d="M{unit} {unit}h{14 * unit}v{14 * unit}h{-14 * unit}Z"/>'), 'demo', 16))
@@ -152,7 +200,7 @@ def test_a_changed_16_counts_only_for_the_20_that_comes_from_it(tree):
 
 def test_a_drawing_by_hand_is_never_written_over(tree):
     drawing = tree / 'icons/src/one.20.svg'
-    mine = svg(box(3, 3, 12, 12)).encode()
+    mine = svg('<path d="M4.8 4.8H31.2V31.2H4.8Z" fill="#1B74E2"/>').encode()
     drawing.write_bytes(mine)
     problem, = snap.problems(tree)
     assert 'one.20.svg: changed by hand' in problem
@@ -220,6 +268,17 @@ def test_a_record_that_cannot_be_read_changes_nothing(tree, text, said):
     assert state(tree) == before
 
 
+def test_an_icon_that_is_not_there_stops_the_run_before_it_writes(tree):
+    record = json.loads((tree / snap.RECORD).read_text())
+    (tree / snap.RECORD).write_text(json.dumps(record | {'three': record['one']}))
+    (tree / 'icons/src/one.24.svg').write_text(svg(box(3, 3, 18, 18)))
+    before = state(tree)
+    for run in (lambda: snap.write(tree), lambda: snap.choose(tree, 'one', '16', 'A reason.')):
+        with pytest.raises(ValueError, match='three: there is no such icon'):
+            run()
+    assert state(tree) == before
+
+
 def test_one_drawing_that_does_not_fit_holds_back_all(tree):
     (tree / 'icons/src/one.24.svg').write_text(svg(box(3, 3, 18, 18)))
     (tree / 'icons/src/two.24.svg').write_text(svg(''.join(box(1, 1 + 2 * i, 22, 1) for i in range(11))))
@@ -250,6 +309,22 @@ def test_a_refused_write_leaves_whole_files_and_the_next_run_ends_it(tree, monke
     assert snap.problems(tree)
     snap.write(tree)
     assert snap.problems(tree, deep=True) == []
+
+
+@pytest.mark.parametrize('step', ['fsync', 'replace'])
+def test_a_run_that_is_killed_while_it_writes_leaves_nothing_behind_after_the_next(tree, step):
+    names = state(tree).keys()
+    (tree / 'icons/src/one.24.svg').write_text(svg(box(3, 3, 18, 18)))
+    text = f'''import os, signal, sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+import snap
+os.{step} = lambda *args: os.kill(os.getpid(), signal.SIGKILL)
+snap.write(Path(sys.argv[2]))'''
+    assert subprocess.run([sys.executable, '-c', text, str(ROOT / 'tools'), str(tree)], timeout=60).returncode == -9
+    assert len(state(tree)) == len(names) + 1
+    snap.write(tree)
+    assert state(tree).keys() == names and snap.problems(tree, deep=True) == []
 
 
 def test_a_killed_run_is_run_again(tree):

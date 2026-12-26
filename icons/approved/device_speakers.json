@@ -34,10 +34,10 @@
     }
   },
   "name": "device_speakers",
-  "sheet_pixels": "6ee3c2edffff8db05719f8b8af815c09d5b1760526f0dfb8448e96ef7d7cf033",
+  "sheet_pixels": "32dd7695196c5692cefb1a8230464a3e9294afe9fe11117ffa3c000355ff5fe3",
   "sources": {
     "icons/src/device_speakers.16.svg": "3d895cfd79554bd26ae43e43f390a81cab3ae940576d515e3c550edb6540f9ec",
-    "icons/src/device_speakers.20.svg": "a816f89c7b3108619fbea4e7a0d4570efb129ca917b5be8568fc00ea785973b9",
+    "icons/src/device_speakers.20.svg": "ddeeabd31fdfa2fd8cd4dc3b375864a6b9b0bc21ef6e86021ffde2300d6a41bc",
     "icons/src/device_speakers.24.svg": "7aadbe192ac601277c573dfc3b480ccce8f9563d81b5d71cf9ffd2047becca3f",
     "icons/src/device_speakers.svg": "59b67065acace00722e0d010bd93de4a6f198cfdb85f148a9aaa44ee46f98067"
   }

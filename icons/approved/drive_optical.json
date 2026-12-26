@@ -34,10 +34,10 @@
     }
   },
   "name": "drive_optical",
-  "sheet_pixels": "b546e2313da5f7ab12342ed4327fe8ec9b6cc462d5ccc4816b61b7b181ec600a",
+  "sheet_pixels": "5532d3487719de5d244323b6cca2b1daad532335a04f04fb81670e54f5f0c150",
   "sources": {
     "icons/src/drive_optical.16.svg": "3eb38dc1c9d0c4416218c53f7317be7574037a14e335955ab811566e92c990f6",
-    "icons/src/drive_optical.20.svg": "5dd7fe1fd1b9eff1f328d59dffa961cb8cc7553ad2a5aee13177e314a475b5b7",
+    "icons/src/drive_optical.20.svg": "9053edbc7d4c97aa020cacf0c0f9d6542104a461fa1f67d5fa9c53dd168a9aa1",
     "icons/src/drive_optical.24.svg": "11c4e31f38399fd8d34fdf25a0c2d1649215472bb937206e28437da726f308bc",
     "icons/src/drive_optical.svg": "db557e423cc33822012850c975df8c652e66b4fe0e8d48159c462fd559a7c8c7"
   }

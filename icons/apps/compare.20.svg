@@ -2,14 +2,14 @@
 <defs><linearGradient id="compare-20-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" /><stop offset="1" stop-color="#E3E9F0" /></linearGradient><linearGradient id="compare-20-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" /><stop offset="1" stop-color="#E3E9F0" /></linearGradient></defs>
 <path d="M7.2 9.6L24 9.6C25.325 9.6 26.4 10.675 26.4 12L26.4 40.8C26.4 42.125 25.325 43.2 24 43.2L7.2 43.2C5.875 43.2 4.8 42.125 4.8 40.8L4.8 12C4.8 10.675 5.875 9.6 7.2 9.6Z" fill="url(#compare-20-g1)" />
 <path d="M7.2 10.8L24 10.8C24.663 10.8 25.2 11.337 25.2 12L25.2 40.8C25.2 41.463 24.663 42 24 42L7.2 42C6.537 42 6 41.463 6 40.8L6 12C6 11.337 6.537 10.8 7.2 10.8Z" fill="none" stroke="#33465F" stroke-opacity=".3" stroke-width="2.4" />
-<path d="M9 18L18 18" stroke="#1B74E2" stroke-opacity="1.0" stroke-width="2.4" stroke-linecap="round" />
-<path d="M9 25.2L18 25.2" stroke="#D93A30" stroke-opacity="1.0" stroke-width="2.4" stroke-linecap="round" />
+<path d="M9 15.6L18 15.6" stroke="#1B74E2" stroke-opacity="1.0" stroke-width="2.4" stroke-linecap="round" />
+<path d="M9 22.8L18 22.8" stroke="#D93A30" stroke-opacity="1.0" stroke-width="2.4" stroke-linecap="round" />
 <path d="M9 30L18 30" stroke="#1B74E2" stroke-opacity="1.0" stroke-width="2.4" stroke-linecap="round" />
 <path d="M9 37.2L18 37.2" stroke="#1B74E2" stroke-opacity="1.0" stroke-width="2.4" stroke-linecap="round" />
 <path d="M24 2.4L40.8 2.4C42.125 2.4 43.2 3.475 43.2 4.8L43.2 33.6C43.2 34.925 42.125 36 40.8 36L24 36C22.675 36 21.6 34.925 21.6 33.6L21.6 4.8C21.6 3.475 22.675 2.4 24 2.4Z" fill="url(#compare-20-g2)" />
 <path d="M24 3.6L40.8 3.6C41.463 3.6 42 4.137 42 4.8L42 33.6C42 34.263 41.463 34.8 40.8 34.8L24 34.8C23.337 34.8 22.8 34.263 22.8 33.6L22.8 4.8C22.8 4.137 23.337 3.6 24 3.6Z" fill="none" stroke="#33465F" stroke-opacity=".3" stroke-width="2.4" />
-<path d="M26.4 13.2L39 13.2" stroke="#1B74E2" stroke-opacity="1.0" stroke-width="2.4" stroke-linecap="round" />
-<path d="M26.4 18L39 18" stroke="#1E9E50" stroke-opacity="1.0" stroke-width="2.4" stroke-linecap="round" />
-<path d="M26.4 25.2L39 25.2" stroke="#1B74E2" stroke-opacity="1.0" stroke-width="2.4" stroke-linecap="round" />
+<path d="M26.4 8.4L39 8.4" stroke="#1B74E2" stroke-opacity="1.0" stroke-width="2.4" stroke-linecap="round" />
+<path d="M26.4 15.6L39 15.6" stroke="#1E9E50" stroke-opacity="1.0" stroke-width="2.4" stroke-linecap="round" />
+<path d="M26.4 22.8L39 22.8" stroke="#1B74E2" stroke-opacity="1.0" stroke-width="2.4" stroke-linecap="round" />
 <path d="M26.4 30L39 30" stroke="#1B74E2" stroke-opacity="1.0" stroke-width="2.4" stroke-linecap="round" />
 </svg>

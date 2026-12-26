@@ -34,10 +34,10 @@
     }
   },
   "name": "app_onscreenkeyboard",
-  "sheet_pixels": "ccc8b4177d761a836342e18a716c1e1253480b66b281dfa928479070f768a785",
+  "sheet_pixels": "3636cad1521a79f37e929e22ac11df5a3ffee2e9e09427f2040be7bf763ee1b4",
   "sources": {
     "icons/apps/onscreenkeyboard.16.svg": "72b09c9c8a54aee69064a48840b17e91493992c10029275a751a97afcc6fab0e",
-    "icons/apps/onscreenkeyboard.20.svg": "3e4565ec6be390c319bc93afdc3dec1dba8a8cd7429686dda17bfdaf520dffa2",
+    "icons/apps/onscreenkeyboard.20.svg": "c9126b064985e1a5ac2aadfa482aa38fa64875a3758988ec18e31f97ae597d82",
     "icons/apps/onscreenkeyboard.24.svg": "e249828866b32e9439c9cdb018e43c6f7687a9994b6f1005e10ae751c2108b35",
     "icons/apps/onscreenkeyboard.svg": "b4c4667d0767d8225581c72aa7d40766a87a6ad0752012ba0f246b1b6a0ca874"
   }

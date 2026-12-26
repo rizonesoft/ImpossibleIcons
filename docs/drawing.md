@@ -30,9 +30,10 @@ They are built from the same parts. The folder, the page, the monitor and the dr
 
 - **Nothing is lost.** Each part, each gap and each margin that was there keeps at least one pixel.
 - **What was equal stays equal.** Parts of one width keep one width, equal gaps stay equal, and parts with one middle keep it.
+- **A line keeps its ends.** A line that ends flat starts and stops on a whole pixel too.
 - **As near as it can be.** Of all places that keep these rules the nearest wins. No edge moves more than 1.6 pixels, and a small part rather grows than shrinks.
 
-Some icons do not fit in so few pixels, or lose what tells you which icon they are. Then the 20 is made from the drawing for 16 instead, or a person draws it. [`design/twenty.json`](../design/twenty.json) says for each icon where its 20 comes from, and why when it is not the 24. When its source changes, `python3 tools/check.py` asks for a new 20:
+Every drawing is read back by the checks before one file is written. Some icons do not fit in so few pixels with all of that kept, or lose what tells you which icon they are. Then the 20 is made from the drawing for 16 instead, or a person draws it. [`design/twenty.json`](../design/twenty.json) says for each icon where its 20 comes from, and why when it is not the 24. When its source changes, `python3 tools/check.py` asks for a new 20:
 
 ```bash
 python3 tools/snap.py --write mail

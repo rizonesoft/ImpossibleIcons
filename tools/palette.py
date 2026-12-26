@@ -397,13 +397,22 @@ def drawing_output(path, data):
     save(path, data)
 
 
+HALF = ".half"     # the end of the name of a file that is being written
+
+
+def sweep(folder):
+    """Take away what a write that was killed left in a folder. Only for a writer that is alone there."""
+    for rest in folder.glob(f".*{HALF}"):
+        rest.unlink()
+
+
 def save(path, data):
     require(
         not path.is_symlink() and (not path.exists() or path.is_file()),
         f"not a regular output: {path}",
     )
     mode = path.stat().st_mode & 0o777 if path.exists() else 0o644
-    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+    with tempfile.NamedTemporaryFile(dir=path.parent, prefix=f".{path.name}.", suffix=HALF, delete=False) as stream:
         tmp = Path(stream.name)
         try:
             stream.write(data)

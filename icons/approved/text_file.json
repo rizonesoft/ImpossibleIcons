@@ -34,10 +34,10 @@
     }
   },
   "name": "text_file",
-  "sheet_pixels": "e942b96f635385b968f89a7c14da35786579499b4774bfa6645fa78907e37bbb",
+  "sheet_pixels": "7f4da8157208e1729cfa40c811aa3c0e32d182fede1fe61aa9e76b2b818f5029",
   "sources": {
     "icons/src/text_file.16.svg": "13b45f2905366b0a9b25cb0ac405ddc686f707715cb450d1ca849f667cb49694",
-    "icons/src/text_file.20.svg": "16845201f04cef6ea035fde341a6210c2f167b46a27dd0f55bb8bbad2480dff4",
+    "icons/src/text_file.20.svg": "ce8c4c89f0db108bdfa4202fcca1efe54a38b53f0d7c7d9340b90372a5ab21b1",
     "icons/src/text_file.24.svg": "c524322644e33c18d7c27f398fc2070ab72043ff5dcacd35d18667a03d9804cf",
     "icons/src/text_file.svg": "6b0825b23eab1485a3f537b71f0d9567e074186a15615c2c6bc5338fe9798e82"
   }

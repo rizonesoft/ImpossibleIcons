@@ -34,10 +34,10 @@
     }
   },
   "name": "device_manager",
-  "sheet_pixels": "28fc5213d64838add28487975064d9b8fee0cd4bfebee122fa1c54878d935050",
+  "sheet_pixels": "aca332f9869acf2c47178fef8bd36c1f9cf1b4c9216e50a52ea45d87b4ccc214",
   "sources": {
     "icons/src/device_manager.16.svg": "a106e26b0f7414f6fb2708cfada9a1f7997b2a5a81eadacba5bed41569a1d66f",
-    "icons/src/device_manager.20.svg": "f0d6d9bb2597b4ba456c66353c8eda455e28931b62d80dae47cdff684ecaa815",
+    "icons/src/device_manager.20.svg": "7253a52b88e0ef7a35a10247e4f626c6ffc5ae33f24175958e68f43fd5ee359f",
     "icons/src/device_manager.24.svg": "a9e9d327468f8708edf0a27f2fbac1f16206f1e8201c77c5a39e06d1299d9c60",
     "icons/src/device_manager.svg": "11ab809bd953e8997db53b13e2f2900245834e5c9a16b3dcfdf39d5c1d2d7683"
   }
