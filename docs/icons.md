@@ -122,8 +122,8 @@ The drawing must match the registered composition byte for byte. The sheet uses 
 | Desktop | `folder_desktop.svg` | The Desktop known folder |
 | Projects folder | `folder_projects.svg` | A folder for projects: a timeline of three bars |
 | + | folder_projects | Score 13/13 in 1 round, attempt 3 |
-| Games folder | `folder_games.svg` | A folder for games and saved games: a game controller |
-| + | folder_games | Score 13/13 in 1 round, attempt 2 |
+| Games folder | `folder_games.svg` | A folder for games and saved games: a dark game controller with coloured buttons |
+| + | folder_games | Score 13/13 in 1 round, attempt 3 |
 | Code folder | `folder_code.svg` | A folder for source code: angle brackets with a slash |
 | + | folder_code | Score 13/13 in 1 round, attempt 2 |
 | Archives folder | `folder_archives.svg` | A folder for archives and old files: a box with a lid |

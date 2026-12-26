@@ -3457,7 +3457,7 @@
       "kind": "icon",
       "name": "folder_games",
       "requested_by": [],
-      "sha256": "0ca9fca96df77e265b04f9e8092bfd0b40999537d600d1dddd5ed5fb01f8d7bb",
+      "sha256": "ab8da6058e0b64b2958f1c37465b54b3a83d1163e5e662fef0119ae1c79172d0",
       "sizes": [
         16,
         24,
@@ -3473,11 +3473,11 @@
       "status": "hand-authored",
       "variants": {
         "16": {
-          "sha256": "d99f94b103c072051ef369a4dcb17c580248a607b752e24126659fc27052bf8f",
+          "sha256": "2fa2bb663ed098f1f7b12e92c221b3dcb0bb938bff75d2ad380f05262cdef266",
           "source": "icons/src/folder_games.16.svg"
         },
         "24": {
-          "sha256": "5e0d98378d1248f2c1548a9de596a9c84d6ab64b38eeb735af0dc371403d8f2d",
+          "sha256": "69ae7a30d754e7f5de0c144de834ce73171a3aa6aef6fd200b216fc0a771e796",
           "source": "icons/src/folder_games.24.svg"
         }
       }

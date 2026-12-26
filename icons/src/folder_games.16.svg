@@ -4,7 +4,16 @@
 <path d="M6 15H42V21H6Z" fill="palette:manila.reflected"/>
 <path d="M4.5 18.0H43.5a1.5 1.5 0 0 1 1.5 1.5V37.5a1.5 1.5 0 0 1-1.5 1.5H4.5a1.5 1.5 0 0 1-1.5-1.5V19.5a1.5 1.5 0 0 1 1.5-1.5Z" fill="url(#folder_games-16-g2)"/>
 <path d="M3.0 18.0H45.0V21.0H3.0Z" fill="palette:accent.amber" fill-opacity="1.0"/>
-<path d="M15 24H33L36 27V36H33L30 33H18L15 36H12V27Z" fill="palette:blue.700"/>
-<rect x="15" y="27" width="6" height="3" fill="palette:paper.white"/>
-<rect x="27" y="27" width="3" height="3" fill="palette:paper.white"/>
+<rect x="12" y="18" width="24" height="3" fill="palette:terminal.slate.bottom"/>
+<rect x="9" y="21" width="30" height="3" fill="palette:terminal.slate.bottom"/>
+<rect x="9" y="24" width="30" height="3" fill="palette:terminal.slate.bottom"/>
+<rect x="9" y="27" width="30" height="3" fill="palette:terminal.slate.bottom"/>
+<rect x="9" y="30" width="9" height="3" fill="palette:terminal.slate.bottom"/>
+<rect x="30" y="30" width="9" height="3" fill="palette:terminal.slate.bottom"/>
+<rect x="9" y="33" width="6" height="3" fill="palette:terminal.slate.bottom"/>
+<rect x="33" y="33" width="6" height="3" fill="palette:terminal.slate.bottom"/>
+<rect x="15" y="21" width="3" height="9" fill="palette:paper.white"/>
+<rect x="12" y="24" width="9" height="3" fill="palette:paper.white"/>
+<rect x="33" y="21" width="3" height="3" fill="palette:accent.red.dark"/>
+<rect x="30" y="24" width="3" height="3" fill="palette:accent.yellow"/>
 </svg>

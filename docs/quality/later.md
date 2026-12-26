@@ -10,9 +10,9 @@
 
 26 December 2026, after a second test with an outside reader (D01 T01 §7). The e-book, the presentation and the log are drawn again at 16 px. I inspected each at actual size and enlarged on #F3F3F3 and #202020.
 
-26 December 2026 inspection (D01 T01 §8). Fifteen devices and six folders. I inspected each at all ten sizes on #F3F3F3 and #202020, the small ones enlarged too, beside the devices and folders that were there before. The foot of the microphone and the radio sign of the router were too dark on #202020 and are lighter now, and the heads of the two people are round at 16, 20 and 24 px. After a test with an outside reader the phone storage has a stack of three layers, the plan of the projects a white sheet with coloured bars, and the box of the archives a white gap under its lid, and the television has an antenna; I inspected those again at all ten sizes.
+26 December 2026 inspection (D01 T01 §8). Fifteen devices and six folders. I inspected each at all ten sizes on #F3F3F3 and #202020, the small ones enlarged too, beside the devices and folders that were there before. The foot of the microphone and the radio sign of the router were too dark on #202020 and are lighter now, and the heads of the two people are round at 16, 20 and 24 px. After a test with an outside reader the phone storage has a stack of three layers, the plan of the projects a white sheet with coloured bars, and the box of the archives a white gap under its lid, and the television has an antenna; I inspected those again at all ten sizes. The controller of the games folder is dark with coloured buttons since a test at true 16 px, and I inspected it again at all ten sizes too.
 
-Measurement SHA-256 `09e14bec6c8b46a08bef9d06ad642a93c4fb2cb65bd3475813606ff4f6e5d9a9`
+Measurement SHA-256 `6df8cd1857c59711a7082595edb1b24439429998948109963dcc760b78bb25ce`
 
 - device_battery | 16 px | light pass | dark pass | dark green charge in a dark cell
 - device_battery | 20 px | light pass | dark pass | charge in light green, pole at the right
@@ -394,16 +394,16 @@ Measurement SHA-256 `09e14bec6c8b46a08bef9d06ad642a93c4fb2cb65bd3475813606ff4f6e
 - folder_fonts | 96 px | light pass | dark pass | round bowl on the small a, folder edges even
 - folder_fonts | 128 px | light pass | dark pass | round bowl on the small a, clean joins at the crossbar
 - folder_fonts | 256 px | light pass | dark pass | clean outlines, the letters stand centred on the front
-- folder_games | 16 px | light pass | dark pass | blue body, white bar and dot
-- folder_games | 20 px | light pass | dark pass | white cross, grips apart
-- folder_games | 24 px | light pass | dark pass | two dots at the right
-- folder_games | 32 px | light pass | dark pass | cross and dots clear
-- folder_games | 48 px | light pass | dark pass | grips round
-- folder_games | 64 px | light pass | dark pass | dots of one size
-- folder_games | 72 px | light pass | dark pass | controller centred on the folder
-- folder_games | 96 px | light pass | dark pass | cross with even arms
-- folder_games | 128 px | light pass | dark pass | gap between the grips smooth
-- folder_games | 256 px | light pass | dark pass | clean curves
+- folder_games | 16 px | light pass | dark pass | dark controller ten pixels wide, white cross, red and yellow dot
+- folder_games | 20 px | light pass | dark pass | dark controller, cross and both dots clear
+- folder_games | 24 px | light pass | dark pass | controller apart from the edge, dots two pixels
+- folder_games | 32 px | light pass | dark pass | controller round, dots small but coloured
+- folder_games | 48 px | light pass | dark pass | cross and dots even
+- folder_games | 64 px | light pass | dark pass | controller larger than before, clear of the edge
+- folder_games | 72 px | light pass | dark pass | grips round
+- folder_games | 96 px | light pass | dark pass | upper edge of the controller lighter
+- folder_games | 128 px | light pass | dark pass | dots of one size
+- folder_games | 256 px | light pass | dark pass | clean cross, round buttons
 - folder_projects | 16 px | light pass | dark pass | white sheet with three coloured bars, each further right
 - folder_projects | 20 px | light pass | dark pass | sheet clear, bars two rows high
 - folder_projects | 24 px | light pass | dark pass | sheet two pixels inside the folder
