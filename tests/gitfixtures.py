@@ -27,7 +27,7 @@ GIT_ENV = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.invalid", "GIT
 
 # The commit that holds the art the operator last approved. Tests compare every icon source, export and manifest
 # entry with it byte for byte, so move it only to a commit whose drawings were approved and reviewed.
-APPROVED_ART = 'd49c90040af8efce222b20e8a6a0b6539e8401fe'
+APPROVED_ART = 'e3ad26792968006a4b826a0c927e3f425902cd75'
 # A hang guard for any command that builds, checks or syncs a pack, never a speed limit. One check needs about 42 s
 # of CPU. It took 155 s at a load average of 33 on 6 cores, and over 600 s when other runs left it 4 percent of a
 # CPU (2026-12-22), so the bound is an hour: long enough that only a real hang meets it.

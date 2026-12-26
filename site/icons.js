@@ -23,8 +23,8 @@ function show(keep) {
 }
 function size() {
   // One file and no choice of two: a browser that has the larger one already shows that, scaled down.
-  // The drawing with just the pixels of this screen, when there is one; on a sharp screen that has none the double, and else its own.
-  const s = sizes[$('size').value], real = s * devicePixelRatio, made = sizes.includes(real) ? real : devicePixelRatio >= 2 && sizes.includes(s * 2) ? s * 2 : s;
+  // The drawing with just the pixels of this screen, or the next larger one, which the screen makes smaller.
+  const s = sizes[$('size').value], made = sizes.find(n => n >= s * devicePixelRatio) ?? sizes.at(-1);
   grid.style.setProperty('--s', s + 'px'); $('px').textContent = s + ' px'; $('size').setAttribute('aria-valuetext', `${s} pixels`);
   for (const c of cells) {
     const img = c.querySelector('img');

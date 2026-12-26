@@ -47,8 +47,10 @@ def coloured(drawing, name, lookup, tokens):
 
 
 def picture(name, size, more=""):
-    """An icon at one size: on a screen with more pixels the browser takes the file with just the pixels it shows."""
-    sharp = ", ".join(f"/png/{int(size * ratio)}/{name}.png {ratio:g}x" for ratio in (1, 1.25, 1.5, 2, 2.5) if size * ratio in SIZES)
+    """An icon at one size: on a screen with more pixels the browser takes the file with just the pixels it shows, or the
+    next larger one."""
+    files = dict.fromkeys(min((s for s in SIZES if s >= size * ratio), default=max(SIZES)) for ratio in (1, 1.25, 1.5, 2, 2.5))
+    sharp = ", ".join(f"/png/{s}/{name}.png {s / size:.4g}x" for s in files)
     return f'<img src="/png/{size}/{name}.png"' + (f' srcset="{sharp}"' if "," in sharp else "") + f' width="{size}" height="{size}" alt=""{more}>'
 
 
@@ -64,7 +66,7 @@ def article(name, row, near, files):
             '<section><h2>At its true size</h2><div class="true">' + "".join(f"<figure>{png(s)}<figcaption>{s}</figcaption></figure>" for s in SIZES if s < 128) + "</div></section>"
             f'<section><h2>In use</h2><div class="use"><div class="bar">{png(16)}{title}<i aria-hidden="true">&#8211;&#9633;&#10005;</i></div>'
             f'<div class="bar dark">{png(16)}{title}<i aria-hidden="true">&#8211;&#9633;&#10005;</i></div>'
-            f'<div class="bar" aria-hidden="true"><img src="/png/24/start.png" width="24" height="24" alt=""><img src="/png/24/file_explorer.png" width="24" height="24" alt=""><span class="on">{png(24)}</span><img src="/png/24/settings.png" width="24" height="24" alt=""></div></div></section>'
+            f'<div class="bar" aria-hidden="true">{picture("start", 24)}{picture("file_explorer", 24)}<span class="on">{png(24)}</span>{picture("settings", 24)}</div></div></section>'
             '<section><h2>Download</h2><div class="get">' + get(f"ico/{name}.ico", "ICO") + get(f"svg/{name}.svg", "SVG") + "".join(get(f"svg/{name}{d}.svg", f"SVG for {d[1:]}") for d in DRAWN[1:])
             + "".join(get(f"png/{s}/{name}.png", f"PNG {s}") for s in SIZES) + f'<button class="btn" type="button" data-copy="/svg/{name}.svg" data-is="{digest(files[f"svg/{name}.svg"])}">Copy the SVG</button></div></section>'
             f'<section><h2>In a page</h2><div class="snip"><pre tabindex="0"><code>{escape(html)}</code></pre><button class="ib" type="button" aria-label="Copy the code" data-copy="{escape(html)}">{COPY[0]}</button></div></section>'

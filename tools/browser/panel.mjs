@@ -216,11 +216,11 @@ async function pictures({browser, engine, address, say, shots}) {
   }
 }
 
-/* Every step of the slider on a screen that is not plain: the drawing with just its pixels where there is one, and never one that is scaled down in place of the right one. */
+/* Every step of the slider on a screen that is not plain: the drawing with just its pixels where there is one, else the next larger one. */
 async function screens({browser, engine, address, say}) {
   for (const [ratio, start, files] of [
-    [1.25, 80, [20, 20, 24, 40, 40, 60, 60, 80, 72, 80, 96, 128, 256]], [1.5, 96, [24, 20, 24, 48, 60, 72, 60, 96, 72, 80, 96, 128, 256]],
-    [2, 128, [32, 40, 48, 64, 80, 96, 60, 128, 72, 80, 96, 256, 256]], [2.5, 128, [40, 40, 60, 80, 80, 96, 60, 128, 72, 80, 96, 256, 256]]]) {
+    [1.25, 80, [20, 32, 32, 40, 60, 60, 80, 80, 96, 128, 128, 256, 256]], [1.5, 96, [24, 32, 40, 48, 60, 72, 96, 96, 128, 128, 256, 256, 256]],
+    [2, 128, [32, 40, 48, 64, 80, 96, 128, 128, 256, 256, 256, 256, 256]], [2.5, 256, [40, 60, 60, 80, 128, 128, 256, 256, 256, 256, 256, 256, 256]]]) {
     const other = await browser.newContext({viewport: {width: 1280, height: 900}, deviceScaleFactor: ratio}), one = await other.newPage();
     await one.goto(address, {waitUntil: 'load'});     // nobody has touched the slider yet
     const before = await one.evaluate(() => +new URL(document.querySelector('#grid img').currentSrc).pathname.split('/')[2]);
@@ -240,6 +240,22 @@ async function screens({browser, engine, address, say}) {
     await one.waitForFunction(() => document.querySelector('#grid img').src.includes('/png/72/'), null, {timeout: 6000}).catch(() => say(`${engine}: a window on another screen keeps the drawing of the screen before`, other));
   }
   await other.close();
+  // A screen with other pixels alone, where the window keeps its size: no browser can be told to do that, so the page is told what it would hear. Twice, because it has to go on listening.
+  const third = await browser.newContext({viewport: {width: 1280, height: 900}}), two = await third.newPage();
+  await two.addInitScript(() => {
+    const real = matchMedia.bind(window); let ratio = 1;
+    Object.defineProperty(window, 'devicePixelRatio', {get: () => ratio});
+    window.matchMedia = query => { if (!query.includes('dppx')) return real(query); const heard = new EventTarget(); window.moved = to => { ratio = to; heard.dispatchEvent(new Event('change')); }; return heard; };
+  });
+  await two.goto(address + '/?size=48', {waitUntil: 'load'});
+  for (const [to, file] of [[1.25, 60], [1.5, 72], [1, 48]]) if (!await two.evaluate(([to, file]) => { moved(to); return document.querySelector('#grid img').src.includes(`/png/${file}/`); }, [to, file])) say(`${engine}: a screen with ${to} pixels for one does not get the file for ${file} when the window keeps its size`, third);
+  await third.close();
+  // The row of a taskbar shows three icons beside the one that is looked at, and all are sharp.
+  const last = await browser.newContext({viewport: {width: 1280, height: 900}, deviceScaleFactor: 2.5}), bar = await last.newPage();
+  await bar.goto(address + '/icons/mail/', {waitUntil: 'networkidle'});
+  const row = await bar.evaluate(async () => { const all = [...document.querySelectorAll('.use .bar:last-child img')]; all[0].scrollIntoView(); await Promise.all(all.map(i => i.decode())); return all.map(i => i.currentSrc.split('/').at(-2)); });
+  if (row.join() !== '60,60,60,60') say(`${engine}: the taskbar shows the files for ${row} and not for 60`, last);
+  await last.close();
 }
 
 /* Two at a time, like the pages. */
