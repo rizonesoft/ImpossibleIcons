@@ -2,7 +2,7 @@
 
 An icon that is new, redrawn or taken away gets a line here. Each version is [a release](https://github.com/rizonesoft/ImpossibleIcons/releases) with its archives and checksums, and [the guide](docs/use.md#is-what-i-downloaded-whole) says how to check one archive or all.
 
-## 1.1.0 (2026-12-25)
+## 1.1.0 (2026-12-26)
 
 - Nineteen kinds of file: spreadsheet, presentation, database, data, web page, vector drawing, e-book, subtitle, playlist, 3D model, icon, cursor, script, settings, log, certificate, key, shortcut and torrent.
 - Fifteen devices: phone, tablet, laptop, monitor, headphones, microphone, game controller, battery, router, media server, television, watch, memory card, phone storage and Bluetooth.
