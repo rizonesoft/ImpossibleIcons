@@ -4,6 +4,9 @@ An icon that is new, redrawn or taken away gets a line here. Each version is [a 
 
 ## 1.1.0 (2026-12-25)
 
+- Nineteen kinds of file: spreadsheet, presentation, database, data, web page, vector drawing, e-book, subtitle, playlist, 3D model, icon, cursor, script, settings, log, certificate, key, shortcut and torrent.
+- Fifteen devices: phone, tablet, laptop, monitor, headphones, microphone, game controller, battery, router, media server, television, watch, memory card, phone storage and Bluetooth.
+- Six folders: projects, games, code, archives, shared and favourites.
 - Every icon has a drawing of its own for 20 pixels, the size that a screen at 125 percent shows in place of 16.
 - PNG files of 20, 40, 60 and 80 pixels, and 20 and 40 in every ICO: sharp at 125 and 250 percent.
 - PDF file: at 16 pixels the red band is lower and shows more of the page.
