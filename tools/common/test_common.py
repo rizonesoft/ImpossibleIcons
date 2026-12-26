@@ -235,6 +235,19 @@ class Pages(unittest.TestCase):
             self.assertEqual(readme.parts({"badges": []})["family"], "[Fonts](https://f.co/) \u00b7 [Savers](https://s.co/)")
 
 
+class Container(unittest.TestCase):
+    def test_the_browsers_take_one_core_or_as_many_as_are_named(self):
+        with tempfile.TemporaryDirectory() as place:
+            for name, does in (("docker", 'printf "%s\\n" "$@"'), ("node", "echo 1.2.3")):
+                (Path(place) / name).write_text(f"#!/bin/sh\n{does}\n")
+                (Path(place) / name).chmod(0o755)
+            for given in ("build/site", "--test"):
+                for cpus, want in ({}, "1"), ({"CPUS": "4"}, "4"):
+                    environment = {k: v for k, v in os.environ.items() if k != "CPUS"} | cpus | {"PATH": f"{place}:{os.environ['PATH']}"}
+                    said = subprocess.run(["bash", Path(drift.__file__).with_name("browser") / "all.sh", given], env=environment, capture_output=True, text=True, check=True).stdout.splitlines()
+                    self.assertEqual((said[0], said[said.index("--cpus") + 1]), ("run", want))
+
+
 class Newest(unittest.TestCase):
     def test_a_release_json_that_changes_while_github_is_asked_stays(self):
         with tempfile.TemporaryDirectory() as folder:
