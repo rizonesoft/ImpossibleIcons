@@ -370,6 +370,8 @@ GitHub has no way for a program to set the picture that is shown when somebody s
 
 ## 12. App icons embedded by the SDK build
 
+> **Started:** 2026-12-26T03:00Z
+
 A program's executable carries its app icon, `identity/icon.ico`, without a step of its own for it. The build of Impossible SDK (`tools/app_build.py` there) gains that step through one pull request. The point came from Impossible Brand when the icons moved here.
 
 Decided on 2026-12-24 (Oliver Grant, on Impossible Brand's answer 1798085804977503-408651): no `brand.json` and no launcher `brand_run.py` in the programs. Every program has its icon as files in `identity/` already, and the family list of Impossible SDK says which file here each is a copy of; a second pin would be one more thing that can go stale. Brand D04 T01 §10 is withdrawn with this.
