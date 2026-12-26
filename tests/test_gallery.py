@@ -410,3 +410,9 @@ def test_preview_and_hidden_titles(browser):
         card.evaluate('(e, html) => e.innerHTML = html', html)
         with pytest.raises(AssertionError):
             check_titles(page, labels)
+
+
+def test_every_icon_was_judged_beside_the_neighbours_it_has_now():
+    """A new icon stands beside others in their comparison sheets, so each of those is looked at again before the commit."""
+    page = (Path(__file__).resolve().parents[1] / 'gallery/icons.html').read_text(encoding='utf-8')
+    assert re.findall(r'data-key="([a-z0-9_]+)"(?:(?!data-key).)*?class="verdict[^>]*>Pending<', page, re.S) == []

@@ -608,9 +608,9 @@
     "sh",
     "bat",
     "ps1",
-    "cmd",
     "terminal",
-    "batch"
+    "batch",
+    "shell"
    ]
   },
   "file_settings": {

@@ -1,7 +1,7 @@
 {
   "closest": {
     "dark": "drive_fixed",
-    "light": "drive_fixed"
+    "light": "file_spreadsheet"
   },
   "judged": {
     "cohesion": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "app_stillframe",
-  "sheet_pixels": "06b867e4ffd4edc3fe4a72fa0ad4349cc1c5c67ef378bf7f0c9efb2b8cb6b458",
+  "sheet_pixels": "8332c0f3e00b6ee29f828f0e89b1a760042cbc024ac8e97b11d3f5ddf126b4f2",
   "sources": {
     "icons/apps/stillframe.16.svg": "5c7b5c0b9d30ade4286fe8280df8fd01167f064062b4d4d120c8324df501a448",
     "icons/apps/stillframe.20.svg": "b27cc5ee5f516f6053e2253d89559dd72fc9cfd30243413a30b168b981a559a3",

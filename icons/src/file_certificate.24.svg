@@ -4,6 +4,6 @@
 <path d="M11 3H31.6L39 10.4V43a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="2" stroke-linejoin="round"/>
 <path d="M32 2V10H40Z" fill="palette:neutral.364"/>
 <path d="M18 28V42L24 38L30 42V28Z" fill="palette:accent.red.dark"/>
-<circle cx="24" cy="24" r="9" fill="url(#file_certificate-24-a)" stroke="palette:archive.back" stroke-width="1.6"/>
+<circle cx="24" cy="24" r="9" fill="url(#file_certificate-24-a)" stroke="palette:archive.back" stroke-width="2"/>
 <circle cx="24" cy="24" r="4" fill="palette:paper.white"/>
 </svg>

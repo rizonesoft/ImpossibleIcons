@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "file_email",
-    "light": "file_email"
+    "dark": "file_database",
+    "light": "file_database"
   },
   "judged": {
     "cohesion": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "file_image",
-  "sheet_pixels": "c45aaef5c4eff55f1b31fcf420e568c0c2287d959547236bc1e6b16a3aae9bf9",
+  "sheet_pixels": "1183c0288f67b66539de761beeab3484d423600bc7c7d195a574b8454d081e79",
   "sources": {
     "icons/src/file_image.16.svg": "9a256d58f0cc9e18b181ea0e245da6ca231c238475e19cec5eeb481eb62fd3d5",
     "icons/src/file_image.20.svg": "57cb4ccf02238573d55f10ab29aa35b10c787e0a85ed382e563f20f62b9d6e40",

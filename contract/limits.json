@@ -35,8 +35,8 @@
  },
  "renders": {
   "tools/check.py": 2978,
-  "tools/check_icons.py": 1744,
-  "tools/consistency.py": 517,
+  "tools/check_icons.py": 1820,
+  "tools/consistency.py": 593,
   "tools/pack.py": 710
  },
  "processor": {
@@ -151,6 +151,20 @@
    "to": 1744,
    "reason": "The check of an app looks at a drawing without one of its layers where that layer may be a plate. In the app drawings for 20 pixels that were made again, more layers may be.",
    "commit": "580fdb1452ae4f5098963f4fb8531580664924e5"
+  },
+  {
+   "limit": "renders.tools/check_icons.py",
+   "from": 1744,
+   "to": 1820,
+   "reason": "19 more kinds of file came, 148 icons in place of 129, and each has four drawings that are judged.",
+   "commit": "8407bf3d0660555b264fb5a863d47a8128598d90"
+  },
+  {
+   "limit": "renders.tools/consistency.py",
+   "from": 517,
+   "to": 593,
+   "reason": "19 more kinds of file came, 148 icons in place of 129, and each has four drawings that are judged.",
+   "commit": "8407bf3d0660555b264fb5a863d47a8128598d90"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
   "closest": {
     "dark": "app_soundrecorder",
-    "light": "device_speakers"
+    "light": "file_subtitle"
   },
   "judged": {
     "cohesion": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "device_camera",
-  "sheet_pixels": "ffb231d6e38d1ce199206d6c5de560f85e9724482586ce7d7fd818aedbc51116",
+  "sheet_pixels": "2be3dda393ac51c30508d06f41209a3bce7574f06fa54608e5818f04bfa453fa",
   "sources": {
     "icons/src/device_camera.16.svg": "67a20d3236946088b5a98feca98191b7fa09bacc7ab3aaa4963744f7b0820ea6",
     "icons/src/device_camera.20.svg": "c0140ae42b868220e21b3505977b8d1c268eb02e462addc6e501bddc95bf807d",
