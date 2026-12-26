@@ -1918,7 +1918,7 @@
       "kind": "icon",
       "name": "device_television",
       "requested_by": [],
-      "sha256": "dec8f5db44333ef594388933eb5f5c3e723dec714a593962c7dc1bf0fcc5a93f",
+      "sha256": "ba340ac96d04e35ea7149a13afe441a2402f821baec2d3ec954de2ce37db9140",
       "sizes": [
         16,
         24,
@@ -1934,11 +1934,11 @@
       "status": "hand-authored",
       "variants": {
         "16": {
-          "sha256": "e95c20233ac1de13ecb68696eb88e4af72bdfcf24c4d6111371aef3e50565d32",
+          "sha256": "8743fd5edb89a307afd4d9ec0b7305f2460c3a01441710680e72968b25cd6297",
           "source": "icons/src/device_television.16.svg"
         },
         "24": {
-          "sha256": "5c402347a32dcf2f04e6fc15cbbb50a058a38a948b980d7073625e1138c99b38",
+          "sha256": "ebc61e497eab665e7cb0946136549325da5f649453735032bbd09e18c1eb9d50",
           "source": "icons/src/device_television.24.svg"
         }
       }

@@ -209,8 +209,8 @@ The drawing must match the registered composition byte for byte. The sheet uses 
 | + | device_router | Score 13/13 in 1 round, attempt 1 |
 | Media Server | `device_media_server.svg` | A server for films and music: three drives with a purple play sign |
 | + | device_media_server | Score 13/13 in 1 round, attempt 1 |
-| Television | `device_television.svg` | A television to play on: a wide screen on two legs with a play sign |
-| + | device_television | Score 13/13 in 1 round, attempt 1 |
+| Television | `device_television.svg` | A television to play on: a wide screen on two legs with an antenna and a play sign |
+| + | device_television | Score 13/13 in 1 round, attempt 2 |
 | Watch | `device_watch.svg` | A watch that is connected: a dark face with two hands on a blue strap |
 | + | device_watch | Score 13/13 in 1 round, attempt 1 |
 | Memory Card | `device_memory_card.svg` | An SD card or its reader: a blue card with its contacts and a label |

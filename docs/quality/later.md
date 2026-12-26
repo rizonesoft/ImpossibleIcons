@@ -10,9 +10,9 @@
 
 26 December 2026, after a second test with an outside reader (D01 T01 §7). The e-book, the presentation and the log are drawn again at 16 px. I inspected each at actual size and enlarged on #F3F3F3 and #202020.
 
-26 December 2026 inspection (D01 T01 §8). Fifteen devices and six folders. I inspected each at all ten sizes on #F3F3F3 and #202020, the small ones enlarged too, beside the devices and folders that were there before. The foot of the microphone and the radio sign of the router were too dark on #202020 and are lighter now, and the heads of the two people are round at 16, 20 and 24 px. After a test with an outside reader the phone storage has a stack of three layers, the plan of the projects a white sheet with coloured bars, and the box of the archives a white gap under its lid; I inspected those again at all ten sizes.
+26 December 2026 inspection (D01 T01 §8). Fifteen devices and six folders. I inspected each at all ten sizes on #F3F3F3 and #202020, the small ones enlarged too, beside the devices and folders that were there before. The foot of the microphone and the radio sign of the router were too dark on #202020 and are lighter now, and the heads of the two people are round at 16, 20 and 24 px. After a test with an outside reader the phone storage has a stack of three layers, the plan of the projects a white sheet with coloured bars, and the box of the archives a white gap under its lid, and the television has an antenna; I inspected those again at all ten sizes.
 
-Measurement SHA-256 `a065c5053c98451fe9d92aa983dbed28b8972161401bec036cd300d871d68d6e`
+Measurement SHA-256 `09e14bec6c8b46a08bef9d06ad642a93c4fb2cb65bd3475813606ff4f6e5d9a9`
 
 - device_battery | 16 px | light pass | dark pass | dark green charge in a dark cell
 - device_battery | 20 px | light pass | dark pass | charge in light green, pole at the right
@@ -144,16 +144,16 @@ Measurement SHA-256 `a065c5053c98451fe9d92aa983dbed28b8972161401bec036cd300d871d
 - device_tablet | 96 px | light pass | dark pass | pen lighter on its left side
 - device_tablet | 128 px | light pass | dark pass | wave smooth, frame even
 - device_tablet | 256 px | light pass | dark pass | clean point and band
-- device_television | 16 px | light pass | dark pass | white arrow on blue, two square feet
-- device_television | 20 px | light pass | dark pass | legs in two steps
-- device_television | 24 px | light pass | dark pass | legs spread to the outside
-- device_television | 32 px | light pass | dark pass | arrow sharp, legs slanted
-- device_television | 48 px | light pass | dark pass | red light under the screen visible
-- device_television | 64 px | light pass | dark pass | wave behind the arrow soft
-- device_television | 72 px | light pass | dark pass | legs of one length
-- device_television | 96 px | light pass | dark pass | legs clear on dark
-- device_television | 128 px | light pass | dark pass | arrow centred
-- device_television | 256 px | light pass | dark pass | clean arrow, even frame
+- device_television | 16 px | light pass | dark pass | antenna of three soft pixels each side, sign clear
+- device_television | 20 px | light pass | dark pass | antenna apart from the frame, dark band below
+- device_television | 24 px | light pass | dark pass | antenna thin, feet two pixels
+- device_television | 32 px | light pass | dark pass | antenna with round ends
+- device_television | 48 px | light pass | dark pass | antenna and feet even
+- device_television | 64 px | light pass | dark pass | red lamp below the screen
+- device_television | 72 px | light pass | dark pass | play sign round at its corners
+- device_television | 96 px | light pass | dark pass | screen wave soft
+- device_television | 128 px | light pass | dark pass | antenna meets the frame in its middle
+- device_television | 256 px | light pass | dark pass | clean antenna, even frame
 - device_watch | 16 px | light pass | dark pass | white hands as an L, strap in two shades
 - device_watch | 20 px | light pass | dark pass | case pale with cut corners
 - device_watch | 24 px | light pass | dark pass | crown at the right visible

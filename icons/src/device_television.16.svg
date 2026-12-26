@@ -1,9 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
 <defs><linearGradient id="device_television-16-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:terminal.slate.top"/><stop offset="1" stop-color="palette:terminal.slate.bottom"/></linearGradient><linearGradient id="device_television-16-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.450"/><stop offset="1" stop-color="palette:blue.750"/></linearGradient></defs>
-<rect x="9" y="36" width="6" height="6" fill="palette:neutral.724"/>
-<rect x="33" y="36" width="6" height="6" fill="palette:neutral.724"/>
-<rect x="3" y="6" width="42" height="30" fill="url(#device_television-16-a)"/>
-<rect x="4.5" y="7.5" width="39" height="27" fill="none" stroke="palette:neutral.580" stroke-opacity=".6" stroke-width="3"/>
-<rect x="6" y="9" width="36" height="21" fill="url(#device_television-16-b)"/>
-<path d="M21 12L31.5 19.5L21 27Z" fill="palette:paper.white"/>
+<path d="M15.5 4.6L24 14L32.5 4.6" fill="none" stroke="palette:neutral.724" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="9" y="42" width="6" height="3" fill="palette:neutral.724"/>
+<rect x="33" y="42" width="6" height="3" fill="palette:neutral.724"/>
+<rect x="3" y="12" width="42" height="30" fill="url(#device_television-16-a)"/>
+<rect x="4.5" y="13.5" width="39" height="27" fill="none" stroke="palette:neutral.580" stroke-opacity=".6" stroke-width="3"/>
+<rect x="6" y="15" width="36" height="24" fill="url(#device_television-16-b)"/>
+<path d="M21 19.5L31.5 27L21 34.5Z" fill="palette:paper.white"/>
 </svg>
