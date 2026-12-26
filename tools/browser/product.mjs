@@ -12,16 +12,13 @@ export default async function ({browser, engine, address, say, shots}) {
     await page.fill('#q', asked);
     if (await first() !== wanted) say(`${engine}: "${asked}" finds ${await first()} first, not ${wanted}`);
   }
-  // Each ending of a file that docs/icons.md names finds its kind first. `cmd` and `zip` are programs too, so those are asked among the files.
+  // Each ending of a file that docs/icons.md names finds its kind first: with its dot, after the name of a file, and alone where no program has that name.
   const guide = readFileSync(new URL('../../docs/icons.md', import.meta.url), 'utf8');
   const kinds = [...guide.matchAll(/^\| [^|]+ \| `(file_\w+|text_file)\.svg` \| ([^|:]*)/gm)].flatMap(([, icon, text]) => [...text.matchAll(/`\.(\w+)`/g)].map(([, ending]) => [ending, icon]));
   if (kinds.length < 60) say(`${engine}: the guide names only ${kinds.length} endings`);
-  const programs = ['cmd', 'zip'];
-  for (const [ending, icon] of kinds) {
-    await page.fill('#q', ending);
-    if (programs.includes(ending)) await page.click('.chips [data-in=files]');
-    if (await first() !== icon) say(`${engine}: "${ending}" finds ${await first()} first, not ${icon}`);
-    if (programs.includes(ending)) await page.click('.chips [data-in=""]');
+  for (const [ending, icon] of kinds) for (const asked of ['.' + ending, 'My notes.' + ending.toUpperCase(), ...['cmd', 'zip'].includes(ending) ? [] : [ending]]) {
+    await page.fill('#q', asked);
+    if (await first() !== icon) say(`${engine}: "${asked}" finds ${await first()} first, not ${icon}`);
   }
   await page.fill('#q', 'zzz');
   if (await many() || !await page.isVisible('#none')) say(`${engine}: a search without a result does not say so`);

@@ -14,8 +14,10 @@ function rank(cell, words) {
   return sum;
 }
 function show(keep) {
-  const words = plain($('q').value).split(' ').filter(Boolean);
-  const found = cells.map((c, i) => [category && c.dataset.category !== category ? -1 : rank(c, words), i, c]).filter(f => f[0] >= 0).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(f => f[2]);
+  // An ending with its dot, alone or after the name of a file, asks for the kind of file: `.cmd` is the script, `cmd` the program.
+  const ending = /\.([a-z0-9]{1,8})$/i.exec($('q').value.trim())?.[1].toLowerCase(), words = ending ? [ending] : plain($('q').value).split(' ').filter(Boolean);
+  const kind = c => ending && c.dataset.category === 'files' && ` ${c.dataset.words} `.includes(` ${ending} `);
+  const found = cells.map((c, i) => [category && c.dataset.category !== category ? -1 : kind(c) ? 0 : rank(c, words) + (ending ? .1 : 0), i, c]).filter(f => f[0] >= 0).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(f => f[2]);
   grid.replaceChildren(...found);
   $('found').textContent = found.length === 1 ? '1 icon' : `${found.length} icons`;
   $('none').hidden = !!found.length; grid.hidden = !found.length;
