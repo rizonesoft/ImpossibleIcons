@@ -1,0 +1,118 @@
+{
+  "ref": "D01 T01 \u00a712",
+  "title": "App icons embedded by the SDK build",
+  "implementation_sha": "4236d2bfbef8645a98d816de13db1614deb8a01d",
+  "date": "2026-12-26",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/01-icons/D01-T01-s12.md",
+      "verdict": "fixed",
+      "writer_model": "claude-opus-5-6"
+    }
+  ],
+  "checks": [
+    "gh pr view 7 --repo rizonesoft/ImpossibleSDK -> OPEN, its Build green for the head of the branch",
+    "python3 tests/test_app_icon.py in the SDK worktree -> 15 passed",
+    "Windows took six frames out of Clock.exe, each equal to the file -> 0 differences",
+    "python3 tools/check.py -> 0",
+    "GitHub Tests and Site at 768c968 -> success",
+    "bosun suite on b9d8804 -> 43 test files, 0 failed, 1 skipped"
+  ],
+  "completion": {
+    "report": "docs/reviews/01-icons/D01-T01-s12.md",
+    "verdict": "completed",
+    "candidate": "416bb65d6e9c212ae43824eee14dc5e7056a0b22",
+    "reviewer": "astra",
+    "model": "gpt-6.3-astra",
+    "filed": [],
+    "writer_model": "claude-opus-5-6"
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/01-icons/D01-T01-s12.md",
+    "candidate": "3b4ac9eafa868cfbed698bfa9d63e40c044d4da2",
+    "reviewer": "astra",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ],
+    "writer_model": "claude-opus-5-6"
+  },
+  "schedule_sha": "3b4ac9eafa868cfbed698bfa9d63e40c044d4da2",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "finding_classes": true,
+    "recurrence_cap": 3,
+    "replan_cap": 2,
+    "threat_model": true,
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record",
+        "excellence"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 6,
+  "pass_cap": 33,
+  "writer_model": "claude-opus-5-6",
+  "reconciliations": [
+    {
+      "run": "2026-12-26T09:39:19Z",
+      "candidate": "c70ea6636a122482a533e74756690bb98ce73707",
+      "writer_model": "claude-opus-5-6"
+    },
+    {
+      "run": "2026-12-26T13:15:13Z",
+      "candidate": "0d87d6db3d4134171f96de297f4cc4728233d963",
+      "writer_model": "claude-opus-5-6"
+    },
+    {
+      "run": "2026-12-26T14:05:25Z",
+      "candidate": "416bb65d6e9c212ae43824eee14dc5e7056a0b22",
+      "writer_model": "claude-opus-5-6"
+    }
+  ]
+}

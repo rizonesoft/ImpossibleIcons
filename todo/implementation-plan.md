@@ -25,7 +25,7 @@ Sections: 5 | Checklist items: 39
 | [x]    | D01 T01 §3  | Everything Impossible OS and the programs ask for   | none        | 6     |
 | [x]    | D01 T01 §4  | Sizes for screens at 125 and 250 percent            | none        | 9     |
 | [ ]    | D01 T01 §5  | Rows of the family list and proof of every importer | third-party | 7     |
-| [ ]    | D01 T01 §12 | App icons embedded by the SDK build                 | none        | 6     |
+| [x]    | D01 T01 §12 | App icons embedded by the SDK build                 | none        | 6     |
 
 ### Phase 2: High contrast and more icons
 
@@ -56,6 +56,6 @@ Sections: 1 | Checklist items: 2
 | ------ | ----------- | ---------------------------------- | -------- | ----- |
 | [ ]    | D01 T01 §11 | Picture for shared links on GitHub | operator | 2     |
 
-Progress: 5/15 verified sections, 6 ready to run now.
+Progress: 6/15 verified sections, 5 ready to run now.
 
 Checklist: 57/109 items completed (includes Commit items).

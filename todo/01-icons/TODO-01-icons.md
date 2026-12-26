@@ -45,7 +45,7 @@ title: "TODO-01 -- Impossible Icons"
 | 9 | §9 | Folder of your own | §8 | [ ] |
 | 10 | §10 | Icon theme for Linux, Mac files and a Windows pack | §4 | [ ] |
 | 11 | §11 | Picture for shared links on GitHub | -- | [ ] |
-| 12 | §12 | App icons embedded by the SDK build | §1 | [ ] |
+| 12 | §12 | App icons embedded by the SDK build | §1 | [x] |
 | 13 | §13 | Panel, copying and downloads that hold | §1 | [x] |
 | 14 | §14 | Large copies that go on where they stopped | §1 | [ ] |
 | 15 | §15 | Kinds of file that people still mix up | §7 | [ ] |
@@ -398,6 +398,9 @@ Decided on 2026-12-24 (Oliver Grant, on Impossible Brand's answer 17980858049775
 - [x] Commit: `consumers: app icons in the SDK build`
 
 **Test checkpoint:** `gh pr view --repo rizonesoft/ImpossibleSDK impossible-icons/app-icon --json state -q .state` prints `OPEN` or `MERGED`.
+
+> **Verified:** 2026-12-26 | §12 | 4236d2bfbef8645a98d816de13db1614deb8a01d
+> **Review:** `docs/reviews/d01-t01-s12.json`
 
 ## 13. Panel, copying and downloads that hold
 
