@@ -129,7 +129,7 @@ The drawing must match the registered composition byte for byte. The sheet uses 
 | Control Panel | `control_panel.svg` | The classic Control Panel |
 | Terminal | `terminal.svg` | The terminal and `cmd.exe` |
 | Generic file | `file_default.svg` | A file with no specific type. Light contrast fails at 32 and 48 px |
-| Text file | `text_file.svg` | `.txt`, `.log`, `.ini` and similar. |
+| Text file | `text_file.svg` | `.txt` and similar. |
 | Image file | `file_image.svg` | `.png`, `.jpg`, `.bmp` and similar |
 | Archive | `file_archive.svg` | `.zip` and other archives |
 | Application | `exe_default.svg` | `.exe` files with no embedded icon |

@@ -334,8 +334,8 @@
    "title": "Event Viewer",
    "category": "tools",
    "words": [
-    "log",
     "errors",
+    "log",
     "record"
    ]
   },
@@ -374,6 +374,7 @@
    "title": "Audio File",
    "category": "files",
    "words": [
+    "ogg",
     "mp3",
     "wav",
     "flac",
@@ -404,8 +405,10 @@
    "title": "Code File",
    "category": "files",
    "words": [
-    "source",
     "c",
+    "h",
+    "asm",
+    "source",
     "python",
     "script"
    ]
@@ -456,6 +459,7 @@
    "title": "Disk Image File",
    "category": "files",
    "words": [
+    "vhd",
     "iso",
     "img",
     "cd"
@@ -465,6 +469,8 @@
    "title": "Document File",
    "category": "files",
    "words": [
+    "rtf",
+    "doc",
     "docx",
     "odt",
     "text"
@@ -504,6 +510,8 @@
    "title": "Font File",
    "category": "files",
    "words": [
+    "ttc",
+    "fon",
     "ttf",
     "otf",
     "type"
@@ -523,6 +531,7 @@
    "title": "Image File",
    "category": "files",
    "words": [
+    "bmp",
     "png",
     "jpg",
     "picture"
@@ -555,6 +564,7 @@
    "title": "Package File",
    "category": "files",
    "words": [
+    "ipkg",
     "installer",
     "msi",
     "box"
@@ -564,6 +574,7 @@
    "title": "PDF File",
    "category": "files",
    "words": [
+    "pdf",
     "document",
     "adobe"
    ]
@@ -608,6 +619,7 @@
     "sh",
     "bat",
     "ps1",
+    "cmd",
     "terminal",
     "batch",
     "shell"
@@ -685,6 +697,8 @@
    "title": "Video File",
    "category": "files",
    "words": [
+    "avi",
+    "mpg",
     "mp4",
     "mkv",
     "film"

@@ -2,12 +2,12 @@
 const $ = id => document.getElementById(id), grid = $('grid'), cells = [...grid.children], sizes = JSON.parse(grid.dataset.sizes);
 const plain = s => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, ' ').trim();
 let category = '', open = '';
-/* The whole name counts most, then the first word it is known by (the ending of a file), the start of its name, its other words, and the other words it is known by. */
+/* The whole name counts most, then the first word it is known by, the first word of its name, any whole word it is known by (the ending of a file), the start of its name, its other words, and the start of a word it is known by. */
 function rank(cell, words) {
   const name = cell.dataset.title, known = cell.dataset.words;
   let sum = 0;
   for (const w of words) {
-    const hit = name === w ? 0 : known.startsWith(w + ' ') ? .5 : name.startsWith(w) ? 1 : ` ${name}`.includes(` ${w}`) ? 2 : ` ${known}`.includes(` ${w}`) ? 3 : name.includes(w) ? 4 : -1;
+    const hit = name === w ? 0 : known.startsWith(w + ' ') ? .3 : name.startsWith(w + ' ') ? .5 : ` ${known} `.includes(` ${w} `) ? .7 : name.startsWith(w) ? 1 : ` ${name}`.includes(` ${w}`) ? 2 : ` ${known}`.includes(` ${w}`) ? 3 : name.includes(w) ? 4 : -1;
     if (hit < 0) return -1;
     sum += hit;
   }
