@@ -226,7 +226,11 @@ Impossible SDK keeps the list of what every repository of the family takes from 
 
 ## 6. Icons for high contrast
 
+> **Started:** 2026-12-26T20:40Z
+
 With high contrast on, a person sees few colours and needs clear edges. Soft gradients disappear there. The system icons get a version for it.
+
+How it is made: each icon has two flat drawings, `icons/contrast/<key>.svg` on the grid of 24 pixels and `icons/contrast/<key>.16.svg` on the grid of 16, in three words for a colour: `ink`, `accent` and `ground`. `tools/contrast.py` writes both versions from them, so black and white cannot drift apart: on black the ink is `#FFFFFF` and the accent `#00FFFF`, on white `#000000` and `#0000C0`, each above 10:1. The 32 comes from the 16 and the 48 from the 24, each doubled, so every straight edge stays on a whole pixel. The set covers 127 icons: all of the categories system, tools, settings, access, files, folders and devices. The 42 programs keep their colour icon, which a person knows them by, and the website says so on their page.
 
 **Phase:** 2
 **Needs:** none
@@ -235,18 +239,19 @@ With high contrast on, a person sees few colours and needs clear edges. Soft gra
 
 **Build order:**
 
-1. Settle the look with five icons, each as a pair: one for a black ground, one for a white. Done when: each passes 7:1 on its own ground.
+1. Write `tools/contrast.py` and settle the look with five icons, each as a pair: one for a black ground, one for a white. Done when: each passes 7:1 on its own ground.
 2. Make the others. Done when: all system, tool, settings and file icons have one.
 
 - [ ] Write the rules for high contrast in `docs/icons.md`, and the folder, page, monitor, drive and gear in `parts/` by them. One colour cannot pass 7:1 on both grounds, so each part has a version for black and one for white. Done when: each version passes 7:1 against its ground, `#000000` or `#FFFFFF`. Cheaper substitute: the colour icon in grey.
 - [ ] Make the set in `icons/contrast/black/` and `icons/contrast/white/` from those parts for the system, tools, settings, access, files, folders and devices, the new ones of §7 and §8 among them, which are drawn before this section for that reason. Done when: `python3 tools/check.py` measures 7:1 for each on its own ground at 16, 24, 32 and 48. Cheaper substitute: one large size.
+- [ ] Say in `docs/icons.md` and `docs/use.md` how a contrast icon is drawn, made and taken, and hold the rules with `tools/contrast.py --check` inside `tools/check.py`: only the three words for a colour, no opacity and no gradient, two drawings for each key, every file equal to what the drawings make, no two icons of a category alike at 16, and the measured 7:1. Done when: a test breaks each rule and reads the key, the size and the rule in the answer. Cheaper substitute: a look at the sheet.
 - [ ] Add the grounds "High contrast, black" and "High contrast, white" to the website and the files to each icon's page. Done when: the browser check finds the right file under each ground. Cheaper substitute: the colour icon on black.
 - [ ] Show the drawing itself on the website where no PNG has the pixels of the screen, such as 24 at 125 percent, in place of a larger PNG scaled down. Done when: the browser check finds at each of the 13 sizes and at 100, 125, 150 and 250 percent either a PNG of just those pixels or the SVG. Cheaper substitute: the next larger PNG, as today.
 - [ ] Show an outside reader the 21 of §8 in both high contrast versions at 16 and 24 pixels, numbered and without a name. Done when: each is named with the first or second guess, or is drawn again. Cheaper substitute: a measured contrast.
 - [ ] Give Impossible OS the set with `helio ask impossible/watcher`, with the names it needs. Done when: the request is answered with a plan section. Cheaper substitute: files that nobody loads.
 - [ ] Commit: `icons: a set for high contrast`
 
-**Test checkpoint:** `python3 tools/check.py` exits 0 and fails when one contrast drawing gets a grey edge.
+**Test checkpoint:** `python3 tools/check.py` exits 0 and fails when one contrast drawing gets a grey edge, and when a key of the seven categories has no contrast drawing.
 
 ## 7. Files of every kind
 

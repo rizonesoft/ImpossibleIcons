@@ -29,11 +29,11 @@ Sections: 5 | Checklist items: 39
 
 ### Phase 2: High contrast and more icons
 
-Sections: 3 | Checklist items: 23
+Sections: 3 | Checklist items: 24
 
 | Status | Reference  | Deliverable                    | Needs | Items |
 | ------ | ---------- | ------------------------------ | ----- | ----- |
-| [ ]    | D01 T01 §6 | Icons for high contrast        | none  | 7     |
+| [ ]    | D01 T01 §6 | Icons for high contrast        | none  | 8     |
 | [ ]    | D01 T01 §7 | Files of every kind            | none  | 8     |
 | [ ]    | D01 T01 §8 | Devices and places people have | none  | 8     |
 
@@ -58,4 +58,4 @@ Sections: 1 | Checklist items: 2
 
 Progress: 6/15 verified sections, 5 ready to run now.
 
-Checklist: 57/112 items completed (includes Commit items).
+Checklist: 57/113 items completed (includes Commit items).
