@@ -253,7 +253,7 @@ A folder full of files is read by its icons. These kinds are common and have the
 **Phase:** 2
 **Needs:** none
 **Surface:** no
-**Threat model:** Linux with Python 3.13, Pillow and `rsvg-convert`. Drawings are read from this repository only and pass the SVG profile before they are rendered. One run writes at a time. A killed run leaves each file whole, and the next run finishes what is missing, because the records are written last. `tools/asked.py` reads GitHub and ends with 75 when no answer comes.
+**Threat model:** Linux with Python 3.13, Pillow and `rsvg-convert`. Drawings are read from this repository only and pass the SVG profile before they are rendered. One run writes at a time and a killed run leaves the old files.
 
 **Build order:**
 
