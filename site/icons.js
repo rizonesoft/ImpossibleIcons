@@ -37,7 +37,15 @@ const sharpen = () => { if (devicePixelRatio !== seen) { seen = devicePixelRatio
 const watch = () => matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener('change', () => { sharpen(); watch(); }, {once: true});
 addEventListener('resize', sharpen);
 const ground = () => { const g = document.querySelector('[name=ground]:checked').value; g === 'page' ? delete grid.dataset.ground : grid.dataset.ground = g; };
+/* The address follows at most five times a second: Safari refuses the hundredth change within ten seconds, which a key held down reaches. */
+let kept = -200, later = 0;
 function keepAddress() {
+  if (later) return;
+  const wait = kept + 200 - performance.now();
+  wait > 0 ? later = setTimeout(writeAddress, wait) : writeAddress();
+}
+function writeAddress() {
+  clearTimeout(later); later = 0; kept = performance.now();
   const p = new URLSearchParams(), g = document.querySelector('[name=ground]:checked').value;
   if ($('q').value.trim()) p.set('q', $('q').value.trim());
   if (category) p.set('in', category);
@@ -45,6 +53,7 @@ function keepAddress() {
   if (g !== 'page') p.set('on', g);
   history.replaceState(history.state, '', (p.size ? '?' + p : location.pathname) + (open ? '#' + open : ''));
 }
+addEventListener('pagehide', () => { if (later) writeAddress(); });
 const pick = name => { category = name; document.querySelectorAll('.chips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.in === name)); };
 $('q').addEventListener('input', () => show());
 $('size').addEventListener('input', () => { size(); keepAddress(); });

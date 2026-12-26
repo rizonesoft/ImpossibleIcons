@@ -65,7 +65,7 @@ async function states({browser, engine, address, say}) {
   const stands = await name(); if (stands !== titles.mail) tell(`${engine}: an older answer takes the place of the last one: ${stands}`);
   await page.evaluate(() => { document.getElementById('panel').close(); openIcon('settings'); });     // closed and opened in one moment
   await shows(titles.settings, 'an icon that is opened right after closing does not come');
-  if (new URL(page.url()).hash !== '#settings') tell(`${engine}: closing takes the address of the icon after it`);
+  await until(() => location.hash === '#settings', 'closing takes the address of the icon after it');
   await page.keyboard.press('Escape'); await cell('music'); await page.keyboard.press('Escape'); await later(900);
   if (await page.evaluate(() => document.getElementById('panel').open || document.getElementById('shown').childElementCount || location.hash)) tell(`${engine}: an icon that was closed while it loaded comes back`);
   await page.unroute('**/icons/mail/'); await page.unroute('**/icons/music/');
@@ -78,7 +78,7 @@ async function states({browser, engine, address, say}) {
   for (const [button, by] of [['#next', 1], ['#next', 1], ['#prev', -1]]) { await page.click(button); await opened(order[at += by]); }
   await page.keyboard.press('Escape');
   await until(() => !document.getElementById('panel').open && document.activeElement !== document.body && document.activeElement.checkVisibility(), 'after closing the focus is nowhere');
-  if (new URL(page.url()).search !== '?q=folder&in=files&size=32&on=dark') tell(`${engine}: the address lost its view: ${page.url()}`);
+  await until(() => !location.hash && location.search === '?q=folder&in=files&size=32&on=dark', 'the address lost its view');
   await page.goto(address + '/?in=files#mail', {waitUntil: 'load'}); await shows(titles.mail, 'an address whose icon is of another category does not open it'); await page.keyboard.press('Escape');
   await until(() => !document.getElementById('panel').open && document.activeElement.id === 'q', 'after closing an icon that is not shown the focus is not in the search');
   await page.goto(`${address}/?q=#${order[0]}`, {waitUntil: 'load'}); await opened(order[0]);
@@ -124,9 +124,12 @@ async function copying({browser, engine, address, say}) {
     await said('The drawing is loading', `${place}: a slow drawing does not say that it loads`); come(); await said('Copied', `${place}: a slow drawing is not copied`); await page.unroute('**/svg/mail.svg');
     // A slow drawing, and the code asked for after it: the code stays, and nothing more is said.
     let asks = 0;
-    await page.route('**/svg/mail.svg', async r => { asks++; await later(600); await r.continue().catch(() => {}); });
-    await page.click(svg); for (let n = 0; n < 200 && !asks; n++) await later(10);
-    await page.click(code); await until(t => window.took === t, `${place}: a copy waits for the one before`, html); await later(900);
+    let go; const free = new Promise(done => { go = done; });
+    await page.route('**/svg/mail.svg', async r => { asks++; await free; await r.continue().catch(() => {}); });
+    await page.click(svg); await said('The drawing is loading', `${place}: a slow drawing does not say that it loads`);     // that line moves the buttons below it
+    await page.click(code); await until(t => window.took === t, `${place}: a copy waits for the one before`, html);
+    const past = r => r.url().endsWith('/svg/mail.svg'), done = Promise.race([page.waitForEvent('requestfinished', past), page.waitForEvent('requestfailed', past), later(900)]);
+    go(); await done; await later(150);
     if (await page.evaluate(() => window.took) !== html) tell(`${engine}: ${place}: an older copy takes the place of the last one`);
     if (place === '/#mail') {     // another icon is asked for, and the old one still stands there: its drawing is not copied
       asks = 0; await clip(false); await page.route('**/icons/music/', async r => { await later(1500); await r.continue().catch(() => {}); });
@@ -168,7 +171,7 @@ async function choices({browser, engine, address, say}) {
         if (count !== there || !(await one.textContent('#found')).startsWith(`${count} `)) tell(`${engine}: a category says ${count} and shows ${there}`);
       }
       const grounds = new Set();
-      for (const on of ['light', 'dark', 'silk', 'page']) { await one.click(`.ground label:has([value=${on}])`); grounds.add(await one.evaluate(() => { const s = getComputedStyle(document.getElementById('grid')); return s.backgroundColor + s.backgroundImage; })); if (new URL(one.url()).searchParams.get('on') !== (on === 'page' ? null : on)) tell(`${engine}: the address does not name the ground ${on}`); }
+      for (const on of ['light', 'dark', 'silk', 'page']) { await one.click(`.ground label:has([value=${on}])`); grounds.add(await one.evaluate(() => { const s = getComputedStyle(document.getElementById('grid')); return s.backgroundColor + s.backgroundImage; })); await one.waitForFunction(g => new URLSearchParams(location.search).get('on') === g, on === 'page' ? null : on, {timeout: 5000}).catch(() => tell(`${engine}: the address does not name the ground ${on}`)); }
       if (grounds.size !== 4) tell(`${engine}: there are ${grounds.size} grounds and not four`);
       await one.goto(address + '/?in=folders&size=64&on=light', {waitUntil: 'load'});
       const back = await one.evaluate(() => [document.querySelector('.chips [aria-pressed=true]').dataset.in, document.getElementById('px').textContent, document.querySelector('[name=ground]:checked').value, document.getElementById('grid').dataset.ground, document.querySelector('#grid img').clientWidth].join());

@@ -36,7 +36,16 @@ export default async function ({browser, engine, address, say, shots}) {
   await page.keyboard.press('End');
   await page.waitForFunction(() => document.querySelector('#grid img').naturalWidth === 256, null, {timeout: 5000}).catch(() => say(`${engine}: 256 is not the drawing for 256`));
   await page.click('.ground label:has([value=dark])');
-  if (!page.url().includes('size=256') || !page.url().includes('on=dark')) say(`${engine}: the address does not keep the view`);
+  await page.waitForFunction(() => location.search.includes('size=256') && location.search.includes('on=dark'), null, {timeout: 5000}).catch(() => say(`${engine}: the address does not keep the view`));
+  // A key held down: 150 changes in a moment. Safari refuses the hundredth change of the address within ten seconds.
+  const writes = await page.evaluate(async () => {
+    const real = history.replaceState, q = document.getElementById('q'); let n = 0;
+    history.replaceState = function (...a) { n++; return real.apply(this, a); };
+    for (let i = 1; i <= 150; i++) { q.value = 'a'.repeat(i); q.dispatchEvent(new Event('input')); if (i % 10 === 0) await new Promise(r => setTimeout(r, 1)); }
+    q.value = 'folder'; q.dispatchEvent(new Event('input')); await new Promise(r => setTimeout(r, 400));
+    delete history.replaceState; return n;
+  });
+  if (writes > 20 || !page.url().includes('q=folder')) say(`${engine}: 151 changes in a moment write the address ${writes} times and leave ${page.url()}`);
   await page.goto(address + '/?q=folder&size=32&on=silk#folder_music', {waitUntil: 'load'});
   await page.waitForSelector('#panel[open] .icon', {timeout: 5000}).catch(() => say(`${engine}: an address does not open its icon`));
   if (await page.textContent('#panel .name') !== 'Music Folder' || await page.inputValue('#q') !== 'folder') say(`${engine}: an address opens another view`);
