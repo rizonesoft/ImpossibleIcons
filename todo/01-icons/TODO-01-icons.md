@@ -237,6 +237,7 @@ With high contrast on, a person sees few colours and needs clear edges. Soft gra
 - [ ] Write the rules for high contrast in `docs/icons.md`, and the folder, page, monitor, drive and gear in `parts/` by them. One colour cannot pass 7:1 on both grounds, so each part has a version for black and one for white. Done when: each version passes 7:1 against its ground, `#000000` or `#FFFFFF`. Cheaper substitute: the colour icon in grey.
 - [ ] Make the set in `icons/contrast/black/` and `icons/contrast/white/` from those parts for the system, tools, settings, access, files, folders and devices. Done when: `python3 tools/check.py` measures 7:1 for each on its own ground at 16, 24, 32 and 48. Cheaper substitute: one large size.
 - [ ] Add the grounds "High contrast, black" and "High contrast, white" to the website and the files to each icon's page. Done when: the browser check finds the right file under each ground. Cheaper substitute: the colour icon on black.
+- [ ] Show the drawing itself on the website where no PNG has the pixels of the screen, such as 24 at 125 percent, in place of a larger PNG scaled down. Done when: the browser check finds at each of the 13 sizes and at 100, 125, 150 and 250 percent either a PNG of just those pixels or the SVG. Cheaper substitute: the next larger PNG, as today.
 - [ ] Give Impossible OS the set with `helio ask impossible/watcher`, with the names it needs. Done when: the request is answered with a plan section. Cheaper substitute: files that nobody loads.
 - [ ] Commit: `icons: a set for high contrast`
 
