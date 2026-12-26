@@ -238,7 +238,7 @@ With high contrast on, a person sees few colours and needs clear edges. Soft gra
 2. Make the others. Done when: all system, tool, settings and file icons have one.
 
 - [ ] Write the rules for high contrast in `docs/icons.md`, and the folder, page, monitor, drive and gear in `parts/` by them. One colour cannot pass 7:1 on both grounds, so each part has a version for black and one for white. Done when: each version passes 7:1 against its ground, `#000000` or `#FFFFFF`. Cheaper substitute: the colour icon in grey.
-- [ ] Make the set in `icons/contrast/black/` and `icons/contrast/white/` from those parts for the system, tools, settings, access, files, folders and devices. Done when: `python3 tools/check.py` measures 7:1 for each on its own ground at 16, 24, 32 and 48. Cheaper substitute: one large size.
+- [ ] Make the set in `icons/contrast/black/` and `icons/contrast/white/` from those parts for the system, tools, settings, access, files, folders and devices, the new ones of §7 and §8 among them, which are drawn before this section for that reason. Done when: `python3 tools/check.py` measures 7:1 for each on its own ground at 16, 24, 32 and 48. Cheaper substitute: one large size.
 - [ ] Add the grounds "High contrast, black" and "High contrast, white" to the website and the files to each icon's page. Done when: the browser check finds the right file under each ground. Cheaper substitute: the colour icon on black.
 - [ ] Show the drawing itself on the website where no PNG has the pixels of the screen, such as 24 at 125 percent, in place of a larger PNG scaled down. Done when: the browser check finds at each of the 13 sizes and at 100, 125, 150 and 250 percent either a PNG of just those pixels or the SVG. Cheaper substitute: the next larger PNG, as today.
 - [ ] Give Impossible OS the set with `helio ask impossible/watcher`, with the names it needs. Done when: the request is answered with a plan section. Cheaper substitute: files that nobody loads.
@@ -253,23 +253,24 @@ A folder full of files is read by its icons. These kinds are common and have the
 **Phase:** 2
 **Needs:** none
 **Surface:** no
-**Threat model:** Linux with Python 3.13, Pillow and `rsvg-convert`. Drawings are read from this repository only and pass the SVG profile before they are rendered. One run writes at a time and a killed run leaves the old files.
+**Threat model:** Linux with Python 3.13, Pillow and `rsvg-convert`. Drawings are read from this repository only and pass the SVG profile before they are rendered. One run writes at a time. A killed run leaves each file whole, and the next run finishes what is missing, because the records are written last. `tools/asked.py` reads GitHub and ends with 75 when no answer comes.
 
 **Build order:**
 
-1. Draw the main drawings from `parts/`. Done when: each passes `docs/icons.md`.
+1. Draw the main drawings from `parts/`, and give each its state `draft` in `icons/status.json` and its words in `catalogue.json`, which the checks read. Done when: each passes `docs/icons.md`.
 2. Draw the 24 and the 16 of each, and make the 20 with `tools/snap.py`. Done when: `python3 tools/consistency.py` exits 0.
-3. Put them into `catalogue.json`. Done when: the website finds them by three words a person would type.
+3. Build the PNG files and the pack, judge each icon and promote it, and make the gallery, the README and the website again. Done when: the website finds each by its file name endings.
 
 - [ ] Draw spreadsheet, presentation, database, plain data (CSV, JSON), web page and vector drawing in `icons/src/`, each with its 24 and 16. Done when: `python3 tools/check.py` exits 0, and an outside reviewer who sees them numbered, without a name and among others, names the kind with the first or second guess, at the large size and at 16. Cheaper substitute: the main drawing scaled down.
 - [ ] Draw e-book, subtitle, playlist, 3D model, icon file and cursor file in `icons/src/`, each with its 24 and 16. Done when: `python3 tools/check.py` exits 0, and an outside reviewer who sees them numbered, without a name and among others, names the kind with the first or second guess, at the large size and at 16. Cheaper substitute: the main drawing scaled down.
 - [ ] Draw script, settings file, log, certificate, key file, shortcut and torrent in `icons/src/`, each with its 24 and 16. Done when: `python3 tools/check.py` exits 0, and an outside reviewer who sees them numbered, without a name and among others, names the kind with the first or second guess, at the large size and at 16. Cheaper substitute: the main drawing scaled down.
 - [ ] Compare every new 16 with all others in `tools/score.py`. Done when: no two icons are closer than the limit in `docs/icons.md`. Cheaper substitute: a look at the new ones alone.
-- [ ] Record each new kind where every icon has its record: its row in `docs/icons.md`, its words in `catalogue.json`, its state in `icons/status.json`, its reason in `design/asked.json` while nobody asks for it, its approval in `icons/approved/` and its note for each of the ten sizes in `docs/quality/later.md`, written after looking at it at that size on light and on dark. Done when: `python3 tools/check.py`, `python3 tools/asked.py` and `python3 tools/icon_quality.py later --check --release` exit 0. Cheaper substitute: one note for all.
-- [ ] Make the PNG files with `python3 tools/icon_engine.py build` and look at the website with the new kinds. Done when: the browser check passes, a search for a file name ending such as `xlsx` shows the right kind first, and the page "Impossible Icons progress" shows all nineteen large on light and on dark. Cheaper substitute: the drawings alone.
+- [ ] Record each new kind where every icon has its record: its row in `docs/icons.md`, its words in `catalogue.json`, its state in `icons/status.json`, its reason in `design/asked.json` while nobody asks for it, its judged round in `icons/polish/` with which `python3 tools/icon_engine.py promote` takes it in, and its note for each of the ten sizes in `docs/quality/later.md`, written after looking at it at that size on light and on dark. Done when: `python3 tools/check.py`, `python3 tools/asked.py` and `python3 tools/icon_quality.py later --check --release` exit 0, and a test counts nineteen new families with four drawings and thirteen PNG files each. Cheaper substitute: one note for all.
+- [ ] Make everything that is made from the drawings again: `python3 tools/icon_engine.py build`, `python3 tools/pack.py build`, `python3 tools/gallery.py`, `python3 tools/readme.py --write` and the website. Done when: the browser check passes and asks for each of the nineteen by its endings, `json` and `csv` both, with the right kind first, the page "Impossible Icons progress" shows all nineteen large on light and on dark with their commit. Cheaper substitute: the drawings alone.
+- [ ] Tell Impossible OS with `helio ask impossible/main` which icon belongs to which file name ending, after the commit and with its number. Done when: it answered with a commit or with a section of its plan. Cheaper substitute: waiting until it notices.
 - [ ] Commit: `icons: nineteen more kinds of file`
 
-**Test checkpoint:** `python3 tools/check.py` exits 0 with the new kinds in `catalogue.json`, and `python3 tools/consistency.py` fails when two of their small drawings are exchanged.
+**Test checkpoint:** `python3 tools/check.py` exits 0 with the new kinds in `catalogue.json`, and `python3 tools/consistency.py` fails when the 16 of the shortcut and the 16 of the spreadsheet are exchanged, and passes when they are put back.
 
 ## 8. Devices and places people have
 

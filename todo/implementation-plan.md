@@ -29,12 +29,12 @@ Sections: 5 | Checklist items: 39
 
 ### Phase 2: High contrast and more icons
 
-Sections: 3 | Checklist items: 18
+Sections: 3 | Checklist items: 19
 
 | Status | Reference  | Deliverable                    | Needs | Items |
 | ------ | ---------- | ------------------------------ | ----- | ----- |
 | [ ]    | D01 T01 §6 | Icons for high contrast        | none  | 6     |
-| [ ]    | D01 T01 §7 | Files of every kind            | none  | 7     |
+| [ ]    | D01 T01 §7 | Files of every kind            | none  | 8     |
 | [ ]    | D01 T01 §8 | Devices and places people have | none  | 5     |
 
 ### Phase 3: Own folders and whole systems
@@ -57,4 +57,4 @@ Sections: 1 | Checklist items: 2
 
 Progress: 5/14 verified sections, 6 ready to run now.
 
-Checklist: 51/100 items completed (includes Commit items).
+Checklist: 51/101 items completed (includes Commit items).
