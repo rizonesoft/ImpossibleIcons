@@ -6,6 +6,7 @@ import sys
 from html import escape
 
 import contract
+import contrast
 import palette
 from common.shell import Refused, archive, digest, main, slug
 from pack_inputs import SIZES
@@ -46,12 +47,31 @@ def coloured(drawing, name, lookup, tokens):
     return done
 
 
-def picture(name, size, more=""):
-    """An icon at one size: on a screen with more pixels the browser takes the file with just the pixels it shows, or the
-    next larger one."""
-    files = dict.fromkeys(min((s for s in SIZES if s >= size * ratio), default=max(SIZES)) for ratio in (1, 1.25, 1.5, 2, 2.5))
-    sharp = ", ".join(f"/png/{s}/{name}.png {s / size:.4g}x" for s in files)
-    return f'<img src="/png/{size}/{name}.png"' + (f' srcset="{sharp}"' if "," in sharp else "") + f' width="{size}" height="{size}" alt=""{more}>'
+def address(name, pixels, ground=""):
+    """The file that shows an icon in this many pixels: the PNG with just those, else the drawing for that size. ground is
+    black or white for high contrast. file() in site/icons.js is the same rule for the page that is open."""
+    if ground:
+        return f"/contrast/{ground}/{pixels:g}/{name}.png" if pixels in contrast.SIZES else f"/contrast/{ground}/svg/{name}{'.16' if pixels <= 20 else ''}.svg"
+    return f"/png/{pixels:g}/{name}.png" if pixels in SIZES else f"/svg/{name}{next((f'.{s}' for s in (16, 20, 24) if pixels <= s), '')}.svg"
+
+
+def picture(name, size, more="", ground=""):
+    """An icon at one size, with the file for each kind of screen. One srcset with all of them would leave the choice to the
+    browser, and Chromium takes a larger one that it already has and scales it down."""
+    sharp = "".join(f'<source media="(min-resolution:{least}dppx)" srcset="{address(name, size * ratio, ground)}">' for least, ratio in ((2.25, 2.5), (1.75, 2), (1.4, 1.5), (1.1, 1.25)))
+    return f'<picture>{sharp}<img src="{address(name, size, ground)}" width="{size}" height="{size}" alt=""{more}></picture>'
+
+
+def clear(name, title, files, size):
+    """The icon for high contrast on its two grounds, and its files."""
+    def one(ground):
+        path = f"contrast/{ground}"
+        get = lambda file, text, ending: f'<a class="btn" href="/{path}/{file}" download="{name}-{ground}{ending}">{text}<small>{size(f"{path}/{file}")}</small></a>'
+        copy = lambda variant, text: f'<button class="btn" type="button" data-copy="/{path}/svg/{name}{variant}.svg" data-is="{digest(files[f"{path}/svg/{name}{variant}.svg"])}">{text}</button>'
+        return (f'<div class="true" data-ground="{ground}">' + "".join(f"<figure>{picture(name, s, ground=ground)}<figcaption>{s}</figcaption></figure>" for s in contrast.SIZES) + "</div>"
+                f'<div class="get" role="group" aria-label="{title} for a {ground} ground">' + get(f"svg/{name}.svg", "SVG", ".svg") + get(f"svg/{name}.16.svg", "SVG for 16", "-16.svg")
+                + "".join(get(f"{s}/{name}.png", f"PNG {s}", f"-{s}.png") for s in contrast.SIZES) + copy("", "Copy the SVG") + copy(".16", "Copy for 16") + "</div>")
+    return f'<section class="clear"><h2>High contrast</h2>{one("black")}{one("white")}</section>' if f"contrast/black/svg/{name}.svg" in files else ""
 
 
 def article(name, row, near, files):
@@ -69,6 +89,7 @@ def article(name, row, near, files):
             f'<div class="bar" aria-hidden="true">{picture("start", 24)}{picture("file_explorer", 24)}<span class="on">{png(24)}</span>{picture("settings", 24)}</div></div></section>'
             '<section><h2>Download</h2><div class="get">' + get(f"ico/{name}.ico", "ICO") + get(f"svg/{name}.svg", "SVG") + "".join(get(f"svg/{name}{d}.svg", f"SVG for {d[1:]}") for d in DRAWN[1:])
             + "".join(get(f"png/{s}/{name}.png", f"PNG {s}") for s in SIZES) + f'<button class="btn" type="button" data-copy="/svg/{name}.svg" data-is="{digest(files[f"svg/{name}.svg"])}">Copy the SVG</button></div></section>'
+            f'{clear(name, title, files, size)}'
             f'<section><h2>In a page</h2><div class="snip"><pre tabindex="0"><code>{escape(html)}</code></pre><button class="ib" type="button" aria-label="Copy the code" data-copy="{escape(html)}">{COPY[0]}</button></div></section>'
             '<section class="more"><h2>More like it</h2>' + "".join(f'<a href="/icons/{n}/">{picture(n, 32, " loading=lazy")}{escape(r["title"])}</a>' for n, r in near) + "</section></article>")
 
@@ -89,14 +110,18 @@ def drawn(root, listed):
             files[f"png/{size}/{name}.png"] = made = (root / f"icons/color/{size}/{name}.png").read_bytes()
             pictures.append((size, made))
         files[f"ico/{name}.ico"] = ico([p for p in pictures if p[0] in ICO])
+    for key in contrast.wanted(root):
+        for _, path, _, _ in contrast.places(key):
+            files[f"contrast/{path}"] = (root / contrast.HERE / path).read_bytes()
+    files["contrast/index.json"] = (root / contrast.HERE / "index.json").read_bytes()
     return files
 
 
 def archives(root, files):
-    """{kind: ZIP}: "" holds everything, "svg" the drawings and "ico" the ICO files, for the website and for a release."""
+    """{kind: ZIP}: "" holds everything, "svg" the drawings, "ico" the ICO files and "contrast" the set for high contrast, for the website and for a release."""
     licence = {"LICENSE.txt": (root / "LICENSE").read_bytes()}
     some = lambda kind: {p.removeprefix(f"{kind}/"): c for p, c in files.items() if p.startswith(f"{kind}/")}
-    return {"": archive(files | licence | {"catalogue.json": (root / "catalogue.json").read_bytes()}), "svg": archive(some("svg") | licence), "ico": archive(some("ico") | licence)}
+    return {"": archive(files | licence | {"catalogue.json": (root / "catalogue.json").read_bytes()}), "svg": archive(some("svg") | licence), "ico": archive(some("ico") | licence), "contrast": archive(some("contrast") | licence)}
 
 
 def build(site):
@@ -117,12 +142,14 @@ def build(site):
 
     counted = {c: sum(r["category"] == c for r in icons.values()) for c, _ in listed["categories"]}
     chip = lambda c, text, n: f'<button type="button" data-in="{c}" aria-pressed="{"false" if c else "true"}">{escape(text)}<small>{n}</small></button>'
-    cells = "".join(f'<a href="/icons/{n}/" data-name="{n}" data-category="{icons[n]["category"]}" data-title="{escape(icons[n]["title"].lower().replace(",", "").replace("-", " "))}" data-words="{escape(" ".join(icons[n]["words"] + [n.replace("_", " ")]))}">'
+    clearer = set(contrast.wanted(root))
+    cells = "".join(f'<a href="/icons/{n}/" data-name="{n}" data-category="{icons[n]["category"]}"{" data-contrast" if n in clearer else ""} data-title="{escape(icons[n]["title"].lower().replace(",", "").replace("-", " "))}" data-words="{escape(" ".join(icons[n]["words"] + [n.replace("_", " ")]))}">'
                     f'{picture(n, START, " loading=lazy" if i > 40 else "")}<span>{escape(icons[n]["title"])}</span></a>' for i, n in enumerate(order))
     proof = "".join(picture(n, s) for n in PROOF for s in (96, 48, 32, 24, 16))
     values = dict(count=len(icons), proof=proof, search=site.icons["search"], last=len(SIZES) - 1, start=SIZES.index(START), start_px=START, cells=cells, sizes=len(SIZES),
                   chips=chip("", "All", len(icons)) + "".join(chip(c, t, counted[c]) for c, t in listed["categories"]),
                   zip=f'{len(site.files["download/impossible-icons.zip"]) / 1e6:.0f}', svg=f'{len(site.files["download/impossible-icons-svg.zip"]) / 1e6:.1f}', ico=f'{len(site.files["download/impossible-icons-ico.zip"]) / 1e6:.1f}',
+                  clear=len(clearer), contrast=f'{len(site.files["download/impossible-icons-contrast.zip"]) / 1e6:.1f}',
                   release=f'<p id="release">To name a version that never changes, take <a href="{escape(now["address"])}">version {escape(now["version"])}</a> of <time>{escape(now["date"])}</time>, with <a href="/docs/use/#is-what-i-downloaded-whole">checksums</a>, or one of <a href="{escape(now["address"].rpartition("/tag/")[0])}">all releases</a>.</p>' if now else "")
     text = (root / "site/index.html").read_text().replace('id="grid"', f'id="grid" data-sizes="{json.dumps(SIZES)}"')
     for name, value in values.items():

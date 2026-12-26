@@ -2,6 +2,10 @@
 
 An icon that is new, redrawn or taken away gets a line here. Each version is [a release](https://github.com/rizonesoft/ImpossibleIcons/releases) with its archives and checksums, and [the guide](docs/use.md#is-what-i-downloaded-whole) says how to check one archive or all.
 
+## 1.2.0 (2026-12-27)
+
+- A set for high contrast: 127 icons for system, tools, settings, access, files, folders and devices, in two flat colours for a black and for a white ground, as SVG and as PNG of 16, 24, 32 and 48 pixels. `contrast/index.json` leads to every file.
+
 ## 1.1.0 (2026-12-26)
 
 - Nineteen kinds of file: spreadsheet, presentation, database, data, web page, vector drawing, e-book, subtitle, playlist, 3D model, icon, cursor, script, settings, log, certificate, key, shortcut and torrent.

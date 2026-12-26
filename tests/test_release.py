@@ -48,7 +48,8 @@ class Archives(Folder):
         svg = {f"{n}{v}.svg" for n in names for v in ("", ".24", ".20", ".16")}
         ico = {f"{n}.ico" for n in names}
         png = {f"png/{s}/{n}.png" for n in names for s in website.SIZES}
-        want = {"": {f"svg/{n}" for n in svg} | {f"ico/{n}" for n in ico} | png | {"catalogue.json"}, "svg-": svg, "ico-": ico}
+        clear = {row["path"] for rows in json.loads((ROOT / "icons/contrast/index.json").read_text())["icons"].values() for ground in rows.values() for row in ground} | {"index.json"}
+        want = {"": {f"svg/{n}" for n in svg} | {f"ico/{n}" for n in ico} | png | {f"contrast/{n}" for n in clear} | {"catalogue.json"}, "svg-": svg, "ico-": ico, "contrast-": clear}
         self.assertEqual(files.keys(), {f"impossible-icons-{kind}{version}.zip" for kind in want} | {"SHA256SUMS", "notes.md"})
         for kind, inside in want.items():
             with zipfile.ZipFile(io.BytesIO(files[f"impossible-icons-{kind}{version}.zip"])) as held:
@@ -190,7 +191,7 @@ class Workflow(Folder):
         release.build(ROOT, self.root / "release", icons.archives)
         self.assertEqual(opened.words(ROOT / "docs/use.md", self.root / "release", "linux"), [])
         (self.root / "guide.md").write_text((ROOT / "docs/use.md").read_text().replace("--check --ignore-missing", "--check"))
-        self.assertEqual(len(opened.words(self.root / "guide.md", self.root / "release", "linux")), 6)     # one archive alone, whole and damaged
+        self.assertEqual(len(opened.words(self.root / "guide.md", self.root / "release", "linux")), 8)     # one archive alone, whole and damaged
         short = [version for version, _, notes in release.entries((ROOT / "CHANGELOG.md").read_text()) if "sha256sum -c SHA256SUMS" in notes]
         self.assertEqual(short, ["1.0.0"])     # its notes are public and stay; those of a later version lead to the guide
         job = yaml.safe_load((ROOT / ".github/workflows/release.yml").read_text())["jobs"]["opens"]
@@ -200,7 +201,7 @@ class Workflow(Folder):
         """Only requirements.txt: no Pillow, no numpy."""
         self.assertEqual(re.findall(r"(?m)^([A-Za-z-]+)", (ROOT / "requirements.txt").read_text()), ["markdown"])
         for words, code in ((["--check"], 0), (["--out", str(self.root / "out")], 0), (["--newest"], 75)):
-            done = subprocess.run([sys.executable, "-c", "import sys; sys.modules.update(PIL=None, numpy=None, yaml=None); sys.path.insert(0, 'tools'); import release; "
+            done = subprocess.run([sys.executable, "-c", "import sys; sys.modules.update(PIL=None, numpy=None, yaml=None, markdown_it=None); sys.path.insert(0, 'tools'); import release; "
                                    f"release.drift.get = lambda url: b'<'; sys.exit(release.release.main(release.archives, {words!r}))"], cwd=ROOT, capture_output=True, text=True)
             self.assertEqual(done.returncode, code, done.stderr)
 

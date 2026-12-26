@@ -22,7 +22,7 @@ from validate import drawing
 import contract
 
 PLANS = ("todo/*/TODO-*.md",)  # read beside the inputs, for the owners that icons/exceptions.json names
-INPUTS = (*PACK_INPUTS, "docs/icons.md", "parts", "tools/*.py", "tools/gallery.*", "gallery",
+INPUTS = (*PACK_INPUTS, "docs/icons.md", "catalogue.json", "parts", "tools/*.py", "tools/gallery.*", "gallery",
           *shipped(),  # what a release ships is weighed, so a snapshot needs all of it
           ":(exclude)tools/common", ":(exclude)tools/browser")  # the website: no part of the pack, and * goes into folders
 
@@ -51,6 +51,7 @@ def main(root=ROOT, *, required=None):
 
 def verify(root, snapshot, *, website=False, required=None):
     validate.dependencies()
+    import contrast
     import pack
 
     spec, pin = snapshot
@@ -132,6 +133,7 @@ def verify(root, snapshot, *, website=False, required=None):
     if website:
         errors.extend(limits.problems(root))
         errors.extend(snap.problems(root))
+        errors.extend(contrast.problems(root))
     if website and not errors:
         import gallery
         try:

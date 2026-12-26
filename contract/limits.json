@@ -2,8 +2,8 @@
  "commit": "d4468d3ecaea09c169f308c0944fc05986fb0134",
  "run": "https://github.com/rizonesoft/ImpossibleBrand/actions/runs/51366659204",
  "shipped": {
-  "icons": 7046354,
-  "all": 7409490
+  "icons": 8089336,
+  "all": 8454078
  },
  "main": {
   "bytes": 7261,
@@ -193,6 +193,20 @@
    "to": 677,
    "reason": "21 more icons came, 169 in place of 148, and each has four drawings that are judged.",
    "commit": "113684bb0ceea4dd08e9a0ee164d6ff87c3075dd"
+  },
+  {
+   "limit": "shipped.icons",
+   "from": 7750990,
+   "to": 8898270,
+   "reason": "A set for high contrast came: 127 icons with two flat drawings each, and from them two SVG and four PNG files for a black and for a white ground.",
+   "commit": "6ac171ca1255e39b0d50e4e84446d16a88c6143e"
+  },
+  {
+   "limit": "shipped.all",
+   "from": 8150439,
+   "to": 9299486,
+   "reason": "A set for high contrast came: 127 icons with two flat drawings each, and from them two SVG and four PNG files for a black and for a white ground.",
+   "commit": "6ac171ca1255e39b0d50e4e84446d16a88c6143e"
   }
  ]
 }

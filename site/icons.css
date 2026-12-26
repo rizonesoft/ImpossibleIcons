@@ -1,4 +1,5 @@
 /* The icons on their grounds. Everything else of the look stands in tools/common/site/style.css. */
+picture{display:contents}
 .hero{background:#cfdcfa url(/silk-light.jpg) 50% 62%/cover;color:#0a1a44;padding-block:clamp(36px,5vw,68px)}.hero .lead{color:#1c2c57}
 :root[data-theme=dark] .hero{background-image:linear-gradient(#050a2466,#050a2466),url(/silk-dark.jpg);background-color:#050a24;color:#fff}:root[data-theme=dark] .hero .lead{color:#dfe8ff}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background-image:linear-gradient(#050a2466,#050a2466),url(/silk-dark.jpg);background-color:#050a24;color:#fff}:root:not([data-theme=light]) .hero .lead{color:#dfe8ff}}
@@ -13,8 +14,9 @@ fieldset.seg{min-width:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8
 .grid a{display:grid;grid-template-rows:minmax(calc(var(--s) + 16px),auto) auto;justify-items:center;align-items:center;gap:6px;padding:12px 6px 10px;border-radius:9px;color:inherit;text-decoration:none;font-size:13px;line-height:1.3;text-align:center;border:1px solid transparent}
 .grid img{width:var(--s);height:var(--s);max-width:100%;object-fit:contain}
 .grid span{overflow-wrap:anywhere}@media(hover:hover){.grid a:hover{background:color-mix(in srgb,currentColor 8%,transparent);border-color:color-mix(in srgb,currentColor 16%,transparent)}}
-[data-ground=light]{background:#f3f3f3;color:#1b1b1b}[data-ground=dark]{background:#202020;color:#fff}[data-ground=silk]{background:#0a1a4c url(/silk-dark.jpg) 50% 50%/cover;color:#fff}[data-ground=silk] span{text-shadow:0 1px 3px #000}.grid[data-ground]{background-attachment:local}
+[data-ground=light]{background:#f3f3f3;color:#1b1b1b}[data-ground=dark]{background:#202020;color:#fff}[data-ground=black]{background:#000;color:#fff}[data-ground=white]{background:#fff;color:#000}[data-ground=silk]{background:#0a1a4c url(/silk-dark.jpg) 50% 50%/cover;color:#fff}[data-ground=silk] span{text-shadow:0 1px 3px #000}.grid[data-ground]{background-attachment:local}
 .none{padding:40px 0;text-align:center;color:var(--ink2)}
+.clear{display:grid;gap:12px}.clear h2,.clear h3{margin-bottom:0}.clear .true{padding:18px;border:1px solid var(--line);border-radius:14px}.clear .true figcaption{color:inherit}
 /* What happens, in words. */
 .told{margin:24px 0 0;color:var(--ink2)}.said{margin-top:10px;color:var(--ink2);font-size:14px}.said p{margin:0}.said textarea{width:100%;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:13px/1.5 var(--mono)}
 /* One icon: the same on its page and in the panel. */
@@ -30,7 +32,7 @@ fieldset.seg{min-width:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8
 .all{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:4px 20px;list-style:none;margin:14px 0 34px;padding:0}.all a{display:flex;align-items:center;gap:12px;min-height:44px;color:var(--ink);text-decoration:none}.all a:hover{color:var(--acc);text-decoration:underline}
 #panel{position:fixed;inset:0 0 0 auto;width:min(560px,100vw);height:100dvh;max-height:none;max-width:none;margin:0;padding:0 24px 40px;border:0;border-left:1px solid var(--line);background:var(--bg);color:var(--ink);overflow:auto;box-shadow:-20px 0 60px var(--shade)}#panel::backdrop{background:#02102a40}
 .panel-bar{position:sticky;top:0;z-index:2;display:flex;gap:8px;align-items:center;padding-block:14px;background:var(--bg)}.panel-bar span{flex:1}
-@media(max-width:800px){.page .icon{grid-template-columns:minmax(0,1fr)}.tool .field{flex-basis:100%}.size{flex:1 1 100%}.size input{flex:1}.ground{flex:1 1 100%}.ground label{padding-inline:6px}.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:4px 16px}.chips button{flex:none}.grid{--w:max(88px,calc(var(--s) + 16px))}.grid[data-ground]{padding:8px}#panel{padding-inline:16px}.tool{position:static}}
+@media(max-width:800px){.page .icon{grid-template-columns:minmax(0,1fr)}.tool .field{flex-basis:100%}.size{flex:1 1 100%}.size input{flex:1}.ground{flex:1 1 100%;flex-wrap:wrap}.ground label{padding-inline:6px}.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:4px 16px}.chips button{flex:none}.grid{--w:max(88px,calc(var(--s) + 16px))}.grid[data-ground]{padding:8px}#panel{padding-inline:16px}.tool{position:static}}
 @media(prefers-reduced-motion:no-preference){#panel[open]{animation:in .18s ease-out}@keyframes in{from{transform:translateX(40px);opacity:0}}}
 @media(scripting:none){.tool,.chips,[data-copy]{display:none}}
 #release{margin-top:22px}

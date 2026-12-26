@@ -48,6 +48,11 @@ def built(tmp_path_factory):
                 shutil.copy2(today, path.parent)
     chosen, there = result(REPO, 'design/twenty.json'), {path.stem.split('.')[0] for path in root.glob('icons/*/*.svg')}
     (root / 'design/twenty.json').write_text(json.dumps({name: said for name, said in chosen.items() if name in there}))
+    # And the icons of today for high contrast, of those that were there.
+    listed = result(REPO, 'catalogue.json')
+    (root / 'catalogue.json').write_text(json.dumps(listed | {'icons': {name: row for name, row in listed['icons'].items() if name in there}}))
+    shutil.copytree(REPO / 'icons/contrast/drawings', root / 'icons/contrast/drawings', ignore=lambda _, names: [n for n in names if n.split('.')[0] not in there])
+    command(root, 'tools/contrast.py')
     command(root, ENGINE, 'build')
     command(root, 'tools/pack.py', 'build')
     accept(root)

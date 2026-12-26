@@ -64,6 +64,19 @@ Run `python3 tools/consistency.py` to compare the main, 24 px, 20 px and 16 px d
 
 Run `python3 tools/consistency.py --sheet settings_network` to write `build/icons/settings_network.shapes.png`, with the four drawings at one size over their outlines. A drawing that breaks a rule is redrawn. Only a drawing that must break one gets a record in `icons/exceptions.json`, with the measured value of each part outside the limit, the section that owns it and the reason. No part may get worse, and no other part may join it. The limits and the values behind them are in [quality/consistency.md](quality/consistency.md).
 
+### How is an icon drawn for high contrast?
+
+Every icon but those of programs has two more drawings in `icons/contrast/drawings/`: `<key>.svg` on the grid of 24 pixels and `<key>.16.svg` on the grid of 16. `python3 tools/contrast.py` makes the files for a black and a white ground from them, and `python3 tools/contrast.py --check`, which `tools/check.py` runs, measures these rules in the pixels:
+
+- **Three words for a colour.** `ink` draws the object, `accent` its sign, and `ground` is what is left open. On black they are `#FFFFFF`, `#00FFFF` and `#000000`, on white `#000000`, `#0000C0` and `#FFFFFF`. Ink and accent have 7:1 or more on their ground.
+- **Flat shapes only.** No opacity, no gradient, no line and no shadow: an object is its outline, one pixel wide or more, and its sign is filled.
+- **Ground between ink and accent.** They never touch, because white beside the light blue has 1.3:1. Where a sign crosses an outline, the outline is open.
+- **Whole pixels.** At 16, 24, 32 and 48 pixels at most one drawn pixel in three is soft, and at least 10 percent of the picture has 7:1 against the ground.
+- **Which drawing for which size.** The one for 16 serves 16, 20 and 32 pixels, the one for 24 every other size.
+- **Distance.** At 16 pixels two icons differ in at least five pixels, as the colour icons do.
+
+A new icon that is not a program needs both drawings, or the check names it.
+
 ## How is an icon judged?
 
 Run `python3 tools/icon_engine.py score folder_documents` with any key from `icons/status.json`, including the `app_` prefix for applications. Read `build/icons/folder_documents.score.json` for the measurements and source hashes. Run it again after an edit. A failed mechanical point or missing measurement exits 1. An invalid paint, for example, leaves the affected pixel counts null with a reason. An operational failure such as a converter timeout keeps the previous report. Check the command result before using it.

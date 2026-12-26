@@ -60,7 +60,7 @@ def test_command():
 def copy_pack(tmp_path):
     for folder in ('tools', 'parts', 'design', 'icons', 'contract', 'pack'):
         shutil.copytree(REPO / folder, tmp_path / folder, ignore=shutil.ignore_patterns('__pycache__'))
-    for file in ('CREDITS.md', 'LICENSE', 'palette.json'):
+    for file in ('CREDITS.md', 'LICENSE', 'palette.json', 'catalogue.json'):
         shutil.copyfile(REPO / file, tmp_path / file)
     (tmp_path / 'docs').mkdir()
     shutil.copyfile(REPO / 'docs/icons.md', tmp_path / 'docs/icons.md')
@@ -255,7 +255,7 @@ def test_single_pin(monkeypatch, capsys):
 def test_external_palette(tmp_path):
     for folder in ('tools', 'parts', 'design', 'icons', 'contract', 'pack'):
         shutil.copytree(REPO / folder, tmp_path / folder, ignore=shutil.ignore_patterns('__pycache__'))
-    for file in ('CREDITS.md', 'LICENSE'):
+    for file in ('CREDITS.md', 'LICENSE', 'catalogue.json'):
         shutil.copyfile(REPO / file, tmp_path / file)
     (tmp_path / 'palette.json').symlink_to(REPO / 'palette.json')
     code, _out, err = run_tree([sys.executable, 'tools/check.py'], cwd=tmp_path, timeout=PACK_TIMEOUT)

@@ -66,6 +66,28 @@ sha256sum --check --ignore-missing SHA256SUMS
 
 The notes of version 1.0.0 name a shorter command, `sha256sum -c SHA256SUMS`. It asks for all three archives and calls each one you did not take `FAILED open or read`: use the commands here.
 
+## Which file do I take for high contrast?
+
+Windows and other systems have themes with a black or a white ground and few colours. For those, 127 icons have a version of their own, for system, tools, settings, access, files, folders and devices. A program keeps the icon people know it by.
+
+| On the screen | Take |
+| --- | --- |
+| 16, 24, 32 or 48 pixels | `contrast/black/16/settings.png`, or the folder of that size |
+| 20 pixels and less | `contrast/black/svg/settings.16.svg` |
+| any other size | `contrast/black/svg/settings.svg` |
+
+`black` is for a black ground and `white` for a white one. Take them all as [one archive](https://icons.impossibleos.co/download/impossible-icons-contrast.zip), or find the files of an icon by its key in `https://icons.impossibleos.co/contrast/index.json`: each has its path beside the index, its size and its SHA-256.
+
+A web page changes with the theme of the visitor:
+
+```html
+<picture>
+  <source media="(forced-colors: active) and (prefers-color-scheme: dark)" srcset="settings-black.svg">
+  <source media="(forced-colors: active)" srcset="settings-white.svg">
+  <img src="settings.svg" width="48" height="48" alt="Settings">
+</picture>
+```
+
 ## How does a script find an icon?
 
 [`catalogue.json`](../catalogue.json) holds every icon with its title, its category and the words people search for. The website serves it at `https://icons.impossibleos.co/catalogue.json`. Every file has a fixed address:
@@ -75,5 +97,6 @@ The notes of version 1.0.0 name a shorter command, `sha256sum -c SHA256SUMS`. It
 | PNG | `https://icons.impossibleos.co/png/48/mail.png`, in 16, 20, 24, 32, 40, 48, 60, 64, 72, 80, 96, 128 and 256 |
 | SVG | `https://icons.impossibleos.co/svg/mail.svg`, `mail.24.svg`, `mail.20.svg` and `mail.16.svg` |
 | ICO | `https://icons.impossibleos.co/ico/mail.ico` |
+| High contrast | `https://icons.impossibleos.co/contrast/white/svg/settings.svg`, and as in the table above |
 
 Copy the files into your project and do not load them from there: then your program works without this website, and an icon changes only when you say so.

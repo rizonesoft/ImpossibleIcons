@@ -171,8 +171,8 @@ async function choices({browser, engine, address, say}) {
         if (count !== there || !(await one.textContent('#found')).startsWith(`${count} `)) tell(`${engine}: a category says ${count} and shows ${there}`);
       }
       const grounds = new Set();
-      for (const on of ['light', 'dark', 'silk', 'page']) { await one.click(`.ground label:has([value=${on}])`); grounds.add(await one.evaluate(() => { const s = getComputedStyle(document.getElementById('grid')); return s.backgroundColor + s.backgroundImage; })); await one.waitForFunction(g => new URLSearchParams(location.search).get('on') === g, on === 'page' ? null : on, {timeout: 5000}).catch(() => tell(`${engine}: the address does not name the ground ${on}`)); }
-      if (grounds.size !== 4) tell(`${engine}: there are ${grounds.size} grounds and not four`);
+      for (const on of ['light', 'dark', 'silk', 'black', 'white', 'page']) { await one.click(`.ground label:has([value=${on}])`); grounds.add(await one.evaluate(() => { const s = getComputedStyle(document.getElementById('grid')); return s.backgroundColor + s.backgroundImage; })); await one.waitForFunction(g => new URLSearchParams(location.search).get('on') === g, on === 'page' ? null : on, {timeout: 5000}).catch(() => tell(`${engine}: the address does not name the ground ${on}`)); }
+      if (grounds.size !== 6) tell(`${engine}: there are ${grounds.size} grounds and not six`);
       await one.goto(address + '/?in=folders&size=64&on=light', {waitUntil: 'load'});
       const back = await one.evaluate(() => [document.querySelector('.chips [aria-pressed=true]').dataset.in, document.getElementById('px').textContent, document.querySelector('[name=ground]:checked').value, document.getElementById('grid').dataset.ground, document.querySelector('#grid img').clientWidth].join());
       if (back !== 'folders,64 px,light,light,64') tell(`${engine}: an address brings back ${back}`);
@@ -194,7 +194,7 @@ async function pictures({browser, engine, address, say, shots}) {
   await still.goto(address, {waitUntil: 'load'}); await still.click('#grid [data-name="mail"]');
   if (await still.locator('[data-copy]:visible').count()) tell(`${engine}: without scripts there is a button that does nothing`);
   if (new URL(still.url()).pathname !== '/icons/mail/') tell(`${engine}: without scripts an icon does not lead to its page`);
-  const files = (await (await still.request.get(address + '/site.json')).json()).files, wanted = Object.keys(files).filter(f => /^(ico|svg|png\/\d+)\/mail\.(.*)$/.test(f)).map(f => `${address}/${f}`).sort();
+  const files = (await (await still.request.get(address + '/site.json')).json()).files, wanted = Object.keys(files).filter(f => /^(ico|svg|png\/\d+|contrast\/.*)\/mail\.(.*)$/.test(f)).map(f => `${address}/${f}`).sort();
   const led = (await still.locator('.get a[download]').evaluateAll(all => all.map(a => a.href))).sort();     // where a press leads, as the browser sees it
   if (wanted.length < 18 || wanted.join() !== led.join()) tell(`${engine}: without scripts the page of an icon leads to ${led} and not to ${wanted}`);
   for (const file of led) {
@@ -221,20 +221,26 @@ async function pictures({browser, engine, address, say, shots}) {
   }
 }
 
-/* Every step of the slider on a screen that is not plain: the drawing with just its pixels where there is one, else the next larger one. */
+/* The file that the page has to show for so many pixels: the PNG with just those, else the drawing for that size. Written out again here, so that the page does not judge itself. */
+const PNG = [16, 20, 24, 32, 40, 48, 60, 64, 72, 80, 96, 128, 256], CONTRAST = [16, 24, 32, 48];
+const wants = (name, pixels, on) => on ? CONTRAST.includes(pixels) ? `/contrast/${on}/${pixels}/${name}.png` : `/contrast/${on}/svg/${name}${pixels <= 20 ? '.16' : ''}.svg`
+  : PNG.includes(pixels) ? `/png/${pixels}/${name}.png` : `/svg/${name}${pixels <= 16 ? '.16' : pixels <= 20 ? '.20' : pixels <= 24 ? '.24' : ''}.svg`;
+/* What an icon of the grid shows once it is decoded. A file that is not there never is, and then this says so. */
+const shown = (page, name) => page.evaluate(async name => { const i = document.querySelector(`#grid [data-name="${name}"] img`); i.loading = 'eager'; await i.decode().catch(() => {}); return i.naturalWidth ? new URL(i.currentSrc).pathname : 'nothing'; }, name);
+
+/* Every step of the slider at four zooms, on an ordinary ground and on those for high contrast. */
 async function screens({browser, engine, address, say}) {
-  for (const [ratio, start, files] of [
-    [1.25, 80, [20, 32, 32, 40, 60, 60, 80, 80, 96, 128, 128, 256, 256]], [1.5, 96, [24, 32, 40, 48, 60, 72, 96, 96, 128, 128, 256, 256, 256]],
-    [2, 128, [32, 40, 48, 64, 80, 96, 128, 128, 256, 256, 256, 256, 256]], [2.5, 256, [40, 60, 60, 80, 128, 128, 256, 256, 256, 256, 256, 256, 256]]]) {
-    const other = await browser.newContext({viewport: {width: 1280, height: 900}, deviceScaleFactor: ratio}), one = await other.newPage();
-    await one.goto(address, {waitUntil: 'load'});     // nobody has touched the slider yet
-    const before = await one.evaluate(() => +new URL(document.querySelector('#grid img').currentSrc).pathname.split('/')[2]);
-    if (before !== start) say(`${engine}: at ${ratio} pixels for one the page starts with the file for ${before} and not for ${start}`, other);
-    await one.focus('#size'); await one.keyboard.press('Home'); const got = [];
-    for (const _ of files) { got.push(await one.evaluate(() => +document.querySelector('#grid img').getAttribute('src').split('/')[2])); await one.keyboard.press('ArrowRight'); }
-    if (got.join() !== files.join()) say(`${engine}: at ${ratio} pixels for one the slider shows ${got}`, other);
+  for (const ratio of [1, 1.25, 1.5, 2.5]) {
+    const other = await browser.newContext({viewport: {width: 1280, height: 900}, deviceScaleFactor: ratio}), one = await other.newPage(), tell = text => say(`${engine}: at ${ratio} pixels for one ${text}`, other);
+    const check = async (what, size, on) => { for (const [name, ground] of [['settings', on], ['mail', '']]) { const got = await shown(one, name), wanted = wants(name, size * ratio, ground); if (got !== wanted) tell(`${what} shows ${got} and not ${wanted}`); } };
+    await one.goto(address, {waitUntil: 'load'}); await check('the first look', 64, '');     // nobody has touched the slider yet
+    for (const on of ['', 'black', 'white']) {
+      await one.click(`.ground label:has([value=${on || 'page'}])`); await one.focus('#size'); await one.keyboard.press('Home');
+      for (const size of PNG) { await one.waitForFunction(s => document.getElementById('px').textContent === s, `${size} px`, {timeout: 6000}).catch(() => tell(`the slider does not come to ${size}`)); await check(`the step ${size}${on && ' on ' + on}`, size, on); await one.keyboard.press('ArrowRight'); }
+    }
     await other.close();
   }
+  await grounds({browser, engine, address, say});
   // An address that names a size, on a sharp screen, and a window that is moved to another one.
   const other = await browser.newContext({viewport: {width: 1280, height: 900}, deviceScaleFactor: 1.25}), one = await other.newPage();
   await one.goto(address + '/?size=48', {waitUntil: 'load'});
@@ -261,6 +267,42 @@ async function screens({browser, engine, address, say}) {
   const row = await bar.evaluate(async () => { const all = [...document.querySelectorAll('.use .bar:last-child img')]; all[0].scrollIntoView(); await Promise.all(all.map(i => i.decode())); return all.map(i => i.currentSrc.split('/').at(-2)); });
   if (row.join() !== '60,60,60,60') say(`${engine}: the taskbar shows the files for ${row} and not for 60`, last);
   await last.close();
+}
+
+/* The grounds for high contrast by the keyboard, by an address, at another zoom, narrow and wide, and back again; and the files of the panel after a step with the arrow. */
+async function grounds({browser, engine, address, say}) {
+  for (const width of [390, 1280]) {
+    const other = await browser.newContext({viewport: {width, height: 900}}), one = await other.newPage(), tell = text => say(`${engine}: at ${width}: ${text}`, other);
+    one.on('pageerror', e => tell(e.message));
+    const check = async (what, size, on, ratio = 1) => { const got = await shown(one, 'folder_music'), wanted = wants('folder_music', size * ratio, on); if (got !== wanted) tell(`${what} shows ${got} and not ${wanted}`); };
+    await one.goto(address, {waitUntil: 'load'}); await one.focus('[name=ground]:checked');
+    for (const on of ['light', 'dark', 'silk', 'black', 'white']) { await one.keyboard.press('ArrowRight'); await check(`the key for ${on}`, 64, /black|white/.test(on) ? on : ''); }
+    if (!await one.evaluate(() => [...document.querySelectorAll('.ground label')].every(l => { const r = l.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && l.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }))) tell('a ground cannot be reached');
+    await one.keyboard.press('ArrowLeft'); await check('the key back to black', 64, 'black');
+    await one.goto(address + '/?size=24&on=white', {waitUntil: 'load'}); await check('an address', 24, 'white');
+    if (engine === 'chromium') {
+      const wire = await other.newCDPSession(one); await wire.send('Emulation.setDeviceMetricsOverride', {width: Math.round(width * .8), height: 720, deviceScaleFactor: 1.25, mobile: false});
+      await one.waitForFunction(() => document.querySelector('#grid [data-name=folder_music] img').src.endsWith('.svg'), null, {timeout: 6000}).catch(() => {}); await check('another zoom', 24, 'white', 1.25);
+      await wire.send('Emulation.clearDeviceMetricsOverride');
+    }
+    await one.goto(address + '/?size=24&on=black', {waitUntil: 'load'}); await one.click('.ground label:has([value=page])'); await check('the way back', 24, '');
+    // The panel, one step on: its files are those of the icon that it shows, and a copy is its drawing.
+    await one.goto(address + '/?in=folders#folder_libraries', {waitUntil: 'load'}); await one.waitForSelector('#panel .clear', {timeout: 6000});
+    await one.keyboard.press('ArrowRight'); await one.waitForFunction(() => location.hash === '#folder_music' && document.querySelector('#own').getAttribute('href') === '/icons/folder_music/' && !document.getElementById('shown').inert && document.querySelector('#panel .clear a[href*=folder_music]'), null, {timeout: 6000}).catch(() => tell('a step with the arrow does not come'));
+    const files = (await (await one.request.get(address + '/site.json')).json()).files, wanted = Object.keys(files).filter(f => /^contrast\/.*\/folder_music\./.test(f)).sort();
+    const led = (await one.locator('#panel .clear a[download]').evaluateAll(all => all.map(a => new URL(a.href).pathname.slice(1)))).sort();
+    if (wanted.length !== 12 || led.join() !== wanted.join()) tell(`the panel leads to ${led} and not to ${wanted}`);
+    for (const path of led) { const answer = await one.request.get(`${address}/${path}`); if (!answer.ok() || createHash('sha256').update(await answer.body()).digest('hex') !== files[path]) tell(`${path} is not there or is another file`); }
+    const pictures = await one.evaluate(async () => { const all = [...document.querySelectorAll('#panel .clear img')]; await Promise.all(all.map(i => i.decode().catch(() => {}))); return all.map(i => i.naturalWidth && new URL(i.currentSrc).pathname); });
+    const eight = ['black', 'white'].flatMap(on => CONTRAST.map(size => wants('folder_music', size, on)));
+    if (pictures.join() !== eight.join()) tell(`the panel shows ${pictures}`);
+    await one.evaluate(() => { window.took = null; Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: async t => { window.took = t; }}}); });
+    for (const button of await one.locator('#panel .clear [data-copy]').all()) {
+      const path = await button.getAttribute('data-copy'), text = await (await one.request.get(address + path)).text(); await button.click();
+      await one.waitForFunction(t => window.took === t, text, {timeout: 6000}).catch(() => tell(`${path} is not what its button copies`));
+    }
+    await other.close();
+  }
 }
 
 /* Two at a time, like the pages. */

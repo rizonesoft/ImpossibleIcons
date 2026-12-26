@@ -23,14 +23,22 @@ function show(keep) {
   $('none').hidden = !!found.length; grid.hidden = !found.length;
   if (!keep) keepAddress();
 }
+/* The file for an icon in this many pixels: the PNG with just those, else the drawing for that size. address() in tools/website.py is the same rule for a page as it is sent. */
+const CONTRAST = [16, 24, 32, 48];
+function file(cell, pixels, on) {
+  const name = cell.dataset.name;
+  if ((on === 'black' || on === 'white') && 'contrast' in cell.dataset)     // a program keeps its own icon there
+    return CONTRAST.includes(pixels) ? `/contrast/${on}/${pixels}/${name}.png` : `/contrast/${on}/svg/${name}${pixels <= 20 ? '.16' : ''}.svg`;
+  const drawing = [16, 20, 24].find(n => pixels <= n);
+  return sizes.includes(pixels) ? `/png/${pixels}/${name}.png` : `/svg/${name}${drawing ? '.' + drawing : ''}.svg`;
+}
+const chosen = () => document.querySelector('[name=ground]:checked').value;
 function size() {
-  // One file and no choice of two: a browser that has the larger one already shows that, scaled down.
-  // The drawing with just the pixels of this screen, or the next larger one, which the screen makes smaller.
-  const s = sizes[$('size').value], made = sizes.find(n => n >= s * devicePixelRatio) ?? sizes.at(-1);
+  const s = sizes[$('size').value], on = chosen();
   grid.style.setProperty('--s', s + 'px'); $('px').textContent = s + ' px'; $('size').setAttribute('aria-valuetext', `${s} pixels`);
   for (const c of cells) {
     const img = c.querySelector('img');
-    img.removeAttribute('srcset'); img.src = `/png/${made}/${c.dataset.name}.png`;
+    c.querySelectorAll('source').forEach(s => s.remove()); img.src = file(c, +(s * devicePixelRatio).toFixed(3), on);
   }
 }
 /* Another zoom, or a window that goes to another screen, has other pixels. A zoom also changes the size of the window, a screen of the same size does not. */
@@ -38,7 +46,7 @@ let seen = devicePixelRatio;
 const sharpen = () => { if (devicePixelRatio !== seen) { seen = devicePixelRatio; size(); } };
 const watch = () => matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener('change', () => { sharpen(); watch(); }, {once: true});
 addEventListener('resize', sharpen);
-const ground = () => { const g = document.querySelector('[name=ground]:checked').value; g === 'page' ? delete grid.dataset.ground : grid.dataset.ground = g; };
+const ground = () => { const g = chosen(); g === 'page' ? delete grid.dataset.ground : grid.dataset.ground = g; };
 /* The address follows at most five times a second: Safari refuses the hundredth change within ten seconds, which a key held down reaches. */
 let kept = -200, later = 0;
 function keepAddress() {
@@ -48,7 +56,7 @@ function keepAddress() {
 }
 function writeAddress() {
   clearTimeout(later); later = 0; kept = performance.now();
-  const p = new URLSearchParams(), g = document.querySelector('[name=ground]:checked').value;
+  const p = new URLSearchParams(), g = chosen();
   if ($('q').value.trim()) p.set('q', $('q').value.trim());
   if (category) p.set('in', category);
   if ($('size').value !== $('size').defaultValue) p.set('size', sizes[$('size').value]);
@@ -59,7 +67,7 @@ addEventListener('pagehide', () => { if (later) writeAddress(); });
 const pick = name => { category = name; document.querySelectorAll('.chips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.in === name)); };
 $('q').addEventListener('input', () => show());
 $('size').addEventListener('input', () => { size(); keepAddress(); });
-document.querySelector('.ground').addEventListener('change', () => { ground(); keepAddress(); });
+document.querySelector('.ground').addEventListener('change', () => { ground(); size(); keepAddress(); });
 document.querySelector('.chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { pick(b.dataset.in); show(); } });
 $('clear').addEventListener('click', () => { $('q').value = ''; pick(''); show(); $('q').focus(); });
 addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $('q').focus(); } });
@@ -126,4 +134,4 @@ $('q').value = view.get('q') ?? '';
 if (document.querySelector(`.chips [data-in="${CSS.escape(view.get('in') ?? '')}"]`)) pick(view.get('in') ?? '');
 if (sizes.includes(+view.get('size'))) $('size').value = sizes.indexOf(+view.get('size'));
 const on = [...document.querySelectorAll('[name=ground]')].find(r => r.value === view.get('on')); if (on) on.checked = true;
-ground(); watch(); if ($('size').value !== $('size').defaultValue) size(); show(true); if (location.hash) openIcon(location.hash.slice(1));
+ground(); watch(); if ($('size').value !== $('size').defaultValue || on) size(); show(true); if (location.hash) openIcon(location.hash.slice(1));
