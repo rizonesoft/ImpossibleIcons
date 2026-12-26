@@ -348,6 +348,18 @@
     "window"
    ]
   },
+  "file_3d": {
+   "title": "3D Model",
+   "category": "files",
+   "words": [
+    "stl",
+    "obj",
+    "gltf",
+    "3mf",
+    "cube",
+    "mesh"
+   ]
+  },
   "file_archive": {
    "title": "Archive File",
    "category": "files",
@@ -376,6 +388,18 @@
     "appointment"
    ]
   },
+  "file_certificate": {
+   "title": "Certificate",
+   "category": "files",
+   "words": [
+    "crt",
+    "cer",
+    "pem",
+    "seal",
+    "signed",
+    "trust"
+   ]
+  },
   "file_code": {
    "title": "Code File",
    "category": "files",
@@ -384,6 +408,39 @@
     "c",
     "python",
     "script"
+   ]
+  },
+  "file_cursor": {
+   "title": "Cursor File",
+   "category": "files",
+   "words": [
+    "cur",
+    "ani",
+    "pointer",
+    "mouse",
+    "arrow"
+   ]
+  },
+  "file_data": {
+   "title": "Data File",
+   "category": "files",
+   "words": [
+    "csv",
+    "json",
+    "xml",
+    "yaml",
+    "braces"
+   ]
+  },
+  "file_database": {
+   "title": "Database File",
+   "category": "files",
+   "words": [
+    "db",
+    "sqlite",
+    "mdb",
+    "sql",
+    "storage"
    ]
   },
   "file_default": {
@@ -413,6 +470,18 @@
     "text"
    ]
   },
+  "file_ebook": {
+   "title": "E-Book",
+   "category": "files",
+   "words": [
+    "epub",
+    "mobi",
+    "azw3",
+    "book",
+    "reading",
+    "novel"
+   ]
+  },
   "file_email": {
    "title": "Email File",
    "category": "files",
@@ -440,6 +509,16 @@
     "type"
    ]
   },
+  "file_icon": {
+   "title": "Icon File",
+   "category": "files",
+   "words": [
+    "ico",
+    "icns",
+    "icons",
+    "tiles"
+   ]
+  },
   "file_image": {
    "title": "Image File",
    "category": "files",
@@ -447,6 +526,29 @@
     "png",
     "jpg",
     "picture"
+   ]
+  },
+  "file_key": {
+   "title": "Key File",
+   "category": "files",
+   "words": [
+    "key",
+    "pub",
+    "ppk",
+    "ssh",
+    "secret",
+    "private"
+   ]
+  },
+  "file_log": {
+   "title": "Log File",
+   "category": "files",
+   "words": [
+    "log",
+    "events",
+    "messages",
+    "journal",
+    "history"
    ]
   },
   "file_package": {
@@ -466,6 +568,30 @@
     "adobe"
    ]
   },
+  "file_playlist": {
+   "title": "Playlist File",
+   "category": "files",
+   "words": [
+    "m3u",
+    "pls",
+    "xspf",
+    "songs",
+    "queue",
+    "music"
+   ]
+  },
+  "file_presentation": {
+   "title": "Presentation File",
+   "category": "files",
+   "words": [
+    "pptx",
+    "odp",
+    "ppt",
+    "slides",
+    "powerpoint",
+    "slideshow"
+   ]
+  },
   "file_recovery": {
    "title": "File Recovery",
    "category": "tools",
@@ -475,6 +601,86 @@
     "lost"
    ]
   },
+  "file_script": {
+   "title": "Script File",
+   "category": "files",
+   "words": [
+    "sh",
+    "bat",
+    "ps1",
+    "cmd",
+    "terminal",
+    "batch"
+   ]
+  },
+  "file_settings": {
+   "title": "Settings File",
+   "category": "files",
+   "words": [
+    "ini",
+    "conf",
+    "toml",
+    "config",
+    "configuration",
+    "sliders"
+   ]
+  },
+  "file_shortcut": {
+   "title": "Shortcut",
+   "category": "files",
+   "words": [
+    "lnk",
+    "url",
+    "desktop",
+    "link",
+    "arrow"
+   ]
+  },
+  "file_spreadsheet": {
+   "title": "Spreadsheet File",
+   "category": "files",
+   "words": [
+    "xlsx",
+    "ods",
+    "xls",
+    "table",
+    "excel",
+    "calc"
+   ]
+  },
+  "file_subtitle": {
+   "title": "Subtitle File",
+   "category": "files",
+   "words": [
+    "srt",
+    "vtt",
+    "ass",
+    "captions",
+    "subtitles"
+   ]
+  },
+  "file_torrent": {
+   "title": "Torrent File",
+   "category": "files",
+   "words": [
+    "torrent",
+    "magnet",
+    "download",
+    "peer"
+   ]
+  },
+  "file_vector": {
+   "title": "Vector Drawing",
+   "category": "files",
+   "words": [
+    "svg",
+    "eps",
+    "ai",
+    "curve",
+    "bezier",
+    "illustration"
+   ]
+  },
   "file_video": {
    "title": "Video File",
    "category": "files",
@@ -482,6 +688,17 @@
     "mp4",
     "mkv",
     "film"
+   ]
+  },
+  "file_web": {
+   "title": "Web Page",
+   "category": "files",
+   "words": [
+    "html",
+    "htm",
+    "website",
+    "internet",
+    "globe"
    ]
   },
   "folder_closed": {

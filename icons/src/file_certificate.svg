@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="file_certificate-page" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:paper.white"/><stop offset="1" stop-color="palette:neutral.124"/></linearGradient><linearGradient id="file_certificate-fold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.220"/><stop offset="1" stop-color="palette:neutral.388"/></linearGradient><linearGradient id="file_certificate-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:accent.yellow"/><stop offset="1" stop-color="palette:accent.gold"/></linearGradient><linearGradient id="file_certificate-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:accent.red.light"/><stop offset="1" stop-color="palette:accent.red.dark"/></linearGradient></defs>
+<path d="M12.5 4H31L38 11V41.5a2.5 2.5 0 0 1-2.5 2.5H12.5a2.5 2.5 0 0 1-2.5-2.5V6.5a2.5 2.5 0 0 1 2.5-2.5Z" fill="palette:logo.shadow" fill-opacity=".2" transform="translate(0 1.2)"/>
+<path d="M12.5 4H31L38 11V41.5a2.5 2.5 0 0 1-2.5 2.5H12.5a2.5 2.5 0 0 1-2.5-2.5V6.5a2.5 2.5 0 0 1 2.5-2.5Z" fill="url(#file_certificate-page)"/>
+<path d="M12.5 4H31L38 11V41.5a2.5 2.5 0 0 1-2.5 2.5H12.5a2.5 2.5 0 0 1-2.5-2.5V6.5a2.5 2.5 0 0 1 2.5-2.5Z" fill="none" stroke="palette:blue.950" stroke-opacity=".28" stroke-width=".8"/>
+<path d="M12.5 4.6H30.5" stroke="palette:paper.white" stroke-opacity=".7" stroke-linecap="round"/>
+<path d="M31 4V9.5a1.5 1.5 0 0 0 1.5 1.5H38Z" fill="url(#file_certificate-fold)"/>
+<path d="M19 28L16.6 40L21 37.6L23.6 40.5V30Z" fill="url(#file_certificate-b)"/>
+<path d="M29 28L31.4 40L27 37.6L24.4 40.5V30Z" fill="url(#file_certificate-b)"/>
+<path d="M24.00 15.80L25.86 17.65L28.40 16.98L29.09 19.51L31.62 20.20L30.95 22.74L32.80 24.60L30.95 26.46L31.62 29.00L29.09 29.69L28.40 32.22L25.86 31.55L24.00 33.40L22.14 31.55L19.60 32.22L18.91 29.69L16.38 29.00L17.05 26.46L15.20 24.60L17.05 22.74L16.38 20.20L18.91 19.51L19.60 16.98L22.14 17.65Z" fill="url(#file_certificate-a)" stroke="palette:archive.back" stroke-width=".8" stroke-linejoin="round"/>
+<circle cx="24" cy="24.6" r="4.4" fill="palette:paper.white"/>
+<path d="M22 24.7L23.5 26.2L26.2 23.2" fill="none" stroke="palette:accent.green.dark" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

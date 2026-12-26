@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="file_presentation-24-page" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:paper.white"/><stop offset="1" stop-color="palette:neutral.124"/></linearGradient><linearGradient id="file_presentation-24-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:accent.gold"/><stop offset="1" stop-color="palette:accent.orange"/></linearGradient></defs>
+<path d="M10 2H32L40 10V44a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" fill="url(#file_presentation-24-page)"/>
+<path d="M11 3H31.6L39 10.4V43a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="2" stroke-linejoin="round"/>
+<path d="M32 2V10H40Z" fill="palette:neutral.364"/>
+<path d="M19 41L24 35L29 41" fill="none" stroke="palette:archive.zipper" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="12" y="18" width="24" height="16" rx="2" fill="url(#file_presentation-24-a)"/>
+<rect x="16" y="28" width="4" height="4" fill="palette:paper.white"/>
+<rect x="22" y="24" width="4" height="8" fill="palette:paper.white"/>
+<rect x="28" y="20" width="4" height="12" fill="palette:paper.white"/>
+</svg>

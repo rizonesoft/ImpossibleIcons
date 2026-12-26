@@ -186,7 +186,8 @@ def check_family_edits(root):
         before = assets(root)
         dependents = {name for name, record in ledger.items() if f'parts/{file}' in record['inputs']['code']}
         assert dependents & NAMES == names
-        assert sum(p.suffix == '.svg' for p in before) == 4 * 129 + 3 * (count - 129)     # the main, 24, 20 and 16; what the test adds has no 20 yet
+        added = sum(name.endswith('_fixture') for name in read(root / 'icons/status.json'))
+        assert sum(p.suffix == '.svg' for p in before) == 4 * count - added     # the main, 24, 20 and 16; what the test adds has no 20
         assert sum(p.suffix == '.png' for p in before) == 13 * count
         path = root / 'parts' / file
         assert old in path.read_text()

@@ -8,7 +8,7 @@ export default async function ({browser, engine, address, say, shots}) {
   await page.goto(address, {waitUntil: 'load'});
   const first = () => page.locator('#grid a').first().getAttribute('data-name'), many = () => page.locator('#grid a').count(), all = await many();
   // What a person types, and what has to stand first.
-  for (const [asked, wanted] of Object.entries({folder: 'folder_closed', gear: 'settings', trash: 'recycle_bin_empty', email: 'mail', usb: 'drive_removable', 'task man': 'task_manager', pdf: 'file_pdf', music: 'music', 'this pc': 'computer', cmd: 'command'})) {
+  for (const [asked, wanted] of Object.entries({folder: 'folder_closed', gear: 'settings', trash: 'recycle_bin_empty', email: 'mail', usb: 'drive_removable', 'task man': 'task_manager', xlsx: 'file_spreadsheet', pptx: 'file_presentation', sqlite: 'file_database', json: 'file_data', csv: 'file_data', html: 'file_web', svg: 'file_vector', epub: 'file_ebook', srt: 'file_subtitle', m3u: 'file_playlist', stl: 'file_3d', ico: 'file_icon', cur: 'file_cursor', ps1: 'file_script', ini: 'file_settings', log: 'file_log', crt: 'file_certificate', ppk: 'file_key', lnk: 'file_shortcut', torrent: 'file_torrent', pdf: 'file_pdf', music: 'music', 'this pc': 'computer', cmd: 'command'})) {
     await page.fill('#q', asked);
     if (await first() !== wanted) say(`${engine}: "${asked}" finds ${await first()} first, not ${wanted}`);
   }

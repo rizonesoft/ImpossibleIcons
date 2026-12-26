@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="file_torrent-20-page" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:paper.white" /><stop offset="1" stop-color="palette:neutral.124" /></linearGradient><linearGradient id="file_torrent-20-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:accent.red.light" /><stop offset="1" stop-color="palette:accent.red.dark" /></linearGradient></defs>
+<path d="M9.6 2.4L33.6 2.4L40.8 9.6L40.8 43.2C40.8 44.525 39.725 45.6 38.4 45.6L9.6 45.6C8.275 45.6 7.2 44.525 7.2 43.2L7.2 4.8C7.2 3.475 8.275 2.4 9.6 2.4Z" fill="url(#file_torrent-20-page)" />
+<path d="M10.8 3.6L33.12 3.6L39.6 9.96L39.6 42C39.6 43.325 38.525 44.4 37.2 44.4L10.8 44.4C9.475 44.4 8.4 43.325 8.4 42L8.4 5.6C8.4 4.675 9.475 3.6 10.8 3.6Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="2.4" stroke-linejoin="round" />
+<path d="M33.6 2.4L33.6 9.6L40.8 9.6Z" fill="palette:neutral.364" />
+<path d="M12 16.8L12 27.2C12 33.386 16.835 38.4 24 38.4C31.953 38.4 36 33.386 36 27.2L36 16.8L28.8 16.8L28.8 27.2C28.8 29.262 26.651 30.933 24 30.933C21.349 30.933 19.2 29.262 19.2 27.2L19.2 16.8Z" fill="url(#file_torrent-20-a)" />
+<path d="M12 16.8L19.2 16.8L19.2 21.6L12 21.6ZM28.8 16.8L36 16.8L36 21.6L28.8 21.6Z" fill="palette:neutral.724" />
+</svg>

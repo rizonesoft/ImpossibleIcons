@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="file_icon-24-page" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:paper.white"/><stop offset="1" stop-color="palette:neutral.124"/></linearGradient><linearGradient id="file_icon-24-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:accent.purple.light"/><stop offset="1" stop-color="palette:accent.purple.dark"/></linearGradient></defs>
+<path d="M10 2H32L40 10V44a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" fill="url(#file_icon-24-page)"/>
+<path d="M11 3H31.6L39 10.4V43a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="2" stroke-linejoin="round"/>
+<path d="M32 2V10H40Z" fill="palette:neutral.364"/>
+<rect x="12" y="18" width="14" height="14" rx="2" fill="url(#file_icon-24-a)"/>
+<path d="M19.00 19.60L20.46 22.99L24.14 23.33L21.36 25.77L22.17 29.37L19.00 27.48L15.83 29.37L16.64 25.77L13.86 23.33L17.54 22.99Z" fill="palette:paper.white"/>
+<rect x="28" y="24" width="8" height="8" rx="1" fill="url(#file_icon-24-a)"/>
+<path d="M32.00 24.80L32.87 26.81L35.04 27.01L33.40 28.45L33.88 30.59L32.00 29.47L30.12 30.59L30.60 28.45L28.96 27.01L31.13 26.81Z" fill="palette:paper.white"/>
+<rect x="22" y="34" width="4" height="4" fill="url(#file_icon-24-a)"/>
+</svg>

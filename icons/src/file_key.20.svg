@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="file_key-20-page" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:paper.white" /><stop offset="1" stop-color="palette:neutral.124" /></linearGradient><linearGradient id="file_key-20-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:accent.gold" /><stop offset="1" stop-color="palette:archive.back" /></linearGradient></defs>
+<path d="M9.6 2.4L33.6 2.4L40.8 9.6L40.8 43.2C40.8 44.525 39.725 45.6 38.4 45.6L9.6 45.6C8.275 45.6 7.2 44.525 7.2 43.2L7.2 4.8C7.2 3.475 8.275 2.4 9.6 2.4Z" fill="url(#file_key-20-page)" />
+<path d="M10.6 3.6L33.12 3.6L39.6 9.984L39.6 42C39.6 43.325 38.525 44.4 37.6 44.4L10.6 44.4C9.475 44.4 8.4 43.325 8.4 42L8.4 5.6C8.4 4.675 9.475 3.6 10.6 3.6Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="2.4" stroke-linejoin="round" />
+<path d="M33.6 2.4L33.6 9.6L40.8 9.6Z" fill="palette:neutral.364" />
+<path d="M24 14.4C28.158 14.413 31.679 16.858 32.279 20.149C32.88 23.441 30.38 26.589 26.4 27.552L26.4 28.8L33.6 28.8L33.6 33.6L26.4 33.6L26.4 36L31.2 36L31.2 38.4L26.4 38.4L26.4 40.8L21.6 40.8L21.6 27.552C18.283 26.589 16.2 23.441 16.701 20.149C17.201 16.858 20.135 14.413 24 14.4ZM24 18.24C22.012 18.24 20.6 19.529 20.6 21.12C20.6 22.711 22.012 24 24 24C25.988 24 27.6 22.711 27.6 21.12C27.6 19.529 25.988 18.24 24 18.24Z" fill="url(#file_key-20-a)" fill-rule="evenodd" />
+</svg>

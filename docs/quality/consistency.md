@@ -1,6 +1,6 @@
 # How alike are the four drawings of an icon?
 
-Measured on 2026-12-26 over all 129 families with `python3 tools/consistency.py --table`. The rules are in [docs/icons.md](../icons.md), under "Do the four drawings look like one icon?". The command prints this table, and a test compares the two.
+Measured on 2026-12-26 over all 148 families with `python3 tools/consistency.py --table`. The rules are in [docs/icons.md](../icons.md), under "Do the four drawings look like one icon?". The command prints this table, and a test compares the two.
 
 | Rule | Limit |
 | --- | --- |

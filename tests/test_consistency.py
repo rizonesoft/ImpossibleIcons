@@ -41,6 +41,23 @@ def test_a_sound_family_passes():
     assert said() == []
 
 
+def test_two_kinds_of_file_that_got_each_others_small_drawing_are_refused():
+    one, two = ({size: (ROOT / f'icons/src/file_{kind}{size and f".{size}" or ""}.svg').read_text() for size in (0, 16, 24)}
+                for kind in ('shortcut', 'spreadsheet'))
+    changed = [line for own, other in ((one, two), (two, one)) for line in said(own[0], small16=other[16], small24=own[24])]
+    assert any(' at 16 px: ' in line for line in changed)  # one of the two is enough for the command to fail
+    assert said(one[0], small16=one[16], small24=one[24]) == said(two[0], small16=two[16], small24=two[24]) == []
+
+
+def test_the_kinds_of_file_have_every_drawing_and_every_size():
+    kinds = ('3d certificate cursor data database ebook icon key log playlist presentation script settings shortcut '
+             'spreadsheet subtitle torrent vector web').split()
+    assert len(kinds) == 19
+    for kind in kinds:
+        assert len(list((ROOT / 'icons/src').glob(f'file_{kind}.*'))) == 4, kind
+        assert len(list((ROOT / 'icons/color').glob(f'*/file_{kind}.png'))) == 13, kind
+
+
 @pytest.mark.parametrize('side, x, y', [('left', 21, 24), ('right', 27, 24), ('top', 24, 21), ('bottom', 24, 27)])
 def test_a_pixel_on_the_edge_is_named_with_its_side(side, x, y):
     line, = said(small16=disc(x, y, 19))  # two units from the edge, where a pixel is three

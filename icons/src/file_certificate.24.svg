@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="file_certificate-24-page" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:paper.white"/><stop offset="1" stop-color="palette:neutral.124"/></linearGradient><linearGradient id="file_certificate-24-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:accent.yellow"/><stop offset="1" stop-color="palette:accent.gold"/></linearGradient></defs>
+<path d="M10 2H32L40 10V44a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" fill="url(#file_certificate-24-page)"/>
+<path d="M11 3H31.6L39 10.4V43a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="2" stroke-linejoin="round"/>
+<path d="M32 2V10H40Z" fill="palette:neutral.364"/>
+<path d="M18 28V42L24 38L30 42V28Z" fill="palette:accent.red.dark"/>
+<circle cx="24" cy="24" r="9" fill="url(#file_certificate-24-a)" stroke="palette:archive.back" stroke-width="1.6"/>
+<circle cx="24" cy="24" r="4" fill="palette:paper.white"/>
+</svg>

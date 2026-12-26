@@ -6,7 +6,9 @@
 
 25 December 2026 inspection (D01 T01 §4). Every icon has a drawing of its own for 20 px, made from its 24 or its 16 px drawing by tools/snap.py or by hand, as design/twenty.json says. I inspected each 20 px view at actual size and enlarged on #F3F3F3 and #202020, beside its 24 px drawing, and read each note against it. The PNG files for 20, 40, 60 and 80 px are exported since then.
 
-Measurement SHA-256 `9673714876e25de8ebd8dc848609b6e743f665b8933def561c2f1a1d97f25d16`
+26 December 2026 inspection (D01 T01 §7). Nineteen kinds of file. I inspected each at all ten sizes on #F3F3F3 and #202020, the small ones enlarged too, beside the files that were there before. An outside reviewer named the kinds from the pictures alone. The gear of the settings file was too close to the DLL beside it and became three sliders before this inspection.
+
+Measurement SHA-256 `86bcae944ff72d596f8868bb4a831fd08b3ca3d159e02eab9f538b73d9cbb3df`
 
 - folder_fonts | 16 px | light pass | dark pass | one capital A with an open counter and two feet on the baseline
 - folder_fonts | 20 px | light pass | dark pass | Aa, soft at the diagonals, both letters apart
@@ -18,3 +20,193 @@ Measurement SHA-256 `9673714876e25de8ebd8dc848609b6e743f665b8933def561c2f1a1d97f
 - folder_fonts | 96 px | light pass | dark pass | round bowl on the small a, folder edges even
 - folder_fonts | 128 px | light pass | dark pass | round bowl on the small a, clean joins at the crossbar
 - folder_fonts | 256 px | light pass | dark pass | clean outlines, the letters stand centred on the front
+- file_3d | 16 px | light pass | dark pass | three blues, the lower corners soft
+- file_3d | 20 px | light pass | dark pass | the top face is one light row over two blues
+- file_3d | 24 px | light pass | dark pass | three faces apart, slanted edges in steps of two
+- file_3d | 32 px | light pass | dark pass | the edges between the faces are straight
+- file_3d | 48 px | light pass | dark pass | top face pale, right face dark, one clear corner
+- file_3d | 64 px | light pass | dark pass | even slants on all three faces
+- file_3d | 72 px | light pass | dark pass | the cube stands in the middle below the fold
+- file_3d | 96 px | light pass | dark pass | faces meet without a gap
+- file_3d | 128 px | light pass | dark pass | clean slants, even margins to the page
+- file_3d | 256 px | light pass | dark pass | sharp edges, three flat faces
+- file_certificate | 16 px | light pass | dark pass | gold block with a pale middle over red
+- file_certificate | 20 px | light pass | dark pass | seal with a pale bar, red ribbon in one piece
+- file_certificate | 24 px | light pass | dark pass | round seal with a white middle, two ribbon ends
+- file_certificate | 32 px | light pass | dark pass | a small green check in the white middle
+- file_certificate | 48 px | light pass | dark pass | check clear, points of the seal visible
+- file_certificate | 64 px | light pass | dark pass | points even all round, ribbon split
+- file_certificate | 72 px | light pass | dark pass | ribbon ends cut to points
+- file_certificate | 96 px | light pass | dark pass | gold rim apart from the fill
+- file_certificate | 128 px | light pass | dark pass | check with round ends, ribbon light at the top
+- file_certificate | 256 px | light pass | dark pass | fourteen even points, the split of the ribbon is clean
+- file_cursor | 16 px | light pass | dark pass | arrow with a short tail to the right
+- file_cursor | 20 px | light pass | dark pass | arrow and tail apart, slant in single steps
+- file_cursor | 24 px | light pass | dark pass | straight left side, the notch is visible
+- file_cursor | 32 px | light pass | dark pass | tail leans to the right, tip sharp
+- file_cursor | 48 px | light pass | dark pass | notches on both sides of the tail
+- file_cursor | 64 px | light pass | dark pass | smooth slant, straight left side
+- file_cursor | 72 px | light pass | dark pass | arrow stands in the middle below the fold
+- file_cursor | 96 px | light pass | dark pass | corners slightly round
+- file_cursor | 128 px | light pass | dark pass | tail even in width
+- file_cursor | 256 px | light pass | dark pass | clean outline, dark to the foot
+- file_data | 16 px | light pass | dark pass | two square braces, no colon
+- file_data | 20 px | light pass | dark pass | braces with their points, two orange dots
+- file_data | 24 px | light pass | dark pass | braces two pixels wide, dots two by two
+- file_data | 32 px | light pass | dark pass | points of the braces visible, dots round
+- file_data | 48 px | light pass | dark pass | round turns in both braces
+- file_data | 64 px | light pass | dark pass | dots centred between the braces
+- file_data | 72 px | light pass | dark pass | even gaps on both sides
+- file_data | 96 px | light pass | dark pass | ends of the braces round
+- file_data | 128 px | light pass | dark pass | points sharp enough to tell from brackets
+- file_data | 256 px | light pass | dark pass | even strokes, two round dots
+- file_database | 16 px | light pass | dark pass | pale top, one white band
+- file_database | 20 px | light pass | dark pass | pale top, two light bands
+- file_database | 24 px | light pass | dark pass | two bands curve with the foot
+- file_database | 32 px | light pass | dark pass | top is an ellipse, bands even
+- file_database | 48 px | light pass | dark pass | three discs apart
+- file_database | 64 px | light pass | dark pass | bands follow the curve of the foot
+- file_database | 72 px | light pass | dark pass | sides straight, foot round
+- file_database | 96 px | light pass | dark pass | bands of one width
+- file_database | 128 px | light pass | dark pass | top edge smooth on light and dark
+- file_database | 256 px | light pass | dark pass | bands end exactly at the sides
+- file_ebook | 16 px | light pass | dark pass | two pages, each with two pale lines
+- file_ebook | 20 px | light pass | dark pass | two pages with a dark spine
+- file_ebook | 24 px | light pass | dark pass | pages slope to the spine
+- file_ebook | 32 px | light pass | dark pass | two lines on each page, thin
+- file_ebook | 48 px | light pass | dark pass | lines and spine white and clear
+- file_ebook | 64 px | light pass | dark pass | curved tops, lines follow them
+- file_ebook | 72 px | light pass | dark pass | right page lighter
+- file_ebook | 96 px | light pass | dark pass | spine of even width
+- file_ebook | 128 px | light pass | dark pass | lines with round ends
+- file_ebook | 256 px | light pass | dark pass | smooth curves on top and foot
+- file_icon | 16 px | light pass | dark pass | large tile with a white plus, two small tiles
+- file_icon | 20 px | light pass | dark pass | white star soft, small tiles apart
+- file_icon | 24 px | light pass | dark pass | star in the large tile, pale spot in the next
+- file_icon | 32 px | light pass | dark pass | stars in two tiles, the third is a dot
+- file_icon | 48 px | light pass | dark pass | three stars, the last one small
+- file_icon | 64 px | light pass | dark pass | all three stars have five points
+- file_icon | 72 px | light pass | dark pass | tiles well apart
+- file_icon | 96 px | light pass | dark pass | star centred in each tile
+- file_icon | 128 px | light pass | dark pass | corners round in proportion
+- file_icon | 256 px | light pass | dark pass | fifteen clean points
+- file_key | 16 px | light pass | dark pass | square bow with a hole, two teeth
+- file_key | 20 px | light pass | dark pass | round bow, hole open, two teeth
+- file_key | 24 px | light pass | dark pass | bow ring two pixels, teeth apart
+- file_key | 32 px | light pass | dark pass | hole round, darker rim
+- file_key | 48 px | light pass | dark pass | two teeth of different depth
+- file_key | 64 px | light pass | dark pass | rim of the bow even
+- file_key | 72 px | light pass | dark pass | key stands in the middle
+- file_key | 96 px | light pass | dark pass | hole centred in the bow
+- file_key | 128 px | light pass | dark pass | teeth square, shaft straight
+- file_key | 256 px | light pass | dark pass | thin darker rim all round
+- file_log | 16 px | light pass | dark pass | two rows and a stub beside a large clock
+- file_log | 20 px | light pass | dark pass | four rows, clock with an L of hands
+- file_log | 24 px | light pass | dark pass | clock overlaps no row
+- file_log | 32 px | light pass | dark pass | rows grey, clock round
+- file_log | 48 px | light pass | dark pass | hands meet in the middle
+- file_log | 64 px | light pass | dark pass | rows get shorter towards the clock
+- file_log | 72 px | light pass | dark pass | gap between row and clock kept
+- file_log | 96 px | light pass | dark pass | hands with round ends
+- file_log | 128 px | light pass | dark pass | clock near the fold side, inside the page
+- file_log | 256 px | light pass | dark pass | even rows, clean circle
+- file_playlist | 16 px | light pass | dark pass | two rows and a stub, note in dark purple
+- file_playlist | 20 px | light pass | dark pass | rows and note one pixel apart
+- file_playlist | 24 px | light pass | dark pass | flag, stem and head of the note visible
+- file_playlist | 32 px | light pass | dark pass | second row soft, note clear
+- file_playlist | 48 px | light pass | dark pass | four rows, the note at the right
+- file_playlist | 64 px | light pass | dark pass | head of the note round
+- file_playlist | 72 px | light pass | dark pass | rows get shorter towards the note
+- file_playlist | 96 px | light pass | dark pass | flag slants downwards
+- file_playlist | 128 px | light pass | dark pass | gap between note and rows even
+- file_playlist | 256 px | light pass | dark pass | clean note, four even rows
+- file_presentation | 16 px | light pass | dark pass | orange board, three bars, two feet
+- file_presentation | 20 px | light pass | dark pass | three rising bars, legs in steps
+- file_presentation | 24 px | light pass | dark pass | bars apart, legs spread
+- file_presentation | 32 px | light pass | dark pass | board with round corners
+- file_presentation | 48 px | light pass | dark pass | bars rise to the right
+- file_presentation | 64 px | light pass | dark pass | legs meet under the middle
+- file_presentation | 72 px | light pass | dark pass | bars of one width
+- file_presentation | 96 px | light pass | dark pass | gap between bars even
+- file_presentation | 128 px | light pass | dark pass | legs with round ends
+- file_presentation | 256 px | light pass | dark pass | clean board, bars slightly round
+- file_script | 16 px | light pass | dark pass | cyan prompt and a white dash on dark
+- file_script | 20 px | light pass | dark pass | prompt in steps, dash two wide
+- file_script | 24 px | light pass | dark pass | prompt and dash apart
+- file_script | 32 px | light pass | dark pass | window with round corners
+- file_script | 48 px | light pass | dark pass | prompt sharp, line at its foot
+- file_script | 64 px | light pass | dark pass | line level with the foot of the prompt
+- file_script | 72 px | light pass | dark pass | window fills the width of the page
+- file_script | 96 px | light pass | dark pass | prompt with round ends
+- file_script | 128 px | light pass | dark pass | even margins in the window
+- file_script | 256 px | light pass | dark pass | clean prompt and line
+- file_settings | 16 px | light pass | dark pass | two lines with a dark blue knob each
+- file_settings | 20 px | light pass | dark pass | three lines, knobs of two shades
+- file_settings | 24 px | light pass | dark pass | three lines, knobs apart to left and right
+- file_settings | 32 px | light pass | dark pass | knobs round, the lowest line soft
+- file_settings | 48 px | light pass | dark pass | round knobs centred on their lines
+- file_settings | 64 px | light pass | dark pass | three even lines
+- file_settings | 72 px | light pass | dark pass | knobs of one size
+- file_settings | 96 px | light pass | dark pass | lines with round ends
+- file_settings | 128 px | light pass | dark pass | equal gaps between the lines
+- file_settings | 256 px | light pass | dark pass | clean lines, three round knobs
+- file_shortcut | 16 px | light pass | dark pass | dark arrow, tail in two steps
+- file_shortcut | 20 px | light pass | dark pass | head clear, tail curves down
+- file_shortcut | 24 px | light pass | dark pass | smooth curve in steps of one
+- file_shortcut | 32 px | light pass | dark pass | tail thins to its end
+- file_shortcut | 48 px | light pass | dark pass | head broad, tail curved
+- file_shortcut | 64 px | light pass | dark pass | curve without a bend
+- file_shortcut | 72 px | light pass | dark pass | arrow fills the width under the fold
+- file_shortcut | 96 px | light pass | dark pass | tip of the tail sharp
+- file_shortcut | 128 px | light pass | dark pass | corners of the head slightly round
+- file_shortcut | 256 px | light pass | dark pass | clean curve from tail to head
+- file_spreadsheet | 16 px | light pass | dark pass | two rows of two cells
+- file_spreadsheet | 20 px | light pass | dark pass | two rows of two cells under a broad head
+- file_spreadsheet | 24 px | light pass | dark pass | three rows of three cells
+- file_spreadsheet | 32 px | light pass | dark pass | cells soft, the grid still reads
+- file_spreadsheet | 48 px | light pass | dark pass | nine cells, head row green
+- file_spreadsheet | 64 px | light pass | dark pass | middle column wider
+- file_spreadsheet | 72 px | light pass | dark pass | lines of one width
+- file_spreadsheet | 96 px | light pass | dark pass | cells even in height
+- file_spreadsheet | 128 px | light pass | dark pass | corners of the table round
+- file_spreadsheet | 256 px | light pass | dark pass | nine clean cells
+- file_subtitle | 16 px | light pass | dark pass | two rows of pale dashes on dark
+- file_subtitle | 20 px | light pass | dark pass | dashes of two lengths
+- file_subtitle | 24 px | light pass | dark pass | two rows, four dashes
+- file_subtitle | 32 px | light pass | dark pass | dashes soft, rows apart
+- file_subtitle | 48 px | light pass | dark pass | rows in the lower half of the screen
+- file_subtitle | 64 px | light pass | dark pass | long and short dashes in turn
+- file_subtitle | 72 px | light pass | dark pass | screen fills the width
+- file_subtitle | 96 px | light pass | dark pass | dashes with round ends
+- file_subtitle | 128 px | light pass | dark pass | even gap between the rows
+- file_subtitle | 256 px | light pass | dark pass | clean dashes, pale yellow on dark
+- file_torrent | 16 px | light pass | dark pass | grey poles, red bow in steps
+- file_torrent | 20 px | light pass | dark pass | bow round, poles two high
+- file_torrent | 24 px | light pass | dark pass | arms as wide as the bow
+- file_torrent | 32 px | light pass | dark pass | inner side round
+- file_torrent | 48 px | light pass | dark pass | poles square and level
+- file_torrent | 64 px | light pass | dark pass | bow of one width
+- file_torrent | 72 px | light pass | dark pass | gap between the arms even
+- file_torrent | 96 px | light pass | dark pass | red darkens to the foot
+- file_torrent | 128 px | light pass | dark pass | poles end in a straight line
+- file_torrent | 256 px | light pass | dark pass | no red above the poles
+- file_vector | 16 px | light pass | dark pass | three orange points, blue curve
+- file_vector | 20 px | light pass | dark pass | handles as one grey line
+- file_vector | 24 px | light pass | dark pass | points three by three, curve soft
+- file_vector | 32 px | light pass | dark pass | ends of the handles visible
+- file_vector | 48 px | light pass | dark pass | handles apart from the curve
+- file_vector | 64 px | light pass | dark pass | curve even on both sides
+- file_vector | 72 px | light pass | dark pass | points of one size
+- file_vector | 96 px | light pass | dark pass | handles level
+- file_vector | 128 px | light pass | dark pass | round ends on the handles
+- file_vector | 256 px | light pass | dark pass | clean curve, square points
+- file_web | 16 px | light pass | dark pass | dark globe with a white cross and side cuts
+- file_web | 20 px | light pass | dark pass | round globe, three light rows
+- file_web | 24 px | light pass | dark pass | meridians and three rows visible
+- file_web | 32 px | light pass | dark pass | lines thin and even
+- file_web | 48 px | light pass | dark pass | oval meridian clear
+- file_web | 64 px | light pass | dark pass | three rows of one width
+- file_web | 72 px | light pass | dark pass | globe centred below the fold
+- file_web | 96 px | light pass | dark pass | lines end at the edge
+- file_web | 128 px | light pass | dark pass | meridian smooth
+- file_web | 256 px | light pass | dark pass | clean circle, even lines

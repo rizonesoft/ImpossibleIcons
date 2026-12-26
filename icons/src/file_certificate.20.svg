@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="file_certificate-20-page" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:paper.white" /><stop offset="1" stop-color="palette:neutral.124" /></linearGradient></defs>
+<path d="M12 2.4L28.8 2.4L38.4 12L38.4 43.2C38.4 44.525 37.325 45.6 36 45.6L12 45.6C10.675 45.6 9.6 44.525 9.6 43.2L9.6 4.8C9.6 3.475 10.675 2.4 12 2.4Z" fill="url(#file_certificate-20-page)" />
+<path d="M13.8 3.6L28.32 3.6L37.2 12.64L37.2 41.52C37.2 43.325 36.125 44.4 34.2 44.4L13.8 44.4C11.875 44.4 10.8 43.325 10.8 41.52L10.8 6.6C10.8 4.675 11.875 3.6 13.8 3.6Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="2.4" stroke-linejoin="round" />
+<path d="M28.8 2.4L28.8 12L38.4 12Z" fill="palette:neutral.364" />
+<path d="M19.2 26.4L19.2 43.2L24 38.16L28.8 43.2L28.8 26.4Z" fill="palette:accent.red.dark" />
+<path d="M16.2 22.8C16.2 18.193 20.244 14.133 24 14.133C27.756 14.133 31.8 18.193 31.8 22.8C31.8 26.618 27.756 30.88 24 30.88C20.244 30.88 16.2 26.618 16.2 22.8Z" fill="palette:accent.gold" />
+<path d="M21.6 21.6L26.4 21.6L26.4 24L21.6 24L21.6 21.6Z" fill="palette:paper.white" />
+</svg>

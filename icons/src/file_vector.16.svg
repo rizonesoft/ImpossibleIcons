@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="file_vector-16-page" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:paper.white"/><stop offset="1" stop-color="palette:neutral.124"/></linearGradient></defs>
+<path d="M12 3H30L39 12V42a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z" fill="url(#file_vector-16-page)"/>
+<path d="M13.5 4.5H29.4L37.5 12.6V40.5a3 3 0 0 1-3 3H13.5a3 3 0 0 1-3-3V7.5a3 3 0 0 1 3-3Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="3" stroke-linejoin="round"/>
+<path d="M30 3V12H39Z" fill="palette:neutral.364"/>
+<path d="M15 36C15 26 19 21 24 21C29 21 33 26 33 36" fill="none" stroke="palette:blue.600" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="21" y="18" width="6" height="6" fill="palette:accent.orange"/>
+<rect x="12" y="33" width="6" height="6" fill="palette:accent.orange"/>
+<rect x="30" y="33" width="6" height="6" fill="palette:accent.orange"/>
+</svg>

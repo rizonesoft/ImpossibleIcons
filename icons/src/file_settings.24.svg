@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="file_settings-24-page" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:paper.white"/><stop offset="1" stop-color="palette:neutral.124"/></linearGradient><linearGradient id="file_settings-24-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.400"/><stop offset="1" stop-color="palette:blue.750"/></linearGradient></defs>
+<path d="M10 2H32L40 10V44a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" fill="url(#file_settings-24-page)"/>
+<path d="M11 3H31.6L39 10.4V43a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="2" stroke-linejoin="round"/>
+<path d="M32 2V10H40Z" fill="palette:neutral.364"/>
+<rect x="12" y="20" width="24" height="2" fill="palette:neutral.724"/>
+<rect x="12" y="28" width="24" height="2" fill="palette:neutral.724"/>
+<rect x="12" y="36" width="24" height="2" fill="palette:neutral.724"/>
+<rect x="26" y="18" width="6" height="6" rx="1" fill="url(#file_settings-24-a)"/>
+<rect x="16" y="26" width="6" height="6" rx="1" fill="url(#file_settings-24-a)"/>
+<rect x="28" y="34" width="6" height="6" rx="1" fill="url(#file_settings-24-a)"/>
+</svg>

@@ -309,6 +309,11 @@
     "requested_by": [],
     "status": "generated"
   },
+  "file_3d": {
+    "category": "file",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
   "file_archive": {
     "category": "file",
     "requested_by": [],
@@ -324,7 +329,27 @@
     "requested_by": [],
     "status": "hand-authored"
   },
+  "file_certificate": {
+    "category": "file",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
   "file_code": {
+    "category": "file",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "file_cursor": {
+    "category": "file",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "file_data": {
+    "category": "file",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "file_database": {
     "category": "file",
     "requested_by": [],
     "status": "hand-authored"
@@ -344,6 +369,11 @@
     "requested_by": [],
     "status": "hand-authored"
   },
+  "file_ebook": {
+    "category": "file",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
   "file_email": {
     "category": "file",
     "requested_by": [],
@@ -359,10 +389,25 @@
     "requested_by": [],
     "status": "hand-authored"
   },
+  "file_icon": {
+    "category": "file",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
   "file_image": {
     "category": "file",
     "requested_by": [],
     "status": "generated"
+  },
+  "file_key": {
+    "category": "file",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "file_log": {
+    "category": "file",
+    "requested_by": [],
+    "status": "hand-authored"
   },
   "file_package": {
     "category": "file",
@@ -374,12 +419,62 @@
     "requested_by": [],
     "status": "hand-authored"
   },
+  "file_playlist": {
+    "category": "file",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "file_presentation": {
+    "category": "file",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
   "file_recovery": {
     "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
+  "file_script": {
+    "category": "file",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "file_settings": {
+    "category": "file",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "file_shortcut": {
+    "category": "file",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "file_spreadsheet": {
+    "category": "file",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "file_subtitle": {
+    "category": "file",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "file_torrent": {
+    "category": "file",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "file_vector": {
+    "category": "file",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
   "file_video": {
+    "category": "file",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "file_web": {
     "category": "file",
     "requested_by": [],
     "status": "hand-authored"

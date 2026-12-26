@@ -1800,6 +1800,35 @@
     },
     {
       "kind": "icon",
+      "name": "file_3d",
+      "requested_by": [],
+      "sha256": "72b867f6db4c26afc4f24aeb5b0c63edb3f83fcd559444f84367d215cc1f4e5f",
+      "sizes": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        72,
+        96,
+        128,
+        256
+      ],
+      "source": "icons/src/file_3d.svg",
+      "status": "hand-authored",
+      "variants": {
+        "16": {
+          "sha256": "4d15bbc02586ff5844d900b6f91a9c39c282ee566114104b06fca856909caa56",
+          "source": "icons/src/file_3d.16.svg"
+        },
+        "24": {
+          "sha256": "f5a3b9c8c5c86464cd906fb37dc012ca79276f06cb23b47fd19b45e1546851ef",
+          "source": "icons/src/file_3d.24.svg"
+        }
+      }
+    },
+    {
+      "kind": "icon",
       "name": "file_archive",
       "requested_by": [],
       "sha256": "01b6dc86044e7111838618170e5e66aa23e1427dc2de221ab15bf5f2423d0b50",
@@ -1887,6 +1916,35 @@
     },
     {
       "kind": "icon",
+      "name": "file_certificate",
+      "requested_by": [],
+      "sha256": "c2b59cd3b44d26c8f2369bf446639640876ea74163cf8635c69944538bbc88d3",
+      "sizes": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        72,
+        96,
+        128,
+        256
+      ],
+      "source": "icons/src/file_certificate.svg",
+      "status": "hand-authored",
+      "variants": {
+        "16": {
+          "sha256": "940bfe4469fa76790f3e59f60ba980bf5f2ba75327b7cbb6a1161d66e5f05291",
+          "source": "icons/src/file_certificate.16.svg"
+        },
+        "24": {
+          "sha256": "c7fd81e27dbc20d152f4c3835ebb46322594e75c3c5c97763d54751a525a1be6",
+          "source": "icons/src/file_certificate.24.svg"
+        }
+      }
+    },
+    {
+      "kind": "icon",
       "name": "file_code",
       "requested_by": [],
       "sha256": "d7ffc973cfe6014489966eee643777b1d11a5a4b249e028c02ae733ad216cd51",
@@ -1911,6 +1969,93 @@
         "24": {
           "sha256": "6d328407518eeaacbb0d02bb26a9b9955c50fb5acc81ad78398dd0492872bb52",
           "source": "icons/src/file_code.24.svg"
+        }
+      }
+    },
+    {
+      "kind": "icon",
+      "name": "file_cursor",
+      "requested_by": [],
+      "sha256": "2d3c6c4372fd0c85601b336d95dcd5e47aedeb8d248e36e83508f2575230588e",
+      "sizes": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        72,
+        96,
+        128,
+        256
+      ],
+      "source": "icons/src/file_cursor.svg",
+      "status": "hand-authored",
+      "variants": {
+        "16": {
+          "sha256": "7a85ac4dcc16186b5531680c77cb84f5428541b4500cd09296eb352ea9871b53",
+          "source": "icons/src/file_cursor.16.svg"
+        },
+        "24": {
+          "sha256": "2079011c546e039a14d2a77b5072dfc249dda602859ea8c5262ebb4c3f83c51d",
+          "source": "icons/src/file_cursor.24.svg"
+        }
+      }
+    },
+    {
+      "kind": "icon",
+      "name": "file_data",
+      "requested_by": [],
+      "sha256": "c1a83ba5db98947c99169edbdea6d19561f1ff6b1690b56c5bf7f66221471a46",
+      "sizes": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        72,
+        96,
+        128,
+        256
+      ],
+      "source": "icons/src/file_data.svg",
+      "status": "hand-authored",
+      "variants": {
+        "16": {
+          "sha256": "248b1e1b67248fca55c2db204bcd76bfaac17fb2645fe5faa3082847906fcdbc",
+          "source": "icons/src/file_data.16.svg"
+        },
+        "24": {
+          "sha256": "74a3663b6e35ac642e5ee4628df7eaafc01456b99f34253f8e93d1d804f83b69",
+          "source": "icons/src/file_data.24.svg"
+        }
+      }
+    },
+    {
+      "kind": "icon",
+      "name": "file_database",
+      "requested_by": [],
+      "sha256": "d4f1e9bec84e6fa54e3c4834006c4e4e8b4173721e5b3c4c127283cb4706c1b8",
+      "sizes": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        72,
+        96,
+        128,
+        256
+      ],
+      "source": "icons/src/file_database.svg",
+      "status": "hand-authored",
+      "variants": {
+        "16": {
+          "sha256": "a46b4a62f5f32bda3d3d442acab1bcb6837397bdef25656249645b94bd76efbe",
+          "source": "icons/src/file_database.16.svg"
+        },
+        "24": {
+          "sha256": "f914a3e313f745a5a38fa7e6e4556e2725d96aab611468f6761491818ee869e2",
+          "source": "icons/src/file_database.24.svg"
         }
       }
     },
@@ -2003,6 +2148,35 @@
     },
     {
       "kind": "icon",
+      "name": "file_ebook",
+      "requested_by": [],
+      "sha256": "6cd942466c4c7a2dbce315600dead831c7e4eb770a1216720707e5c4c1eb8606",
+      "sizes": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        72,
+        96,
+        128,
+        256
+      ],
+      "source": "icons/src/file_ebook.svg",
+      "status": "hand-authored",
+      "variants": {
+        "16": {
+          "sha256": "5044440c3f4b45c09a89339df345dd02cbda6bcf960022863331a666cbc06f2b",
+          "source": "icons/src/file_ebook.16.svg"
+        },
+        "24": {
+          "sha256": "f83d264b50a279a0e3e4d10587b77c5d317d2dc914f7341efe3011695c779f79",
+          "source": "icons/src/file_ebook.24.svg"
+        }
+      }
+    },
+    {
+      "kind": "icon",
       "name": "file_email",
       "requested_by": [],
       "sha256": "33eacbcb22a3ff1269af9eaa028c7e0ec1127765bef48905030a77214b13994d",
@@ -2090,6 +2264,35 @@
     },
     {
       "kind": "icon",
+      "name": "file_icon",
+      "requested_by": [],
+      "sha256": "d11860528a9db2245059b6b95da1f7022944213bffcf4e0cfa2f9fa1f48a5760",
+      "sizes": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        72,
+        96,
+        128,
+        256
+      ],
+      "source": "icons/src/file_icon.svg",
+      "status": "hand-authored",
+      "variants": {
+        "16": {
+          "sha256": "bdc1d78539479a87db1543d73ac5fd4a6f9cc8b20caa1c70c37eb8fa04964239",
+          "source": "icons/src/file_icon.16.svg"
+        },
+        "24": {
+          "sha256": "edec26471a920cf42b2f788e049e9aa56edbd457347c585e3f765cdc2ccc22a4",
+          "source": "icons/src/file_icon.24.svg"
+        }
+      }
+    },
+    {
+      "kind": "icon",
       "name": "file_image",
       "requested_by": [],
       "sha256": "989e2fdf8d048ba23fbaf9f4f37d4d79ad29cee94c7d34501328944f5f7f7956",
@@ -2114,6 +2317,64 @@
         "24": {
           "sha256": "e4d1847bb2b2ebed040a3aab72229ea5f0d56499213e3ad8b140c24e65dd14ef",
           "source": "icons/src/file_image.24.svg"
+        }
+      }
+    },
+    {
+      "kind": "icon",
+      "name": "file_key",
+      "requested_by": [],
+      "sha256": "1a1afb08381bf53e3204f0a8ad94c4ddb9f709380cf64b8a8d60354404ee9a39",
+      "sizes": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        72,
+        96,
+        128,
+        256
+      ],
+      "source": "icons/src/file_key.svg",
+      "status": "hand-authored",
+      "variants": {
+        "16": {
+          "sha256": "15d07ebbcab8acfef94f970ece3610906f204acef6f88054f15a3dd89227c2b6",
+          "source": "icons/src/file_key.16.svg"
+        },
+        "24": {
+          "sha256": "1f1cf5c41f9d9b85b7fafa95a68f393cb948486948974b31677c4df43853662a",
+          "source": "icons/src/file_key.24.svg"
+        }
+      }
+    },
+    {
+      "kind": "icon",
+      "name": "file_log",
+      "requested_by": [],
+      "sha256": "5180f211e2889683561e6bd1bb88d5d5d4346b05670cd622f4c61539410b5500",
+      "sizes": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        72,
+        96,
+        128,
+        256
+      ],
+      "source": "icons/src/file_log.svg",
+      "status": "hand-authored",
+      "variants": {
+        "16": {
+          "sha256": "dc2b40caf9627a1f5d0b12212ea8254c8fad81d2b4cc54f8069cdee5862d0ee4",
+          "source": "icons/src/file_log.16.svg"
+        },
+        "24": {
+          "sha256": "c49d4602d4e4ec7cd57cae4efa770b7fc52458df17fef445140c5e1253450fd0",
+          "source": "icons/src/file_log.24.svg"
         }
       }
     },
@@ -2177,6 +2438,64 @@
     },
     {
       "kind": "icon",
+      "name": "file_playlist",
+      "requested_by": [],
+      "sha256": "d1da4f75e1eedd678b450468cb1dc60024cd5956178965809abf235dfeae254f",
+      "sizes": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        72,
+        96,
+        128,
+        256
+      ],
+      "source": "icons/src/file_playlist.svg",
+      "status": "hand-authored",
+      "variants": {
+        "16": {
+          "sha256": "4ead873f7d49e6aeda6eb0677ab464503a6a7e9b23bb83fc3fa605d5b1810a04",
+          "source": "icons/src/file_playlist.16.svg"
+        },
+        "24": {
+          "sha256": "0b9880fb4336693a4fdaa4517b508f19751683ce5ef8b603cf9afa1aaceb6492",
+          "source": "icons/src/file_playlist.24.svg"
+        }
+      }
+    },
+    {
+      "kind": "icon",
+      "name": "file_presentation",
+      "requested_by": [],
+      "sha256": "d5b4fc966921ee09d0b36f44bd1e06a57013aa9d0f2df0d838616b7d0f9cb99c",
+      "sizes": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        72,
+        96,
+        128,
+        256
+      ],
+      "source": "icons/src/file_presentation.svg",
+      "status": "hand-authored",
+      "variants": {
+        "16": {
+          "sha256": "7a6c5d97fb870170b64a6d3a53f45ad64c155d62d1b67d5e25e1d4eb00758ea1",
+          "source": "icons/src/file_presentation.16.svg"
+        },
+        "24": {
+          "sha256": "b9881196e9d76631d7d4feb66359ac5c18c449e3df24afff50e6335a5c55ee8e",
+          "source": "icons/src/file_presentation.24.svg"
+        }
+      }
+    },
+    {
+      "kind": "icon",
       "name": "file_recovery",
       "requested_by": [],
       "sha256": "fbb9be34814b0788c47fd8255cd799720263f3a6417b718e9d80c85f51df49c7",
@@ -2206,6 +2525,209 @@
     },
     {
       "kind": "icon",
+      "name": "file_script",
+      "requested_by": [],
+      "sha256": "eb1e36bbf81bdc26afecde1a5977904a8c464ba864d3f7f28eb578280f00c63e",
+      "sizes": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        72,
+        96,
+        128,
+        256
+      ],
+      "source": "icons/src/file_script.svg",
+      "status": "hand-authored",
+      "variants": {
+        "16": {
+          "sha256": "54ff53b8a7860a79c81fd0cd26ab62a32e1f96dd6fcf7230ea2103f837e07edf",
+          "source": "icons/src/file_script.16.svg"
+        },
+        "24": {
+          "sha256": "1fa7b78219da8fb81fdd6ab9a2ead40f20a8b7a47e173bb93d626d183ef85865",
+          "source": "icons/src/file_script.24.svg"
+        }
+      }
+    },
+    {
+      "kind": "icon",
+      "name": "file_settings",
+      "requested_by": [],
+      "sha256": "557598d510471322b4808f6e4c5aaaeb42bbe4cbae84c06925abd69866523153",
+      "sizes": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        72,
+        96,
+        128,
+        256
+      ],
+      "source": "icons/src/file_settings.svg",
+      "status": "hand-authored",
+      "variants": {
+        "16": {
+          "sha256": "bb6373cc746ea936016c3c59bdaf1af9f32fff92084b58cd434b27fed6f00ae3",
+          "source": "icons/src/file_settings.16.svg"
+        },
+        "24": {
+          "sha256": "7a72a5a7578a9bea6f680cc9f6cd5773d0f0b58180630865a197a84548d5fe56",
+          "source": "icons/src/file_settings.24.svg"
+        }
+      }
+    },
+    {
+      "kind": "icon",
+      "name": "file_shortcut",
+      "requested_by": [],
+      "sha256": "e904067fc2049ae47de39a3eea9e833c57399bc7b424e39402e61e206694b327",
+      "sizes": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        72,
+        96,
+        128,
+        256
+      ],
+      "source": "icons/src/file_shortcut.svg",
+      "status": "hand-authored",
+      "variants": {
+        "16": {
+          "sha256": "79d56fd73e1e037df8d80bc444527e59dcbcd8bf68ff8c8b32e70099ecc5509c",
+          "source": "icons/src/file_shortcut.16.svg"
+        },
+        "24": {
+          "sha256": "f964749c0f7b7fd54ecd47a5bf55fb6d38c30b98365df804eef4b5e74daec0df",
+          "source": "icons/src/file_shortcut.24.svg"
+        }
+      }
+    },
+    {
+      "kind": "icon",
+      "name": "file_spreadsheet",
+      "requested_by": [],
+      "sha256": "ddab481b9586cfca8ea71163d45bfa505c2c2d0a9b0d0ef18f415621923d12ce",
+      "sizes": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        72,
+        96,
+        128,
+        256
+      ],
+      "source": "icons/src/file_spreadsheet.svg",
+      "status": "hand-authored",
+      "variants": {
+        "16": {
+          "sha256": "9c48e1f9197824120fcaa4561cb99e8049f40674a6bb5fd032cb8c220e646b17",
+          "source": "icons/src/file_spreadsheet.16.svg"
+        },
+        "24": {
+          "sha256": "c472788d03b589958d4f4dfccda36ef6c90249dd24fc4c8a4eabf589403e6e06",
+          "source": "icons/src/file_spreadsheet.24.svg"
+        }
+      }
+    },
+    {
+      "kind": "icon",
+      "name": "file_subtitle",
+      "requested_by": [],
+      "sha256": "989048d1003b83c1a5387200bd1cecb8e3bdefc3cb03255db46bc4ae153a8a6d",
+      "sizes": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        72,
+        96,
+        128,
+        256
+      ],
+      "source": "icons/src/file_subtitle.svg",
+      "status": "hand-authored",
+      "variants": {
+        "16": {
+          "sha256": "9b664d3f4aa1acbefe897eca56afce800881c3f7303be357459a1d82ef8cd743",
+          "source": "icons/src/file_subtitle.16.svg"
+        },
+        "24": {
+          "sha256": "9f729e5a2b85bdd2d45a930a8178c6aaaae4cfe3063470d63227e386ad774ab8",
+          "source": "icons/src/file_subtitle.24.svg"
+        }
+      }
+    },
+    {
+      "kind": "icon",
+      "name": "file_torrent",
+      "requested_by": [],
+      "sha256": "abd0c13f48539e8119ad590b21c337389e4e1019f8aa25bcffc873da1a914500",
+      "sizes": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        72,
+        96,
+        128,
+        256
+      ],
+      "source": "icons/src/file_torrent.svg",
+      "status": "hand-authored",
+      "variants": {
+        "16": {
+          "sha256": "bd0289da86df9cbba009da804337b3bb9b798fe0b6ba3d89fbf52b3e842d6ea0",
+          "source": "icons/src/file_torrent.16.svg"
+        },
+        "24": {
+          "sha256": "079a74825e8c3f197bfdcebb44e1c3d84e6733ef617356264f9b3a8c984366a8",
+          "source": "icons/src/file_torrent.24.svg"
+        }
+      }
+    },
+    {
+      "kind": "icon",
+      "name": "file_vector",
+      "requested_by": [],
+      "sha256": "b790662c8589ea75c728dc01612f4784ed694d3ec3c58ad83cd85d87d4698f97",
+      "sizes": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        72,
+        96,
+        128,
+        256
+      ],
+      "source": "icons/src/file_vector.svg",
+      "status": "hand-authored",
+      "variants": {
+        "16": {
+          "sha256": "0324dbd0671279f6f22c65f6814dd7ae37af7c7a09aa2a4534fc10e323e9a813",
+          "source": "icons/src/file_vector.16.svg"
+        },
+        "24": {
+          "sha256": "42c315a03eadbc7584aaeafafb878719d77d351f1901f44151d295be9266450b",
+          "source": "icons/src/file_vector.24.svg"
+        }
+      }
+    },
+    {
+      "kind": "icon",
       "name": "file_video",
       "requested_by": [],
       "sha256": "ddb3ddb097cb241f59c274a878a79c2536a02c945cf7338a5ec28ff3beb833dc",
@@ -2230,6 +2752,35 @@
         "24": {
           "sha256": "a03dd4213e0fc1cd4a509b4aeda00e298e957c51352b62567cb8834127338eb0",
           "source": "icons/src/file_video.24.svg"
+        }
+      }
+    },
+    {
+      "kind": "icon",
+      "name": "file_web",
+      "requested_by": [],
+      "sha256": "59ac51600200d86b21444c2b13f24ce35d396ace436e8c1050e616b46be0af0d",
+      "sizes": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        72,
+        96,
+        128,
+        256
+      ],
+      "source": "icons/src/file_web.svg",
+      "status": "hand-authored",
+      "variants": {
+        "16": {
+          "sha256": "c963d1eb29ceb574b6bba45403c50f048bb4c26a97f4ed2986f6bc8367507671",
+          "source": "icons/src/file_web.16.svg"
+        },
+        "24": {
+          "sha256": "dddcc734e9556452795785856fd99731eea010e12287a1887c70ce7b91ded092",
+          "source": "icons/src/file_web.24.svg"
         }
       }
     },

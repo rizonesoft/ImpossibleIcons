@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="file_ebook-24-page" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:paper.white"/><stop offset="1" stop-color="palette:neutral.124"/></linearGradient><linearGradient id="file_ebook-24-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:registry.face"/><stop offset="1" stop-color="palette:registry.edge"/></linearGradient><linearGradient id="file_ebook-24-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:registry.glint"/><stop offset="1" stop-color="palette:registry.teal.dark"/></linearGradient></defs>
+<path d="M10 2H32L40 10V44a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" fill="url(#file_ebook-24-page)"/>
+<path d="M11 3H31.6L39 10.4V43a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="2" stroke-linejoin="round"/>
+<path d="M32 2V10H40Z" fill="palette:neutral.364"/>
+<path d="M22 23C19 20 15 20 12 20V36C15 36 19 36 22 39Z" fill="url(#file_ebook-24-a)"/>
+<path d="M26 23C29 20 33 20 36 20V36C33 36 29 36 26 39Z" fill="url(#file_ebook-24-b)"/>
+<path d="M22 23L24 25L26 23V39L24 41L22 39Z" fill="palette:registry.shadow"/>
+</svg>

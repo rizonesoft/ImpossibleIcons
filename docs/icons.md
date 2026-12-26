@@ -188,6 +188,44 @@ The drawing must match the registered composition byte for byte. The sheet uses 
 | Calendar file | `file_calendar.svg` | `.ics`: a page with a month |
 | Source file | `file_code.svg` | `.c`, `.h`, `.asm`: a page with code brackets |
 | Disk image | `file_disk_image.svg` | `.iso`, `.vhd`: a page with a disc |
+| Spreadsheet File | `file_spreadsheet.svg` | `.xlsx`, `.ods`, `.xls`: a page with a green table |
+| + | file_spreadsheet | Score 13/13 in 1 round, attempt 1 |
+| Presentation File | `file_presentation.svg` | `.pptx`, `.odp`, `.ppt`: a page with an orange board on legs and rising bars |
+| + | file_presentation | Score 13/13 in 1 round, attempt 1 |
+| Database File | `file_database.svg` | `.db`, `.sqlite`, `.mdb`: a page with a blue drum in three layers |
+| + | file_database | Score 13/13 in 1 round, attempt 1 |
+| Data File | `file_data.svg` | `.csv`, `.json`, `.xml`: a page with curly braces and two dots |
+| + | file_data | Score 13/13 in 1 round, attempt 1 |
+| Web Page | `file_web.svg` | `.html`, `.htm`: a page with a blue globe |
+| + | file_web | Score 13/13 in 1 round, attempt 1 |
+| Vector Drawing | `file_vector.svg` | `.svg`, `.eps`: a page with a curve and its three orange points |
+| + | file_vector | Score 13/13 in 1 round, attempt 1 |
+| E-Book | `file_ebook.svg` | `.epub`, `.mobi`: a page with an open teal book |
+| + | file_ebook | Score 13/13 in 1 round, attempt 1 |
+| Subtitle File | `file_subtitle.svg` | `.srt`, `.vtt`, `.ass`: a page with a dark screen and two lines of speech |
+| + | file_subtitle | Score 13/13 in 1 round, attempt 1 |
+| Playlist File | `file_playlist.svg` | `.m3u`, `.pls`, `.xspf`: a page with a list and a purple note |
+| + | file_playlist | Score 13/13 in 1 round, attempt 1 |
+| 3D Model | `file_3d.svg` | `.stl`, `.obj`, `.gltf`: a page with a blue cube |
+| + | file_3d | Score 13/13 in 1 round, attempt 2 |
+| Icon File | `file_icon.svg` | `.ico`, `.icns`: a page with one tile in three sizes |
+| + | file_icon | Score 13/13 in 1 round, attempt 1 |
+| Cursor File | `file_cursor.svg` | `.cur`, `.ani`: a page with a dark pointer |
+| + | file_cursor | Score 13/13 in 1 round, attempt 1 |
+| Script File | `file_script.svg` | `.sh`, `.bat`, `.ps1`, `.cmd`: a page with a prompt |
+| + | file_script | Score 13/13 in 1 round, attempt 1 |
+| Settings File | `file_settings.svg` | `.ini`, `.conf`, `.toml`: a page with three sliders |
+| + | file_settings | Score 13/13 in 1 round, attempt 1 |
+| Log File | `file_log.svg` | `.log`: a page with lines and a clock |
+| + | file_log | Score 13/13 in 1 round, attempt 1 |
+| Certificate | `file_certificate.svg` | `.crt`, `.cer`, `.pem`: a page with a gold seal on red ribbons |
+| + | file_certificate | Score 13/13 in 1 round, attempt 1 |
+| Key File | `file_key.svg` | `.key`, `.ppk`: a page with a gold key |
+| + | file_key | Score 13/13 in 1 round, attempt 1 |
+| Shortcut | `file_shortcut.svg` | `.lnk`, `.url`: a page with a blue arrow that leads on |
+| + | file_shortcut | Score 13/13 in 1 round, attempt 1 |
+| Torrent File | `file_torrent.svg` | `.torrent`: a page with a red magnet |
+| + | file_torrent | Score 13/13 in 1 round, attempt 1 |
 | Home | `home.svg` | Explorer Home: a house |
 | Gallery | `gallery.svg` | Explorer Gallery: two photo prints |
 | Cloud Files | `cloud_files.svg` | The cloud sync location: a cloud |

@@ -67,6 +67,10 @@ def test_a_release_holds_what_is_weighed_and_nothing_else(monkeypatch):
     assert all((ROOT / name).exists() for name in packed)
 
 
+def test_a_release_holds_every_part_of_the_icons_but_how_they_were_judged():
+    assert {path.name for path in (ROOT / 'icons').iterdir()} - set(pack_inputs.ICONS) == {'polish'}
+
+
 def test_the_staged_snapshot_holds_what_a_release_holds(tmp_path):
     check.materialize(ROOT, tmp_path)
     assert not [name for name in pack_inputs.shipped() if not (tmp_path / name).exists()]
@@ -133,7 +137,7 @@ def test_a_drawing_over_one_limit_is_named_for_that_limit(tree, name, inside, sa
 
 
 @pytest.mark.parametrize('place, size, said', [
-    *((folder, 9500, f'shipped.{folder}: 1') for folder in limits.FOLDERS),
+    *((f'{folder}/src', 9500, f'shipped.{folder}: ') for folder in limits.FOLDERS),
     ('contract', 45000, 'shipped.all: '),  # outside pack/ and outside the four folders
     ('design/apps.json', 45000, 'shipped.all: '),
     ('CREDITS.md', 45000, 'shipped.all: '),
@@ -167,7 +171,7 @@ def test_a_file_that_is_gone_weighs_nothing(tree):
 @pytest.mark.skipif(os.geteuid() == 0, reason='nothing is closed to root')
 def test_a_folder_that_cannot_be_read_is_an_error(tree):
     root, _ = tree
-    folder = root / 'icons/closed'
+    folder = root / 'icons/src/closed'
     folder.mkdir()
     (folder / 'large').write_bytes(b'x' * 90000)
     folder.chmod(0)
@@ -175,7 +179,7 @@ def test_a_folder_that_cannot_be_read_is_an_error(tree):
         found = list(limits.problems(root))
     finally:
         folder.chmod(0o700)
-    assert len(found) == 1 and 'Permission denied' in found[0] and 'icons/closed' in found[0]
+    assert len(found) == 1 and 'Permission denied' in found[0] and 'icons/src/closed' in found[0]
 
 
 def test_an_exception_without_its_drawing_is_an_error(tree):

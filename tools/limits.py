@@ -159,7 +159,7 @@ def problems(root):
     except OSError as error:
         yield f"limits: {error}"
         return
-    for name, value in [*((name, sizes.get(name, 0)) for name in FOLDERS), ("all", sum(sizes.values()))]:
+    for name, value in [*((name, sum(size for path, size in sizes.items() if path.startswith(f"{name}/"))) for name in FOLDERS), ("all", sum(sizes.values()))]:
         if value > limits[f"shipped.{name}"]:
             yield f"limits: shipped.{name}: {value} bytes, where the limit is {limits[f'shipped.{name}']}"
     try:

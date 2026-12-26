@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="file_shortcut-16-page" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:paper.white"/><stop offset="1" stop-color="palette:neutral.124"/></linearGradient></defs>
+<path d="M12 3H30L39 12V42a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z" fill="url(#file_shortcut-16-page)"/>
+<path d="M13.5 4.5H29.4L37.5 12.6V40.5a3 3 0 0 1-3 3H13.5a3 3 0 0 1-3-3V7.5a3 3 0 0 1 3-3Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="3" stroke-linejoin="round"/>
+<path d="M30 3V12H39Z" fill="palette:neutral.364"/>
+<path d="M12 39V33C12 27 17 24 24 24V18L36 28.5L24 39V33C19 33 16 34 15 39Z" fill="palette:blue.700"/>
+</svg>
