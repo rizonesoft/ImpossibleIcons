@@ -258,13 +258,15 @@ A folder full of files is read by its icons. These kinds are common and have the
 **Build order:**
 
 1. Draw the main drawings from `parts/`. Done when: each passes `docs/icons.md`.
-2. Draw the 24 and the 16 of each. Done when: `python3 tools/consistency.py` exits 0.
+2. Draw the 24 and the 16 of each, and make the 20 with `tools/snap.py`. Done when: `python3 tools/consistency.py` exits 0.
 3. Put them into `catalogue.json`. Done when: the website finds them by three words a person would type.
 
-- [ ] Draw spreadsheet, presentation, database, plain data (CSV, JSON), web page and vector drawing in `icons/src/`, each with its 24 and 16. Done when: `python3 tools/check.py` exits 0, and a person who sees them without a name says what each is. Cheaper substitute: the main drawing scaled down.
-- [ ] Draw e-book, subtitle, playlist, 3D model, icon file and cursor file in `icons/src/`, each with its 24 and 16. Done when: `python3 tools/check.py` exits 0, and a person who sees them without a name says what each is. Cheaper substitute: the main drawing scaled down.
-- [ ] Draw script, settings file, log, certificate, key file, shortcut and torrent in `icons/src/`, each with its 24 and 16. Done when: `python3 tools/check.py` exits 0, and a person who sees them without a name says what each is. Cheaper substitute: the main drawing scaled down.
+- [ ] Draw spreadsheet, presentation, database, plain data (CSV, JSON), web page and vector drawing in `icons/src/`, each with its 24 and 16. Done when: `python3 tools/check.py` exits 0, and an outside reviewer who sees them numbered, without a name and among others, names the kind with the first or second guess, at the large size and at 16. Cheaper substitute: the main drawing scaled down.
+- [ ] Draw e-book, subtitle, playlist, 3D model, icon file and cursor file in `icons/src/`, each with its 24 and 16. Done when: `python3 tools/check.py` exits 0, and an outside reviewer who sees them numbered, without a name and among others, names the kind with the first or second guess, at the large size and at 16. Cheaper substitute: the main drawing scaled down.
+- [ ] Draw script, settings file, log, certificate, key file, shortcut and torrent in `icons/src/`, each with its 24 and 16. Done when: `python3 tools/check.py` exits 0, and an outside reviewer who sees them numbered, without a name and among others, names the kind with the first or second guess, at the large size and at 16. Cheaper substitute: the main drawing scaled down.
 - [ ] Compare every new 16 with all others in `tools/score.py`. Done when: no two icons are closer than the limit in `docs/icons.md`. Cheaper substitute: a look at the new ones alone.
+- [ ] Record each new kind where every icon has its record: its row in `docs/icons.md`, its words in `catalogue.json`, its state in `icons/status.json`, its reason in `design/asked.json` while nobody asks for it, its approval in `icons/approved/` and its note for each of the ten sizes in `docs/quality/later.md`, written after looking at it at that size on light and on dark. Done when: `python3 tools/check.py`, `python3 tools/asked.py` and `python3 tools/icon_quality.py later --check --release` exit 0. Cheaper substitute: one note for all.
+- [ ] Make the PNG files with `python3 tools/icon_engine.py build` and look at the website with the new kinds. Done when: the browser check passes, a search for a file name ending such as `xlsx` shows the right kind first, and the page "Impossible Icons progress" shows all nineteen large on light and on dark. Cheaper substitute: the drawings alone.
 - [ ] Commit: `icons: nineteen more kinds of file`
 
 **Test checkpoint:** `python3 tools/check.py` exits 0 with the new kinds in `catalogue.json`, and `python3 tools/consistency.py` fails when two of their small drawings are exchanged.
