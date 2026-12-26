@@ -171,28 +171,28 @@
    "from": 6297927,
    "to": 7750990,
    "reason": "21 more icons came, fifteen devices and six folders, 169 in place of 148, each with four drawings and thirteen PNG files.",
-   "commit": "4b3928d045998c9ac7042e387b81a31d36d833f7"
+   "commit": "113684bb0ceea4dd08e9a0ee164d6ff87c3075dd"
   },
   {
    "limit": "shipped.all",
    "from": 6662068,
    "to": 8150439,
    "reason": "21 more icons came, fifteen devices and six folders, 169 in place of 148, each with four drawings and thirteen PNG files.",
-   "commit": "4b3928d045998c9ac7042e387b81a31d36d833f7"
+   "commit": "113684bb0ceea4dd08e9a0ee164d6ff87c3075dd"
   },
   {
    "limit": "renders.tools/check_icons.py",
    "from": 1820,
    "to": 1904,
    "reason": "21 more icons came, 169 in place of 148, and each has four drawings that are judged.",
-   "commit": "4b3928d045998c9ac7042e387b81a31d36d833f7"
+   "commit": "113684bb0ceea4dd08e9a0ee164d6ff87c3075dd"
   },
   {
    "limit": "renders.tools/consistency.py",
    "from": 593,
    "to": 677,
    "reason": "21 more icons came, 169 in place of 148, and each has four drawings that are judged.",
-   "commit": "4b3928d045998c9ac7042e387b81a31d36d833f7"
+   "commit": "113684bb0ceea4dd08e9a0ee164d6ff87c3075dd"
   }
  ]
 }

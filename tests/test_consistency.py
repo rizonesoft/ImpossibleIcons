@@ -49,13 +49,20 @@ def test_two_kinds_of_file_that_got_each_others_small_drawing_are_refused():
     assert said(one[0], small16=one[16], small24=one[24]) == said(two[0], small16=two[16], small24=two[24]) == []
 
 
+SIZES = (16, 20, 24, 32, 40, 48, 60, 64, 72, 80, 96, 128, 256)
+
+
+def drawings_and_sizes(key):
+    assert {path.name for path in (ROOT / 'icons/src').glob(f'{key}.*')} == {f'{key}{size}.svg' for size in ('', '.16', '.20', '.24')}
+    assert {path.parent.name for path in (ROOT / 'icons/color').glob(f'*/{key}.png')} == set(map(str, SIZES)), key
+
+
 def test_the_kinds_of_file_have_every_drawing_and_every_size():
     kinds = ('3d certificate cursor data database ebook icon key log playlist presentation script settings shortcut '
              'spreadsheet subtitle torrent vector web').split()
     assert len(kinds) == 19
     for kind in kinds:
-        assert len(list((ROOT / 'icons/src').glob(f'file_{kind}.*'))) == 4, kind
-        assert len(list((ROOT / 'icons/color').glob(f'*/file_{kind}.png'))) == 13, kind
+        drawings_and_sizes(f'file_{kind}')
 
 
 def test_the_devices_and_folders_of_people_have_every_drawing_and_every_size():
@@ -64,8 +71,7 @@ def test_the_devices_and_folders_of_people_have_every_drawing_and_every_size():
              + [f'folder_{kind}' for kind in 'projects games code archives shared favorites'.split()])
     assert len(kinds) == 21
     for kind in kinds:
-        assert len(list((ROOT / 'icons/src').glob(f'{kind}.*'))) == 4, kind
-        assert len(list((ROOT / 'icons/color').glob(f'*/{kind}.png'))) == 13, kind
+        drawings_and_sizes(kind)
 
 
 @pytest.mark.parametrize('side, x, y', [('left', 21, 24), ('right', 27, 24), ('top', 24, 21), ('bottom', 24, 27)])
