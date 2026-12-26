@@ -369,17 +369,18 @@ Decided on 2026-12-24 (Oliver Grant, on Impossible Brand's answer 17980858049775
 **Phase:** 1
 **Needs:** none
 **Surface:** no
-**Threat model:** The icon file of a program is input of a build: a missing or damaged frame stops the build with its name. A program that already sets its icon itself stays as it is. Changes to Impossible SDK stay inside a temporary worktree of it until the pull request. People who may push here are trusted, but slip.
+**Threat model:** Windows 11 and Linux with Python 3.12 or newer, which is what builds with Impossible SDK. The icon file of a program is input of a build: a missing or damaged frame, or one that overlaps another, stops the build with the program, the file and the size. A program that already sets its icon itself stays as it is. The build writes only into its own output folder, each file whole, and refuses a link or a junction there. Two programs of one build have a folder each. Changes to Impossible SDK stay inside a temporary worktree of it until the pull request. People who may push here are trusted, but slip.
 
 **Build order:**
 
-1. Read how the SDK and the programs set the icon of an executable today (`identity/icon.ico`, `tools/make_resource.py` in Impossible Sudoku), and write the change in a temporary worktree of the SDK: `tools/app_build.py` embeds the `icon` that `app.json` names, `identity/icon.ico` without one, as the icon resource. Done when: a sample program built with it shows its icon in Explorer.
+1. Read how the SDK and the programs set the icon of an executable today (`identity/icon.ico`, `tools/make_resource.py` in Impossible Sudoku), and write the change in a temporary worktree of the SDK: `tools/app_build.py` embeds the `icon` that `app.json` names, `identity/icon.ico` without one, as the icon resource, into the program that CMake builds under that name. Done when: a sample program built with it shows its icon in Explorer.
 2. Open the pull request. Done when: it is open with the evidence of the sample.
 
-- [ ] Embed the program's icon file as the icon resource in `tools/app_build.py` of Impossible SDK. Done when: a sample program built with it shows its icon in Explorer. Cheaper substitute: a resource script copied into each program.
-- [ ] Refuse an icon file without the frames 16, 24, 32, 48, 64 and 256. Done when: a test reads the frames back from the built executable, and a file with one frame taken out stops the build. Cheaper substitute: one frame of 256.
-- [ ] Keep a program that sets its own icon, and one that has none, building unchanged. Done when: the executable of each is the same with and without the change, and the SDK's own tests pass in the worktree. Cheaper substitute: none.
-- [ ] Bring it to Impossible SDK as one pull request with `gh pr create --repo rizonesoft/ImpossibleSDK`. Done when: `gh pr list --repo rizonesoft/ImpossibleSDK --head impossible-icons/app-icon` shows it. Cheaper substitute: a push to the SDK's `main`.
+- [ ] Embed the program's icon file as the icon resource in `tools/app_build.py` of Impossible SDK, for each executable that `app.json` names, also one that CMake gives another name than its target. Done when: a sample program built with it shows its icon in Explorer, and Windows takes the frames of 16 to 256 out of the executable equal to those of the file. Cheaper substitute: a resource script copied into each program.
+- [ ] Refuse an icon file without the frames 16, 24, 32, 48, 64 and 256, and one with a damaged frame by the rules that `parts/ico` and `parts/png` of the SDK read by. Done when: a test reads the frames back from the built executable, and a file with one frame taken out and one with a changed byte each stop the build with the name of the file and the size. Cheaper substitute: one frame of 256.
+- [ ] Keep a program that sets its own icon in a resource script, and one that has no icon file, building unchanged. Done when: the executable of each is the same with and without the change, and the SDK's own tests pass in the worktree. Cheaper substitute: none.
+- [ ] Bring it to Impossible SDK as one pull request with `gh pr create --repo rizonesoft/ImpossibleSDK`. Done when: `gh pr list --repo rizonesoft/ImpossibleSDK --head impossible-icons/app-icon` shows it with the evidence, `impossible/apps` is told with `helio`, and its Build on GitHub is green. Merging it is for Impossible SDK. Cheaper substitute: a push to the SDK's `main`.
+- [ ] Say in `docs/icons.md` how a program gets its icon: the file to download, its place in the program, and that the build of the SDK does the rest once the pull request is merged. Done when: the page names `identity/icon.ico` and the six sizes, and `python3 tools/check.py` exits 0. Cheaper substitute: the guide of the SDK alone.
 - [ ] Commit: `consumers: app icons in the SDK build`
 
 **Test checkpoint:** `gh pr view --repo rizonesoft/ImpossibleSDK impossible-icons/app-icon --json state -q .state` prints `OPEN` or `MERGED`.

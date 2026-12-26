@@ -17,7 +17,7 @@ Sections: 2 | Checklist items: 25
 
 ### Phase 1: Releases, requests, sizes and family
 
-Sections: 5 | Checklist items: 38
+Sections: 5 | Checklist items: 39
 
 | Status | Reference   | Deliverable                                         | Needs       | Items |
 | ------ | ----------- | --------------------------------------------------- | ----------- | ----- |
@@ -25,7 +25,7 @@ Sections: 5 | Checklist items: 38
 | [x]    | D01 T01 §3  | Everything Impossible OS and the programs ask for   | none        | 6     |
 | [x]    | D01 T01 §4  | Sizes for screens at 125 and 250 percent            | none        | 9     |
 | [ ]    | D01 T01 §5  | Rows of the family list and proof of every importer | third-party | 7     |
-| [ ]    | D01 T01 §12 | App icons embedded by the SDK build                 | none        | 5     |
+| [ ]    | D01 T01 §12 | App icons embedded by the SDK build                 | none        | 6     |
 
 ### Phase 2: High contrast and more icons
 
@@ -57,4 +57,4 @@ Sections: 1 | Checklist items: 2
 
 Progress: 5/14 verified sections, 6 ready to run now.
 
-Checklist: 51/97 items completed (includes Commit items).
+Checklist: 51/98 items completed (includes Commit items).

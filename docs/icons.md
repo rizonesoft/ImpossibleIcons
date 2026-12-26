@@ -210,6 +210,12 @@ The logo in `identity/logo.svg` in Impossible Brand keeps the original identity:
 
 The Start button (`start.svg`) is the same mark inside the standard 2 px padding, and reads at 24 px on both frosted taskbars.
 
+## How does a program get its icon?
+
+Take the ICO file of the icon from [icons.impossibleos.co](https://icons.impossibleos.co) and put it into the program as `identity/icon.ico`. `tools/app_build.py` of [Impossible SDK](https://github.com/rizonesoft/ImpossibleSDK) writes it into the executable, so Explorer and the taskbar show it and no resource script is needed. A program that has a resource script of its own keeps what that names. This works from the SDK commit that takes the pull request `impossible-icons/app-icon`; an older one needs the script.
+
+The file needs 16, 24, 32, 48, 64 and 256 pixels, and the build stops with the name of the program and the size when one is missing or damaged. The files of the website have 20 and 40 as well, for screens at 125 and 250 percent.
+
 ## Which icons go where?
 
 - **Colour icons** (this set, `icons/src/`) represent user-facing objects: files, folders, drives, apps, places and system items on the desktop, in File Explorer, in Start and on the taskbar.
