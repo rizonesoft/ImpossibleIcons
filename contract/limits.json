@@ -35,7 +35,7 @@
  },
  "renders": {
   "tools/check.py": 2978,
-  "tools/check_icons.py": 1726,
+  "tools/check_icons.py": 1744,
   "tools/consistency.py": 517,
   "tools/pack.py": 710
  },
@@ -144,6 +144,13 @@
    "to": 517,
    "reason": "Each of the 129 icons has a drawing for 20 pixels, and it is judged like the other three.",
    "commit": "165015f28fee740ac7af7c7f3700f2d07286269a"
+  },
+  {
+   "limit": "renders.tools/check_icons.py",
+   "from": 1726,
+   "to": 1744,
+   "reason": "The check of an app looks at a drawing without one of its layers where that layer may be a plate. In the app drawings for 20 pixels that were made again, more layers may be.",
+   "commit": "580fdb1452ae4f5098963f4fb8531580664924e5"
   }
  ]
 }

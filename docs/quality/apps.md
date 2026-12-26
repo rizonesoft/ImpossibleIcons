@@ -36,7 +36,9 @@ December 2026 inspection after `11cf232`. I inspected all 40 applications at ten
 
 25 December 2026 inspection (D01 T01 §4). Every icon has a drawing of its own for 20 px, made from its 24 or its 16 px drawing by tools/snap.py or by hand, as design/twenty.json says. I inspected each 20 px view at actual size and enlarged on #F3F3F3 and #202020, beside its 24 px drawing, and read each note against it. The PNG files for 20, 40, 60 and 80 px are exported since then. Notes that changed: calendar, colophon.
 
-Measurement SHA-256 `14a4112fb18c667a9f7a705bc6d6e44b9d91034e18011be73fac259bc2784439`
+26 December 2026 inspection (D01 T01 §4, after its first review). Six app and ten system drawings for 20 px were made again, so that what is equal or centred at 24 px is so at 20 px. I inspected each of them at actual size and enlarged on #F3F3F3 and #202020, beside its 24 px drawing, and read each note against it. The notes still hold.
+
+Measurement SHA-256 `1830e6794f1c738c71c4e4046003592ca9b7d2fe9b5f5ebc1743f1a5b014aea1`
 
 ## Replay
 

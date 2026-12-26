@@ -16,6 +16,8 @@ BIN = 'recycle_bin_full'
 MIGRATION = 'bcbc3de1'  # the commit whose icons/status.json first named all 128 families
 NAMES = MONITORS | DRIVES | FOLDERS | PAGES | {BIN, 'exe_default'}
 
+MAIN = (32, 40, 48, 60, 64, 72, 80, 96, 128, 256)     # the sizes that the main drawing gives
+
 
 def read(path):
     return json.loads(path.read_bytes())
@@ -184,7 +186,7 @@ def check_family_edits(root):
         before = assets(root)
         dependents = {name for name, record in ledger.items() if f'parts/{file}' in record['inputs']['code']}
         assert dependents & NAMES == names
-        assert sum(p.suffix == '.svg' for p in before) == 4 * count     # the main, 24, 20 and 16
+        assert sum(p.suffix == '.svg' for p in before) == 4 * 129 + 3 * (count - 129)     # the main, 24, 20 and 16; what the test adds has no 20 yet
         assert sum(p.suffix == '.png' for p in before) == 13 * count
         path = root / 'parts' / file
         assert old in path.read_text()
@@ -198,7 +200,7 @@ def check_family_edits(root):
         # need not occur in every drawing that uses the part.
         expected = {Path(f'icons/src/{name}.svg') for name in names}
         expected.update(Path(f'icons/color/{size}/{name}.png')
-                        for name in names for size in (32, 48, 64, 72, 96, 128, 256))
+                        for name in names for size in MAIN)
         later = dependents - NAMES
         if later:
             clean = root.parent / f'replay-{file}'
@@ -209,7 +211,7 @@ def check_family_edits(root):
             assert read(clean / 'icons/fingerprints.json') == read(root / 'icons/fingerprints.json')
             for name in later:
                 paths = [Path(f'icons/src/{name}.svg')]
-                paths.extend(Path(f'icons/color/{size}/{name}.png') for size in (32, 48, 64, 72, 96, 128, 256))
+                paths.extend(Path(f'icons/color/{size}/{name}.png') for size in MAIN)
                 expected.update(p for p in paths if replay[p] != before[p])
         assert {p for p in changed if p.suffix in ('.svg', '.png')} == expected
 

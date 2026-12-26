@@ -1,6 +1,6 @@
 # How alike are the four drawings of an icon?
 
-Measured on 2026-12-25 over all 129 families with `python3 tools/consistency.py --table`. The rules are in [docs/icons.md](../icons.md), under "Do the four drawings look like one icon?". The command prints this table, and a test compares the two.
+Measured on 2026-12-26 over all 129 families with `python3 tools/consistency.py --table`. The rules are in [docs/icons.md](../icons.md), under "Do the four drawings look like one icon?". The command prints this table, and a test compares the two.
 
 | Rule | Limit |
 | --- | --- |
@@ -23,7 +23,7 @@ Measured on 2026-12-25 over all 129 families with `python3 tools/consistency.py 
 | shape at 20 px | 0 | none | none | device_keyboard, 0.803 |
 | shape at 24 px | 0 | none | none | resource_monitor, 1.248 |
 | colour at 16 px | 0 | none | none | file_disk_image, red -29.239 |
-| colour at 20 px | 0 | none | none | app_ssh, red 24.972 |
+| colour at 20 px | 0 | none | none | event_viewer, blue -24.41 |
 | colour at 24 px | 0 | none | none | app_colophon, red -29.721 |
 | centre at 16 px | 0 | none | none | settings_personalization, down -1 |
 | centre at 20 px | 0 | none | none | settings_network, down 1 |
