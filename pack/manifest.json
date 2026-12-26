@@ -1744,7 +1744,7 @@
       "kind": "icon",
       "name": "device_phone_storage",
       "requested_by": [],
-      "sha256": "68922feea708dc4810841aaa4c222ea78de8a1cb36644bd8cca16b17b305f09e",
+      "sha256": "d0c1fc51f6fc79225e6933641e533a427a5cd463f66ba2cd7731b968f1f14680",
       "sizes": [
         16,
         24,
@@ -1760,11 +1760,11 @@
       "status": "hand-authored",
       "variants": {
         "16": {
-          "sha256": "d5db718fd3e814393d66147343345b9c276ddac3153208e112d5f9d100c3abb5",
+          "sha256": "18b3930820b3de4c57b48b1ff8124dd5012c421e4f2bd70b549fbadbd664a0f9",
           "source": "icons/src/device_phone_storage.16.svg"
         },
         "24": {
-          "sha256": "f63a60feb7176a96cdb7004a9c0fea5f1554bf83e34f59dff617e00910000856",
+          "sha256": "0b2f10f22e554e1aee1f5f771011edc9b2ef61e5570e28e888eb19ade2180efe",
           "source": "icons/src/device_phone_storage.24.svg"
         }
       }
@@ -3239,7 +3239,7 @@
       "status": "hand-authored",
       "variants": {
         "16": {
-          "sha256": "67ee6d2b23d1236773c9d0d3973114909414a30b5b72306cc54fa5d0e164b9b0",
+          "sha256": "91f37b0d7c14d40f8dc4cba711d2d049fd7da77e4e83f9e986c9ba2f0100b467",
           "source": "icons/src/folder_archives.16.svg"
         },
         "24": {
@@ -3602,7 +3602,7 @@
       "kind": "icon",
       "name": "folder_projects",
       "requested_by": [],
-      "sha256": "c9e83a6bacad7e43066937ffa98be7bda3b9f03eaa0f9906a08f1714fb566c8c",
+      "sha256": "4f2fd58e6af63131417658cec90de91818a9777a6cd31e8fe3fc5d06a90243a4",
       "sizes": [
         16,
         24,
@@ -3618,11 +3618,11 @@
       "status": "hand-authored",
       "variants": {
         "16": {
-          "sha256": "0c2a8ae1562764a40e6fee6aa80cc4961464e206f2b391d48569ff22a40c4e5c",
+          "sha256": "efb427c8468872dadb4f8c022dc0749e8769351cd1625ea512704e72c560159f",
           "source": "icons/src/folder_projects.16.svg"
         },
         "24": {
-          "sha256": "02c345267ed1b74d4455c1d4177693e8c204d66e0453ec1da93c10010be20e2a",
+          "sha256": "60d90b256a9d7c569d1c169cbbe40399b730ca30135ad1c76a598c5120a6e762",
           "source": "icons/src/folder_projects.24.svg"
         }
       }

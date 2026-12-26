@@ -1,11 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
-<defs><linearGradient id="device_phone_storage-24-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:terminal.slate.top"/><stop offset="1" stop-color="palette:terminal.slate.bottom"/></linearGradient><linearGradient id="device_phone_storage-24-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.450"/><stop offset="1" stop-color="palette:blue.750"/></linearGradient><linearGradient id="device_phone_storage-24-c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.080"/><stop offset="1" stop-color="palette:neutral.436"/></linearGradient></defs>
+<defs><linearGradient id="device_phone_storage-24-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:terminal.slate.top"/><stop offset="1" stop-color="palette:terminal.slate.bottom"/></linearGradient><linearGradient id="device_phone_storage-24-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.450"/><stop offset="1" stop-color="palette:blue.750"/></linearGradient></defs>
 <path d="M10 2H26a4 4 0 0 1 4 4V42a4 4 0 0 1 -4 4H10a4 4 0 0 1 -4 -4V6a4 4 0 0 1 4 -4Z" fill="url(#device_phone_storage-24-a)"/>
 <rect x="7" y="3" width="22" height="42" rx="3" fill="none" stroke="palette:neutral.580" stroke-opacity=".6" stroke-width="2"/>
 <rect x="8" y="6" width="20" height="34" fill="url(#device_phone_storage-24-b)"/>
 <path d="M8 22C14 16 22 20 28 18V40H8Z" fill="palette:blue.200" fill-opacity=".45"/>
-<rect x="18" y="26" width="28" height="16" fill="palette:terminal.slate.bottom"/>
-<rect x="20" y="28" width="26" height="14" fill="url(#device_phone_storage-24-c)"/>
-<rect x="24" y="34" width="10" height="2" fill="palette:neutral.724"/>
-<rect x="38" y="34" width="4" height="4" fill="palette:accent.green.dark"/>
+<rect x="18" y="24" width="28" height="20" fill="palette:terminal.slate.bottom"/>
+<rect x="20" y="26" width="26" height="4" fill="palette:accent.gold"/>
+<rect x="20" y="32" width="26" height="4" fill="palette:accent.gold"/>
+<rect x="20" y="38" width="26" height="4" fill="palette:accent.gold"/>
+<rect x="40" y="26" width="2" height="4" fill="palette:accent.orange"/>
+<rect x="40" y="32" width="2" height="4" fill="palette:accent.orange"/>
+<rect x="40" y="38" width="2" height="4" fill="palette:accent.orange"/>
 </svg>

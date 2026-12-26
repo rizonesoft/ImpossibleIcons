@@ -28,6 +28,7 @@ Measured on 2026-12-26 over all 169 families with `python3 tools/consistency.py 
 | centre at 16 px | 0 | none | none | settings_personalization, down -1 |
 | centre at 20 px | 0 | none | none | settings_network, down 1 |
 | centre at 24 px | 0 | none | none | windows_tools, down 1 |
+| size | 0 | none | none | settings_accounts, 0.9 |
 
 ## How were the limits set?
 

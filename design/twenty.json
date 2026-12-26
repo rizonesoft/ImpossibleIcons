@@ -164,9 +164,9 @@
  },
  "device_phone_storage": {
   "from": "16",
-  "source": "d5db718fd3e814393d66147343345b9c276ddac3153208e112d5f9d100c3abb5",
-  "drawing": "f8023b611280d1c8e8a5753c30246141bc4b4214deb1a466dcb786bd92e496f4",
-  "why": "The drive in front of the phone and the lines on it do not fit evenly between the rows of 20 pixels."
+  "source": "18b3930820b3de4c57b48b1ff8124dd5012c421e4f2bd70b549fbadbd664a0f9",
+  "drawing": "eac18e48457b91292eaa50ff30636cd6ba098848c844e5cec02a122dc4b4a80c",
+  "why": "The three layers and their gaps do not fit evenly between the rows of 20 pixels when they come from 24."
  },
  "device_printer": {
   "from": "hand",
@@ -503,8 +503,8 @@
  },
  "folder_projects": {
   "from": "24",
-  "source": "02c345267ed1b74d4455c1d4177693e8c204d66e0453ec1da93c10010be20e2a",
-  "drawing": "f9ae16504e9b45f4c3334539dc55daa91c9d11d847ea5932643b43bfe2f51775"
+  "source": "60d90b256a9d7c569d1c169cbbe40399b730ca30135ad1c76a598c5120a6e762",
+  "drawing": "f659f1fd225e6c1cb434f4ea3842f8446b2fb4b2be0a1d026f5d25eb667edeb3"
  },
  "folder_screenshots": {
   "from": "24",

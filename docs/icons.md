@@ -121,15 +121,15 @@ The drawing must match the registered composition byte for byte. The sheet uses 
 | Videos | `folder_videos.svg` | The Videos known folder |
 | Desktop | `folder_desktop.svg` | The Desktop known folder |
 | Projects folder | `folder_projects.svg` | A folder for projects: a timeline of three bars |
-| + | folder_projects | Score 13/13 in 1 round, attempt 2 |
+| + | folder_projects | Score 13/13 in 1 round, attempt 3 |
 | Games folder | `folder_games.svg` | A folder for games and saved games: a game controller |
 | + | folder_games | Score 13/13 in 1 round, attempt 2 |
 | Code folder | `folder_code.svg` | A folder for source code: angle brackets with a slash |
 | + | folder_code | Score 13/13 in 1 round, attempt 2 |
 | Archives folder | `folder_archives.svg` | A folder for archives and old files: a box with a lid |
-| + | folder_archives | Score 13/13 in 1 round, attempt 1 |
+| + | folder_archives | Score 13/13 in 1 round, attempt 2 |
 | Shared folder | `folder_shared.svg` | A folder that others may open: two people |
-| + | folder_shared | Score 13/13 in 1 round, attempt 1 |
+| + | folder_shared | Score 13/13 in 1 round, attempt 2 |
 | Favorites folder | `folder_favorites.svg` | A folder for what one likes best: a star |
 | + | folder_favorites | Score 13/13 in 1 round, attempt 1 |
 | User folder | `user_folder.svg` | The signed-in user's profile folder |
@@ -192,7 +192,7 @@ The drawing must match the registered composition byte for byte. The sheet uses 
 | Phone | `device_phone.svg` | A phone that is connected: a dark frame with a blue screen |
 | + | device_phone | Score 13/13 in 1 round, attempt 2 |
 | Tablet | `device_tablet.svg` | A tablet that is connected: a wide screen with its pen beside it |
-| + | device_tablet | Score 13/13 in 1 round, attempt 2 |
+| + | device_tablet | Score 13/13 in 1 round, attempt 3 |
 | Laptop | `device_laptop.svg` | A portable computer: an open lid over a light keyboard base |
 | + | device_laptop | Score 13/13 in 1 round, attempt 2 |
 | Monitor | `device_monitor.svg` | A display on its stand, with a test picture so that it is not This PC |
@@ -215,8 +215,8 @@ The drawing must match the registered composition byte for byte. The sheet uses 
 | + | device_watch | Score 13/13 in 1 round, attempt 1 |
 | Memory Card | `device_memory_card.svg` | An SD card or its reader: a blue card with its contacts and a label |
 | + | device_memory_card | Score 13/13 in 1 round, attempt 2 |
-| Phone Storage | `device_phone_storage.svg` | The storage inside a phone: a phone with a drive in front of it |
-| + | device_phone_storage | Score 13/13 in 1 round, attempt 1 |
+| Phone Storage | `device_phone_storage.svg` | The storage inside a phone: a phone with a stack of three layers in front of it |
+| + | device_phone_storage | Score 13/13 in 1 round, attempt 2 |
 | Bluetooth | `device_bluetooth.svg` | A Bluetooth device or its adapter: the white sign on a blue plate |
 | + | device_bluetooth | Score 13/13 in 1 round, attempt 1 |
 | Other device | `device_generic.svg` | A device with no class icon: a USB plug |
