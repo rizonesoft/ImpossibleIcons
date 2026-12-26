@@ -20,6 +20,12 @@ export default async function ({browser, engine, address, say, shots}) {
     await page.fill('#q', asked);
     if (await first() !== icon) say(`${engine}: "${asked}" finds ${await first()} first, not ${icon}`);
   }
+  await page.click('.chips [data-in=files]');     // among the files alone, the word of a program finds its kind of file too
+  for (const [ending, icon] of kinds.filter(([e]) => ['cmd', 'zip'].includes(e))) {
+    await page.fill('#q', ending);
+    if (await first() !== icon) say(`${engine}: "${ending}" among the files finds ${await first()} first, not ${icon}`);
+  }
+  await page.click('.chips [data-in=""]');
   await page.fill('#q', 'zzz');
   if (await many() || !await page.isVisible('#none')) say(`${engine}: a search without a result does not say so`);
   await page.click('#clear');
