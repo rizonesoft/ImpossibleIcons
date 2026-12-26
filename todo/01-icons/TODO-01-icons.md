@@ -48,6 +48,7 @@ title: "TODO-01 -- Impossible Icons"
 | 12 | §12 | App icons embedded by the SDK build | §1 | [ ] |
 | 13 | §13 | Panel, copying and downloads that hold | §1 | [x] |
 | 14 | §14 | Large copies that go on where they stopped | §1 | [ ] |
+| 15 | §15 | Kinds of file that people still mix up | §7 | [ ] |
 
 ## 1. Outside review of the first version
 
@@ -451,6 +452,27 @@ The completion review of §1 (2026-12-25, gaps 5 and 6) held `tools/common/drift
 - [ ] Commit: `Site kit: a large copy goes on where it stopped`
 
 **Test checkpoint:** `python3 -m unittest tests.test_site` exits 0 and the new tests fail with the old `copy()`.
+
+## 15. Kinds of file that people still mix up
+
+The completion review of §7 (2026-12-26, gaps 5 and 6) held the file icons against Material Icon Theme 5.41.0. An outside reader named 14 of 17 shared kinds of ours at 16 and at 20 px, and 11 of 17 of theirs. The icon file is the one that is still read as something else: at 16 px it was a cartridge, a disk image or a QR code in seven of eight pictures. CSV and JSON wear the same page, so a folder of data shows them alike.
+
+**Phase:** 3
+**Needs:** none
+**Surface:** no
+**Threat model:** Linux with Python 3.13, Pillow and `rsvg-convert`. Drawings are read from this repository only and pass the SVG profile before they are rendered. One run writes at a time and a killed run leaves the old files.
+
+**Build order:**
+
+1. Draw the icon file for 16, 20 and 24 again. Done when: an outside reader names it.
+2. Give CSV a page of its own beside the plain data file. Done when: both are told apart at 16 px.
+
+- [ ] Draw `icons/src/file_icon.16.svg`, its 20 and its 24 with another picture of an icon, without letters. Done when: an outside reader who sees it numbered among fifteen other kinds names an icon file with the first or second guess in two pictures of two orders, at 16 and at 20 px. Cheaper substitute: one picture.
+- [ ] Draw `file_csv` in `icons/src/` with its 24 and 16, take `.csv` from the words of `file_data`, and record it in `docs/icons.md`, `catalogue.json`, `icons/status.json`, `icons/polish/` and `docs/quality/later.md`. Done when: `python3 tools/check.py` and `python3 tools/icon_quality.py later --check --release` exit 0, the browser check finds it first by `.csv`, and `python3 tools/score.py` finds no icon closer than the limit. Cheaper substitute: the table of the spreadsheet in another colour.
+- [ ] Tell Impossible OS with `helio ask impossible/main` that `.csv` has an icon of its own. Done when: it answered with a commit or with a section of its plan. Cheaper substitute: waiting until it notices.
+- [ ] Commit: `icons: the icon file is named when it is small, and CSV has its own page`
+
+**Test checkpoint:** `python3 -m pytest tests/test_consistency.py` exits 0 and counts one family more, and it fails when `file_csv.16.svg` is the 16 of `file_data`.
 
 ## Verification
 
