@@ -52,6 +52,15 @@ def passes(tmp_path, capsys, **drawings):
     assert code == 0, out
 
 
+@pytest.mark.parametrize('size', [21, 32, 48])
+def test_a_drawing_for_a_size_that_has_none_of_its_own_is_refused_by_name(tmp_path, capsys, size):
+    family(tmp_path)
+    folder = next(tmp_path.rglob("demo.24.svg")).parent
+    (folder / f"demo.{size}.svg").write_text((folder / "demo.24.svg").read_text())
+    code, out = run(tmp_path, capsys)
+    assert code == 1 and f"demo.{size}.svg is not <name>.svg, <name>.24.svg, <name>.20.svg or <name>.16.svg" in out, out
+
+
 # ---- edges ------------------------------------------------------------------------------------------------------
 def test_crisp_family_passes(tmp_path, capsys):
     passes(tmp_path, capsys)
