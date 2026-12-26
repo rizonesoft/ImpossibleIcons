@@ -33,8 +33,10 @@ def cli(*arguments):
 
 
 @pytest.mark.parametrize('script', limits.CHECKS)
-def test_a_check_keeps_its_limits(script):
+def test_a_check_keeps_its_limits(script, capsys):
     used = cli('--measure', script)
+    with capsys.disabled():  # a run that passes says what it measured too: contract/limits.json takes its readings from there
+        print(f'limits: measured {script} {json.dumps(used)}')
     assert not list(limits.verdict(LIMITS, script, used, ON_GITHUB))
 
 
