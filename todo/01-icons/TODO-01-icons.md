@@ -342,6 +342,7 @@ Who likes the icons should be able to use them on the whole computer, not one fi
 
 - [ ] Write a freedesktop theme in `tools/packs.py` with the standard names, light and dark, from a table in `design/names.json`. Done when: `gtk4-icon-browser` in a container shows folders, files, places and devices from this theme and no broken name. Cheaper substitute: a folder of files with our own names.
 - [ ] Make an `.icns` of each icon with sizes 16 to 512, the largest drawn from the SVG. Done when: read back, each holds every size. Cheaper substitute: the 256 enlarged.
+- [ ] Write one picture of all sizes that a file holds, side by side on light and on dark, for an `.icns`, an `.ico` and a program of Windows, with `tools/packs.py --look <file> <picture>`. Done when: a program that Impossible SDK built shows each of its frames. Cheaper substitute: the list of numbers that `tools/app_icon.py` of the SDK prints.
 - [ ] Write `install/windows.ps1` for the desktop icons, the drives and the user folders. Done when: `-Remove` brings back exactly what was there, in a test on a registry branch of its own. Cheaper substitute: changes that nobody can undo.
 - [ ] Put the packs into the release and on the website. Done when: each download is read back after publishing. Cheaper substitute: files that only the repository has.
 - [ ] Commit: `packs: the icons on every system`
