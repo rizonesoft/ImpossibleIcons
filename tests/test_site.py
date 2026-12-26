@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import release
 import website
 from common import shell
-from common.test_common import Drift, Pages     # noqa: F401  the tests of the site kit
+from common.test_common import Archive, Container, Drift, Newest, Pages     # noqa: F401  the tests of the site kit
 
 
 class Site(Pages):
@@ -31,7 +31,7 @@ class Site(Pages):
     def test_the_downloads_and_the_newest_version(self):
         page = self.files["index.html"].decode()
         taken = re.findall(r'<a href="/(download/[^"]+)" download>', page)
-        self.assertEqual(taken, [f"download/impossible-icons{kind}.zip" for kind in ("", "-svg", "-ico")])
+        self.assertEqual(taken, [f"download/impossible-icons{kind}.zip" for kind in ("", "-svg", "-ico", "-contrast")])
         self.assertLessEqual({*taken, "catalogue.json"}, self.files.keys())
         for name, content in release.archives(shell.ROOT, "1.2.3").items():     # each address has its own archive, the one of a release
             self.assertEqual(self.files["download/" + name.replace("-1.2.3", "")], content, name)
@@ -54,16 +54,22 @@ class Site(Pages):
         """What the catalogue names and the page of an icon offers, byte for byte, and nothing else."""
         one = lambda n: [f"svg/{n}.svg", f"svg/{n}.24.svg", f"svg/{n}.20.svg", f"svg/{n}.16.svg", f"ico/{n}.ico"] + [f"png/{s}/{n}.png" for s in (16, 20, 24, 32, 40, 48, 60, 64, 72, 80, 96, 128, 256)]
         names = json.loads(self.files["catalogue.json"])["icons"]
-        whole = {path: path for name in names for path in one(name)} | {"LICENSE.txt": "LICENSE.txt", "catalogue.json": "catalogue.json"}
+        clear = {n: [f"contrast/{g}/{p}" for g in ("black", "white") for p in (f"svg/{n}.svg", f"svg/{n}.16.svg", *(f"{s}/{n}.png" for s in (16, 24, 32, 48)))]
+                 for n, row in names.items() if row["category"] != "programs"}
+        set_ = {path: path for paths in (*clear.values(), ["contrast/index.json"]) for path in paths}
+        whole = {path: path for name in names for path in one(name)} | set_ | {"LICENSE.txt": "LICENSE.txt", "catalogue.json": "catalogue.json"}
         drawn = {path.removeprefix("svg/"): path for path in whole if path.startswith("svg/")} | {"LICENSE.txt": "LICENSE.txt"}
         windows = {path.removeprefix("ico/"): path for path in whole if path.startswith("ico/")} | {"LICENSE.txt": "LICENSE.txt"}
-        for path, wanted in {"download/impossible-icons.zip": whole, "download/impossible-icons-svg.zip": drawn, "download/impossible-icons-ico.zip": windows}.items():
+        for path, wanted in {"download/impossible-icons.zip": whole, "download/impossible-icons-svg.zip": drawn, "download/impossible-icons-ico.zip": windows,
+                             "download/impossible-icons-contrast.zip": {path.removeprefix("contrast/"): path for path in set_} | {"LICENSE.txt": "LICENSE.txt"}}.items():
             with zipfile.ZipFile(io.BytesIO(self.files[path])) as held:
                 self.assertEqual(sorted(held.namelist()), sorted(wanted))
                 self.assertEqual([n for n in held.namelist() if held.read(n) != self.files[wanted[n]]], [])
         for name in names:
             page = self.files[f"icons/{name}/index.html"].decode()
             self.assertEqual([p for p in one(name) if f'href="/{p}" download' not in page], [], name)
+            self.assertEqual([p for p in clear.get(name, []) if f'href="/{p}" download="{name}-' not in page], [], name)
+            self.assertEqual('<section class="clear">' in page, name in clear, name)     # a program keeps its colour icon
             self.assertIn(f'data-copy="/svg/{name}.svg" data-is="{shell.digest(self.files[f"svg/{name}.svg"])}"', page)
 
 
