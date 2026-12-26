@@ -157,14 +157,14 @@
    "from": 1744,
    "to": 1820,
    "reason": "19 more kinds of file came, 148 icons in place of 129, and each has four drawings that are judged.",
-   "commit": "8407bf3d0660555b264fb5a863d47a8128598d90"
+   "commit": "de0c2b2073cf868e0f3f9e6c1e48aec7d94e657b"
   },
   {
    "limit": "renders.tools/consistency.py",
    "from": 517,
    "to": 593,
    "reason": "19 more kinds of file came, 148 icons in place of 129, and each has four drawings that are judged.",
-   "commit": "8407bf3d0660555b264fb5a863d47a8128598d90"
+   "commit": "de0c2b2073cf868e0f3f9e6c1e48aec7d94e657b"
   }
  ]
 }
