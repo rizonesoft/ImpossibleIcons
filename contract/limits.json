@@ -199,14 +199,14 @@
    "from": 7750990,
    "to": 8898270,
    "reason": "A set for high contrast came: 127 icons with two flat drawings each, and from them two SVG and four PNG files for a black and for a white ground.",
-   "commit": "6ac171ca1255e39b0d50e4e84446d16a88c6143e"
+   "commit": "c4b9537d5033702e7c2ffc4b579aeb5fb2e5b0de"
   },
   {
    "limit": "shipped.all",
    "from": 8150439,
    "to": 9299486,
    "reason": "A set for high contrast came: 127 icons with two flat drawings each, and from them two SVG and four PNG files for a black and for a white ground.",
-   "commit": "6ac171ca1255e39b0d50e4e84446d16a88c6143e"
+   "commit": "c4b9537d5033702e7c2ffc4b579aeb5fb2e5b0de"
   }
  ]
 }
