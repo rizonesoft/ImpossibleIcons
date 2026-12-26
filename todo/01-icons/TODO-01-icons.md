@@ -48,7 +48,7 @@ title: "TODO-01 -- Impossible Icons"
 | 12 | §12 | App icons embedded by the SDK build | §1 | [x] |
 | 13 | §13 | Panel, copying and downloads that hold | §1 | [x] |
 | 14 | §14 | Large copies that go on where they stopped | §1 | [ ] |
-| 15 | §15 | Kinds of file that people still mix up | §7 | [ ] |
+| 15 | §15 | Icons that people still mix up when they are small | §7 | [ ] |
 
 ## 1. Outside review of the first version
 
@@ -242,6 +242,7 @@ With high contrast on, a person sees few colours and needs clear edges. Soft gra
 - [ ] Make the set in `icons/contrast/black/` and `icons/contrast/white/` from those parts for the system, tools, settings, access, files, folders and devices, the new ones of §7 and §8 among them, which are drawn before this section for that reason. Done when: `python3 tools/check.py` measures 7:1 for each on its own ground at 16, 24, 32 and 48. Cheaper substitute: one large size.
 - [ ] Add the grounds "High contrast, black" and "High contrast, white" to the website and the files to each icon's page. Done when: the browser check finds the right file under each ground. Cheaper substitute: the colour icon on black.
 - [ ] Show the drawing itself on the website where no PNG has the pixels of the screen, such as 24 at 125 percent, in place of a larger PNG scaled down. Done when: the browser check finds at each of the 13 sizes and at 100, 125, 150 and 250 percent either a PNG of just those pixels or the SVG. Cheaper substitute: the next larger PNG, as today.
+- [ ] Show an outside reader the 21 of §8 in both high contrast versions at 16 and 24 pixels, numbered and without a name. Done when: each is named with the first or second guess, or is drawn again. Cheaper substitute: a measured contrast.
 - [ ] Give Impossible OS the set with `helio ask impossible/watcher`, with the names it needs. Done when: the request is answered with a plan section. Cheaper substitute: files that nobody loads.
 - [ ] Commit: `icons: a set for high contrast`
 
@@ -462,7 +463,7 @@ The completion review of §1 (2026-12-25, gaps 5 and 6) held `tools/common/drift
 
 **Test checkpoint:** `python3 -m unittest tests.test_site` exits 0 and the new tests fail with the old `copy()`.
 
-## 15. Kinds of file that people still mix up
+## 15. Icons that people still mix up when they are small
 
 The completion review of §7 (2026-12-26, gaps 5 and 6) held the file icons against Material Icon Theme 5.41.0. An outside reader named 14 of 17 shared kinds of ours at 16 and at 20 px, and 11 of 17 of theirs. The icon file is the one that is still read as something else: twelve drawings of it were shown in fifteen pictures, and only one picture got the right answer, as the second guess. The others were a cartridge, a disk image, a program or a QR code. CSV and JSON wear the same page, so a folder of data shows them alike.
 
@@ -478,6 +479,8 @@ The completion review of §7 (2026-12-26, gaps 5 and 6) held the file icons agai
 
 - [ ] Draw `icons/src/file_icon.16.svg`, its 20 and its 24 with another picture of an icon, without letters. Done when: an outside reader who sees it numbered among fifteen other kinds names an icon file with the first or second guess in two pictures of two orders, at 16 and at 20 px. Cheaper substitute: one picture.
 - [ ] Draw `file_csv` in `icons/src/` with its 24 and 16, take `.csv` from the words of `file_data`, and record it in `docs/icons.md`, `catalogue.json`, `icons/status.json`, `icons/polish/` and `docs/quality/later.md`. Done when: `python3 tools/check.py` and `python3 tools/icon_quality.py later --check --release` exit 0, the browser check finds it first by `.csv`, and `python3 tools/score.py` finds no icon closer than the limit. Cheaper substitute: the table of the spreadsheet in another colour.
+- [ ] Draw the 16 and the 20 of `device_phone_storage`, `folder_projects` and `folder_archives` in `icons/src/` again. The completion review of §8 asked for a test at true size: readers named 18 of the 21 new icons in at least two of three pictures, and these three seldom or never, while sixteen variants of them and the games folder helped only the games folder. Done when: an outside reader who sees the 21 at 16 pixels without an enlargement names each of the three with the first or second guess in two of three pictures. Cheaper substitute: an enlarged picture.
+- [ ] Compare the 21 of §8 with the icons of Windows 11 for the same things at true 16 pixels, on both grounds, and keep the counts in the review record of this section, without a file of Windows in the repository. Done when: ours are named within two guesses at least as often, or each one that is behind is drawn again. Cheaper substitute: our own icons alone.
 - [ ] Tell Impossible OS with `helio ask impossible/main` that `.csv` has an icon of its own. Done when: it answered with a commit or with a section of its plan. Cheaper substitute: waiting until it notices.
 - [ ] Commit: `icons: the icon file is named when it is small, and CSV has its own page`
 
