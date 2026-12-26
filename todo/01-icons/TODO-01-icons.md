@@ -249,6 +249,8 @@ With high contrast on, a person sees few colours and needs clear edges. Soft gra
 
 ## 7. Files of every kind
 
+> **Started:** 2026-12-26T05:30Z
+
 A folder full of files is read by its icons. These kinds are common and have the plain page today. The operator sees every new icon on the page "Impossible Icons progress" as soon as it is finished.
 
 **Phase:** 2
@@ -274,6 +276,8 @@ A folder full of files is read by its icons. These kinds are common and have the
 **Test checkpoint:** `python3 tools/check.py` exits 0 with the new kinds in `catalogue.json`, and `python3 tools/consistency.py` fails when the 16 of the shortcut and the 16 of the spreadsheet are exchanged, and passes when they are put back.
 
 ## 8. Devices and places people have
+
+> **Started:** 2026-12-26T07:55Z
 
 The device list and the file manager show more than what is drawn so far. The operator sees every new icon on the page "Impossible Icons progress" as soon as it is finished.
 
