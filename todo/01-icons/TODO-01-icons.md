@@ -266,7 +266,7 @@ A folder full of files is read by its icons. These kinds are common and have the
 - [ ] Draw script, settings file, log, certificate, key file, shortcut and torrent in `icons/src/`, each with its 24 and 16. Done when: `python3 tools/check.py` exits 0, and an outside reviewer who sees them numbered, without a name and among others, names the kind with the first or second guess, at the large size and at 16. Cheaper substitute: the main drawing scaled down.
 - [ ] Compare every new 16 with all others in `tools/score.py`. Done when: no two icons are closer than the limit in `docs/icons.md`. Cheaper substitute: a look at the new ones alone.
 - [ ] Record each new kind where every icon has its record: its row in `docs/icons.md`, its words in `catalogue.json`, its state in `icons/status.json`, its reason in `design/asked.json` while nobody asks for it, its judged round in `icons/polish/` with which `python3 tools/icon_engine.py promote` takes it in, and its note for each of the ten sizes in `docs/quality/later.md`, written after looking at it at that size on light and on dark. Done when: `python3 tools/check.py`, `python3 tools/asked.py` and `python3 tools/icon_quality.py later --check --release` exit 0, and a test counts nineteen new families with four drawings and thirteen PNG files each. Cheaper substitute: one note for all.
-- [ ] Make everything that is made from the drawings again: `python3 tools/icon_engine.py build`, `python3 tools/pack.py build`, `python3 tools/gallery.py`, `python3 tools/readme.py --write` and the website. Done when: the browser check passes and asks for each of the nineteen by its endings, `json` and `csv` both, with the right kind first, the page "Impossible Icons progress" shows all nineteen large on light and on dark with their commit. Cheaper substitute: the drawings alone.
+- [ ] Make everything that is made from the drawings again: `python3 tools/icon_engine.py build`, `python3 tools/pack.py build`, `python3 tools/gallery.py`, `python3 tools/readme.py --write` and the website. Done when: the browser check passes and asks for each of the nineteen by its endings, `json` and `csv` both, with the right kind first, and the page "Impossible Icons progress" shows all nineteen large on light and on dark with their commit. Cheaper substitute: the drawings alone.
 - [ ] Tell Impossible OS with `helio ask impossible/main` which icon belongs to which file name ending, after the commit and with its number. Done when: it answered with a commit or with a section of its plan. Cheaper substitute: waiting until it notices.
 - [ ] Commit: `icons: nineteen more kinds of file`
 
@@ -279,21 +279,24 @@ The device list and the file manager show more than what is drawn so far. The op
 **Phase:** 2
 **Needs:** none
 **Surface:** no
-**Threat model:** Linux with Python 3.13, Pillow and `rsvg-convert`. Drawings are read from this repository only and pass the SVG profile before they are rendered. One run writes at a time and a killed run leaves the old files.
+**Threat model:** Linux with Python 3.13, Pillow and `rsvg-convert`. Drawings are read from this repository only and pass the SVG profile before they are rendered. One run writes at a time. A killed run leaves each file whole, and the next run finishes what is missing, because the records are written last. `tools/asked.py` reads GitHub and ends with 75 when no answer comes.
 
 **Build order:**
 
-1. Draw the main drawings from `parts/`. Done when: each passes `docs/icons.md`.
-2. Draw the 24 and the 16 of each. Done when: `python3 tools/consistency.py` exits 0.
-3. Put them into `catalogue.json`. Done when: the website finds them by three words a person would type.
+1. Draw the main drawings from `parts/`, and give each its state `draft` in `icons/status.json` and its words in `catalogue.json`, which the checks read. Done when: each passes `docs/icons.md`.
+2. Draw the 24 and the 16 of each, and make the 20 with `tools/snap.py`. Done when: `python3 tools/consistency.py` exits 0.
+3. Build the PNG files and the pack, judge each icon and promote it, and make the gallery, the README and the website again. Done when: the website finds each by three words a person would type.
 
-- [ ] Draw phone, tablet, laptop, monitor, headphones, microphone, game controller and battery in `icons/src/`, each with its 24 and 16. Done when: `python3 tools/check.py` exits 0, and a person who sees them without a name says what each is. Cheaper substitute: the main drawing scaled down.
-- [ ] Draw router, media server, television, watch, memory card, phone storage and Bluetooth in `icons/src/`, each with its 24 and 16. Done when: `python3 tools/check.py` exits 0, and a person who sees them without a name says what each is. Cheaper substitute: the main drawing scaled down.
-- [ ] Draw folders for projects, games, code, archives, shared and favourites, on the folder of `parts/` in `icons/src/`, each with its 24 and 16. Done when: `python3 tools/check.py` exits 0, and a person who sees them without a name says what each is. Cheaper substitute: the main drawing scaled down.
+- [ ] Draw phone, tablet, laptop, monitor, headphones, microphone, game controller and battery in `icons/src/`, each with its 24 and 16. Done when: `python3 tools/check.py` exits 0, and an outside reviewer who sees them numbered, without a name and among others, names each with the first or second guess, at the large size and at 16. Cheaper substitute: the main drawing scaled down.
+- [ ] Draw router, media server, television, watch, memory card, phone storage and Bluetooth in `icons/src/`, each with its 24 and 16. Done when: `python3 tools/check.py` exits 0, and an outside reviewer who sees them numbered, without a name and among others, names each with the first or second guess, at the large size and at 16. Cheaper substitute: the main drawing scaled down.
+- [ ] Draw folders for projects, games, code, archives, shared and favourites, on the folder of `parts/` in `icons/src/`, each with its 24 and 16. Done when: `python3 tools/check.py` exits 0, and an outside reviewer who sees them numbered, without a name and among others, names each with the first or second guess, at the large size and at 16. Cheaper substitute: the main drawing scaled down.
 - [ ] Compare every new 16 with all others in `tools/score.py`. Done when: no two icons are closer than the limit in `docs/icons.md`. Cheaper substitute: a look at the new ones alone.
+- [ ] Record each new icon where every icon has its record: its row in `docs/icons.md`, its words in `catalogue.json`, its state in `icons/status.json`, its reason in `design/asked.json` while nobody asks for it, its judged round in `icons/polish/` with which `python3 tools/icon_engine.py promote` takes it in, and its note for each of the ten sizes in `docs/quality/later.md`, written after looking at it at that size on light and on dark. Done when: `python3 tools/check.py`, `python3 tools/asked.py` and `python3 tools/icon_quality.py later --check --release` exit 0, and a test counts twenty-one new families with four drawings and thirteen PNG files each. Cheaper substitute: one note for all.
+- [ ] Make everything that is made from the drawings again: `python3 tools/icon_engine.py build`, `python3 tools/pack.py build`, `python3 tools/gallery.py`, `python3 tools/readme.py --write` and the website. Done when: the browser check passes and asks for each of the 21 by a word that a person types, with the right one first, and the page "Impossible Icons progress" shows all 21 large on light and on dark with their commit. Cheaper substitute: the drawings alone.
+- [ ] Tell Impossible OS with `helio ask impossible/main` the names of the 21 and what each is for, after the commit and with its number. Done when: it answered with a commit or with a section of its plan. Cheaper substitute: waiting until it notices.
 - [ ] Commit: `icons: devices and folders people have`
 
-**Test checkpoint:** `python3 tools/check.py` exits 0 with the new icons in `catalogue.json`, and fails when one loses its 16.
+**Test checkpoint:** `python3 tools/check.py` exits 0 with the new icons in `catalogue.json`, and fails when one loses its 16 and passes when it is put back.
 
 ## 9. Folder of your own
 
