@@ -8,7 +8,9 @@
 
 26 December 2026 inspection (D01 T01 §7). Nineteen kinds of file. I inspected each at all ten sizes on #F3F3F3 and #202020, the small ones enlarged too, beside the files that were there before. An outside reviewer named the kinds from the pictures alone. The gear of the settings file was too close to the DLL beside it and became three sliders before this inspection.
 
-Measurement SHA-256 `67a6f4dcdc71847f6bb759c09985307f5e204087d50c6c7d3c249d22686ce6a0`
+26 December 2026, after a second test with an outside reader (D01 T01 §7). The e-book, the presentation and the log are drawn again at 16 px. I inspected each at actual size and enlarged on #F3F3F3 and #202020.
+
+Measurement SHA-256 `7c2b422e96a1b75cba1f0e79fd64ae5cad51b264ccc119c5ed780aa98ba8cd05`
 
 - folder_fonts | 16 px | light pass | dark pass | one capital A with an open counter and two feet on the baseline
 - folder_fonts | 20 px | light pass | dark pass | Aa, soft at the diagonals, both letters apart
