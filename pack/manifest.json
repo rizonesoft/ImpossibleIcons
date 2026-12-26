@@ -2166,7 +2166,7 @@
       "status": "hand-authored",
       "variants": {
         "16": {
-          "sha256": "5044440c3f4b45c09a89339df345dd02cbda6bcf960022863331a666cbc06f2b",
+          "sha256": "84d9d023cff934f37886b9a5eb9c779d129c9fbe250322681100f9c2cd3d1282",
           "source": "icons/src/file_ebook.16.svg"
         },
         "24": {
@@ -2369,7 +2369,7 @@
       "status": "hand-authored",
       "variants": {
         "16": {
-          "sha256": "dc2b40caf9627a1f5d0b12212ea8254c8fad81d2b4cc54f8069cdee5862d0ee4",
+          "sha256": "6102cbc9876748e04baa122ce72fa82224d6b8d7cc862cb0aad90995a6201c6b",
           "source": "icons/src/file_log.16.svg"
         },
         "24": {
@@ -2485,7 +2485,7 @@
       "status": "hand-authored",
       "variants": {
         "16": {
-          "sha256": "7a6c5d97fb870170b64a6d3a53f45ad64c155d62d1b67d5e25e1d4eb00758ea1",
+          "sha256": "9c3609d240d448470d7e6b3ba95aa80fce9d6384edc1d813af02531f3cd5a3a1",
           "source": "icons/src/file_presentation.16.svg"
         },
         "24": {

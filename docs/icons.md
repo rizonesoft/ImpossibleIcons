@@ -191,7 +191,7 @@ The drawing must match the registered composition byte for byte. The sheet uses 
 | Spreadsheet File | `file_spreadsheet.svg` | `.xlsx`, `.ods`, `.xls`: a page with a green table |
 | + | file_spreadsheet | Score 13/13 in 1 round, attempt 1 |
 | Presentation File | `file_presentation.svg` | `.pptx`, `.odp`, `.ppt`: a page with an orange board on legs and rising bars |
-| + | file_presentation | Score 13/13 in 1 round, attempt 1 |
+| + | file_presentation | Score 13/13 in 1 round, attempt 2 |
 | Database File | `file_database.svg` | `.db`, `.sqlite`, `.mdb`: a page with a blue drum in three layers |
 | + | file_database | Score 13/13 in 1 round, attempt 1 |
 | Data File | `file_data.svg` | `.csv`, `.json`, `.xml`: a page with curly braces and two dots |
@@ -201,7 +201,7 @@ The drawing must match the registered composition byte for byte. The sheet uses 
 | Vector Drawing | `file_vector.svg` | `.svg`, `.eps`: a page with a curve and its three orange points |
 | + | file_vector | Score 13/13 in 1 round, attempt 1 |
 | E-Book | `file_ebook.svg` | `.epub`, `.mobi`: a page with an open teal book |
-| + | file_ebook | Score 13/13 in 1 round, attempt 1 |
+| + | file_ebook | Score 13/13 in 1 round, attempt 2 |
 | Subtitle File | `file_subtitle.svg` | `.srt`, `.vtt`, `.ass`: a page with a dark screen and two lines of speech |
 | + | file_subtitle | Score 13/13 in 1 round, attempt 1 |
 | Playlist File | `file_playlist.svg` | `.m3u`, `.pls`, `.xspf`: a page with a list and a purple note |
@@ -217,7 +217,7 @@ The drawing must match the registered composition byte for byte. The sheet uses 
 | Settings File | `file_settings.svg` | `.ini`, `.conf`, `.toml`: a page with three sliders |
 | + | file_settings | Score 13/13 in 1 round, attempt 1 |
 | Log File | `file_log.svg` | `.log`: a page with lines and a clock |
-| + | file_log | Score 13/13 in 1 round, attempt 2 |
+| + | file_log | Score 13/13 in 1 round, attempt 3 |
 | Certificate | `file_certificate.svg` | `.crt`, `.cer`, `.pem`: a page with a gold seal on red ribbons |
 | + | file_certificate | Score 13/13 in 1 round, attempt 2 |
 | Key File | `file_key.svg` | `.key`, `.ppk`: a page with a gold key |

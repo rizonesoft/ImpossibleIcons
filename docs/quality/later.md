@@ -70,7 +70,7 @@ Measurement SHA-256 `67a6f4dcdc71847f6bb759c09985307f5e204087d50c6c7d3c249d22686
 - file_database | 96 px | light pass | dark pass | bands of one width
 - file_database | 128 px | light pass | dark pass | top edge smooth on light and dark
 - file_database | 256 px | light pass | dark pass | bands end exactly at the sides
-- file_ebook | 16 px | light pass | dark pass | two pages, each with two pale lines
+- file_ebook | 16 px | light pass | dark pass | a dark and a light page, sloping to the fold
 - file_ebook | 20 px | light pass | dark pass | two pages with a dark spine
 - file_ebook | 24 px | light pass | dark pass | pages slope to the spine
 - file_ebook | 32 px | light pass | dark pass | two lines on each page, thin
@@ -100,7 +100,7 @@ Measurement SHA-256 `67a6f4dcdc71847f6bb759c09985307f5e204087d50c6c7d3c249d22686
 - file_key | 96 px | light pass | dark pass | hole centred in the bow
 - file_key | 128 px | light pass | dark pass | teeth square, shaft straight
 - file_key | 256 px | light pass | dark pass | thin darker rim all round
-- file_log | 16 px | light pass | dark pass | two rows and a stub beside a large clock
+- file_log | 16 px | light pass | dark pass | lines, and a clock with a white face in a blue ring
 - file_log | 20 px | light pass | dark pass | four rows, clock with an L of hands
 - file_log | 24 px | light pass | dark pass | clock overlaps no row
 - file_log | 32 px | light pass | dark pass | rows grey, clock round
@@ -120,7 +120,7 @@ Measurement SHA-256 `67a6f4dcdc71847f6bb759c09985307f5e204087d50c6c7d3c249d22686
 - file_playlist | 96 px | light pass | dark pass | flag slants downwards
 - file_playlist | 128 px | light pass | dark pass | gap between note and rows even
 - file_playlist | 256 px | light pass | dark pass | clean note, four even rows
-- file_presentation | 16 px | light pass | dark pass | orange board, three bars, two feet
+- file_presentation | 16 px | light pass | dark pass | orange board, three rising bars, two legs
 - file_presentation | 20 px | light pass | dark pass | three rising bars, legs in steps
 - file_presentation | 24 px | light pass | dark pass | bars apart, legs spread
 - file_presentation | 32 px | light pass | dark pass | board with round corners

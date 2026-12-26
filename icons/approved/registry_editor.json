@@ -1,7 +1,7 @@
 {
   "closest": {
     "dark": "app_chess",
-    "light": "app_soundrecorder"
+    "light": "file_ebook"
   },
   "judged": {
     "cohesion": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "registry_editor",
-  "sheet_pixels": "22f8e87ca63f36605411c90d929172b499cfca3cda3295a500fd1502d1590dad",
+  "sheet_pixels": "da74cb69a8c0de4fa93d22cbc4644099782cd55ae0b245752da05022d1d3cfb1",
   "sources": {
     "icons/src/registry_editor.16.svg": "f5438c60ff62cf51e48d029618bc6991cb052752e8470dba10fb7749e000699c",
     "icons/src/registry_editor.20.svg": "7eb46717b84974e9c32f0905c4b743be8243a57fe0cd3014d7d65f5ab4ee0b70",

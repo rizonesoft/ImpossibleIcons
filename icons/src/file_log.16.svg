@@ -6,6 +6,6 @@
 <rect x="12" y="15" width="15" height="3" fill="palette:neutral.724"/>
 <rect x="12" y="21" width="9" height="3" fill="palette:neutral.724"/>
 <rect x="12" y="27" width="3" height="3" fill="palette:neutral.724"/>
-<circle cx="27" cy="31.5" r="9" fill="palette:blue.700"/>
-<path d="M27 24V33H33V30H30V24Z" fill="palette:paper.white"/>
+<circle cx="28.5" cy="33" r="7.5" fill="palette:paper.white" stroke="palette:blue.700" stroke-width="3"/>
+<path d="M27 27H30V33H33V36H27Z" fill="palette:blue.700"/>
 </svg>
