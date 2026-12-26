@@ -5,6 +5,7 @@
 root=$(git rev-parse --show-toplevel) || exit 1
 "$root/scripts/hooks/pre-commit" || exit 1
 python3 "$root/tools/check_icons.py" --staged --inventory || exit 1
-# The headings of the guide stand in reconcile/paths.json too; 0.2 s here in place of a red main.
-if ! git diff --cached --quiet -- docs/icons.md reconcile/paths.json; then python3 -m pytest -q "$root/tests/test_paths.py" || exit 1; fi
+# The headings of the guide stand in reconcile/paths.json too; 0.2 s here in place of a red main. A copy without the tests, as
+# tests/test_promote_staged.py makes one, has nothing to run.
+if [ -f "$root/tests/test_paths.py" ] && ! git diff --cached --quiet -- docs/icons.md reconcile/paths.json; then python3 -m pytest -q "$root/tests/test_paths.py" || exit 1; fi
 exec python3 "$root/tools/check.py" --staged
