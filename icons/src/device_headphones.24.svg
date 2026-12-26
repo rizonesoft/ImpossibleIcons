@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="device_headphones-24-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.700"/><stop offset="1" stop-color="palette:neutral.900"/></linearGradient><linearGradient id="device_headphones-24-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.400"/><stop offset="1" stop-color="palette:blue.750"/></linearGradient></defs>
+<path d="M6 26V20C6 10 14 4 24 4S42 10 42 20V26H38V20C38 12 31 8 24 8S10 12 10 20V26Z" fill="palette:neutral.724"/>
+<path d="M6 24H12a2 2 0 0 1 2 2V40a2 2 0 0 1 -2 2H6a2 2 0 0 1 -2 -2V26a2 2 0 0 1 2 -2Z" fill="url(#device_headphones-24-b)"/>
+<path d="M36 24H42a2 2 0 0 1 2 2V40a2 2 0 0 1 -2 2H36a2 2 0 0 1 -2 -2V26a2 2 0 0 1 2 -2Z" fill="url(#device_headphones-24-b)"/>
+<rect x="14" y="26" width="2" height="14" fill="url(#device_headphones-24-a)"/>
+<rect x="32" y="26" width="2" height="14" fill="url(#device_headphones-24-a)"/>
+</svg>

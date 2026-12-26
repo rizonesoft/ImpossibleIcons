@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="device_laptop-20-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:terminal.slate.top" /><stop offset="1" stop-color="palette:terminal.slate.bottom" /></linearGradient><linearGradient id="device_laptop-20-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.450" /><stop offset="1" stop-color="palette:blue.750" /></linearGradient><linearGradient id="device_laptop-20-c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.080" /><stop offset="1" stop-color="palette:neutral.436" /></linearGradient></defs>
+<path d="M7.2 7.2L40.8 7.2C42.125 7.2 43.2 8.275 43.2 9.6L43.2 31.2C43.2 32.525 42.125 33.6 40.8 33.6L7.2 33.6C5.875 33.6 4.8 32.525 4.8 31.2L4.8 9.6C4.8 8.275 5.875 7.2 7.2 7.2Z" fill="url(#device_laptop-20-a)" />
+<path d="M7.2 8.4L40.8 8.4C41.463 8.4 42 8.937 42 9.6L42 31.2C42 31.863 41.463 32.4 40.8 32.4L7.2 32.4C6.537 32.4 6 31.863 6 31.2L6 9.6C6 8.937 6.537 8.4 7.2 8.4Z" fill="none" stroke="palette:neutral.580" stroke-opacity=".6" stroke-width="2.4" />
+<path d="M9.6 12L38.4 12L38.4 28.8L9.6 28.8L9.6 12Z" fill="url(#device_laptop-20-b)" />
+<path d="M9.6 23.04C19.2 16.5 30.72 21.12 38.4 19.2L38.4 28.8L9.6 28.8Z" fill="palette:blue.200" fill-opacity=".45" />
+<path d="M2.4 33.6L45.6 33.6L45.6 36L44.4 40.8L3.6 40.8L2.4 36Z" fill="url(#device_laptop-20-c)" />
+<path d="M19.2 33.6L28.8 33.6L28.8 36L19.2 36L19.2 33.6Z" fill="palette:neutral.580" />
+</svg>

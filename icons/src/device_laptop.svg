@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="device_laptop-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:terminal.slate.top"/><stop offset="1" stop-color="palette:terminal.slate.bottom"/></linearGradient><linearGradient id="device_laptop-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.450"/><stop offset="1" stop-color="palette:blue.750"/></linearGradient><linearGradient id="device_laptop-c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.080"/><stop offset="1" stop-color="palette:neutral.436"/></linearGradient></defs>
+<g transform="translate(0.8 0.8) scale(0.9667)">
+<path d="M10.4 8H37.6a2.4 2.4 0 0 1 2.4 2.4V30.6a2.4 2.4 0 0 1 -2.4 2.4H10.4a2.4 2.4 0 0 1 -2.4 -2.4V10.4a2.4 2.4 0 0 1 2.4 -2.4Z" fill="palette:logo.shadow" fill-opacity=".2" transform="translate(0 1.2)"/>
+<path d="M10.4 8H37.6a2.4 2.4 0 0 1 2.4 2.4V30.6a2.4 2.4 0 0 1 -2.4 2.4H10.4a2.4 2.4 0 0 1 -2.4 -2.4V10.4a2.4 2.4 0 0 1 2.4 -2.4Z" fill="url(#device_laptop-a)"/>
+<path d="M10.4 8H37.6a2.4 2.4 0 0 1 2.4 2.4V30.6a2.4 2.4 0 0 1 -2.4 2.4H10.4a2.4 2.4 0 0 1 -2.4 -2.4V10.4a2.4 2.4 0 0 1 2.4 -2.4Z" fill="none" stroke="palette:neutral.580" stroke-width="1" stroke-opacity=".7"/>
+<path d="M11 8.7H37" fill="none" stroke="palette:paper.white" stroke-width="1" stroke-opacity=".6" stroke-linecap="round"/>
+<path d="M11 10.2H37a0.8 0.8 0 0 1 0.8 0.8V29.4a0.8 0.8 0 0 1 -0.8 0.8H11a0.8 0.8 0 0 1 -0.8 -0.8V11a0.8 0.8 0 0 1 0.8 -0.8Z" fill="url(#device_laptop-b)"/>
+<path d="M10.2 22.6C19.86 16.2 28.14 21.2 37.8 18.6V30.2H10.2Z" fill="palette:blue.200" fill-opacity=".45"/>
+<path d="M3 32.5H45V34.5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" fill="palette:logo.shadow" fill-opacity=".2" transform="translate(0 1.2)"/>
+<path d="M3 32.5H45V34.5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" fill="url(#device_laptop-c)"/>
+<path d="M3 32.5H45V34.5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" fill="none" stroke="palette:blue.950" stroke-width="0.8" stroke-opacity=".28"/>
+<path d="M19 32.5H29V33a1.6 1.6 0 0 1-1.6 1.6H20.6A1.6 1.6 0 0 1 19 33Z" fill="palette:neutral.580"/>
+</g>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="device_television-20-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:terminal.slate.top" /><stop offset="1" stop-color="palette:terminal.slate.bottom" /></linearGradient><linearGradient id="device_television-20-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.450" /><stop offset="1" stop-color="palette:blue.750" /></linearGradient></defs>
+<path d="M9.6 36L14.4 36L14.4 38.4L12 38.4L12 43.2L7.2 43.2L7.2 38.4L9.6 38.4ZM33.6 36L38.4 36L38.4 38.4L40.8 38.4L40.8 43.2L36 43.2L36 38.4L33.6 38.4Z" fill="palette:neutral.724" />
+<path d="M4.8 4.8L43.2 4.8C44.525 4.8 45.6 5.875 45.6 7.2L45.6 33.6C45.6 34.925 44.525 36 43.2 36L4.8 36C3.475 36 2.4 34.925 2.4 33.6L2.4 7.2C2.4 5.875 3.475 4.8 4.8 4.8Z" fill="url(#device_television-20-a)" />
+<path d="M4.8 6L43.2 6C43.863 6 44.4 6.537 44.4 7.2L44.4 33.6C44.4 34.263 43.863 34.8 43.2 34.8L4.8 34.8C4.137 34.8 3.6 34.263 3.6 33.6L3.6 7.2C3.6 6.537 4.137 6 4.8 6Z" fill="none" stroke="palette:neutral.580" stroke-opacity=".6" stroke-width="2.4" />
+<path d="M4.8 7.2L43.2 7.2L43.2 31.2L4.8 31.2L4.8 7.2Z" fill="url(#device_television-20-b)" />
+<path d="M19.2 12L31.2 19.2L19.2 26.4Z" fill="palette:paper.white" />
+</svg>

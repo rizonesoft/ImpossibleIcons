@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="device_bluetooth-24-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.400"/><stop offset="1" stop-color="palette:blue.750"/></linearGradient></defs>
+<path d="M22 2H26a14 14 0 0 1 14 14V32a14 14 0 0 1 -14 14H22a14 14 0 0 1 -14 -14V16a14 14 0 0 1 14 -14Z" fill="url(#device_bluetooth-24-a)"/>
+<path d="M16 16L31 31L24 38V10L31 17L16 32" fill="none" stroke="palette:paper.white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

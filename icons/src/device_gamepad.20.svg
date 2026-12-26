@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="device_gamepad-20-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:paper.white" /><stop offset="1" stop-color="palette:neutral.460" /></linearGradient></defs>
+<path d="M12 9.6L33.6 9.6L40.8 14.4L45.6 31.2L45.6 40.8L40.8 43.2L36 40.8L28.8 33.6L16.8 33.6L9.6 40.8L6 43.2L2.4 40.8L2.4 31.2L6 14.4Z" fill="url(#device_gamepad-20-a)" />
+<path d="M12.48 10.8L33.12 10.8L39.84 15.24L44.4 31.44L44.4 40.08L40.8 41.88L36.6 39.84L29.28 32.4L16.32 32.4L9 39.84L6 41.88L3.6 40.08L3.6 31.44L6.48 15.24Z" fill="none" stroke="palette:neutral.580" stroke-width="2.4" />
+<path d="M12 14.4L16.8 14.4L16.8 19.2L19.2 19.2L19.2 24L16.8 24L16.8 28.8L12 28.8L12 24L7.2 24L7.2 19.2L12 19.2Z" fill="palette:neutral.820" />
+<path d="M31.2 14.4L36 14.4L36 19.2L31.2 19.2L31.2 14.4Z" fill="palette:accent.gold" />
+<path d="M31.2 24L36 24L36 28.8L31.2 28.8L31.2 24Z" fill="palette:accent.green.dark" />
+<path d="M26.4 19.2L31.2 19.2L31.2 24L26.4 24L26.4 19.2Z" fill="palette:blue.600" />
+<path d="M36 19.2L40.8 19.2L40.8 24L36 24L36 19.2Z" fill="palette:accent.red.dark" />
+</svg>

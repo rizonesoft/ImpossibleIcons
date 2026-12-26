@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<path d="M14.4 2.4L33.6 2.4L38.4 8L38.4 40L33.6 45.6L14.4 45.6L9.6 40L9.6 8Z" fill="palette:blue.700" />
+<path d="M21.6 4.8L24 4.8L33.6 14.4L33.6 17.6L27.2 24L33.6 30.4L33.6 33.6L24 43.2L21.6 43.2L21.6 30.4L18 33.6L14.4 33.6L14.4 30.4L21.6 24L14.4 17.6L14.4 14.4L18 14.4L21.6 17.6ZM24 11.2L24 17.6L27.2 14.4ZM24 30.4L24 36.8L27.2 33.6Z" fill="palette:paper.white" fill-rule="evenodd" />
+</svg>

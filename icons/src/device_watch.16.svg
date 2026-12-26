@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="device_watch-16-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:terminal.slate.top"/><stop offset="1" stop-color="palette:terminal.slate.bottom"/></linearGradient></defs>
+<rect x="15" y="3" width="18" height="9" fill="palette:blue.700"/>
+<rect x="15" y="36" width="18" height="9" fill="palette:blue.700"/>
+<rect x="39" y="21" width="3" height="6" fill="palette:neutral.580"/>
+<path d="M12 9H36a3 3 0 0 1 3 3V36a3 3 0 0 1 -3 3H12a3 3 0 0 1 -3 -3V12a3 3 0 0 1 3 -3Z" fill="palette:neutral.340"/>
+<rect x="12" y="12" width="24" height="24" fill="url(#device_watch-16-b)"/>
+<path d="M21 15H24V24H30V27H21Z" fill="palette:paper.white"/>
+</svg>

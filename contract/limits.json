@@ -2,8 +2,8 @@
  "commit": "d4468d3ecaea09c169f308c0944fc05986fb0134",
  "run": "https://github.com/rizonesoft/ImpossibleBrand/actions/runs/51366659204",
  "shipped": {
-  "icons": 5725388,
-  "all": 6056425
+  "icons": 7046354,
+  "all": 7409490
  },
  "main": {
   "bytes": 7261,
@@ -35,8 +35,8 @@
  },
  "renders": {
   "tools/check.py": 2978,
-  "tools/check_icons.py": 1820,
-  "tools/consistency.py": 593,
+  "tools/check_icons.py": 1904,
+  "tools/consistency.py": 677,
   "tools/pack.py": 710
  },
  "processor": {
@@ -165,6 +165,34 @@
    "to": 593,
    "reason": "19 more kinds of file came, 148 icons in place of 129, and each has four drawings that are judged.",
    "commit": "de0c2b2073cf868e0f3f9e6c1e48aec7d94e657b"
+  },
+  {
+   "limit": "shipped.icons",
+   "from": 6297927,
+   "to": 7750990,
+   "reason": "21 more icons came, fifteen devices and six folders, 169 in place of 148, each with four drawings and thirteen PNG files.",
+   "commit": "4b3928d045998c9ac7042e387b81a31d36d833f7"
+  },
+  {
+   "limit": "shipped.all",
+   "from": 6662068,
+   "to": 8150439,
+   "reason": "21 more icons came, fifteen devices and six folders, 169 in place of 148, each with four drawings and thirteen PNG files.",
+   "commit": "4b3928d045998c9ac7042e387b81a31d36d833f7"
+  },
+  {
+   "limit": "renders.tools/check_icons.py",
+   "from": 1820,
+   "to": 1904,
+   "reason": "21 more icons came, 169 in place of 148, and each has four drawings that are judged.",
+   "commit": "4b3928d045998c9ac7042e387b81a31d36d833f7"
+  },
+  {
+   "limit": "renders.tools/consistency.py",
+   "from": 593,
+   "to": 677,
+   "reason": "21 more icons came, 169 in place of 148, and each has four drawings that are judged.",
+   "commit": "4b3928d045998c9ac7042e387b81a31d36d833f7"
   }
  ]
 }

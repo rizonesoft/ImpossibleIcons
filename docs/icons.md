@@ -116,10 +116,22 @@ The drawing must match the registered composition byte for byte. The sheet uses 
 | Downloads | `folder_downloads.svg` | The Downloads known folder |
 | Pictures | `folder_pictures.svg` | The Pictures known folder |
 | Fonts | `folder_fonts.svg` | The Fonts folder. Aa on the shared folder, never a font file and never the font viewer |
-| + | folder_fonts | Score 13/13 in 1 round, attempt 2 |
+| + | folder_fonts | Score 13/13 in 1 round, attempt 3 |
 | Music | `folder_music.svg` | The Music known folder |
 | Videos | `folder_videos.svg` | The Videos known folder |
 | Desktop | `folder_desktop.svg` | The Desktop known folder |
+| Projects folder | `folder_projects.svg` | A folder for projects: a timeline of three bars |
+| + | folder_projects | Score 13/13 in 1 round, attempt 2 |
+| Games folder | `folder_games.svg` | A folder for games and saved games: a game controller |
+| + | folder_games | Score 13/13 in 1 round, attempt 2 |
+| Code folder | `folder_code.svg` | A folder for source code: angle brackets with a slash |
+| + | folder_code | Score 13/13 in 1 round, attempt 2 |
+| Archives folder | `folder_archives.svg` | A folder for archives and old files: a box with a lid |
+| + | folder_archives | Score 13/13 in 1 round, attempt 1 |
+| Shared folder | `folder_shared.svg` | A folder that others may open: two people |
+| + | folder_shared | Score 13/13 in 1 round, attempt 1 |
+| Favorites folder | `folder_favorites.svg` | A folder for what one likes best: a star |
+| + | folder_favorites | Score 13/13 in 1 round, attempt 1 |
 | User folder | `user_folder.svg` | The signed-in user's profile folder |
 | File Explorer | `file_explorer.svg` | The File Explorer app, pinned to the taskbar |
 | Network | `network.svg` | Network location and the Network desktop icon: This PC's monitor (reused, at 80 percent) with a cable running out from under its stand to three devices |
@@ -177,6 +189,36 @@ The drawing must match the registered composition byte for byte. The sheet uses 
 | Keyboard | `device_keyboard.svg` | A keyboard in device lists |
 | Mouse | `device_mouse.svg` | A mouse or pointing device |
 | Speakers | `device_speakers.svg` | Speakers, headphones or another audio device |
+| Phone | `device_phone.svg` | A phone that is connected: a dark frame with a blue screen |
+| + | device_phone | Score 13/13 in 1 round, attempt 2 |
+| Tablet | `device_tablet.svg` | A tablet that is connected: a wide screen with its pen beside it |
+| + | device_tablet | Score 13/13 in 1 round, attempt 2 |
+| Laptop | `device_laptop.svg` | A portable computer: an open lid over a light keyboard base |
+| + | device_laptop | Score 13/13 in 1 round, attempt 2 |
+| Monitor | `device_monitor.svg` | A display on its stand, with a test picture so that it is not This PC |
+| + | device_monitor | Score 13/13 in 1 round, attempt 2 |
+| Headphones | `device_headphones.svg` | Headphones or a headset: a grey band with two blue cups |
+| + | device_headphones | Score 13/13 in 1 round, attempt 2 |
+| Microphone | `device_microphone.svg` | A microphone as an input device: a grey and blue head in its holder |
+| + | device_microphone | Score 13/13 in 1 round, attempt 3 |
+| Game Controller | `device_gamepad.svg` | A game controller: a white body with a cross and four coloured buttons |
+| + | device_gamepad | Score 13/13 in 1 round, attempt 2 |
+| Battery | `device_battery.svg` | A battery of the computer or of a device: a dark cell with a green charge |
+| + | device_battery | Score 13/13 in 1 round, attempt 2 |
+| Router | `device_router.svg` | A router or an access point: a dark box with two aerials and a radio sign |
+| + | device_router | Score 13/13 in 1 round, attempt 1 |
+| Media Server | `device_media_server.svg` | A server for films and music: three drives with a purple play sign |
+| + | device_media_server | Score 13/13 in 1 round, attempt 1 |
+| Television | `device_television.svg` | A television to play on: a wide screen on two legs with a play sign |
+| + | device_television | Score 13/13 in 1 round, attempt 1 |
+| Watch | `device_watch.svg` | A watch that is connected: a dark face with two hands on a blue strap |
+| + | device_watch | Score 13/13 in 1 round, attempt 1 |
+| Memory Card | `device_memory_card.svg` | An SD card or its reader: a blue card with its contacts and a label |
+| + | device_memory_card | Score 13/13 in 1 round, attempt 2 |
+| Phone Storage | `device_phone_storage.svg` | The storage inside a phone: a phone with a drive in front of it |
+| + | device_phone_storage | Score 13/13 in 1 round, attempt 1 |
+| Bluetooth | `device_bluetooth.svg` | A Bluetooth device or its adapter: the white sign on a blue plate |
+| + | device_bluetooth | Score 13/13 in 1 round, attempt 1 |
 | Other device | `device_generic.svg` | A device with no class icon: a USB plug |
 | Audio file | `file_audio.svg` | `.mp3`, `.wav`, `.ogg`, `.flac`: a page with a note |
 | Video file | `file_video.svg` | `.mp4`, `.avi`, `.mpg`: a page with a play screen |

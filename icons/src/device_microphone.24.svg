@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="device_microphone-24-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.080"/><stop offset="1" stop-color="palette:neutral.556"/></linearGradient><linearGradient id="device_microphone-24-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.400"/><stop offset="1" stop-color="palette:blue.750"/></linearGradient></defs>
+<path d="M8 18H12V22C12 30 18 34 24 34S36 30 36 22V18H40V22C40 32 33 37 26 38V42H34V46H14V42H22V38C15 37 8 32 8 22Z" fill="palette:neutral.724"/>
+<path d="M23 2H25a7 7 0 0 1 7 7V23a7 7 0 0 1 -7 7H23a7 7 0 0 1 -7 -7V9a7 7 0 0 1 7 -7Z" fill="url(#device_microphone-24-b)"/>
+<path d="M16 9a7 7 0 0 1 7-7H25a7 7 0 0 1 7 7V16H16Z" fill="url(#device_microphone-24-a)"/>
+<rect x="20" y="8" width="8" height="2" fill="palette:neutral.724"/>
+<rect x="20" y="12" width="8" height="2" fill="palette:neutral.724"/>
+</svg>

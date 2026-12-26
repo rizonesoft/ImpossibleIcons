@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="device_gamepad-24-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:paper.white"/><stop offset="1" stop-color="palette:neutral.460"/></linearGradient></defs>
+<path d="M12 12H36L42 16L46 30V38L42 40L38 38L32 32H16L10 38L6 40L2 38V30L6 16Z" fill="url(#device_gamepad-24-a)"/>
+<path d="M12.4 13H35.6L41.2 16.7L45 30.2V37.4L42 38.9L38.5 37.2L32.4 31H15.6L9.5 37.2L6 38.9L3 37.4V30.2L6.8 16.7Z" fill="none" stroke="palette:neutral.580" stroke-width="2"/>
+<path d="M12 16H16V20H20V24H16V28H12V24H8V20H12Z" fill="palette:neutral.820"/>
+<rect x="34" y="16" width="4" height="4" fill="palette:accent.gold"/>
+<rect x="34" y="24" width="4" height="4" fill="palette:accent.green.dark"/>
+<rect x="30" y="20" width="4" height="4" fill="palette:blue.600"/>
+<rect x="38" y="20" width="4" height="4" fill="palette:accent.red.dark"/>
+</svg>

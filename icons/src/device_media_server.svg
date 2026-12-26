@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="device_media_server-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:terminal.slate.top"/><stop offset="1" stop-color="palette:terminal.slate.bottom"/></linearGradient><linearGradient id="device_media_server-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:accent.purple.light"/><stop offset="1" stop-color="palette:accent.purple.dark"/></linearGradient></defs>
+<g transform="translate(-0.702 0.52) scale(0.9783)">
+<path d="M7.2 5H35.8a2.2 2.2 0 0 1 2.2 2.2V12.8a2.2 2.2 0 0 1 -2.2 2.2H7.2a2.2 2.2 0 0 1 -2.2 -2.2V7.2a2.2 2.2 0 0 1 2.2 -2.2Z" fill="palette:logo.shadow" fill-opacity=".2" transform="translate(0 1.2)"/>
+<path d="M7.2 5H35.8a2.2 2.2 0 0 1 2.2 2.2V12.8a2.2 2.2 0 0 1 -2.2 2.2H7.2a2.2 2.2 0 0 1 -2.2 -2.2V7.2a2.2 2.2 0 0 1 2.2 -2.2Z" fill="url(#device_media_server-a)"/>
+<path d="M7.2 5H35.8a2.2 2.2 0 0 1 2.2 2.2V12.8a2.2 2.2 0 0 1 -2.2 2.2H7.2a2.2 2.2 0 0 1 -2.2 -2.2V7.2a2.2 2.2 0 0 1 2.2 -2.2Z" fill="none" stroke="palette:neutral.580" stroke-width="1" stroke-opacity=".7"/>
+<path d="M8 5.7H35" fill="none" stroke="palette:paper.white" stroke-width="1" stroke-opacity=".6" stroke-linecap="round"/>
+<circle cx="10.2" cy="10" r="1.5" fill="palette:accent.green.light"/>
+<rect x="14" y="9.1" width="12" height="1.8" rx="0.9" fill="palette:neutral.580"/>
+<path d="M7.2 16.6H35.8a2.2 2.2 0 0 1 2.2 2.2V24.4a2.2 2.2 0 0 1 -2.2 2.2H7.2a2.2 2.2 0 0 1 -2.2 -2.2V18.8a2.2 2.2 0 0 1 2.2 -2.2Z" fill="palette:logo.shadow" fill-opacity=".2" transform="translate(0 1.2)"/>
+<path d="M7.2 16.6H35.8a2.2 2.2 0 0 1 2.2 2.2V24.4a2.2 2.2 0 0 1 -2.2 2.2H7.2a2.2 2.2 0 0 1 -2.2 -2.2V18.8a2.2 2.2 0 0 1 2.2 -2.2Z" fill="url(#device_media_server-a)"/>
+<path d="M7.2 16.6H35.8a2.2 2.2 0 0 1 2.2 2.2V24.4a2.2 2.2 0 0 1 -2.2 2.2H7.2a2.2 2.2 0 0 1 -2.2 -2.2V18.8a2.2 2.2 0 0 1 2.2 -2.2Z" fill="none" stroke="palette:neutral.580" stroke-width="1" stroke-opacity=".7"/>
+<path d="M8 17.3H35" fill="none" stroke="palette:paper.white" stroke-width="1" stroke-opacity=".6" stroke-linecap="round"/>
+<circle cx="10.2" cy="21.6" r="1.5" fill="palette:accent.green.light"/>
+<rect x="14" y="20.700000000000003" width="12" height="1.8" rx="0.9" fill="palette:neutral.580"/>
+<path d="M7.2 28.2H35.8a2.2 2.2 0 0 1 2.2 2.2V36a2.2 2.2 0 0 1 -2.2 2.2H7.2a2.2 2.2 0 0 1 -2.2 -2.2V30.4a2.2 2.2 0 0 1 2.2 -2.2Z" fill="palette:logo.shadow" fill-opacity=".2" transform="translate(0 1.2)"/>
+<path d="M7.2 28.2H35.8a2.2 2.2 0 0 1 2.2 2.2V36a2.2 2.2 0 0 1 -2.2 2.2H7.2a2.2 2.2 0 0 1 -2.2 -2.2V30.4a2.2 2.2 0 0 1 2.2 -2.2Z" fill="url(#device_media_server-a)"/>
+<path d="M7.2 28.2H35.8a2.2 2.2 0 0 1 2.2 2.2V36a2.2 2.2 0 0 1 -2.2 2.2H7.2a2.2 2.2 0 0 1 -2.2 -2.2V30.4a2.2 2.2 0 0 1 2.2 -2.2Z" fill="none" stroke="palette:neutral.580" stroke-width="1" stroke-opacity=".7"/>
+<path d="M8 28.9H35" fill="none" stroke="palette:paper.white" stroke-width="1" stroke-opacity=".6" stroke-linecap="round"/>
+<circle cx="10.2" cy="33.2" r="1.5" fill="palette:accent.green.light"/>
+<rect x="14" y="32.3" width="12" height="1.8" rx="0.9" fill="palette:neutral.580"/>
+<path d="M46 33.5A9.5 9.5 0 1 1 27 33.5A9.5 9.5 0 1 1 46 33.5Z" fill="palette:logo.shadow" fill-opacity=".2" transform="translate(0 1.2)"/>
+<path d="M46 33.5A9.5 9.5 0 1 1 27 33.5A9.5 9.5 0 1 1 46 33.5Z" fill="url(#device_media_server-b)"/>
+<path d="M46 33.5A9.5 9.5 0 1 1 27 33.5A9.5 9.5 0 1 1 46 33.5Z" fill="none" stroke="palette:blue.950" stroke-width="0.8" stroke-opacity=".28"/>
+<path d="M33.6 29.2a.7 .7 0 0 1 1.1-.6L41.1 32.9a.7 .7 0 0 1 0 1.2L34.7 38.4a.7 .7 0 0 1-1.1-.6Z" fill="palette:paper.white"/>
+</g>
+</svg>

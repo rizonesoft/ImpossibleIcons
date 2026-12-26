@@ -1,6 +1,6 @@
 # How alike are the four drawings of an icon?
 
-Measured on 2026-12-26 over all 148 families with `python3 tools/consistency.py --table`. The rules are in [docs/icons.md](../icons.md), under "Do the four drawings look like one icon?". The command prints this table, and a test compares the two.
+Measured on 2026-12-26 over all 169 families with `python3 tools/consistency.py --table`. The rules are in [docs/icons.md](../icons.md), under "Do the four drawings look like one icon?". The command prints this table, and a test compares the two.
 
 | Rule | Limit |
 | --- | --- |
@@ -17,18 +17,17 @@ Measured on 2026-12-26 over all 148 families with `python3 tools/consistency.py 
 | margin at 20 px | 0 | none | none | windows_tools, top 0 |
 | margin at 24 px | 0 | none | none | windows_tools, top 0 |
 | outline at 16 px | 0 | none | none | settings_network, 0.751 |
-| outline at 20 px | 0 | none | none | settings_accounts, 0.753 |
-| outline at 24 px | 0 | none | none | settings_accounts, 0.763 |
+| outline at 20 px | 0 | none | none | device_router, 0.752 |
+| outline at 24 px | 0 | none | none | device_microphone, 0.759 |
 | shape at 16 px | 0 | none | none | network, 1.227 |
 | shape at 20 px | 0 | none | none | device_keyboard, 0.803 |
 | shape at 24 px | 0 | none | none | resource_monitor, 1.248 |
-| colour at 16 px | 0 | none | none | file_disk_image, red -29.239 |
-| colour at 20 px | 0 | none | none | event_viewer, blue -24.41 |
+| colour at 16 px | 0 | none | none | device_laptop, blue -29.499 |
+| colour at 20 px | 0 | none | none | device_media_server, blue 25.703 |
 | colour at 24 px | 0 | none | none | app_colophon, red -29.721 |
 | centre at 16 px | 0 | none | none | settings_personalization, down -1 |
 | centre at 20 px | 0 | none | none | settings_network, down 1 |
 | centre at 24 px | 0 | none | none | windows_tools, down 1 |
-| size | 0 | none | none | settings_accounts, 0.9 |
 
 ## How were the limits set?
 

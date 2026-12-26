@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="device_bluetooth-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.400"/><stop offset="1" stop-color="palette:blue.750"/></linearGradient></defs>
+<path d="M23.5 3.5H24.5a14.5 14.5 0 0 1 14.5 14.5V29a14.5 14.5 0 0 1 -14.5 14.5H23.5a14.5 14.5 0 0 1 -14.5 -14.5V18a14.5 14.5 0 0 1 14.5 -14.5Z" fill="palette:logo.shadow" fill-opacity=".2" transform="translate(0 1.2)"/>
+<path d="M23.5 3.5H24.5a14.5 14.5 0 0 1 14.5 14.5V29a14.5 14.5 0 0 1 -14.5 14.5H23.5a14.5 14.5 0 0 1 -14.5 -14.5V18a14.5 14.5 0 0 1 14.5 -14.5Z" fill="url(#device_bluetooth-a)"/>
+<path d="M23.5 3.5H24.5a14.5 14.5 0 0 1 14.5 14.5V29a14.5 14.5 0 0 1 -14.5 14.5H23.5a14.5 14.5 0 0 1 -14.5 -14.5V18a14.5 14.5 0 0 1 14.5 -14.5Z" fill="none" stroke="palette:blue.950" stroke-width="0.8" stroke-opacity=".28"/>
+<path d="M16.6 16.4L31 30.6L23.8 37V10L31 16.4L16.6 30.6" fill="none" stroke="palette:paper.white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

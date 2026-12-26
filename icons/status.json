@@ -224,7 +224,22 @@
     "requested_by": [],
     "status": "hand-authored"
   },
+  "device_battery": {
+    "category": "system",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "device_bluetooth": {
+    "category": "system",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
   "device_camera": {
+    "category": "system",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "device_gamepad": {
     "category": "system",
     "requested_by": [],
     "status": "hand-authored"
@@ -234,7 +249,17 @@
     "requested_by": [],
     "status": "hand-authored"
   },
+  "device_headphones": {
+    "category": "system",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
   "device_keyboard": {
+    "category": "system",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "device_laptop": {
     "category": "system",
     "requested_by": [],
     "status": "hand-authored"
@@ -244,12 +269,47 @@
     "requested_by": [],
     "status": "hand-authored"
   },
+  "device_media_server": {
+    "category": "system",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "device_memory_card": {
+    "category": "system",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "device_microphone": {
+    "category": "system",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "device_monitor": {
+    "category": "system",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
   "device_mouse": {
     "category": "system",
     "requested_by": [],
     "status": "hand-authored"
   },
+  "device_phone": {
+    "category": "system",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "device_phone_storage": {
+    "category": "system",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
   "device_printer": {
+    "category": "system",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "device_router": {
     "category": "system",
     "requested_by": [],
     "status": "hand-authored"
@@ -260,6 +320,21 @@
     "status": "hand-authored"
   },
   "device_speakers": {
+    "category": "system",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "device_tablet": {
+    "category": "system",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "device_television": {
+    "category": "system",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "device_watch": {
     "category": "system",
     "requested_by": [],
     "status": "hand-authored"
@@ -479,10 +554,20 @@
     "requested_by": [],
     "status": "hand-authored"
   },
+  "folder_archives": {
+    "category": "folder",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
   "folder_closed": {
     "category": "folder",
     "requested_by": [],
     "status": "generated"
+  },
+  "folder_code": {
+    "category": "folder",
+    "requested_by": [],
+    "status": "hand-authored"
   },
   "folder_desktop": {
     "category": "folder",
@@ -499,12 +584,22 @@
     "requested_by": [],
     "status": "generated"
   },
+  "folder_favorites": {
+    "category": "folder",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
   "folder_fonts": {
     "category": "folder",
     "requested_by": [
       "impossible-os"
     ],
     "status": "generated"
+  },
+  "folder_games": {
+    "category": "folder",
+    "requested_by": [],
+    "status": "hand-authored"
   },
   "folder_libraries": {
     "category": "folder",
@@ -526,7 +621,17 @@
     "requested_by": [],
     "status": "generated"
   },
+  "folder_projects": {
+    "category": "folder",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
   "folder_screenshots": {
+    "category": "folder",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
+  "folder_shared": {
     "category": "folder",
     "requested_by": [],
     "status": "hand-authored"

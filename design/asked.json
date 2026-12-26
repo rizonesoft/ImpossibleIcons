@@ -30,13 +30,28 @@
   {
    "why": "Each kind of device and drive is shown by a file manager and a device manager as soon as one is plugged in.",
    "icons": [
+    "device_battery",
+    "device_bluetooth",
     "device_camera",
+    "device_gamepad",
     "device_generic",
+    "device_headphones",
     "device_keyboard",
+    "device_laptop",
+    "device_media_server",
+    "device_memory_card",
+    "device_microphone",
+    "device_monitor",
     "device_mouse",
+    "device_phone",
+    "device_phone_storage",
     "device_printer",
+    "device_router",
     "device_scanner",
     "device_speakers",
+    "device_tablet",
+    "device_television",
+    "device_watch",
     "drive_fixed",
     "drive_network",
     "drive_optical"
@@ -126,6 +141,17 @@
     "fonts",
     "store",
     "widgets"
+   ]
+  },
+  {
+   "why": "People give a folder of their own a look, and a file manager offers these for it.",
+   "icons": [
+    "folder_archives",
+    "folder_code",
+    "folder_favorites",
+    "folder_games",
+    "folder_projects",
+    "folder_shared"
    ]
   }
  ]

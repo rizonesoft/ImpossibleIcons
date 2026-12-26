@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="folder_games-24-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:manila.back.top"/><stop offset="1" stop-color="palette:manila.back.bottom"/></linearGradient><linearGradient id="folder_games-24-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:manila.front.top"/><stop offset="1" stop-color="palette:manila.front.bottom"/></linearGradient></defs>
+<path d="M2 18V12Q2 10 4 10H18L20 12H44Q46 12 46 13V18Z" fill="url(#folder_games-24-g1)"/>
+<path d="M4 14H44V18H4Z" fill="palette:manila.reflected"/>
+<path d="M3.0 16.0H45.0a1.0 1.0 0 0 1 1.0 1.0V39.0a1.0 1.0 0 0 1-1.0 1.0H3.0a1.0 1.0 0 0 1-1.0-1.0V17.0a1.0 1.0 0 0 1 1.0-1.0Z" fill="url(#folder_games-24-g2)"/>
+<path d="M2.0 16.0H46.0V18.0H2.0Z" fill="palette:accent.amber" fill-opacity="1.0"/>
+<path d="M16 22H32L36 26V36H32L28 32H20L16 36H12V26Z" fill="palette:blue.700"/>
+<path d="M16 24H18V26H20V28H18V30H16V28H14V26H16Z" fill="palette:paper.white"/>
+<rect x="30" y="26" width="2" height="2" fill="palette:paper.white"/>
+<rect x="28" y="28" width="2" height="2" fill="palette:paper.white"/>
+</svg>

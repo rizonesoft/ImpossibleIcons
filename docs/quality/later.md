@@ -10,18 +10,160 @@
 
 26 December 2026, after a second test with an outside reader (D01 T01 §7). The e-book, the presentation and the log are drawn again at 16 px. I inspected each at actual size and enlarged on #F3F3F3 and #202020.
 
-Measurement SHA-256 `7c2b422e96a1b75cba1f0e79fd64ae5cad51b264ccc119c5ed780aa98ba8cd05`
+26 December 2026 inspection (D01 T01 §8). Fifteen devices and six folders. I inspected each at all ten sizes on #F3F3F3 and #202020, the small ones enlarged too, beside the devices and folders that were there before. The foot of the microphone and the radio sign of the router were too dark on #202020 and are lighter now, and the heads of the two people are round at 16, 20 and 24 px.
 
-- folder_fonts | 16 px | light pass | dark pass | one capital A with an open counter and two feet on the baseline
-- folder_fonts | 20 px | light pass | dark pass | Aa, soft at the diagonals, both letters apart
-- folder_fonts | 24 px | light pass | dark pass | Aa on whole pixels, the bowl of the small a is open
-- folder_fonts | 32 px | light pass | dark pass | Aa clear of the front edge, counters open
-- folder_fonts | 48 px | light pass | dark pass | Aa with even stems, one unit between the letters
-- folder_fonts | 64 px | light pass | dark pass | smooth diagonals, the blue darkens to the baseline
-- folder_fonts | 72 px | light pass | dark pass | smooth diagonals, the letters stay apart
-- folder_fonts | 96 px | light pass | dark pass | round bowl on the small a, folder edges even
-- folder_fonts | 128 px | light pass | dark pass | round bowl on the small a, clean joins at the crossbar
-- folder_fonts | 256 px | light pass | dark pass | clean outlines, the letters stand centred on the front
+Measurement SHA-256 `056e1c72504bab9c06788042029ec0fa6c8c34069dd9c4535acd4204748b8e9c`
+
+- device_battery | 16 px | light pass | dark pass | dark green charge in a dark cell
+- device_battery | 20 px | light pass | dark pass | charge in light green, pole at the right
+- device_battery | 24 px | light pass | dark pass | case with cut corners
+- device_battery | 32 px | light pass | dark pass | round case, pole clear
+- device_battery | 48 px | light pass | dark pass | gap round the charge even
+- device_battery | 64 px | light pass | dark pass | case lit at its upper edge
+- device_battery | 72 px | light pass | dark pass | pole centred
+- device_battery | 96 px | light pass | dark pass | charge with slightly round corners
+- device_battery | 128 px | light pass | dark pass | dark cell even all round
+- device_battery | 256 px | light pass | dark pass | clean case and pole
+- device_bluetooth | 16 px | light pass | dark pass | rune in white blocks, crossing in the middle
+- device_bluetooth | 20 px | light pass | dark pass | inner corners open
+- device_bluetooth | 24 px | light pass | dark pass | arms soft at their ends
+- device_bluetooth | 32 px | light pass | dark pass | rune sharp
+- device_bluetooth | 48 px | light pass | dark pass | both triangles open
+- device_bluetooth | 64 px | light pass | dark pass | arms of one length
+- device_bluetooth | 72 px | light pass | dark pass | rune centred
+- device_bluetooth | 96 px | light pass | dark pass | plate with an even rim
+- device_bluetooth | 128 px | light pass | dark pass | ends of the rune round
+- device_bluetooth | 256 px | light pass | dark pass | clean rune, smooth plate
+- device_gamepad | 16 px | light pass | dark pass | dark cross, blue and red button, pale body on light
+- device_gamepad | 20 px | light pass | dark pass | four buttons, grips apart
+- device_gamepad | 24 px | light pass | dark pass | grey rim round the body
+- device_gamepad | 32 px | light pass | dark pass | cross clear, buttons as dots
+- device_gamepad | 48 px | light pass | dark pass | two blue sticks below
+- device_gamepad | 64 px | light pass | dark pass | buttons round and apart
+- device_gamepad | 72 px | light pass | dark pass | grips of one length
+- device_gamepad | 96 px | light pass | dark pass | cross with even arms
+- device_gamepad | 128 px | light pass | dark pass | rim thin on light, bright on dark
+- device_gamepad | 256 px | light pass | dark pass | clean curve between the grips
+- device_headphones | 16 px | light pass | dark pass | square band, blue cups, dark pads
+- device_headphones | 20 px | light pass | dark pass | round band, pads one pixel wide
+- device_headphones | 24 px | light pass | dark pass | band smooth in steps of one
+- device_headphones | 32 px | light pass | dark pass | pads apart from the band
+- device_headphones | 48 px | light pass | dark pass | pale line in the band visible
+- device_headphones | 64 px | light pass | dark pass | cups with round corners
+- device_headphones | 72 px | light pass | dark pass | cups level with one another
+- device_headphones | 96 px | light pass | dark pass | pads darker towards the foot
+- device_headphones | 128 px | light pass | dark pass | band of even width
+- device_headphones | 256 px | light pass | dark pass | clean arc, even cups
+- device_laptop | 16 px | light pass | dark pass | blue screen over a pale base with a notch
+- device_laptop | 20 px | light pass | dark pass | base two rows, notch in the middle
+- device_laptop | 24 px | light pass | dark pass | base wider than the lid on both sides
+- device_laptop | 32 px | light pass | dark pass | notch visible, base thin
+- device_laptop | 48 px | light pass | dark pass | foot of the base round
+- device_laptop | 64 px | light pass | dark pass | wave on the screen smooth
+- device_laptop | 72 px | light pass | dark pass | lid centred over the base
+- device_laptop | 96 px | light pass | dark pass | lit edge on the lid clean
+- device_laptop | 128 px | light pass | dark pass | notch with round corners
+- device_laptop | 256 px | light pass | dark pass | clean base, even frame
+- device_media_server | 16 px | light pass | dark pass | three units with a green light, purple disc
+- device_media_server | 20 px | light pass | dark pass | disc clear, arrow white
+- device_media_server | 24 px | light pass | dark pass | units apart, disc over the lowest
+- device_media_server | 32 px | light pass | dark pass | green light and slot in each unit
+- device_media_server | 48 px | light pass | dark pass | disc clear of the upper two units
+- device_media_server | 64 px | light pass | dark pass | arrow with round corners
+- device_media_server | 72 px | light pass | dark pass | units of one height
+- device_media_server | 96 px | light pass | dark pass | gaps between the units even
+- device_media_server | 128 px | light pass | dark pass | rim thin and clear on dark
+- device_media_server | 256 px | light pass | dark pass | clean disc, even units
+- device_memory_card | 16 px | light pass | dark pass | three yellow contacts, white label
+- device_memory_card | 20 px | light pass | dark pass | four contacts, three lines
+- device_memory_card | 24 px | light pass | dark pass | cut corner in steps of one
+- device_memory_card | 32 px | light pass | dark pass | contacts apart, label with lines
+- device_memory_card | 48 px | light pass | dark pass | label clear, first line blue
+- device_memory_card | 64 px | light pass | dark pass | contacts of one length
+- device_memory_card | 72 px | light pass | dark pass | cut corner straight
+- device_memory_card | 96 px | light pass | dark pass | lit edge at the top
+- device_memory_card | 128 px | light pass | dark pass | lines get shorter downwards
+- device_memory_card | 256 px | light pass | dark pass | clean cut, even contacts
+- device_microphone | 16 px | light pass | dark pass | pale head on a blue body, foot below
+- device_microphone | 20 px | light pass | dark pass | one slot in the head, holder curved
+- device_microphone | 24 px | light pass | dark pass | two slots in the head
+- device_microphone | 32 px | light pass | dark pass | white line between head and body
+- device_microphone | 48 px | light pass | dark pass | both slots clear
+- device_microphone | 64 px | light pass | dark pass | holder with round ends
+- device_microphone | 72 px | light pass | dark pass | foot as grey as the holder, clear on dark
+- device_microphone | 96 px | light pass | dark pass | stem centred
+- device_microphone | 128 px | light pass | dark pass | even gap between body and holder
+- device_microphone | 256 px | light pass | dark pass | clean arc, soft head
+- device_monitor | 16 px | light pass | dark pass | five bars, foot in two rows
+- device_monitor | 20 px | light pass | dark pass | bars of nearly one width, foot pale
+- device_monitor | 24 px | light pass | dark pass | bars even, foot apart from the frame
+- device_monitor | 32 px | light pass | dark pass | colours clear, thin foot
+- device_monitor | 48 px | light pass | dark pass | foot with round ends
+- device_monitor | 64 px | light pass | dark pass | bars of one width
+- device_monitor | 72 px | light pass | dark pass | neck narrower than the foot
+- device_monitor | 96 px | light pass | dark pass | dark rim even round the bars
+- device_monitor | 128 px | light pass | dark pass | lit edge clean
+- device_monitor | 256 px | light pass | dark pass | sharp bars, soft foot
+- device_phone | 16 px | light pass | dark pass | grey frame, blue screen, one pale key
+- device_phone | 20 px | light pass | dark pass | two shades on the screen, bar at the foot
+- device_phone | 24 px | light pass | dark pass | screen with a lighter lower half
+- device_phone | 32 px | light pass | dark pass | round corners, slot at the top visible
+- device_phone | 48 px | light pass | dark pass | slot and bar both clear
+- device_phone | 64 px | light pass | dark pass | wave across the screen smooth
+- device_phone | 72 px | light pass | dark pass | frame of even width
+- device_phone | 96 px | light pass | dark pass | lit edge at the top thin and clean
+- device_phone | 128 px | light pass | dark pass | slot centred, bar centred
+- device_phone | 256 px | light pass | dark pass | clean wave, even corners all round
+- device_phone_storage | 16 px | light pass | dark pass | drive with a dark line above it, green light
+- device_phone_storage | 20 px | light pass | dark pass | phone behind, slot in the drive
+- device_phone_storage | 24 px | light pass | dark pass | two shades on the screen
+- device_phone_storage | 32 px | light pass | dark pass | drive clear of the frame
+- device_phone_storage | 48 px | light pass | dark pass | slot and green light clear
+- device_phone_storage | 64 px | light pass | dark pass | drive over the lower right of the phone
+- device_phone_storage | 72 px | light pass | dark pass | green light round
+- device_phone_storage | 96 px | light pass | dark pass | frame clear on dark
+- device_phone_storage | 128 px | light pass | dark pass | slot centred in the drive
+- device_phone_storage | 256 px | light pass | dark pass | clean drive, even phone
+- device_router | 16 px | light pass | dark pass | one arc and a dot between the aerials
+- device_router | 20 px | light pass | dark pass | arc and dot light blue, two green lights
+- device_router | 24 px | light pass | dark pass | two arcs, the inner one soft
+- device_router | 32 px | light pass | dark pass | two arcs and a dot
+- device_router | 48 px | light pass | dark pass | three lights and a slot
+- device_router | 64 px | light pass | dark pass | arcs with round ends
+- device_router | 72 px | light pass | dark pass | aerials straight and of one height
+- device_router | 96 px | light pass | dark pass | dot dark blue, still clear on dark
+- device_router | 128 px | light pass | dark pass | lights even in size
+- device_router | 256 px | light pass | dark pass | clean arcs, even box
+- device_tablet | 16 px | light pass | dark pass | frame and pen apart, blue band on the pen
+- device_tablet | 20 px | light pass | dark pass | pen pale, band in one row
+- device_tablet | 24 px | light pass | dark pass | pen ends in a point
+- device_tablet | 32 px | light pass | dark pass | pen thin but whole
+- device_tablet | 48 px | light pass | dark pass | band on the pen clear
+- device_tablet | 64 px | light pass | dark pass | point of the pen sharp
+- device_tablet | 72 px | light pass | dark pass | even gap between frame and pen
+- device_tablet | 96 px | light pass | dark pass | pen lighter on its left side
+- device_tablet | 128 px | light pass | dark pass | wave smooth, frame even
+- device_tablet | 256 px | light pass | dark pass | clean point and band
+- device_television | 16 px | light pass | dark pass | white arrow on blue, two square feet
+- device_television | 20 px | light pass | dark pass | legs in two steps
+- device_television | 24 px | light pass | dark pass | legs spread to the outside
+- device_television | 32 px | light pass | dark pass | arrow sharp, legs slanted
+- device_television | 48 px | light pass | dark pass | red light under the screen visible
+- device_television | 64 px | light pass | dark pass | wave behind the arrow soft
+- device_television | 72 px | light pass | dark pass | legs of one length
+- device_television | 96 px | light pass | dark pass | legs clear on dark
+- device_television | 128 px | light pass | dark pass | arrow centred
+- device_television | 256 px | light pass | dark pass | clean arrow, even frame
+- device_watch | 16 px | light pass | dark pass | white hands as an L, strap in two shades
+- device_watch | 20 px | light pass | dark pass | case pale with cut corners
+- device_watch | 24 px | light pass | dark pass | crown at the right visible
+- device_watch | 32 px | light pass | dark pass | hands slanted, crown clear
+- device_watch | 48 px | light pass | dark pass | orange dot where the hands meet
+- device_watch | 64 px | light pass | dark pass | strap narrows to its ends
+- device_watch | 72 px | light pass | dark pass | crown centred
+- device_watch | 96 px | light pass | dark pass | case of even width
+- device_watch | 128 px | light pass | dark pass | hands with round ends
+- device_watch | 256 px | light pass | dark pass | clean face, dot in the middle
 - file_3d | 16 px | light pass | dark pass | three blues, the lower corners soft
 - file_3d | 20 px | light pass | dark pass | the top face is one light row over two blues
 - file_3d | 24 px | light pass | dark pass | three faces apart, slanted edges in steps of two
@@ -212,3 +354,73 @@ Measurement SHA-256 `7c2b422e96a1b75cba1f0e79fd64ae5cad51b264ccc119c5ed780aa98ba
 - file_web | 96 px | light pass | dark pass | lines end at the edge
 - file_web | 128 px | light pass | dark pass | meridian smooth
 - file_web | 256 px | light pass | dark pass | clean circle, even lines
+- folder_archives | 16 px | light pass | dark pass | wide lid over a box, white grip
+- folder_archives | 20 px | light pass | dark pass | gap below the lid clear
+- folder_archives | 24 px | light pass | dark pass | grip two pixels high
+- folder_archives | 32 px | light pass | dark pass | lid wider than the box
+- folder_archives | 48 px | light pass | dark pass | grip with round ends
+- folder_archives | 64 px | light pass | dark pass | box centred under the lid
+- folder_archives | 72 px | light pass | dark pass | even gap below the lid
+- folder_archives | 96 px | light pass | dark pass | foot of the box round
+- folder_archives | 128 px | light pass | dark pass | lid of even height
+- folder_archives | 256 px | light pass | dark pass | clean box and grip
+- folder_code | 16 px | light pass | dark pass | two brackets in single pixels
+- folder_code | 20 px | light pass | dark pass | brackets in steps, wide gap
+- folder_code | 24 px | light pass | dark pass | brackets two pixels wide
+- folder_code | 32 px | light pass | dark pass | slash between them thin
+- folder_code | 48 px | light pass | dark pass | slash and brackets clear
+- folder_code | 64 px | light pass | dark pass | slash leans to the right
+- folder_code | 72 px | light pass | dark pass | brackets of one height
+- folder_code | 96 px | light pass | dark pass | even gaps beside the slash
+- folder_code | 128 px | light pass | dark pass | round ends
+- folder_code | 256 px | light pass | dark pass | clean lines
+- folder_favorites | 16 px | light pass | dark pass | star with five points, feet soft
+- folder_favorites | 20 px | light pass | dark pass | arms two pixels wide
+- folder_favorites | 24 px | light pass | dark pass | upper point one step sharp
+- folder_favorites | 32 px | light pass | dark pass | points clear
+- folder_favorites | 48 px | light pass | dark pass | star centred
+- folder_favorites | 64 px | light pass | dark pass | rim visible
+- folder_favorites | 72 px | light pass | dark pass | points even all round
+- folder_favorites | 96 px | light pass | dark pass | feet of one length
+- folder_favorites | 128 px | light pass | dark pass | rim of even width
+- folder_favorites | 256 px | light pass | dark pass | clean points
+- folder_fonts | 16 px | light pass | dark pass | one capital A with an open counter and two feet on the baseline
+- folder_fonts | 20 px | light pass | dark pass | Aa, soft at the diagonals, both letters apart
+- folder_fonts | 24 px | light pass | dark pass | Aa on whole pixels, the bowl of the small a is open
+- folder_fonts | 32 px | light pass | dark pass | Aa clear of the front edge, counters open
+- folder_fonts | 48 px | light pass | dark pass | Aa with even stems, one unit between the letters
+- folder_fonts | 64 px | light pass | dark pass | smooth diagonals, the blue darkens to the baseline
+- folder_fonts | 72 px | light pass | dark pass | smooth diagonals, the letters stay apart
+- folder_fonts | 96 px | light pass | dark pass | round bowl on the small a, folder edges even
+- folder_fonts | 128 px | light pass | dark pass | round bowl on the small a, clean joins at the crossbar
+- folder_fonts | 256 px | light pass | dark pass | clean outlines, the letters stand centred on the front
+- folder_games | 16 px | light pass | dark pass | blue body, white bar and dot
+- folder_games | 20 px | light pass | dark pass | white cross, grips apart
+- folder_games | 24 px | light pass | dark pass | two dots at the right
+- folder_games | 32 px | light pass | dark pass | cross and dots clear
+- folder_games | 48 px | light pass | dark pass | grips round
+- folder_games | 64 px | light pass | dark pass | dots of one size
+- folder_games | 72 px | light pass | dark pass | controller centred on the folder
+- folder_games | 96 px | light pass | dark pass | cross with even arms
+- folder_games | 128 px | light pass | dark pass | gap between the grips smooth
+- folder_games | 256 px | light pass | dark pass | clean curves
+- folder_projects | 16 px | light pass | dark pass | line at the left with three steps
+- folder_projects | 20 px | light pass | dark pass | three bars, each further right
+- folder_projects | 24 px | light pass | dark pass | bars two rows high
+- folder_projects | 32 px | light pass | dark pass | bars with round ends
+- folder_projects | 48 px | light pass | dark pass | gaps between the bars even
+- folder_projects | 64 px | light pass | dark pass | each bar begins under the one before
+- folder_projects | 72 px | light pass | dark pass | bars centred on the folder
+- folder_projects | 96 px | light pass | dark pass | blue clear on the yellow
+- folder_projects | 128 px | light pass | dark pass | bars of one height
+- folder_projects | 256 px | light pass | dark pass | clean round ends
+- folder_shared | 16 px | light pass | dark pass | two heads, soft, over two shoulders
+- folder_shared | 20 px | light pass | dark pass | heads round, one larger
+- folder_shared | 24 px | light pass | dark pass | gap between the two clear
+- folder_shared | 32 px | light pass | dark pass | second person behind the first
+- folder_shared | 48 px | light pass | dark pass | heads round and apart from the shoulders
+- folder_shared | 64 px | light pass | dark pass | shoulders even
+- folder_shared | 72 px | light pass | dark pass | people centred on the folder
+- folder_shared | 96 px | light pass | dark pass | second one a little smaller
+- folder_shared | 128 px | light pass | dark pass | gap follows the shoulder
+- folder_shared | 256 px | light pass | dark pass | clean circles and curves

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="device_headphones-20-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.700" /><stop offset="1" stop-color="palette:neutral.900" /></linearGradient><linearGradient id="device_headphones-20-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.400" /><stop offset="1" stop-color="palette:blue.750" /></linearGradient></defs>
+<path d="M7.2 26.4L7.2 20.16C7.2 10.56 14.4 4.8 24 4.8C33.6 4.8 40.8 10.56 40.8 20.16L40.8 26.4L38.4 26.4L38.4 20.16C38.4 12.48 30.3 8.64 24 8.64C17.7 8.64 9.6 12.48 9.6 20.16L9.6 26.4Z" fill="palette:neutral.724" />
+<path d="M7.2 24L12 24C13.325 24 14.4 25.075 14.4 26.4L14.4 40.8C14.4 42.125 13.325 43.2 12 43.2L7.2 43.2C5.875 43.2 4.8 42.125 4.8 40.8L4.8 26.4C4.8 25.075 5.875 24 7.2 24Z" fill="url(#device_headphones-20-b)" />
+<path d="M36 24L40.8 24C42.125 24 43.2 25.075 43.2 26.4L43.2 40.8C43.2 42.125 42.125 43.2 40.8 43.2L36 43.2C34.675 43.2 33.6 42.125 33.6 40.8L33.6 26.4C33.6 25.075 34.675 24 36 24Z" fill="url(#device_headphones-20-b)" />
+<path d="M14.4 26.4L16.8 26.4L16.8 40.8L14.4 40.8L14.4 26.4Z" fill="url(#device_headphones-20-a)" />
+<path d="M31.2 26.4L33.6 26.4L33.6 40.8L31.2 40.8L31.2 26.4Z" fill="url(#device_headphones-20-a)" />
+</svg>

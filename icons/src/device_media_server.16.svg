@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="device_media_server-16-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:terminal.slate.top"/><stop offset="1" stop-color="palette:terminal.slate.bottom"/></linearGradient></defs>
+<rect x="3" y="3" width="33" height="9" fill="url(#device_media_server-16-a)"/>
+<rect x="4.5" y="4.5" width="30" height="6" fill="none" stroke="palette:neutral.580" stroke-opacity=".6" stroke-width="3"/>
+<rect x="6" y="6" width="3" height="3" fill="palette:accent.green.light"/>
+<rect x="12" y="6" width="9" height="3" fill="palette:neutral.580"/>
+<rect x="3" y="15" width="33" height="9" fill="url(#device_media_server-16-a)"/>
+<rect x="4.5" y="16.5" width="30" height="6" fill="none" stroke="palette:neutral.580" stroke-opacity=".6" stroke-width="3"/>
+<rect x="6" y="18" width="3" height="3" fill="palette:accent.green.light"/>
+<rect x="12" y="18" width="9" height="3" fill="palette:neutral.580"/>
+<rect x="3" y="27" width="33" height="9" fill="url(#device_media_server-16-a)"/>
+<rect x="4.5" y="28.5" width="30" height="6" fill="none" stroke="palette:neutral.580" stroke-opacity=".6" stroke-width="3"/>
+<rect x="6" y="30" width="3" height="3" fill="palette:accent.green.light"/>
+<rect x="12" y="30" width="9" height="3" fill="palette:neutral.580"/>
+<circle cx="34.5" cy="34.5" r="10.5" fill="palette:accent.purple.dark"/>
+<path d="M30 27V42L41 34.5Z" fill="palette:paper.white"/>
+</svg>

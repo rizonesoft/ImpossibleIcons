@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "device_camera",
-    "light": "app_calculator"
+    "dark": "device_phone",
+    "light": "device_phone"
   },
   "judged": {
     "cohesion": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "device_speakers",
-  "sheet_pixels": "32dd7695196c5692cefb1a8230464a3e9294afe9fe11117ffa3c000355ff5fe3",
+  "sheet_pixels": "ac3e95c27440feffe31267e78e1f71636739fcc6fd032dfae1adc8a1214569d3",
   "sources": {
     "icons/src/device_speakers.16.svg": "3d895cfd79554bd26ae43e43f390a81cab3ae940576d515e3c550edb6540f9ec",
     "icons/src/device_speakers.20.svg": "ddeeabd31fdfa2fd8cd4dc3b375864a6b9b0bc21ef6e86021ffde2300d6a41bc",

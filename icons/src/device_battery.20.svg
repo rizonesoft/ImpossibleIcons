@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="device_battery-20-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.080" /><stop offset="1" stop-color="palette:neutral.436" /></linearGradient><linearGradient id="device_battery-20-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:accent.green.light" /><stop offset="1" stop-color="palette:accent.green.dark" /></linearGradient></defs>
+<path d="M43.2 19.2L45.6 19.2L45.6 28.8L43.2 28.8L43.2 19.2Z" fill="palette:neutral.580" />
+<path d="M6 12L39.6 12C41.588 12 43.2 12.806 43.2 13.8L43.2 34.2C43.2 35.194 41.588 36 39.6 36L6 36C4.012 36 2.4 35.194 2.4 34.2L2.4 13.8C2.4 12.806 4.012 12 6 12Z" fill="url(#device_battery-20-a)" />
+<path d="M7.2 14.4L38.4 14.4L38.4 33.6L7.2 33.6L7.2 14.4Z" fill="palette:terminal.slate.top" />
+<path d="M9.6 16.8L28.8 16.8L28.8 31.2L9.6 31.2L9.6 16.8Z" fill="url(#device_battery-20-b)" />
+</svg>

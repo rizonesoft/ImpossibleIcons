@@ -82,15 +82,36 @@
   "source": "2dd7a19a756abe2a15766c232ceb0878db9fb03b31edba09a678bf22220d944c",
   "drawing": "e0b43c28123dac71908617a41b3273ccdb675e36c92579ee4a856ba51dcd3ec8"
  },
+ "device_battery": {
+  "from": "24",
+  "source": "1685612705d2c17f80b07e28458a275d0e70e9b7cc067304a0efe07ec94279b0",
+  "drawing": "0bf79a29ad16682fb6bfaea1b6a7335232f523108b5bca5a982f79c2d1f385d3"
+ },
+ "device_bluetooth": {
+  "from": "16",
+  "source": "94a50703f7cafd2d789fef55fdbfd1c153af2276ba15db8ac141fe3203085402",
+  "drawing": "047a1d5fd5301ea75b47361597cdcbc7bb892571bc93d2bd41ae6ea1cac0317d",
+  "why": "The sign is two pixels wide in the drawing for 24 and would lie between two pixels of 20."
+ },
  "device_camera": {
   "from": "24",
   "source": "362b1d59767d56ffad72e82d16b7f44c321037a30a14c118bfc207584b49a8a1",
   "drawing": "c0140ae42b868220e21b3505977b8d1c268eb02e462addc6e501bddc95bf807d"
  },
+ "device_gamepad": {
+  "from": "24",
+  "source": "10c0d51cb61627e42ed342be6ef1a2af28468a187993fc74dddf4387cc181de2",
+  "drawing": "9e6647450d920d4288cb87cde6533de59f9be6456d94b4a9f2f4cf7239cd457c"
+ },
  "device_generic": {
   "from": "24",
   "source": "b6c0bc3dc1b7ae3d1d67b491a9b393a0a30116cb995f1179065a769891fb7a0d",
   "drawing": "aa230cc63875b693adbbef7320e6a8c49cec67c8e002ad9ac8017e6d19efc50e"
+ },
+ "device_headphones": {
+  "from": "24",
+  "source": "fa226be0208f35e84a1ad02c5e3a645e028e31ed327bcb869f1c44fd4d0375f7",
+  "drawing": "9c3f8a112d6f2ed2ff3e5ebf8667336a08f3344eedaab2ccbdc42ab203f2cad6"
  },
  "device_keyboard": {
   "from": "hand",
@@ -98,22 +119,66 @@
   "drawing": "a0ea8eb2ea7e65b9816d8f5e7600e03597bd909e95eece7fbb99363a413b64e5",
   "why": "The keys of its 24 are more than 20 pixels hold, and those of its 16 get unequal gaps."
  },
+ "device_laptop": {
+  "from": "24",
+  "source": "d70e1a890cb807a590c02ecbd407774ad0cdd5e83b73c409b534b16d3ee348e2",
+  "drawing": "6d832aad2745ab4db188f2506df776ccf3f0d61d04ff029451a9ed2acdd481c1"
+ },
  "device_manager": {
   "from": "hand",
   "source": "a9e9d327468f8708edf0a27f2fbac1f16206f1e8201c77c5a39e06d1299d9c60",
   "drawing": "7253a52b88e0ef7a35a10247e4f626c6ffc5ae33f24175958e68f43fd5ee359f",
   "why": "The square lies in the middle of the chip, and the chip is as high as it is wide; the lines of its 24 do not hold that in 20 pixels."
  },
+ "device_media_server": {
+  "from": "16",
+  "source": "2d04ff568e7a0d627fbe51b1858e9894e59c230ae1c78f8be6e2419313b35f75",
+  "drawing": "ccf80f8edb6e57b79fe74927ff99f40683c96c6a7f07aa532f93b3f3b11db709",
+  "why": "Three drives with their lamps and lines do not fit evenly between the rows of 20 pixels."
+ },
+ "device_memory_card": {
+  "from": "24",
+  "source": "c9c8e004466a673a34d64a97a2368d3815d5eb7b859c3dafbbfbee85a3e26431",
+  "drawing": "84832c0f6368a9cc47fd24d83d27e351aab8d157e4cca561d64cb5976ff0fd6a"
+ },
+ "device_microphone": {
+  "from": "hand",
+  "source": "2a738c67cf9396e76da671f00b0a97fecd42b917b1b3408315909caf7a04b359",
+  "drawing": "9898b6157544218d77bf0007d65723eb2c714cbd40057e0bf2f7116fd169f4af",
+  "why": "Between the head and its holder there is one pixel, and neither the 24 nor the 16 keeps the head taller than wide at this size."
+ },
+ "device_monitor": {
+  "from": "24",
+  "source": "8e380e1735715d6ea2b2b5e6d89c8baae1bf38612229d8ff83634c8592eb4f91",
+  "drawing": "f17aacac7d8bc6e7cc5f57ae515aa97662d3811fc3bc65a74b4ec1a79f380fde"
+ },
  "device_mouse": {
   "from": "24",
   "source": "c410bdcf53f14202bfb481cbfd4c59b587c12be65e68225d126a2236f0d71754",
   "drawing": "4a151248a111c7bd5064b070276f69f501dba047b7d762f818795e78e100f9cb"
+ },
+ "device_phone": {
+  "from": "24",
+  "source": "3c2f598d56f989936d4bff030e57239e79a16c44e0d72c38ae60618d84f26962",
+  "drawing": "48b84f6f98be410cfeb391a9277d35a88281641cc2de1fcde68c41bb9024a0b2"
+ },
+ "device_phone_storage": {
+  "from": "16",
+  "source": "d5db718fd3e814393d66147343345b9c276ddac3153208e112d5f9d100c3abb5",
+  "drawing": "f8023b611280d1c8e8a5753c30246141bc4b4214deb1a466dcb786bd92e496f4",
+  "why": "The drive in front of the phone and the lines on it do not fit evenly between the rows of 20 pixels."
  },
  "device_printer": {
   "from": "hand",
   "source": "ce06774206ed8d4a745e7607f6995a3f8b9bd1341e8759fde7a4e1b07fcaf4e1",
   "drawing": "ab125177d19c3114b85e8c410fcb638cbd114d8d0cbf29916e6ecfe3894489ff",
   "why": "As its 24, but the slot is one pixel further from the first line on the paper than the two lines are from each other."
+ },
+ "device_router": {
+  "from": "16",
+  "source": "63d4005c4e0b9fb6c07b4e491a6ce7b83bae0159446b355318b434249aff592d",
+  "drawing": "5d41b76037e3d0690753756f719499e2c037b5f1558fe3d2a0d355b905c8a1db",
+  "why": "Its three lamps and two aerials do not fit between the pixels of 20 beside each other, and the drawing for 16 has two lamps."
  },
  "device_scanner": {
   "from": "24",
@@ -124,6 +189,21 @@
   "from": "24",
   "source": "7aadbe192ac601277c573dfc3b480ccce8f9563d81b5d71cf9ffd2047becca3f",
   "drawing": "ddeeabd31fdfa2fd8cd4dc3b375864a6b9b0bc21ef6e86021ffde2300d6a41bc"
+ },
+ "device_tablet": {
+  "from": "24",
+  "source": "14719a57c385a2fcc8fe1ceac0e8509fbaf2ad9771846acf0b6dfb065f0fab09",
+  "drawing": "83bfa0b2567efea7f88143fe3eca8630a57f6d6e21ceec7d61869b4a5550bfea"
+ },
+ "device_television": {
+  "from": "24",
+  "source": "5c402347a32dcf2f04e6fc15cbbb50a058a38a948b980d7073625e1138c99b38",
+  "drawing": "8d34980e04048edab04c0babf4074488ed726fae3c6b2e50fa8700ae5afabdaf"
+ },
+ "device_watch": {
+  "from": "24",
+  "source": "f2e62417007a650066d50beba466f6769352850e5b16122470a33865da402b79",
+  "drawing": "b47c9d6d50e876877d7eebc9bedec8167b0a597dafdc076f69ba578aafbae08a"
  },
  "disk_management": {
   "from": "24",
@@ -356,10 +436,20 @@
   "source": "dddcc734e9556452795785856fd99731eea010e12287a1887c70ce7b91ded092",
   "drawing": "e64b5bef1d55eceaeee870a85a9e36e0e19bb64333badffea1cf83d7318547a1"
  },
+ "folder_archives": {
+  "from": "24",
+  "source": "98c442df8e4202f3b8018c24ece860ec2cf0e189198ae18ea6fa49ca527191b4",
+  "drawing": "6b0facf11ef0b767a16c8d9f6eb89693b82faf25117999d83399aa5e82ccb580"
+ },
  "folder_closed": {
   "from": "24",
   "source": "ba517a7dc9798e1fef1cf8b4f4cdd58bd758896b190769b3f56160a8fd93c4a7",
   "drawing": "671d4eae38d4572359f99ca9248099dd164a77fcd285311f48eb6f5a03da439a"
+ },
+ "folder_code": {
+  "from": "24",
+  "source": "f602bde73b12c65d117c07bfefff0e23c9e4e0758bad3a63019ae241fc19fc43",
+  "drawing": "471af1c748ca7d7c330fe8f7de8fcd03eb56ddac7b56912b7105bab403ca1408"
  },
  "folder_desktop": {
   "from": "24",
@@ -376,10 +466,20 @@
   "source": "c94ef2df6b30141758a5d16aea5cd26ea649fe1fe5511a03d066b2de0d1de48e",
   "drawing": "abc080a706fd5f695e4bff1a1528af72e987fa29e05576e10381078f67ac9169"
  },
+ "folder_favorites": {
+  "from": "24",
+  "source": "644a78fbf637886b2e759778bf9bb7e4351f466f4ef2bb3e25876a9445fcfeb5",
+  "drawing": "f8a329e6e1ae38b0c18f2fe1662b5a586c36d6f8820c80277bb6fc02e0641d56"
+ },
  "folder_fonts": {
   "from": "24",
   "source": "7aa2efde21ad72c7600dc6cf38987590156cfc2cf2ed628a6c15a43831753287",
   "drawing": "8241ed00f2899353ae4406201f33270d7a80ade60854f51098607bbaa9ef3e10"
+ },
+ "folder_games": {
+  "from": "24",
+  "source": "5e0d98378d1248f2c1548a9de596a9c84d6ab64b38eeb735af0dc371403d8f2d",
+  "drawing": "2c5456df7aa07d8dea88e2adb65bd8408a7a160f191b9ab7a199c5a246371447"
  },
  "folder_libraries": {
   "from": "24",
@@ -401,10 +501,20 @@
   "source": "1da0ed317715b63df7fb7c2c32ae4ae95abdb8a0397366cdf61afbfc6cfffc57",
   "drawing": "43712b45df8d8fc9a07b6fd5a1cf5823681bf557a49c2c143ba3585b77dc78cc"
  },
+ "folder_projects": {
+  "from": "24",
+  "source": "02c345267ed1b74d4455c1d4177693e8c204d66e0453ec1da93c10010be20e2a",
+  "drawing": "f9ae16504e9b45f4c3334539dc55daa91c9d11d847ea5932643b43bfe2f51775"
+ },
  "folder_screenshots": {
   "from": "24",
   "source": "982b6c09525209ef6c875351b8fcd5e97adeb8b573f2ca4d96f289e12c3545db",
   "drawing": "0f24fd5396d97c200f0dbbac0820f0565c2ec8654cb081e9c1c02d4ca50c24a5"
+ },
+ "folder_shared": {
+  "from": "24",
+  "source": "72ecfd27ef68000438f9bb8996195a39f09ebcf14c9e4be6138f04947f671d91",
+  "drawing": "4901be5ff6dd4b8dc2c6dc8773046785dded6c239ae492bda8274b39219c69ad"
  },
  "folder_videos": {
   "from": "24",

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="folder_archives-back" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="palette:manila.back.top"/><stop offset="1" stop-color="palette:manila.back.bottom"/></linearGradient><linearGradient id="folder_archives-front" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="palette:manila.front.top"/><stop offset="1" stop-color="palette:manila.front.bottom"/></linearGradient><linearGradient id="folder_archives-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:folder.glyph.top"/><stop offset="1" stop-color="palette:folder.glyph.bottom"/></linearGradient></defs>
+<path d="M6 8h10.6c.8 0 1.5.3 2.1.9L21.6 12H42c1.1 0 2 .9 2 2v24c0 1.1-.9 2-2 2H6c-1.1 0-2-.9-2-2V10c0-1.1.9-2 2-2z" fill="url(#folder_archives-back)"/>
+<path d="M6 8.5h10.6c.7 0 1.3.3 1.8.8L21.4 12.5" fill="none" stroke="palette:manila.highlight" stroke-opacity=".55"/>
+<rect x="8" y="12.5" width="32" height="8" rx="1" fill="palette:paper.white" fill-opacity=".92"/>
+<path d="M4 17.5c0-1.1.9-2 2-2h36c1.1 0 2 .9 2 2V38c0 1.1-.9 2-2 2H6c-1.1 0-2-.9-2-2z" fill="url(#folder_archives-front)"/>
+<path d="M6 16h36c.8 0 1.5.7 1.5 1.5" fill="none" stroke="palette:manila.paper" stroke-opacity=".9"/>
+<path d="M4.5 17.5V38c0 .8.7 1.5 1.5 1.5h36c.8 0 1.5-.7 1.5-1.5" fill="none" stroke="palette:manila.edge" stroke-opacity=".28"/>
+<rect x="13.6" y="20.4" width="20.8" height="5" rx="1" fill="url(#folder_archives-a)"/>
+<path d="M15 26.6H33V34.5a1.6 1.6 0 0 1-1.6 1.6H16.6a1.6 1.6 0 0 1-1.6-1.6Z" fill="url(#folder_archives-a)"/>
+<rect x="20.6" y="29" width="6.8" height="2" rx="1" fill="palette:paper.white"/>
+</svg>

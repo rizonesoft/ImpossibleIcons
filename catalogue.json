@@ -190,12 +190,39 @@
     "classic"
    ]
   },
+  "device_battery": {
+   "title": "Battery",
+   "category": "devices",
+   "words": [
+    "charge",
+    "energy",
+    "power"
+   ]
+  },
+  "device_bluetooth": {
+   "title": "Bluetooth",
+   "category": "devices",
+   "words": [
+    "pair",
+    "pairing",
+    "wireless"
+   ]
+  },
   "device_camera": {
    "title": "Camera Device",
    "category": "devices",
    "words": [
     "webcam",
     "photo"
+   ]
+  },
+  "device_gamepad": {
+   "title": "Game Controller",
+   "category": "devices",
+   "words": [
+    "gamepad",
+    "joystick",
+    "controller"
    ]
   },
   "device_generic": {
@@ -207,12 +234,30 @@
     "usb"
    ]
   },
+  "device_headphones": {
+   "title": "Headphones",
+   "category": "devices",
+   "words": [
+    "headset",
+    "earphones",
+    "earbuds"
+   ]
+  },
   "device_keyboard": {
    "title": "Keyboard",
    "category": "devices",
    "words": [
     "keys",
     "type"
+   ]
+  },
+  "device_laptop": {
+   "title": "Laptop",
+   "category": "devices",
+   "words": [
+    "notebook",
+    "portable",
+    "netbook"
    ]
   },
   "device_manager": {
@@ -223,6 +268,42 @@
     "drivers"
    ]
   },
+  "device_media_server": {
+   "title": "Media Server",
+   "category": "devices",
+   "words": [
+    "nas",
+    "dlna",
+    "streaming"
+   ]
+  },
+  "device_memory_card": {
+   "title": "Memory Card",
+   "category": "devices",
+   "words": [
+    "sd",
+    "microsd",
+    "flash"
+   ]
+  },
+  "device_microphone": {
+   "title": "Microphone",
+   "category": "devices",
+   "words": [
+    "mic",
+    "podcast",
+    "voice"
+   ]
+  },
+  "device_monitor": {
+   "title": "Monitor",
+   "category": "devices",
+   "words": [
+    "external",
+    "hdmi",
+    "display"
+   ]
+  },
   "device_mouse": {
    "title": "Mouse",
    "category": "devices",
@@ -231,12 +312,39 @@
     "click"
    ]
   },
+  "device_phone": {
+   "title": "Phone",
+   "category": "devices",
+   "words": [
+    "smartphone",
+    "mobile",
+    "cell"
+   ]
+  },
+  "device_phone_storage": {
+   "title": "Phone Storage",
+   "category": "devices",
+   "words": [
+    "android",
+    "mtp",
+    "files"
+   ]
+  },
   "device_printer": {
    "title": "Printer",
    "category": "devices",
    "words": [
     "print",
     "paper"
+   ]
+  },
+  "device_router": {
+   "title": "Router",
+   "category": "devices",
+   "words": [
+    "wifi",
+    "modem",
+    "wireless"
    ]
   },
   "device_scanner": {
@@ -255,6 +363,33 @@
     "sound",
     "audio",
     "loud"
+   ]
+  },
+  "device_tablet": {
+   "title": "Tablet",
+   "category": "devices",
+   "words": [
+    "pad",
+    "touchscreen",
+    "pen"
+   ]
+  },
+  "device_television": {
+   "title": "Television",
+   "category": "devices",
+   "words": [
+    "tv",
+    "telly",
+    "cast"
+   ]
+  },
+  "device_watch": {
+   "title": "Watch",
+   "category": "devices",
+   "words": [
+    "smartwatch",
+    "wristwatch",
+    "wearable"
    ]
   },
   "disk_management": {
@@ -715,11 +850,29 @@
     "globe"
    ]
   },
+  "folder_archives": {
+   "title": "Archives Folder",
+   "category": "folders",
+   "words": [
+    "backups",
+    "zipped",
+    "old"
+   ]
+  },
   "folder_closed": {
    "title": "Folder",
    "category": "folders",
    "words": [
     "directory"
+   ]
+  },
+  "folder_code": {
+   "title": "Code Folder",
+   "category": "folders",
+   "words": [
+    "repository",
+    "development",
+    "source"
    ]
   },
   "folder_desktop": {
@@ -745,12 +898,30 @@
     "internet"
    ]
   },
+  "folder_favorites": {
+   "title": "Favorites Folder",
+   "category": "folders",
+   "words": [
+    "favourites",
+    "starred",
+    "bookmarks"
+   ]
+  },
   "folder_fonts": {
    "title": "Fonts Folder",
    "category": "folders",
    "words": [
     "type",
     "letters"
+   ]
+  },
+  "folder_games": {
+   "title": "Games Folder",
+   "category": "folders",
+   "words": [
+    "saves",
+    "gaming",
+    "play"
    ]
   },
   "folder_libraries": {
@@ -784,12 +955,30 @@
     "images"
    ]
   },
+  "folder_projects": {
+   "title": "Projects Folder",
+   "category": "folders",
+   "words": [
+    "project",
+    "timeline",
+    "plans"
+   ]
+  },
   "folder_screenshots": {
    "title": "Screenshots Folder",
    "category": "folders",
    "words": [
     "capture",
     "screen"
+   ]
+  },
+  "folder_shared": {
+   "title": "Shared Folder",
+   "category": "folders",
+   "words": [
+    "public",
+    "team",
+    "others"
    ]
   },
   "folder_videos": {

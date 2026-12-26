@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="device_media_server-20-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:terminal.slate.top" /><stop offset="1" stop-color="palette:terminal.slate.bottom" /></linearGradient></defs>
+<path d="M2.4 2.4L36 2.4L36 12L2.4 12L2.4 2.4Z" fill="url(#device_media_server-20-a)" />
+<path d="M3.6 3.6L34.8 3.6L34.8 10.8L3.6 10.8L3.6 3.6Z" fill="none" stroke="palette:neutral.580" stroke-opacity=".6" stroke-width="2.4" />
+<path d="M4.8 4.8L9.6 4.8L9.6 9.6L4.8 9.6L4.8 4.8Z" fill="palette:accent.green.light" />
+<path d="M12 4.8L21.6 4.8L21.6 9.6L12 9.6L12 4.8Z" fill="palette:neutral.580" />
+<path d="M2.4 14.4L36 14.4L36 24L2.4 24L2.4 14.4Z" fill="url(#device_media_server-20-a)" />
+<path d="M3.6 15.6L34.8 15.6L34.8 22.8L3.6 22.8L3.6 15.6Z" fill="none" stroke="palette:neutral.580" stroke-opacity=".6" stroke-width="2.4" />
+<path d="M4.8 16.8L9.6 16.8L9.6 21.6L4.8 21.6L4.8 16.8Z" fill="palette:accent.green.light" />
+<path d="M12 16.8L21.6 16.8L21.6 21.6L12 21.6L12 16.8Z" fill="palette:neutral.580" />
+<path d="M2.4 26.4L36 26.4L36 36L2.4 36L2.4 26.4Z" fill="url(#device_media_server-20-a)" />
+<path d="M3.6 27.6L34.8 27.6L34.8 34.8L3.6 34.8L3.6 27.6Z" fill="none" stroke="palette:neutral.580" stroke-opacity=".6" stroke-width="2.4" />
+<path d="M4.8 28.8L9.6 28.8L9.6 33.6L4.8 33.6L4.8 28.8Z" fill="palette:accent.green.light" />
+<path d="M12 28.8L21.6 28.8L21.6 33.6L12 33.6L12 28.8Z" fill="palette:neutral.580" />
+<path d="M24 34.8C24 27.761 29.641 24 34.8 24C40.586 24 45.6 27.761 45.6 34.8C45.6 41.159 40.586 45.6 34.8 45.6C29.641 45.6 24 41.159 24 34.8Z" fill="palette:accent.purple.dark" />
+<path d="M31.2 26.4L31.2 43.2L41.333 34.8Z" fill="palette:paper.white" />
+</svg>

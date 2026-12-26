@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="device_monitor-24-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:terminal.slate.top"/><stop offset="1" stop-color="palette:terminal.slate.bottom"/></linearGradient><linearGradient id="device_monitor-24-c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.080"/><stop offset="1" stop-color="palette:neutral.436"/></linearGradient></defs>
+<rect x="20" y="34" width="8" height="4" fill="url(#device_monitor-24-c)"/>
+<rect x="14" y="38" width="20" height="4" fill="url(#device_monitor-24-c)"/>
+<path d="M4 6H44a2 2 0 0 1 2 2V32a2 2 0 0 1 -2 2H4a2 2 0 0 1 -2 -2V8a2 2 0 0 1 2 -2Z" fill="url(#device_monitor-24-a)"/>
+<rect x="3" y="7" width="42" height="26" rx="1" fill="none" stroke="palette:neutral.580" stroke-opacity=".6" stroke-width="2"/>
+<rect x="6" y="10" width="8" height="20" fill="palette:accent.gold"/>
+<rect x="14" y="10" width="6" height="20" fill="palette:blue.250"/>
+<rect x="20" y="10" width="8" height="20" fill="palette:accent.green.mid"/>
+<rect x="28" y="10" width="6" height="20" fill="palette:accent.purple.dark"/>
+<rect x="34" y="10" width="8" height="20" fill="palette:accent.red.dark"/>
+</svg>

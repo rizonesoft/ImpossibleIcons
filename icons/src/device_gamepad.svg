@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="device_gamepad-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:paper.white"/><stop offset="1" stop-color="palette:neutral.460"/></linearGradient></defs>
+<g transform="translate(0.35 0.35) scale(0.9854)">
+<path d="M14.5 12.5H33.5C40.5 12.5 43.6 22 44.6 32.4C45.1 38.4 39.6 40 36.6 36.4L32.6 31.4H15.4L11.4 36.4C8.4 40 2.9 38.4 3.4 32.4C4.4 22 7.5 12.5 14.5 12.5Z" fill="palette:logo.shadow" fill-opacity=".2" transform="translate(0 1.2)"/>
+<path d="M14.5 12.5H33.5C40.5 12.5 43.6 22 44.6 32.4C45.1 38.4 39.6 40 36.6 36.4L32.6 31.4H15.4L11.4 36.4C8.4 40 2.9 38.4 3.4 32.4C4.4 22 7.5 12.5 14.5 12.5Z" fill="url(#device_gamepad-a)"/>
+<path d="M14.5 12.5H33.5C40.5 12.5 43.6 22 44.6 32.4C45.1 38.4 39.6 40 36.6 36.4L32.6 31.4H15.4L11.4 36.4C8.4 40 2.9 38.4 3.4 32.4C4.4 22 7.5 12.5 14.5 12.5Z" fill="none" stroke="palette:blue.950" stroke-width="0.8" stroke-opacity=".28"/>
+<path d="M12.6 16.2H15.8V19.4H19V22.6H15.8V25.8H12.6V22.6H9.4V19.4H12.6Z" fill="palette:neutral.820"/>
+<circle cx="34" cy="17.2" r="1.9" fill="palette:accent.gold"/>
+<circle cx="34" cy="24.8" r="1.9" fill="palette:accent.green.dark"/>
+<circle cx="30.2" cy="21" r="1.9" fill="palette:blue.600"/>
+<circle cx="37.8" cy="21" r="1.9" fill="palette:accent.red.dark"/>
+<circle cx="19.8" cy="27.6" r="3" fill="palette:blue.750"/>
+<circle cx="28.2" cy="27.6" r="3" fill="palette:blue.750"/>
+<circle cx="19.8" cy="27.2" r="1.9" fill="palette:blue.400"/>
+<circle cx="28.2" cy="27.2" r="1.9" fill="palette:blue.400"/>
+</g>
+</svg>

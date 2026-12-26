@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="device_router-20-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:terminal.slate.top" /><stop offset="1" stop-color="palette:terminal.slate.bottom" /></linearGradient></defs>
+<path d="M9.6 9.6L12 9.6L12 28.8L9.6 28.8L9.6 9.6Z" fill="palette:neutral.724" />
+<path d="M36 9.6L38.4 9.6L38.4 28.8L36 28.8L36 9.6Z" fill="palette:neutral.724" />
+<path d="M16.8 9.6L31.2 9.6L31.2 12L16.8 12L16.8 9.6Z" fill="palette:blue.450" />
+<path d="M14.4 12L16.8 12L16.8 14.4L14.4 14.4L14.4 12Z" fill="palette:blue.450" />
+<path d="M31.2 12L33.6 12L33.6 14.4L31.2 14.4L31.2 12Z" fill="palette:blue.450" />
+<path d="M21.6 19.2L26.4 19.2L26.4 24L21.6 24L21.6 19.2Z" fill="palette:blue.450" />
+<path d="M2.4 28.8L45.6 28.8L45.6 40.8L2.4 40.8L2.4 28.8Z" fill="url(#device_router-20-a)" />
+<path d="M3.6 30L44.4 30L44.4 39.6L3.6 39.6L3.6 30Z" fill="none" stroke="palette:neutral.580" stroke-opacity=".6" stroke-width="2.4" />
+<path d="M9.6 33.6L12 33.6L12 36L9.6 36L9.6 33.6Z" fill="palette:accent.green.light" />
+<path d="M14.4 33.6L16.8 33.6L16.8 36L14.4 36L14.4 33.6Z" fill="palette:accent.green.light" />
+<path d="M31.2 33.6L38.4 33.6L38.4 36L31.2 36L31.2 33.6Z" fill="palette:neutral.580" />
+</svg>

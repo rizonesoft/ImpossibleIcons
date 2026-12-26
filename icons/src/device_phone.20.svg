@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="device_phone-20-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:terminal.slate.top" /><stop offset="1" stop-color="palette:terminal.slate.bottom" /></linearGradient><linearGradient id="device_phone-20-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.450" /><stop offset="1" stop-color="palette:blue.750" /></linearGradient></defs>
+<path d="M16 2.4L32 2.4C33.851 2.4 36 4.549 36 7.2L36 40.8C36 43.451 33.851 45.6 32 45.6L16 45.6C14.149 45.6 12 43.451 12 40.8L12 7.2C12 4.549 14.149 2.4 16 2.4Z" fill="url(#device_phone-20-a)" />
+<path d="M16 3.6L32 3.6C33.325 3.6 34.8 5.212 34.8 7.2L34.8 40.8C34.8 42.788 33.325 44.4 32 44.4L16 44.4C14.675 44.4 13.2 42.788 13.2 40.8L13.2 7.2C13.2 5.212 14.675 3.6 16 3.6Z" fill="none" stroke="palette:neutral.580" stroke-opacity=".6" stroke-width="2.4" />
+<path d="M14.4 7.2L33.6 7.2L33.6 38.4L14.4 38.4L14.4 7.2Z" fill="url(#device_phone-20-b)" />
+<path d="M14.4 27.6C19.2 22.133 28.8 25.8 33.6 24L33.6 38.4L14.4 38.4Z" fill="palette:blue.200" fill-opacity=".45" />
+<path d="M19.2 40.8L28.8 40.8L28.8 43.2L19.2 43.2L19.2 40.8Z" fill="palette:neutral.460" />
+</svg>

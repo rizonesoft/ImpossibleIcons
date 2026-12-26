@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<path d="M15 3H33L39 9V39L33 45H15L9 39V9Z" fill="palette:blue.700"/>
+<path d="M21 6H24L33 15V18L27 24L33 30V33L24 42H21V30L18 33H15V30L21 24L15 18V15H18L21 18ZM24 12V18L27 15ZM24 30V36L27 33Z" fill="palette:paper.white" fill-rule="evenodd"/>
+</svg>

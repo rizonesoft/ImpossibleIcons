@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "terminal",
-    "light": "settings_personalization"
+    "dark": "device_monitor",
+    "light": "device_monitor"
   },
   "judged": {
     "cohesion": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "resource_monitor",
-  "sheet_pixels": "4436f1f2e234e4f88a41090b2b71e8d9eb9a321080a50fcf8e06579c49fcc478",
+  "sheet_pixels": "f55d593510416e2508fe045f6f94ce239556c9ecf4f82fda8e5227f5619045a9",
   "sources": {
     "icons/src/resource_monitor.16.svg": "90d6eef8877264698901bb76ebad425832313f870dbe56003bb775ed1df71299",
     "icons/src/resource_monitor.20.svg": "db09f2ebe9ef792db1b20fb417c2f81e5701516fc6ceb59dff3f002bcc9b57f2",

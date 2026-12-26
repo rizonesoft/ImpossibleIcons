@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="device_laptop-24-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:terminal.slate.top"/><stop offset="1" stop-color="palette:terminal.slate.bottom"/></linearGradient><linearGradient id="device_laptop-24-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.450"/><stop offset="1" stop-color="palette:blue.750"/></linearGradient><linearGradient id="device_laptop-24-c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.080"/><stop offset="1" stop-color="palette:neutral.436"/></linearGradient></defs>
+<path d="M8 8H40a2 2 0 0 1 2 2V32a2 2 0 0 1 -2 2H8a2 2 0 0 1 -2 -2V10a2 2 0 0 1 2 -2Z" fill="url(#device_laptop-24-a)"/>
+<rect x="7" y="9" width="34" height="24" rx="1" fill="none" stroke="palette:neutral.580" stroke-opacity=".6" stroke-width="2"/>
+<rect x="10" y="12" width="28" height="18" fill="url(#device_laptop-24-b)"/>
+<path d="M10 24C20 17 30 22 38 20V30H10Z" fill="palette:blue.200" fill-opacity=".45"/>
+<path d="M2 34H46V36L44 40H4L2 36Z" fill="url(#device_laptop-24-c)"/>
+<rect x="20" y="34" width="8" height="2" fill="palette:neutral.580"/>
+</svg>

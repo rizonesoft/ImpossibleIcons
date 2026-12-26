@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="device_watch-20-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.080" /><stop offset="1" stop-color="palette:neutral.508" /></linearGradient><linearGradient id="device_watch-20-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:terminal.slate.top" /><stop offset="1" stop-color="palette:terminal.slate.bottom" /></linearGradient><linearGradient id="device_watch-20-c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.400" /><stop offset="1" stop-color="palette:blue.750" /></linearGradient></defs>
+<path d="M16.8 2.4L31.2 2.4L31.2 12L16.8 12ZM16.8 36L31.2 36L31.2 45.6L16.8 45.6Z" fill="url(#device_watch-20-c)" />
+<path d="M38.4 19.2L40.8 19.2L40.8 28.8L38.4 28.8L38.4 19.2Z" fill="palette:neutral.580" />
+<path d="M15.6 9.6L32.4 9.6C35.714 9.6 38.4 12.286 38.4 15.6L38.4 33.3C38.4 35.785 35.714 38.4 32.4 38.4L15.6 38.4C12.286 38.4 9.6 35.785 9.6 33.3L9.6 15.6C9.6 12.286 12.286 9.6 15.6 9.6Z" fill="url(#device_watch-20-a)" />
+<path d="M15.6 12L32.4 12C34.388 12 36 13.612 36 15.6L36 33.3C36 34.791 34.388 36 32.4 36L15.6 36C13.612 36 12 34.791 12 33.3L12 15.6C12 13.612 13.612 12 15.6 12Z" fill="url(#device_watch-20-b)" />
+<path d="M21.6 16.8L26.4 16.8L26.4 24L31.2 24L31.2 28.8L21.6 28.8Z" fill="palette:paper.white" />
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="device_phone-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:terminal.slate.top"/><stop offset="1" stop-color="palette:terminal.slate.bottom"/></linearGradient><linearGradient id="device_phone-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.450"/><stop offset="1" stop-color="palette:blue.750"/></linearGradient></defs>
+<g transform="translate(0.234 0.729) scale(0.9902)">
+<path d="M17 3.5H31a4 4 0 0 1 4 4V39.5a4 4 0 0 1 -4 4H17a4 4 0 0 1 -4 -4V7.5a4 4 0 0 1 4 -4Z" fill="palette:logo.shadow" fill-opacity=".2" transform="translate(0 1.2)"/>
+<path d="M17 3.5H31a4 4 0 0 1 4 4V39.5a4 4 0 0 1 -4 4H17a4 4 0 0 1 -4 -4V7.5a4 4 0 0 1 4 -4Z" fill="url(#device_phone-a)"/>
+<path d="M17 3.5H31a4 4 0 0 1 4 4V39.5a4 4 0 0 1 -4 4H17a4 4 0 0 1 -4 -4V7.5a4 4 0 0 1 4 -4Z" fill="none" stroke="palette:neutral.580" stroke-width="1" stroke-opacity=".7"/>
+<path d="M17 4.2H31" fill="none" stroke="palette:paper.white" stroke-width="1" stroke-opacity=".6" stroke-linecap="round"/>
+<path d="M17.4 5.5H30.6a2.4 2.4 0 0 1 2.4 2.4V39.1a2.4 2.4 0 0 1 -2.4 2.4H17.4a2.4 2.4 0 0 1 -2.4 -2.4V7.9a2.4 2.4 0 0 1 2.4 -2.4Z" fill="url(#device_phone-b)"/>
+<path d="M15 26.27C21.3 15.55 26.7 23.925 33 19.57V39.0H15Z" fill="palette:blue.200" fill-opacity=".45"/>
+<rect x="21" y="7.2" width="6" height="1.7" rx="0.8" fill="palette:terminal.slate.top"/>
+<rect x="20.5" y="38.6" width="7" height="1.2" rx="0.6" fill="palette:paper.white"/>
+</g>
+</svg>

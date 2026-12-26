@@ -12,6 +12,11 @@ export default async function ({browser, engine, address, say, shots}) {
     await page.fill('#q', asked);
     if (await first() !== wanted) say(`${engine}: "${asked}" finds ${await first()} first, not ${wanted}`);
   }
+  // Three words that a person types for each device and each folder of their own; a plus stands for a space.
+  for (const [icon, asked] of Object.entries({device_phone: 'phone smartphone mobile', device_tablet: 'tablet pad touchscreen', device_laptop: 'laptop notebook portable', device_monitor: 'monitor external hdmi', device_headphones: 'headphones headset earphones', device_microphone: 'microphone mic podcast', device_gamepad: 'gamepad joystick game+controller', device_battery: 'battery charge energy', device_router: 'router wifi modem', device_media_server: 'nas dlna streaming', device_television: 'television tv telly', device_watch: 'watch smartwatch wearable', device_memory_card: 'memory sd microsd', device_phone_storage: 'android mtp phone+storage', device_bluetooth: 'bluetooth pair pairing', folder_projects: 'projects project timeline', folder_games: 'games saves games+folder', folder_code: 'repository development code+folder', folder_archives: 'archives backups zipped', folder_shared: 'public team others', folder_favorites: 'favorites favourites starred'}).flatMap(([icon, all]) => all.split(' ').map(w => [icon, w.replace('+', ' ')]))) {
+    await page.fill('#q', asked);
+    if (await first() !== icon) say(`${engine}: "${asked}" finds ${await first()} first, not ${icon}`);
+  }
   // Each ending of a file that docs/icons.md names finds its kind first: with its dot, after the name of a file, and alone where no program has that name.
   const guide = readFileSync(new URL('../../docs/icons.md', import.meta.url), 'utf8');
   const kinds = [...guide.matchAll(/^\| [^|]+ \| `(file_\w+|text_file)\.svg` \| ([^|:]*)/gm)].flatMap(([, icon, text]) => [...text.matchAll(/`\.(\w+)`/g)].map(([, ending]) => [ending, icon]));

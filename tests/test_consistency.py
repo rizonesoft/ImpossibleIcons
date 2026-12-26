@@ -58,6 +58,16 @@ def test_the_kinds_of_file_have_every_drawing_and_every_size():
         assert len(list((ROOT / 'icons/color').glob(f'*/file_{kind}.png'))) == 13, kind
 
 
+def test_the_devices_and_folders_of_people_have_every_drawing_and_every_size():
+    kinds = ([f'device_{kind}' for kind in ('phone tablet laptop monitor headphones microphone gamepad battery router media_server '
+                                            'television watch memory_card phone_storage bluetooth').split()]
+             + [f'folder_{kind}' for kind in 'projects games code archives shared favorites'.split()])
+    assert len(kinds) == 21
+    for kind in kinds:
+        assert len(list((ROOT / 'icons/src').glob(f'{kind}.*'))) == 4, kind
+        assert len(list((ROOT / 'icons/color').glob(f'*/{kind}.png'))) == 13, kind
+
+
 @pytest.mark.parametrize('side, x, y', [('left', 21, 24), ('right', 27, 24), ('top', 24, 21), ('bottom', 24, 27)])
 def test_a_pixel_on_the_edge_is_named_with_its_side(side, x, y):
     line, = said(small16=disc(x, y, 19))  # two units from the edge, where a pixel is three

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="device_router-24-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:terminal.slate.top"/><stop offset="1" stop-color="palette:terminal.slate.bottom"/></linearGradient></defs>
+<rect x="8" y="10" width="4" height="18" fill="palette:neutral.724"/>
+<rect x="36" y="10" width="4" height="18" fill="palette:neutral.724"/>
+<path d="M16 14C20 9 28 9 32 14L30 16C27 12 21 12 18 16Z" fill="palette:blue.450"/>
+<path d="M20 20C22 17 26 17 28 20L26 22C25 21 23 21 22 22Z" fill="palette:blue.450"/>
+<path d="M4 28H44a2 2 0 0 1 2 2V40a2 2 0 0 1 -2 2H4a2 2 0 0 1 -2 -2V30a2 2 0 0 1 2 -2Z" fill="url(#device_router-24-a)"/>
+<rect x="3" y="29" width="42" height="12" rx="1" fill="none" stroke="palette:neutral.580" stroke-opacity=".6" stroke-width="2"/>
+<rect x="8" y="34" width="4" height="2" fill="palette:accent.green.light"/>
+<rect x="14" y="34" width="4" height="2" fill="palette:accent.green.light"/>
+<rect x="20" y="34" width="4" height="2" fill="palette:accent.gold"/>
+<rect x="30" y="34" width="10" height="2" fill="palette:neutral.580"/>
+</svg>

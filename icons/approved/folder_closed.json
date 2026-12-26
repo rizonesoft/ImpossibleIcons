@@ -1,7 +1,7 @@
 {
   "closest": {
-    "dark": "app_zip",
-    "light": "app_zip"
+    "dark": "folder_code",
+    "light": "folder_code"
   },
   "judged": {
     "cohesion": {
@@ -34,7 +34,7 @@
     }
   },
   "name": "folder_closed",
-  "sheet_pixels": "18ba84d2455609de20f796f67f8b74cfd0d9f7ba1fd4438198db946ed3b95fc4",
+  "sheet_pixels": "2907d0b845a576344df69f6b141034fa375688cf37da2ec4c1982adbdd3de872",
   "sources": {
     "icons/src/folder_closed.16.svg": "54ef44892eec1a826245eca579a5d79f817ed85395a8ff5a587fc90b74310ae7",
     "icons/src/folder_closed.20.svg": "671d4eae38d4572359f99ca9248099dd164a77fcd285311f48eb6f5a03da439a",
