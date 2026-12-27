@@ -3,7 +3,7 @@ Impossible Icons for Windows
   Install.cmd    gives This PC, the Recycle Bin, Network, Control Panel, your drives and your own folders these icons
   Remove.cmd     brings back exactly the icons that you had
 
-Extract the whole download first. No administrator is needed, and only your own account changes. The icons are copied to your account, so you can delete the download afterwards. An icon that you choose yourself later stays when you remove these.
+Extract the whole download first. No administrator is needed, and only your own account changes. The icons are copied to your account, so you can delete the download afterwards; to go back later, take it again and start Remove.cmd. An icon that you choose yourself later stays when you remove these.
 
 To give another folder or a shortcut an icon, open its Properties, choose Change Icon and pick a file from the folder "ico". Windows keeps the icons of files and of its own programs.
 

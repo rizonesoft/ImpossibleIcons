@@ -75,7 +75,7 @@ class Packs(unittest.TestCase):
         shutil.copy(ROOT / "catalogue.json", self.top)
         right = json.loads((ROOT / packs.NAMES).read_text())
         for change, said in ((lambda t: t["places"].update(no_icon=["x"]), "no_icon is no icon"), (lambda t: t["places"].update(mail=["folder"]), "folder belongs to folder_closed and to mail"),
-                             (lambda t: t["places"].update(mail=[]), "mail has no name"), (lambda t: t["places"].update(mail=["../x"]), "is no name of an icon"), (lambda t: t.pop("apps"), "the contexts are")):
+                             (lambda t: t["places"].update(mail=[]), "mail has no name"), (lambda t: t["places"].update(mail="ab"), "the names of mail are no list"), (lambda t: t["places"].update(mail=["../x"]), "is no name of an icon"), (lambda t: t.pop("apps"), "the contexts are")):
             table = json.loads(json.dumps(right))
             change(table)
             (self.top / packs.NAMES).write_text(json.dumps(table))
@@ -109,6 +109,7 @@ class Packs(unittest.TestCase):
             index.read_string(held.read(f"{theme}/index.theme").decode())
             folders = index["Icon Theme"]["Directories"].split(",")
             self.assertEqual(sorted(folders + ["Icon Theme"]), sorted(index.sections()))
+            self.assertEqual(sorted(folders), sorted(f"{size}/{context}" for size in drawn for context in ("places", "devices", "mimetypes", "apps")))
             self.assertTrue(index["Icon Theme"]["Inherits"].endswith("hicolor"))
             want = {f"{theme}/index.theme"}
             for folder in folders:
@@ -122,7 +123,8 @@ class Packs(unittest.TestCase):
             # each number of pixels has one folder of a context, so no loader has to choose
             for context in packs.CONTEXTS:
                 for pixels in range(8, 513):
-                    self.assertEqual(sum(int(index[f]["MinSize"]) <= pixels <= int(index[f]["MaxSize"]) for f in folders if f.endswith(f"/{context}")), 1, (context, pixels))
+                    want_it = "16" if pixels <= 16 else "20" if pixels <= 20 else "24" if pixels <= 24 else "scalable"
+                    self.assertEqual([f for f in folders if f.endswith(f"/{context}") and int(index[f]["MinSize"]) <= pixels <= int(index[f]["MaxSize"])], [f"{want_it}/{context}"], pixels)
         self.assertEqual({n.split("/")[0] for n in held.namelist()}, {*packs.THEMES, "install.sh", "README.txt", "LICENSE.txt"})
 
     def test_the_names_that_every_desktop_asks_for_lead_to_the_right_kind(self):
@@ -215,6 +217,19 @@ class Packs(unittest.TestCase):
                 said = self.look(name, data)
                 self.assertEqual((said.returncode, said.stdout, (self.top / "seen.png").read_bytes()), (1, "", b"what was there"))
                 self.assertRegex(said.stderr, r"\Apacks: [^\n]+\n\Z")
+
+    def test_a_small_file_with_many_entries_costs_little(self):
+        # Many entries can lead to one picture: they are counted before one is decoded, and none is a copy.
+        dot = io.BytesIO()
+        Image.new("RGBA", (256, 256)).save(dot, "PNG")
+        def ico(count):
+            return struct.pack("<HHH", 0, 1, count) + struct.pack("<BBBBHHII", 0, 0, 0, 0, 1, 32, len(dot.getvalue()), 6 + 16 * count) * count + dot.getvalue()
+        self.assertEqual(len({f.obj is not None and bytes(f) for _, f in packs.frames(ico(64))}), 1)
+        for name, data, said in (("many.ico", ico(65535), "more than 20000 pictures"), ("large.ico", ico(900), "too many pictures"), ("bomb.icns", b"icns" + bytes(4) + b"ic04" + struct.pack(">I", 12 + 80_000) + b"ARGB" + b"\xff\0" * 40_000, "more than 1024 pixels")):
+            with self.subTest(name):
+                seen = self.look(name, data)
+                self.assertEqual((seen.returncode, (self.top / "seen.png").exists()), (1, False))
+                self.assertIn(said, seen.stderr)
 
 
 if __name__ == "__main__":

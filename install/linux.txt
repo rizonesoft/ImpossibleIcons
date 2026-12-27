@@ -3,7 +3,7 @@ Impossible Icons for Linux
   sh install.sh             puts the icons in your own folder and chooses them in GNOME or KDE Plasma
   sh install.sh --remove    brings back the icons that you had, and takes these away
 
-No administrator is needed. When your desktop is dark, the dark theme is chosen; both are installed, and the settings of your desktop show them as "Impossible Icons" and "Impossible Icons Dark". In another desktop, choose one of them there.
+No administrator is needed. When your desktop is dark, the dark theme is chosen; both are installed, and the settings of your desktop show them as "Impossible Icons" and "Impossible Icons Dark". The drawings are the same in both, because each is made for a light and a dark ground; everything else comes from the light or the dark theme of your desktop. In another desktop, choose one of them there.
 
 The themes have an icon for folders, drives, devices, kinds of files and common programs. Everything else comes from the theme of your desktop. Programs from Flatpak or Snap bring icons of their own and may not see these.
 

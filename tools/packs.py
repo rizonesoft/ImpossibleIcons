@@ -26,6 +26,7 @@ CONTEXTS = {"places": "Places", "devices": "Devices", "mimetypes": "MimeTypes", 
 # Folder of the theme, the drawing in it, and the sizes that it is for: 22 pixels get the drawing for 24, and all above it the main one.
 DRAWN = (("16", ".16", 16, 8, 16), ("20", ".20", 20, 17, 20), ("24", ".24", 24, 21, 24), ("scalable", "", 48, 25, 1024))
 THEMES = {"ImpossibleIcons": ("Impossible Icons", "Adwaita,breeze,hicolor"), "ImpossibleIcons-Dark": ("Impossible Icons Dark", "Adwaita,breeze-dark,hicolor")}
+MANY = 20_000     # pictures in one file that is looked at: a large library of Windows has 4,000
 # What an .icns of macOS 14 holds: 16 and 32 as pixels, the others as PNG. The second of a pair is the one for sharp screens.
 ICNS = (("ic04", 16), ("ic11", 32), ("ic05", 32), ("ic12", 64), ("ic07", 128), ("ic13", 256), ("ic08", 256), ("ic14", 512), ("ic09", 512))
 
@@ -43,6 +44,8 @@ def names(root):
         for icon, given in rows.items():
             if icon not in icons:
                 raise Refused(f"{NAMES}: {icon} is no icon of catalogue.json")
+            if not isinstance(given, list):
+                raise Refused(f"{NAMES}: the names of {icon} are no list")
             if not given:
                 raise Refused(f"{NAMES}: {icon} has no name")
             for name in given:
@@ -186,7 +189,13 @@ def check(root):
 # --- a look into a file ---
 
 def frames(data):
-    """[(where, PNG or DIB)] of an .icns, an .ico or a program of Windows. The file is read and never started, and each length in it is checked before it is used."""
+    """[(where, PNG or DIB)] of an .icns, an .ico or a program of Windows. The file is read and never started, each length in it is checked before it is used, and no part is copied: many entries can lead to one."""
+    data = memoryview(data)
+
+    def few(count):
+        if count > MANY:
+            raise Refused(f"there are more than {MANY} pictures")
+        return count
     def cut(start, size, what):
         if start < 0 or size < 0 or start + size > len(data):
             raise Refused(f"{what} leads out of the file")
@@ -203,10 +212,11 @@ def frames(data):
             part = cut(at + 8, size - 8, "a part")
             if part[:8] == b"\x89PNG\r\n\x1a\n" or part[:4] == b"ARGB":
                 found.append((kind.decode("latin-1"), part))
+                few(len(found))
             at += size
         return found
     if data[:4] == b"\0\0\1\0":
-        return [("", cut(start, size, "a picture")) for *_, size, start in (take("<BBBBHHII", 6 + 16 * n, "the list") for n in range(take("<H", 4, "the list")[0]))]
+        return [("", cut(start, size, "a picture")) for *_, size, start in (take("<BBBBHHII", 6 + 16 * n, "the list") for n in range(few(take("<H", 4, "the list")[0])))]
     if data[:2] != b"MZ":
         raise Refused("this is no .icns, no .ico and no program of Windows")
     pe, = take("<I", 60, "the head")
@@ -232,10 +242,10 @@ def frames(data):
 
     def leaf(at, depth=0):
         while at & 0x80000000:
-            below = under(at & 0x7FFFFFFF)
-            if not below or depth > 3:
+            here = base + (at & 0x7FFFFFFF)
+            if depth > 3 or not any(take("<HH", here + 12, "the resources")):
                 raise Refused("the resources lead nowhere")
-            at, depth = below[0][1], depth + 1
+            at, depth = take("<II", here + 16, "the resources")[1], depth + 1
         start, size = take("<II", base + at, "the resources")
         return cut(place(start), size, "a resource")
     kinds = {number: at & 0x7FFFFFFF for number, at in under(0) if at & 0x80000000}
@@ -247,6 +257,7 @@ def frames(data):
             if len(row) < 14 or (which := struct.unpack("<H", row[12:])[0]) not in single:
                 raise Refused("a group names a picture that is not there")
             found.append((f"icon {number}", leaf(single[which])))
+            few(len(found))
     return found
 
 
@@ -254,12 +265,15 @@ def picture(data):
     """One frame as an image of Pillow, at most 1024 pixels wide."""
     import io
     from PIL import Image
+    data = bytes(data)
     if data[:4] == b"ARGB":
         channels, out, at = [], bytearray(), 4
         while at < len(data):
             much = data[at]
             out += data[at + 1:at + 2] * (much - 125) if much > 127 else data[at + 1:at + 2 + much]
             at += 2 if much > 127 else 2 + much
+            if len(out) > 4 << 20:
+                raise Refused("a picture has more than 1024 pixels on a side")
         side = round((len(out) / 4) ** .5)
         if not side or side > 1024 or side * side * 4 != len(out):
             raise Refused("a picture has another number of pixels than a square")
@@ -286,10 +300,17 @@ def look(path, out):
     from PIL import Image, ImageDraw
     if path.stat().st_size > 256 << 20:
         raise Refused("this file has more than 256 MB")
-    shown = [(where, picture(data)) for where, data in frames(path.read_bytes())]
+    shown, groups, much, gap = [], {}, 0, 16
+    for where, data in frames(path.read_bytes()):
+        image = picture(data)
+        much += image.width * image.height
+        if much > 50_000_000:
+            raise Refused("there are too many pictures for one")
+        shown.append((where, image))
+        groups.setdefault(where if where.startswith("icon ") else "", []).append(image)
     if not shown:
         raise Refused("there is no icon in this file")
-    gap, rows = 16, [[image for w, image in shown if w == where] for where in dict.fromkeys(where for where, _ in shown)] if shown[0][0].startswith("icon ") else [[image for _, image in shown]]
+    rows = list(groups.values())
     wide, highs = max(gap + sum(image.width + gap for image in row) for row in rows), [max(image.height for image in row) + 2 * gap + 12 for row in rows]
     if wide * sum(highs) * 2 > 200_000_000:
         raise Refused("there are too many pictures for one")

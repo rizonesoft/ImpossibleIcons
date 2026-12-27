@@ -85,32 +85,65 @@ function Read-Folder($folder) {
 }
 
 function Write-Ini($folder, $bytes, $marks) {
+  # The new file is whole before the old one is touched, and an old one that cannot be replaced gets its marks back.
   $ini = Get-Ini $folder; $new = "$ini.new"
-  if (Test-Path -LiteralPath $ini) { [IO.File]::SetAttributes($ini, 'Normal') }
   [IO.File]::WriteAllBytes($new, $bytes)
-  if (Test-Path -LiteralPath $ini) { [IO.File]::Replace($new, $ini, [NullString]::Value) } else { [IO.File]::Move($new, $ini) }
+  try {
+    if (Test-Path -LiteralPath $ini) {
+      $had = [IO.File]::GetAttributes($ini)
+      try { [IO.File]::SetAttributes($ini, 'Normal'); [IO.File]::Replace($new, $ini, [NullString]::Value) } catch { [IO.File]::SetAttributes($ini, $had); throw }
+    } else { [IO.File]::Move($new, $ini) }
+  } finally { if (Test-Path -LiteralPath $new -PathType Leaf) { [IO.File]::Delete($new) } }
   [IO.File]::SetAttributes($ini, [IO.FileAttributes]$marks)
 }
 
-function Set-FolderIcon($folder, $file) {
-  # Its other lines stay as they are: Windows keeps the name of the folder in the language of the person there.
-  $ini = Get-Ini $folder; $lines = @(); $in = $false; $done = $false
-  $old = if (Test-Path -LiteralPath $ini) { [IO.File]::ReadAllLines($ini, [Text.Encoding]::Default) } else { @() }
-  foreach ($line in $old) {
-    if ($line -match '^\s*\[') { $in = $line -match '^\s*\[\.ShellClassInfo\]\s*$'; $lines += $line; if ($in -and !$done) { $lines += "IconResource=$file,0"; $done = $true }; continue }
-    if ($in -and $line -match '^\s*Icon(Resource|File|Index)\s*=') { continue }
-    $lines += $line
+function Split-Ini([byte[]]$bytes) {
+  # The lines that name the icon of the folder, and all lines with a mark where the icon belongs.
+  $icon = @(); $lines = @(); $in = $false; $done = $false
+  $reader = New-Object IO.StreamReader((New-Object IO.MemoryStream(, $bytes)), [Text.Encoding]::Default, $true)
+  while ($null -ne ($line = $reader.ReadLine())) {
+    if ($line -match '^\s*\[') { $in = $line -match '^\s*\[\.ShellClassInfo\]\s*$'; $lines += $line; if ($in -and !$done) { $lines += $null; $done = $true }; continue }
+    if ($in -and $line -match '^\s*Icon(Resource|File|Index)\s*=') { $icon += $line } else { $lines += $line }
   }
-  if (!$done) { $lines = @('[.ShellClassInfo]', "IconResource=$file,0") + $lines }
-  Write-Ini $folder ([Text.Encoding]::Unicode.GetPreamble() + [Text.Encoding]::Unicode.GetBytes(($lines -join "`r`n") + "`r`n")) ([int][IO.FileAttributes]'Hidden, System')
+  if (!$done) { $lines = @('[.ShellClassInfo]', $null) + $lines }
+  @{ icon = $icon; lines = $lines }
+}
+
+function Join-Ini($parts, $icon) {
+  # Its other lines stay as they are: Windows keeps the name of the folder in the language of the person there.
+  $lines = @(foreach ($line in $parts.lines) { if ($null -eq $line) { $icon } else { $line } })
+  , [byte[]]([Text.Encoding]::Unicode.GetPreamble() + [Text.Encoding]::Unicode.GetBytes(($lines -join "`r`n") + "`r`n"))
+}
+
+function Get-Bytes($folder) { $ini = Get-Ini $folder; if (Test-Path -LiteralPath $ini) { , [IO.File]::ReadAllBytes($ini) } else { , [byte[]]@() } }
+
+function Get-OurLine($folder) { @((Split-Ini (Get-Bytes $folder)).icon | Where-Object { Test-Ours $_ }) }
+
+function Set-FolderIcon($folder, $file) {
+  Write-Ini $folder (Join-Ini (Split-Ini (Get-Bytes $folder)) @("IconResource=$file,0")) ([int][IO.FileAttributes]'Hidden, System')
   [IO.File]::SetAttributes($folder, [IO.File]::GetAttributes($folder) -bor [IO.FileAttributes]::ReadOnly)
+}
+
+function Restore-Folder($was) {
+  $folder = $was.path; $ini = Get-Ini $folder; $now = Get-Bytes $folder
+  [byte[]]$before = @(); if ($was.ini) { $before = [Convert]::FromBase64String($was.ini) }
+  $ours = Get-OurLine $folder
+  if (!$ours) {     # an icon that was chosen since then stays; a run that was cut off may have taken the marks alone
+    if ($was.ini -and [Convert]::ToBase64String($now) -ceq $was.ini -and [IO.File]::GetAttributes($ini) -eq 'Normal') { [IO.File]::SetAttributes($ini, [IO.FileAttributes]$was.marks) }
+    return
+  }
+  $noted = Split-Ini $before
+  if ([Convert]::ToBase64String((Join-Ini $noted $ours)) -ceq [Convert]::ToBase64String($now)) {     # nobody else wrote there
+    if ($was.ini) { Write-Ini $folder $before $was.marks } else { [IO.File]::SetAttributes($ini, 'Normal'); [IO.File]::Delete($ini) }
+    if (!($was.attributes -band [int][IO.FileAttributes]::ReadOnly)) { [IO.File]::SetAttributes($folder, [IO.File]::GetAttributes($folder) -band -bnot [int][IO.FileAttributes]::ReadOnly) }
+  } else { Write-Ini $folder (Join-Ini (Split-Ini $now) $noted.icon) ([int][IO.File]::GetAttributes($ini)) }     # what was written there since then stays, and Windows reads it in a folder with this mark
 }
 
 # --- what was there before ---
 
 function Read-Record {
   if (!(Test-Path -LiteralPath $Record)) { return $null }
-  try { $said = [IO.File]::ReadAllText($Record) | ConvertFrom-Json; [void]$said.values; [void]$said.folders; $said } catch { throw "$Record should say which icons you had, and it cannot be read. Nothing was changed." }
+  try { $said = [IO.File]::ReadAllText($Record) | ConvertFrom-Json; [void]$said.values; [void]$said.folders; [void]$said.icons; $said } catch { throw "$Record should say which icons you had, and it cannot be read. Nothing was changed." }
 }
 
 function Save-Record($said) {
@@ -137,7 +170,6 @@ function Install-Icons {
   if ($List) { foreach ($one in $places) { "HKEY_CURRENT_USER\$($one.path) [$($one.name)]: $($one.icon)" }; foreach ($one in $user) { "$($one.path): $($one.icon)" }; return }
   $held = Read-Record
   [void][IO.Directory]::CreateDirectory($to)
-  foreach ($icon in $needed) { [IO.File]::WriteAllBytes((Join-Path $to "$icon.ico"), [IO.File]::ReadAllBytes((Join-Path $from "$icon.ico"))) }
 
   # What is there now is noted, less what is ours already: of that the note from before counts. So a second installation, and one
   # after a run that was cut off, still know what was there first.
@@ -150,12 +182,12 @@ function Install-Icons {
     $values = @($values | Where-Object { $_.path -ne $one.path -or $_.name -ne $one.name }) + [pscustomobject]@{ path = $one.path; name = $one.name; until = $until; kind = if ($was) { $was.kind } else { '' }; value = if ($was) { $was.value } else { '' } }
   }
   foreach ($one in $user) {
-    $ini = Get-Ini $one.path
-    if (@($noted | Where-Object { $_.path -eq $one.path }) -and (Test-Path -LiteralPath $ini) -and (Test-Ours ([IO.File]::ReadAllText($ini)))) { continue }
+    if (@($noted | Where-Object { $_.path -eq $one.path }) -and (Get-OurLine $one.path)) { continue }
     $was = Read-Folder $one.path
     $noted = @($noted | Where-Object { $_.path -ne $one.path }) + [pscustomobject]@{ path = $one.path; attributes = $was.attributes; ini = $was.ini; marks = $was.marks }
   }
-  Save-Record @{ values = $values; folders = $noted }
+  Save-Record @{ values = $values; folders = $noted; icons = @(@($needed) + @(if ($held) { $held.icons }) | Sort-Object -Unique) }
+  foreach ($icon in $needed) { [IO.File]::WriteAllBytes((Join-Path $to "$icon.ico"), [IO.File]::ReadAllBytes((Join-Path $from "$icon.ico"))) }
 
   $left = @()
   foreach ($one in $places) { try { Write-Value $one.path $one.name @{ kind = 'String'; value = "$(Join-Path $to "$($one.icon).ico"),0" } } catch { $left += "$($one.icon): $($_.Exception.Message)" } }
@@ -168,16 +200,16 @@ function Install-Icons {
 
 function Test-Ours($text) { "$text".IndexOf("$Root\", [StringComparison]::OrdinalIgnoreCase) -ge 0 }
 
-function Clear-Kept {
-  if (Test-Path -LiteralPath "$Record.new") { [IO.File]::Delete("$Record.new") }
+function Clear-Kept($icons) {
+  # The files that were put there, and the folders when nothing else is in them.
   $ico = Join-Path $Root 'ico'
-  if (Test-Path -LiteralPath $ico) { foreach ($file in [IO.Directory]::GetFiles($ico, '*.ico')) { [IO.File]::Delete($file) } }
+  foreach ($file in @("$Record.new") + @($icons | ForEach-Object { Join-Path $ico "$_.ico" })) { if (Test-Path -LiteralPath $file) { [IO.File]::Delete($file) } }
   foreach ($folder in $ico, $Root) { if ((Test-Path -LiteralPath $folder) -and !@(Get-ChildItem -LiteralPath $folder -Force)) { [IO.Directory]::Delete($folder) } }
 }
 
 function Remove-Icons {
   $held = Read-Record
-  if (!$held) { Clear-Kept; 'The icons are not installed. Nothing was changed.'; return }
+  if (!$held) { 'The icons are not installed. Nothing was changed.'; return }
   $left = @()
   foreach ($was in @($held.values)) {
     try {
@@ -188,17 +220,13 @@ function Remove-Icons {
   }
   foreach ($was in @($held.folders)) {
     try {
-      if (!(Test-Path -LiteralPath $was.path)) { continue }
-      $ini = Get-Ini $was.path
-      if ((Test-Path -LiteralPath $ini) -and (Test-Ours ([IO.File]::ReadAllText($ini)))) {
-        if ($was.ini) { Write-Ini $was.path ([Convert]::FromBase64String($was.ini)) $was.marks } else { [IO.File]::SetAttributes($ini, 'Normal'); [IO.File]::Delete($ini) }
-        [IO.File]::SetAttributes($was.path, [IO.FileAttributes]$was.attributes)
-      }
+      if (Test-Path -LiteralPath $was.path) { Restore-Folder $was }
+      elseif (!(Test-Path -LiteralPath ([IO.Path]::GetPathRoot($was.path)))) { throw 'its drive is not connected now.' }     # a folder that was deleted needs nothing
     } catch { $left += "$($was.path): $($_.Exception.Message)" }
   }
   Update-Icons
   if ($left) { $left; throw 'Not everything could be brought back. Start this again when that is repaired: what you had is still noted.' }
-  [IO.File]::Delete($Record); Clear-Kept
+  [IO.File]::Delete($Record); Clear-Kept $held.icons
   'The icons that you had are back.'
 }
 

@@ -43,7 +43,7 @@ Take the pack for your system and extract the whole archive first. None of them 
 2. Start `Install.cmd` in the folder. This PC, the Recycle Bin, Network, Control Panel, your drives and your own folders (Desktop, Documents, Downloads, Music, Pictures, Videos and Favorites) get the icons.
 3. To go back, start `Remove.cmd`. It brings back exactly the icons that you had before. An icon that you chose yourself in the meantime stays.
 
-To see first what would change, run this in the folder: `powershell -ExecutionPolicy Bypass -File windows.ps1 -List`. The icons are copied to your account, so you can delete the download. To give any other folder or a shortcut an icon, follow [these steps](#how-do-i-give-a-windows-folder-or-shortcut-an-icon) with a file from the folder `ico`. Windows keeps the icons of files and of its own programs.
+To see first what would change, run this in the folder: `powershell -ExecutionPolicy Bypass -File windows.ps1 -List`. The icons are copied to your account, so you can delete the download; to go back later, take it again and start `Remove.cmd`. To give any other folder or a shortcut an icon, follow [these steps](#how-do-i-give-a-windows-folder-or-shortcut-an-icon) with a file from the folder `ico`. Windows keeps the icons of files and of its own programs.
 
 ### Linux, in GNOME or KDE Plasma
 
@@ -53,7 +53,7 @@ Take [the pack for Linux](https://icons.impossibleos.co/download/impossible-icon
 sh install.sh
 ```
 
-The light theme is chosen on a light desktop and the dark one on a dark desktop; both are in the settings of your desktop afterwards. To go back to the icons that you had:
+The light theme is chosen on a light desktop and the dark one on a dark desktop; both are in the settings of your desktop afterwards. The drawings are the same in both, because each is made for a light and a dark ground; the two differ in where your desktop takes all other icons from. To go back to the icons that you had:
 
 ```sh
 sh install.sh --remove

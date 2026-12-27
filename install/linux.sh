@@ -21,7 +21,9 @@ desktop() {
 # The theme that was chosen, or nothing when none was: then the desktop shows its own.
 chosen() {
   case $1 in
-    gnome) if command -v dconf > /dev/null; then dconf read /org/gnome/desktop/interface/icon-theme; else gsettings get $key; fi | tr -d "'" ;;
+    gnome)
+      if command -v dconf > /dev/null; then said=$(dconf read /org/gnome/desktop/interface/icon-theme); else said=$(gsettings get $key); fi || return 1
+      printf '%s\n' "$said" | tr -d "'" ;;
     plasma) "$(kde read)" --file kdeglobals --group Icons --key Theme ;;
   esac
 }
@@ -52,26 +54,28 @@ install() {
   done
   mkdir -p "$icons" "$state" || fail 'Nothing was changed.'
   # All of it is written beside its place first, so a full disk changes nothing.
-  for name in $themes; do
-    rm -rf "${icons:?}/.$name.new"
-    cp -R "$here/$name" "$icons/.$name.new" || { rm -rf "$icons/.ImpossibleIcons.new" "$icons/.ImpossibleIcons-Dark.new"; fail 'The icons could not be written. Nothing was changed.'; }
-  done
+  new=$(mktemp -d "$icons/.impossible-icons.XXXXXX") || fail 'Nothing was changed.'
+  trap 'rm -rf "$new"; rmdir "$state" 2> /dev/null' EXIT; trap 'exit 1' HUP INT TERM
+  for name in $themes; do cp -R "$here/$name" "$new/$name" || fail 'The icons could not be written. Nothing was changed.'; done
   if [ "$desk" != other ]; then     # what was there is kept before the first change, and a second installation keeps the first answer
     was=$(chosen "$desk") || fail 'The desktop does not say which icons it has. Nothing was changed.'
     if ! ours "$was"; then printf '%s\n' "$was" > "$state/$desk.new" && mv "$state/$desk.new" "$state/$desk" || fail 'The icons that you have could not be noted. Nothing was changed.'; fi
   fi
-  for name in $themes; do rm -rf "${icons:?}/$name"; mv "$icons/.$name.new" "$icons/$name" || fail "$icons/$name could not be put in place. Start this again."; done
+  for name in $themes; do rm -rf "${icons:?}/$name"; mv -T "$new/$name" "$icons/$name" || fail "$icons/$name could not be put in place. Start this again."; done
   if [ "$desk" = other ]; then echo "The icons are in $icons. Choose \"Impossible Icons\" in the settings of your desktop."; return; fi
   choose "$desk" "$theme" || fail "The icons are in $icons, but the desktop did not take them. Choose \"Impossible Icons\" in its settings."
   echo "Your desktop shows $theme now. To go back: sh install.sh --remove"
 }
 
 remove() {
-  desk=$(desktop)
-  if [ "$desk" != other ] && ours "$(chosen "$desk")"; then     # another theme that was chosen since then stays
-    choose "$desk" "$(cat "$state/$desk" 2> /dev/null)" || fail 'The desktop did not take the icons that you had. Nothing was removed.'
-  fi
-  for name in $themes; do if made_here "$name"; then rm -rf "${icons:?}/$name" || fail "$icons/$name could not be removed."; fi; rm -rf "${icons:?}/.$name.new"; done
+  now=$(desktop)
+  for desk in gnome plasma; do     # each desktop of this person that has the icons, and not only the one that runs
+    [ "$desk" = "$now" ] || [ -f "$state/$desk" ] || continue
+    was=$(chosen "$desk") || fail "$desk does not say which icons it has. Nothing was removed."
+    ours "$was" || continue     # another theme that was chosen since then stays
+    choose "$desk" "$(cat "$state/$desk" 2> /dev/null)" || fail "$desk did not take the icons that you had. Nothing was removed."
+  done
+  for name in $themes; do if made_here "$name"; then rm -rf "${icons:?}/$name" || fail "$icons/$name could not be removed."; fi; done
   rm -f "$state/gnome" "$state/plasma" "$state/gnome.new" "$state/plasma.new"; rmdir "$state" 2> /dev/null
   echo 'The icons are removed, and your desktop shows those that you had.'
 }

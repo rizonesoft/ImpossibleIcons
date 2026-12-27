@@ -60,6 +60,34 @@ try {
   Confirm-That (Test-Path (Join-Path $keep 'before.json')) 'a removal that is refused keeps the note'
   [void](Start-It 0 '-Remove'); Confirm-That ((Get-All) -ceq $before) 'and the next one ends it'
 
+  # a folder that can be read and not written: its file keeps its marks, and the way back is exact
+  $block = New-Item -ItemType Directory "$ini.new"; [void](Start-It 1); $block.Delete()
+  Confirm-That ([int](Get-Item $ini -Force).Attributes -eq 6) 'a file that cannot be written keeps its marks'
+  [void](Start-It 0 '-Remove'); Confirm-That ((Get-All) -ceq $before) 'and nothing of the folder is lost'
+  $held = [IO.File]::Open($ini, 'Open', 'Read', 'Read')
+  try { [void](Start-It 1) } finally { $held.Close() }
+  Confirm-That ([int](Get-Item $ini -Force).Attributes -eq 6) 'nor when it cannot be replaced'
+  [void](Start-It 0 '-Remove'); Confirm-That ((Get-All) -ceq $before) 'and the way back is exact again'
+
+  # what is not ours stays: a file beside the icons, and a line that another program wrote into a folder since then
+  [void](Start-It 0); $mine = Join-Path $keep 'ico\mine.ico'; [IO.File]::WriteAllText($mine, 'mine')
+  $music = Join-Path $folders 'Music\desktop.ini'
+  foreach ($file in $ini, $music) { (Get-Item $file -Force).Attributes = 'Normal'; [IO.File]::AppendAllText($file, "[Later]`r`nB=1`r`n", [Text.Encoding]::Unicode) }
+  [void](Start-It 0 '-Remove'); $said = [IO.File]::ReadAllText($ini)
+  Confirm-That ($said.Contains('B=1') -and $said.Contains('IconResource=C:\my.ico,3') -and !$said.Contains('folder_documents')) 'a line that was written since then stays, and the icon of before is back'
+  Confirm-That ([IO.File]::ReadAllText($music).Contains('B=1') -and ![IO.File]::ReadAllText($music).Contains('folder_music')) 'also where there was no file before'
+  Confirm-That ([IO.File]::ReadAllText($mine) -ceq 'mine') 'a file of somebody else beside the icons stays'
+  [void](Start-It 0 '-Remove'); Confirm-That (Test-Path $mine) 'also when nothing is installed'
+  Remove-Item (Split-Path (Split-Path $mine)) -Recurse; $before = Get-All
+
+  # a folder on a drive that is away: the note stays until it is back
+  [void](Start-It 0); $note = Join-Path $keep 'before.json'; $said = [IO.File]::ReadAllText($note)
+  $free = [char[]](90..68) | Where-Object { !(Test-Path "${_}:\") } | Select-Object -First 1
+  $away = $said | ConvertFrom-Json; ($away.folders | Where-Object { $_.path -like '*Pictures' }).path = "${free}:\Pictures"; [IO.File]::WriteAllText($note, (ConvertTo-Json $away -Depth 5))
+  Confirm-That ((Start-It 1 '-Remove').Contains("${free}:\Pictures")) 'a folder whose drive is away is named'
+  Confirm-That ((Test-Path $note) -and (Test-Path (Join-Path $keep 'ico\folder_pictures.ico'))) 'and its note and its icon stay'
+  [IO.File]::WriteAllText($note, $said); [void](Start-It 0 '-Remove'); Confirm-That ((Get-All) -ceq $before) 'and the way back is exact when it is there again'
+
   [void](Start-It 0); Set-ItemProperty $computer '(default)' 'C:\later.ico'
   [void](Start-It 0 '-Remove'); Confirm-That ((Get-ItemProperty $computer).'(default)' -ceq 'C:\later.ico') 'an icon that was chosen since then stays'
   Remove-Item (Join-Path $from 'ico\computer.ico'); $before = Get-All

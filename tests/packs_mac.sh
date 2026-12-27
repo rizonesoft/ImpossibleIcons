@@ -27,7 +27,7 @@ no() { echo "NOT: $*"; exit 1; }
 has() { for f in "$@"; do [ -e "$HOME/$f/$mark" ] || no "$f has no icon"; done; }
 bare() { for f in "$@"; do [ ! -e "$HOME/$f/$mark" ] || no "the icon of $f stays"; done; }
 look() { shasum -a 256 "$HOME/$1/$mark/..namedfork/rsrc"; }
-hand() { osascript -l JavaScript -e 'ObjC.import("AppKit"); function run([icon, folder]) { return $.NSWorkspace.sharedWorkspace.setIconForFileOptions($.NSImage.alloc.initWithContentsOfFile(icon), folder, 0) ? "yes" : "no"; }' "$pack/$1.icns" "$HOME/$2" > /dev/null; }
+hand() { osascript -l JavaScript -e 'ObjC.import("AppKit"); function run([icon, folder]) { return $.NSWorkspace.sharedWorkspace.setIconForFileOptions(icon ? $.NSImage.alloc.initWithContentsOfFile(icon) : $(), folder, 0) ? "yes" : "no"; }' "${1:+$pack/$1.icns}" "$HOME/$2" > /dev/null; }
 hand drive_usb Documents; theirs=$(look Documents)     # somebody chose this one before
 sh "$pack/install.sh"; has Desktop Music; bare Own
 [ "$(look Documents)" = "$theirs" ] || no 'the icon that was there is another one'
@@ -37,6 +37,15 @@ hand drive_usb Music; later=$(look Music)     # and this one after the installat
 sh "$pack/install.sh" --remove; bare Desktop; [ "$(look Documents)" = "$theirs" ] || no 'the way back takes the icon that was there'; [ "$(look Music)" = "$later" ] || no 'the way back takes an icon that was chosen later'
 [ ! -e "$list" ] || no 'the list stays'
 sh "$pack/install.sh" --remove > /dev/null     # and once more without anything to take back
-printf 'new\t%s\n' "$HOME/Desktop" > "$work/cut"; mkdir -p "${list%/*}"; mv "$work/cut" "$list"; hand folder_desktop Desktop     # a run that was cut off before its note
-sh "$pack/install.sh" --remove > /dev/null; bare Desktop
+# a run that was cut off after its note: the icon that it gave goes, and one that somebody chose stays
+hand folder_desktop Own; mark_of=$(look Own | cut -d ' ' -f 1); hand '' Own; bare Own
+cut_off() { mkdir -p "${list%/*}"; printf '%s\t%s\n' "$mark_of" "$HOME/Desktop" > "$list"; }
+cut_off; hand folder_desktop Desktop; sh "$pack/install.sh" --remove > /dev/null; bare Desktop
+cut_off; hand drive_usb Desktop; later=$(look Desktop); sh "$pack/install.sh" --remove > /dev/null; [ "$(look Desktop)" = "$later" ] || no 'an icon that was chosen after a run that was cut off is gone'; hand '' Desktop
+# a folder that macOS keeps from the Terminal: its line stays until it may be read again
+sh "$pack/install.sh" > /dev/null; has Desktop; chmod 000 "$HOME/Desktop"
+if sh "$pack/install.sh" --remove > /dev/null 2>&1; then no 'a folder that cannot be read is passed over'; fi
+if sh "$pack/install.sh" > /dev/null 2>&1; then no 'an installation says nothing of a folder that cannot be read'; fi
+grep -q "$HOME/Desktop" "$list" || no 'the line of a folder that cannot be read is gone'
+chmod 755 "$HOME/Desktop"; sh "$pack/install.sh" --remove > /dev/null; bare Desktop; [ ! -e "${list%/*}" ] || no 'something is left'
 echo "the pack for a Mac: $(ls "$pack"/*.icns | wc -l | tr -d ' ') files, and the way there and back, all right"

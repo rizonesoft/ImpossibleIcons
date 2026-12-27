@@ -19,7 +19,13 @@ const Gtk = imports.gi.Gtk, theme = new Gtk.IconTheme();
 theme.set_custom_theme(ARGV[0]);
 for (const name of ARGV.slice(1)) for (const size of [16, 20, 24, 48, 256]) { const found = theme.lookup_icon(name, size, 0); print(`${name} ${size} ${found ? found.get_filename() : 'nothing'}`); }
 J
-    find_all() { gjs /tmp/find.js "$(now)" $names 2> /dev/null; } ;;
+    # GTK 4 is what the programs of GNOME use now, and GTK 3 many others. gtk4-icon-browser asks in the same way.
+    cat > /tmp/find4.js <<'J'
+imports.gi.versions.Gtk = '4.0';
+const Gtk = imports.gi.Gtk, theme = new Gtk.IconTheme({theme_name: ARGV[0]});
+for (const name of ARGV.slice(1)) for (const size of [16, 20, 24, 48, 256]) { const file = theme.lookup_icon(name, null, size, 1, Gtk.TextDirection.LTR, 0).get_file(); print(`${name} ${size} ${file ? file.get_path() : 'nothing'}`); }
+J
+    find_all() { gjs /tmp/find.js "$(now)" $names 2> /dev/null; gjs /tmp/find4.js "$(now)" $names 2> /dev/null; } ;;
   plasma)
     export XDG_CURRENT_DESKTOP=KDE QT_QPA_PLATFORM=offscreen
     now() { kreadconfig6 --file kdeglobals --group Icons --key Theme; }
@@ -30,16 +36,30 @@ esac
 ours() { find_all > /tmp/found; [ -s /tmp/found ] || bad 'the loader said nothing'; if grep -v "$HOME/.local/share/icons/$1/" /tmp/found; then bad "these do not come from $1"; fi; }
 
 first=$(now)
+mkdir -p $HOME/.local/share/icons/.ImpossibleIcons.new     # a folder of somebody else, whatever its name is
 sh "$pack/install.sh"; [ "$(now)" = ImpossibleIcons ] || bad "$(now) is chosen"; ours ImpossibleIcons
 sh "$pack/install.sh"; ours ImpossibleIcons     # twice
-if [ "$desk" = gnome ]; then grep -q 'folder 16 .*/16/places/folder.svg' /tmp/found && grep -q 'folder 20 .*/20/' /tmp/found && grep -q 'folder 48 .*/scalable/' /tmp/found || bad 'a size does not get its own drawing'; fi
+if [ "$desk" = gnome ]; then
+  [ "$(wc -l < /tmp/found)" = 150 ] || bad "$(wc -l < /tmp/found) answers of GTK 3 and GTK 4, and not 75 of each"
+  for want in 16:16 20:20 24:24 48:scalable 256:scalable; do [ "$(grep -c "^folder ${want%:*} .*/${want#*:}/places/folder.svg" /tmp/found)" = 2 ] || bad "${want%:*} pixels do not get their own drawing"; done
+fi
 sh "$pack/install.sh" --remove; [ "$(now)" = "$first" ] || bad "$(now) is there after, and $first before"
+[ -d $HOME/.local/share/icons/.ImpossibleIcons.new ] || bad 'a folder of somebody else is gone'; rmdir $HOME/.local/share/icons/.ImpossibleIcons.new
 [ -z "$(find $HOME/.local -name '*mpossible*')" ] || bad 'something is left'
 before; first=$(now); dark
 sh "$pack/install.sh"; [ "$(now)" = ImpossibleIcons-Dark ] || bad "$(now) is chosen in the dark"; ours ImpossibleIcons-Dark
 sh "$pack/install.sh" --remove; [ "$(now)" = "$first" ] || bad "$(now) is there after, and $first before"
 sh "$pack/install.sh"; case $desk in gnome) gsettings set org.gnome.desktop.interface icon-theme HighContrast ;; plasma) kwriteconfig6 --file kdeglobals --group Icons --key Theme oxygen ;; esac
 other=$(now); sh "$pack/install.sh" --remove; [ "$(now)" = "$other" ] || bad 'a theme that was chosen since then is gone'
+# a desktop that does not answer: nothing changes, in both ways
+mkdir -p /tmp/broken; for tool in dconf kreadconfig6; do printf '#!/bin/sh\nexit 1\n' > /tmp/broken/$tool; chmod +x /tmp/broken/$tool; done
+if PATH=/tmp/broken:$PATH sh "$pack/install.sh"; then bad 'a desktop that does not answer counts as one without a choice'; fi
+[ -z "$(find $HOME/.local -name '*mpossible*')" ] || bad 'an installation that was refused leaves something'
+sh "$pack/install.sh"; if PATH=/tmp/broken:$PATH sh "$pack/install.sh" --remove; then bad 'icons are removed from a desktop that does not answer'; fi; ours ImpossibleIcons-Dark
+# removed from the other desktop of the same person: this one gets back what it had, too
+mkdir -p /tmp/other; printf '#!/bin/sh\n' > /tmp/other/kreadconfig6; chmod +x /tmp/other/kreadconfig6
+if [ "$desk" = gnome ]; then PATH=/tmp/other:$PATH XDG_CURRENT_DESKTOP=KDE sh "$pack/install.sh" --remove; else XDG_CURRENT_DESKTOP=Other sh "$pack/install.sh" --remove; fi
+[ "$(now)" = "$other" ] || bad "$(now) is there after a removal from another desktop, and $other before"
 mkdir -p $HOME/.local/share/icons/ImpossibleIcons; echo mine > $HOME/.local/share/icons/ImpossibleIcons/index.theme
 if sh "$pack/install.sh"; then bad 'it wrote over a theme of somebody else'; fi
 [ "$(cat $HOME/.local/share/icons/ImpossibleIcons/index.theme)" = mine ] || bad 'a theme of somebody else is gone'
