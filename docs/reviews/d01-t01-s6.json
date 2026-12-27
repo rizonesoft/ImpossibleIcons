@@ -1,0 +1,110 @@
+{
+  "ref": "D01 T01 \u00a76",
+  "title": "Icons for high contrast",
+  "implementation_sha": "ec845b5b658fdbf67597359c20da83fa7387bef7",
+  "date": "2026-12-27",
+  "reviews": [
+    {
+      "round": 1,
+      "report": "docs/reviews/01-icons/D01-T01-s6.md",
+      "verdict": "fixed",
+      "writer_model": "claude-opus-5-6"
+    }
+  ],
+  "checks": [
+    "python3 tools/contrast.py --check -> 128 icons, each clear on black and on white",
+    "CPUS=2 tools/common/browser/all.sh build/site -> chromium, firefox, webkit: all right",
+    "gh run view 52123475310 (Site at 9474525) -> success"
+  ],
+  "completion": {
+    "report": "docs/reviews/01-icons/D01-T01-s6.md",
+    "verdict": "completed",
+    "candidate": "cf1443d359bf25d84772210107738a1c14023eca",
+    "reviewer": "astra",
+    "model": "gpt-6.3-astra",
+    "filed": [],
+    "writer_model": "claude-opus-5-6"
+  },
+  "rounds_spent": 1,
+  "round_cap": 33,
+  "plan": {
+    "report": "docs/reviews/01-icons/D01-T01-s6.md",
+    "candidate": "96a29dcd746e149b484c56ad849ced0559749716",
+    "reviewer": "astra",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "lenses": [
+      "plan"
+    ],
+    "writer_model": "claude-opus-5-6"
+  },
+  "schedule_sha": "96a29dcd746e149b484c56ad849ced0559749716",
+  "schedule": {
+    "policy": "three-pass",
+    "pass_cap": 33,
+    "blocking": [
+      "P1",
+      "P2"
+    ],
+    "finding_classes": true,
+    "recurrence_cap": 3,
+    "replan_cap": 2,
+    "threat_model": true,
+    "plan": {
+      "effort": "medium",
+      "lenses": [
+        "plan"
+      ]
+    },
+    "rounds": [
+      {
+        "effort": "medium",
+        "lenses": [
+          "adversarial",
+          "integration",
+          "source-defect",
+          "consistency",
+          "quality",
+          "optimization",
+          "design"
+        ]
+      }
+    ],
+    "completion": {
+      "effort": "low",
+      "lenses": [
+        "plan-delivery",
+        "record",
+        "excellence"
+      ]
+    },
+    "reconciliation": {
+      "effort": "low",
+      "lenses": [
+        "adversarial",
+        "integration",
+        "plan-delivery",
+        "record"
+      ]
+    },
+    "lenses": {
+      "thread-safety": "Which state is reached from two threads (UI, worker, callback, timer) without one lock or atomic owning it, and which lock order, wait, cancellation or teardown can deadlock or run after its owner is gone?",
+      "memory-safety": "Which pointer, reference, view, handle or iterator can outlive what it refers to, and which size, index or cast is trusted unchecked?"
+    }
+  },
+  "passes_spent": 5,
+  "pass_cap": 33,
+  "writer_model": "claude-opus-5-6",
+  "reconciliations": [
+    {
+      "run": "2026-12-27T15:00:37Z",
+      "candidate": "3a073667b5c180705012a988d2b4d85e24f3e85d",
+      "writer_model": "claude-opus-5-6"
+    },
+    {
+      "run": "2026-12-27T15:42:42Z",
+      "candidate": "cf1443d359bf25d84772210107738a1c14023eca",
+      "writer_model": "claude-opus-5-6"
+    }
+  ]
+}

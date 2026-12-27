@@ -39,7 +39,7 @@ title: "TODO-01 -- Impossible Icons"
 | 3 | §3 | Everything Impossible OS and the programs ask for | §1 | [x] |
 | 4 | §4 | Sizes for screens at 125 and 250 percent | §1 | [x] |
 | 5 | §5 | Rows of the family list and proof of every importer | §1 | [ ] |
-| 6 | §6 | Icons for high contrast | §3 | [ ] |
+| 6 | §6 | Icons for high contrast | §3 | [x] |
 | 7 | §7 | Files of every kind | §3 | [x] |
 | 8 | §8 | Devices and places people have | §3 | [x] |
 | 9 | §9 | Folder of your own | §8 | [ ] |
@@ -262,6 +262,9 @@ Where it has to work on the website: the newest Chromium, Firefox and WebKit, wi
 - [x] Commit: `icons: a set for high contrast`
 
 **Test checkpoint:** `python3 tools/check.py` exits 0 and fails when one contrast drawing gets a grey edge, and when a key of the seven categories has no contrast drawing.
+
+> **Verified:** 2026-12-27 | §6 | ec845b5b658fdbf67597359c20da83fa7387bef7
+> **Review:** `docs/reviews/d01-t01-s6.json`
 
 ## 7. Files of every kind
 

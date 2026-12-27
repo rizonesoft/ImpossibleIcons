@@ -33,7 +33,7 @@ Sections: 3 | Checklist items: 25
 
 | Status | Reference  | Deliverable                    | Needs | Items |
 | ------ | ---------- | ------------------------------ | ----- | ----- |
-| [ ]    | D01 T01 §6 | Icons for high contrast        | none  | 9     |
+| [x]    | D01 T01 §6 | Icons for high contrast        | none  | 9     |
 | [x]    | D01 T01 §7 | Files of every kind            | none  | 8     |
 | [x]    | D01 T01 §8 | Devices and places people have | none  | 8     |
 
@@ -56,6 +56,6 @@ Sections: 1 | Checklist items: 2
 | ------ | ----------- | ---------------------------------- | -------- | ----- |
 | [ ]    | D01 T01 §11 | Picture for shared links on GitHub | operator | 2     |
 
-Progress: 9/15 verified sections, 4 ready to run now.
+Progress: 10/15 verified sections, 3 ready to run now.
 
 Checklist: 94/117 items completed (includes Commit items).
