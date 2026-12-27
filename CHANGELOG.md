@@ -5,6 +5,7 @@ An icon that is new, redrawn or taken away gets a line here. Each version is [a 
 ## 1.2.0 (2026-12-27)
 
 - A set for high contrast: 127 icons for system, tools, settings, access, files, folders and devices, in two flat colours for a black and for a white ground, as SVG and as PNG of 16, 24, 32 and 48 pixels. `contrast/index.json` leads to every file.
+- Projects, archives and phone storage are drawn again: a briefcase, a zipper with its pull, and a memory card beside the phone. An outside reader names them at 16 pixels now.
 
 ## 1.1.0 (2026-12-26)
 
