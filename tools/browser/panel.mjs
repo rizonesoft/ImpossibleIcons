@@ -365,10 +365,13 @@ async function grounds({browser, engine, address, say}) {
       await one.click('.ground label:has([value=page])'); await is('the choice of the page', 'page page '); await check('the page again with few colours', 72, ''); await one.reload({waitUntil: 'load'}); await is('the same address again', 'page page ');
       await one.goto(address + `/?on=${other_}`, {waitUntil: 'load'}); await is('an address with a ground', `${other_} ${other_} `);
       await one.goto(address + '/?on=pink', {waitUntil: 'load'}); await is('a ground that does not exist', `${own} ${own} `);
-      // An address made with this theme, opened by someone whose theme is the other one, or has all colours.
-      const rest = 'q=music&in=folders&size=48', made = `${address}/?${rest}&on=${own}#folder_music`;
+      await one.goto(address + '/#take', {waitUntil: 'load'}); await is('a part of the page', `${own} ${own} #take`);
+      if (!await one.evaluate(() => { const at = document.getElementById('take').getBoundingClientRect(); return at.top < innerHeight && at.bottom > 0; })) tell(`a ${colorScheme} theme with few colours does not go to the part that the address names`);
+      // An address made with this theme by a visitor, opened by someone whose theme is the other one, or has all colours.
+      await one.goto(address, {waitUntil: 'load'}); await one.fill('#q', 'music'); await one.click('.chips [data-in=folders]'); await one.focus('#size'); for (const _ of [1, 2]) await one.keyboard.press('ArrowLeft');
+      await one.click('#grid [data-name=folder_music]'); await one.waitForSelector('#panel .clear', {timeout: 6000}); await is('an icon that is opened', `${own} ${own} #folder_music`); const made = one.url();
       for (const theirs of [{forcedColors: 'active', colorScheme: colorScheme === 'dark' ? 'light' : 'dark'}, {forcedColors: 'none', colorScheme}]) {
-        await one.emulateMedia(theirs); await one.goto(made, {waitUntil: 'load'}); await is('its address with another theme', `${own} ${own} #folder_music`);
+        await one.goto('about:blank'); await one.emulateMedia(theirs); await one.goto(made, {waitUntil: 'load'}); await is('its address with another theme', `${own} ${own} #folder_music`);
         const view = await one.evaluate(() => [document.getElementById('q').value, document.querySelector('.chips [aria-pressed=true]')?.dataset.in, document.getElementById('px').textContent].join(' '));
         if (view !== 'music folders 48 px') tell(`its address with another theme shows "${view}"`);
         await check('its address with another theme', 48, own);

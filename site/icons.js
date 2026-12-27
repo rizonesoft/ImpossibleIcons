@@ -60,7 +60,8 @@ function writeAddress() {
   if (category) p.set('in', category);
   if ($('size').value !== $('size').defaultValue) p.set('size', sizes[$('size').value]);
   if (g !== 'page' || few.matches) p.set('on', g);
-  history.replaceState(history.state, '', (p.size ? '?' + p : location.pathname) + (open ? '#' + open : ''));
+  const part = document.getElementById(location.hash.slice(1)) ? location.hash : '';     // a part of this page, such as #take
+  history.replaceState(history.state, '', (p.size ? '?' + p : location.pathname) + (open ? '#' + open : part));
 }
 addEventListener('pagehide', () => { if (later) writeAddress(); });
 const pick = name => { category = name; document.querySelectorAll('.chips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.in === name)); };

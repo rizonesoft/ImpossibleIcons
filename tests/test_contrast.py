@@ -86,6 +86,8 @@ def test_a_drawing_that_is_gone_or_grey_or_not_flat_is_named(few):
     ((rectangle(6, 6, 24, 42), rectangle(24, 6, 42, 42, word='accent')), ('16 px on white', 'ink stands beside the accent')),
     ((rectangle(6, 6, 23.5, 42), rectangle(23.5, 6, 42, 42, word='accent')), ('16 px on white', 'ink stands beside the accent')),
     ((rectangle(6, 6, 23.5, 42), rectangle(23.5, 6, 42, 42, word='accent')), ('32 px on black', 'ink stands beside the accent')),
+    ((rectangle(6, 6, 22.5, 42), rectangle(23.94, 6, 42, 42, word='accent')), ('16 px on black', 'ink stands beside the accent')),     # two hundredths of a pixel are accent
+    ((rectangle(6, 6, 22.5, 42), rectangle(23.94, 6, 42, 42, word='accent')), ('16 px on white', 'ink stands beside the accent')),
 ])
 def test_each_rule_of_the_pixels_names_the_icon_the_size_and_the_rule(few, shapes, words):
     redraw(few, only(*shapes))

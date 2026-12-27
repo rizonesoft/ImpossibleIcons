@@ -29,6 +29,7 @@ GROUNDS = {
     'white': {'ground': '#FFFFFF', 'ink': '#000000', 'accent': '#0000C0'},
 }
 RATIO, COVERED, SOFT = 7, 10, 3  # contrast, the percentage of the picture that has it, and one in so many drawn pixels may be soft
+SHARED = .01     # of one pixel may be ink and accent both: more than rounding makes, which is .003 in the finished icons
 HEAD, TAIL = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">\n', '</svg>\n'
 SHAPE = re.compile(r'<path d="M[MLZ0-9 .]+Z" fill="(ink|accent)" fill-rule="evenodd"/>\n')
 
@@ -136,7 +137,7 @@ def unclear(image, ground):
     ink, accent = zip(*(shares(p, values) for p in seen))
     for at in range(len(seen)):     # both in one pixel leave no ground between them, and so do two halves side by side
         beside = ([at + 1] if (at + 1) % size else []) + ([at + size] if at + size < len(seen) else [])
-        if min(ink[at], accent[at]) > .03 or any(max(min(ink[at], accent[on]), min(accent[at], ink[on])) > .5 for on in beside):
+        if min(ink[at], accent[at]) > SHARED or any(max(min(ink[at], accent[on]), min(accent[at], ink[on])) > .5 for on in beside):
             yield f'ink stands beside the accent at {at % size}, {at // size}'
             return
 

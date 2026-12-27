@@ -55,7 +55,7 @@ function watched(browser, engine) {
       for (const context of [...open]) await within(context.close(), Math.min(LIMIT, 30000), 'closing').catch(() => {});
       await within(browser.close(), Math.min(LIMIT, 30000), 'closing').catch(() => {});     // the end of this process ends a browser that does not answer
       mkdirSync(traces, {recursive: true});
-      for (const old of readdirSync(traces)) if (old.startsWith(`trace-${engine}`) && old.endsWith('.zip')) rmSync(join(traces, old));
+      for (const old of readdirSync(traces)) if (new RegExp(`^trace-${engine}-[1-5][.]zip$`).test(old)) rmSync(join(traces, old));
       const there = [...kept].filter(([file]) => existsSync(file));     // the one of a page that could not be closed is not there
       for (const [n, [file, text]] of there.slice(0, 5).entries()) { const to = join(traces, `trace-${engine}-${n + 1}.zip`); copyFileSync(file, to); console.error(`     ${text}\n       npx playwright show-trace ${to}`); }
       if (there.length > 5) console.error(`     ${there.length - 5} more pages with a fault keep no trace`);
