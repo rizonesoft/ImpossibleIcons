@@ -70,6 +70,22 @@ try {
   Confirm-That ([int](Get-Item $ini -Force).Attributes -eq 6) 'nor when it cannot be replaced'
   [void](Start-It 0 '-Remove'); Confirm-That ((Get-All) -ceq $before) 'and the way back is exact again'
 
+  # what may not be looked at is not what is not there: the note, the file of a folder, the folder itself and a value of the registry
+  $docs = Split-Path $ini
+  foreach ($shut in $keep, $ini, $docs) {
+    [void](Start-It 0); $rule = if (Test-Path -LiteralPath $shut -PathType Leaf) { '*S-1-1-0:(RX)' } else { '*S-1-1-0:(OI)(CI)(RX)' }
+    $after = Get-All; [void](icacls.exe $shut /deny $rule)
+    try { $said = Start-It 1 '-Remove'; $two = Start-It 1 } finally { [void](icacls.exe $shut /remove:d '*S-1-1-0') }
+    Confirm-That (Test-Path (Join-Path $keep 'before.json')) "$(Split-Path $shut -Leaf) that may not be looked at keeps the note"
+    if ($shut -eq $keep) { Confirm-That ((Get-All) -ceq $after -and !$said.Contains('not installed')) 'and nothing is changed' } else { Confirm-That ($said.Contains($docs)) 'and is named' }
+    [void](Start-It 0 '-Remove'); Confirm-That ((Get-All) -ceq $before) 'and the way back is exact when it may be'
+  }
+  [void](Start-It 0); $key = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey($computer.Substring(6), 'ReadWriteSubTree', 'ChangePermissions, ReadKey'); $rights = $key.GetAccessControl()
+  $rule = New-Object Security.AccessControl.RegistryAccessRule((New-Object Security.Principal.SecurityIdentifier 'S-1-1-0'), 'QueryValues', 'Deny'); $rights.AddAccessRule($rule); $key.SetAccessControl($rights)
+  try { [void](Start-It 1 '-Remove') } finally { [void]$rights.RemoveAccessRule($rule); $key.SetAccessControl($rights); $key.Close() }
+  Confirm-That (Test-Path (Join-Path $keep 'before.json')) 'a value that may not be read keeps the note'
+  [void](Start-It 0 '-Remove'); Confirm-That ((Get-All) -ceq $before) 'and the way back is exact when it may be'
+
   # what is not ours stays: a file beside the icons, and a line that another program wrote into a folder since then
   [void](Start-It 0); $mine = Join-Path $keep 'ico\mine.ico'; [IO.File]::WriteAllText($mine, 'mine')
   $music = Join-Path $folders 'Music\desktop.ini'

@@ -51,12 +51,19 @@ function Get-Folders {
     foreach ($row in @(@('Desktop', 'Desktop', 'folder_desktop'), @('Personal', 'Documents', 'folder_documents'), @('{374DE290-123F-4565-9164-39C4925E467B}', 'Downloads', 'folder_downloads'),
         @('My Music', 'Music', 'folder_music'), @('My Pictures', 'Pictures', 'folder_pictures'), @('My Video', 'Videos', 'folder_videos'))) {
       $path = if ($Folders) { Join-Path $Folders $row[1] } else { [Environment]::ExpandEnvironmentVariables("$($said.GetValue($row[0], ''))") }
-      if ($path -and (Test-Path -LiteralPath $path -PathType Container)) { @{ path = $path; icon = $row[2] } }
+      if ($path -and (Test-Folder $path)) { @{ path = $path; icon = $row[2] } }
     }
   } finally { if ($said) { $said.Close() } }
 }
 
 # --- the registry ---
+
+function Test-There($path) {
+  # Test-Path says no to what may not be looked at, too. Only the system's own "not found" is a no here, and anything else is thrown.
+  try { [void][IO.File]::GetAttributes($path); $true } catch [IO.FileNotFoundException], [IO.DirectoryNotFoundException] { $false }
+}
+
+function Test-Folder($path) { (Test-There $path) -and ([IO.File]::GetAttributes($path) -band [IO.FileAttributes]::Directory) }
 
 function Read-Value($path, $name) {
   $key = $Hive.OpenSubKey($path)
@@ -92,8 +99,8 @@ function Get-Ini($folder) { Join-Path $folder 'desktop.ini' }
 
 function Read-Folder($folder) {
   $ini = Get-Ini $folder
-  @{ attributes = [int][IO.File]::GetAttributes($folder); ini = if (Test-Path -LiteralPath $ini) { [Convert]::ToBase64String([IO.File]::ReadAllBytes($ini)) } else { $null }
-    marks = if (Test-Path -LiteralPath $ini) { [int][IO.File]::GetAttributes($ini) } else { 0 } }
+  @{ attributes = [int][IO.File]::GetAttributes($folder); ini = if (Test-There $ini) { [Convert]::ToBase64String([IO.File]::ReadAllBytes($ini)) } else { $null }
+    marks = if (Test-There $ini) { [int][IO.File]::GetAttributes($ini) } else { 0 } }
 }
 
 function Write-Ini($folder, $bytes, $marks) {
@@ -101,7 +108,7 @@ function Write-Ini($folder, $bytes, $marks) {
   $ini = Get-Ini $folder; $new = "$ini.new"
   [IO.File]::WriteAllBytes($new, $bytes)
   try {
-    if (Test-Path -LiteralPath $ini) {
+    if (Test-There $ini) {
       $had = [IO.File]::GetAttributes($ini)
       try { [IO.File]::SetAttributes($ini, 'Normal'); [IO.File]::Replace($new, $ini, [NullString]::Value) } catch { [IO.File]::SetAttributes($ini, $had); throw }
     } else { [IO.File]::Move($new, $ini) }
@@ -127,7 +134,7 @@ function Join-Ini($parts, $icon) {
   , [byte[]]([Text.Encoding]::Unicode.GetPreamble() + [Text.Encoding]::Unicode.GetBytes(($lines -join "`r`n") + "`r`n"))
 }
 
-function Get-Bytes($folder) { $ini = Get-Ini $folder; if (Test-Path -LiteralPath $ini) { , [IO.File]::ReadAllBytes($ini) } else { , [byte[]]@() } }
+function Get-Bytes($folder) { $ini = Get-Ini $folder; if (Test-There $ini) { , [IO.File]::ReadAllBytes($ini) } else { , [byte[]]@() } }
 
 function Get-OurLine($folder) { @((Split-Ini (Get-Bytes $folder)).icon | Where-Object { Test-Ours $_ }) }
 
@@ -142,7 +149,7 @@ function Find-Note($noted, $one) {
   $ours = Get-OurLine $one.path; $now = [Convert]::ToBase64String((Get-Bytes $one.path)); $best = $null; $most = -1
   foreach ($note in $noted | Where-Object { $_.icon -eq $one.icon -and $_.path -ne $one.path }) {
     $before = [byte[]]@(); if ($note.ini) { $before = [Convert]::FromBase64String($note.ini) }
-    $points = 2 * !((Test-Path -LiteralPath $note.path) -and (Get-OurLine $note.path)) + ([Convert]::ToBase64String((Join-Ini (Split-Ini $before) $ours)) -ceq $now)
+    $points = 2 * !((Test-There $note.path) -and (Get-OurLine $note.path)) + ([Convert]::ToBase64String((Join-Ini (Split-Ini $before) $ours)) -ceq $now)
     if ($points -ge $most) { $best = $note; $most = $points }
   }
   $best
@@ -166,7 +173,7 @@ function Restore-Folder($was) {
 # --- what was there before ---
 
 function Read-Record {
-  if (!(Test-Path -LiteralPath $Record)) { return $null }
+  if (!(Test-There $Record)) { return $null }
   try { $said = [IO.File]::ReadAllText($Record) | ConvertFrom-Json; [void]$said.values; [void]$said.folders; [void]$said.icons; $said } catch { throw "$Record should say which icons you had, and it cannot be read. Nothing was changed." }
 }
 
@@ -175,7 +182,7 @@ function Save-Record($said) {
   $text = ConvertTo-Json $said -Depth 5
   [IO.File]::WriteAllText("$Record.new", $text)
   if ([IO.File]::ReadAllText("$Record.new") -cne $text) { throw 'What you have now could not be noted. Nothing was changed.' }
-  if (Test-Path -LiteralPath $Record) { [IO.File]::Replace("$Record.new", $Record, [NullString]::Value) } else { [IO.File]::Move("$Record.new", $Record) }
+  if (Test-There $Record) { [IO.File]::Replace("$Record.new", $Record, [NullString]::Value) } else { [IO.File]::Move("$Record.new", $Record) }
 }
 
 function Update-Icons {
@@ -195,7 +202,7 @@ function Install-Icons {
   $places = @(Get-Places); $user = @(Get-Folders)
   $from = Join-Path $PSScriptRoot 'ico'; $to = Join-Path $Root 'ico'
   $needed = @(@($places) + @($user) | ForEach-Object { $_.icon } | Sort-Object -Unique)
-  foreach ($icon in $needed) { if (!(Test-Path -LiteralPath (Join-Path $from "$icon.ico"))) { throw "$icon.ico is missing. Extract the whole download first. Nothing was changed." } }
+  foreach ($icon in $needed) { if (!(Test-There (Join-Path $from "$icon.ico"))) { throw "$icon.ico is missing. Extract the whole download first. Nothing was changed." } }
   if ($List) {
     foreach ($one in $places) { "$(Get-Title $one) gets $($one.icon).ico   (HKEY_CURRENT_USER\$($one.path) [$($one.name)])" }
     foreach ($one in $user) { "The folder $($one.path) gets $($one.icon).ico   (desktop.ini)" }
@@ -242,7 +249,7 @@ function Write-Icon($file, $bytes) {
   $new = "$file.new"
   try {
     [IO.File]::WriteAllBytes($new, $bytes)
-    if (Test-Path -LiteralPath $file) { [IO.File]::Replace($new, $file, [NullString]::Value) } else { [IO.File]::Move($new, $file) }
+    if (Test-There $file) { [IO.File]::Replace($new, $file, [NullString]::Value) } else { [IO.File]::Move($new, $file) }
   } finally { if (Test-Path -LiteralPath $new -PathType Leaf) { [IO.File]::Delete($new) } }
 }
 
@@ -251,8 +258,8 @@ function Test-Ours($text) { "$text".IndexOf("$Root\", [StringComparison]::Ordina
 function Clear-Kept($icons) {
   # The files that were put there, and the folders when nothing else is in them.
   $ico = Join-Path $Root 'ico'
-  foreach ($file in @("$Record.new") + @($icons | ForEach-Object { Join-Path $ico "$_.ico"; Join-Path $ico "$_.ico.new" })) { if (Test-Path -LiteralPath $file) { [IO.File]::Delete($file) } }
-  foreach ($folder in $ico, $Root) { if ((Test-Path -LiteralPath $folder) -and !@(Get-ChildItem -LiteralPath $folder -Force)) { [IO.Directory]::Delete($folder) } }
+  foreach ($file in @("$Record.new") + @($icons | ForEach-Object { Join-Path $ico "$_.ico"; Join-Path $ico "$_.ico.new" })) { if (Test-There $file) { [IO.File]::Delete($file) } }
+  foreach ($folder in $ico, $Root) { if ((Test-There $folder) -and !@(Get-ChildItem -LiteralPath $folder -Force)) { [IO.Directory]::Delete($folder) } }
 }
 
 function Remove-Icons {
@@ -271,8 +278,8 @@ function Remove-Icons {
   }
   foreach ($was in @($held.folders)) {
     try {
-      if (Test-Path -LiteralPath $was.path) { Restore-Folder $was }
-      elseif (!(Test-Path -LiteralPath ([IO.Path]::GetPathRoot($was.path)))) { throw 'its drive is not connected now.' }     # a folder that was deleted needs nothing
+      if (Test-There $was.path) { Restore-Folder $was }
+      elseif (!(Test-There ([IO.Path]::GetPathRoot($was.path)))) { throw 'its drive is not connected now.' }     # a folder that was deleted needs nothing
     } catch { $left += "$($was.path): $($_.Exception.Message)" }
   }
   Update-Icons

@@ -362,7 +362,7 @@ People want one folder that looks different from the rest. The folder is built f
 
 > **Started:** 2026-12-27T05:30Z
 
-Who likes the icons should be able to use them on the whole computer, not one file at a time.
+Who likes the icons should be able to use them on the whole computer, not one file at a time. **Corrected 2026-12-27:** three reviews found one more case each of a note that is passed over or taken for another, so `design/SPEC.md`, What an installer survives, now lists what each script must survive on each system, the test of each row, and what is outside.
 
 **Phase:** 3
 **Needs:** none

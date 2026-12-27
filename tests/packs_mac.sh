@@ -51,15 +51,17 @@ chmod 755 "$HOME/Desktop"; chmod 000 "$HOME/Desktop/$mark"     # and an icon tha
 if sh "$pack/install.sh" --remove > /dev/null 2>&1; then no 'an icon that cannot be read is passed over'; fi
 grep -q "$HOME/Desktop" "$list" || no 'the line of an icon that cannot be read is gone'
 chmod 644 "$HOME/Desktop/$mark"
-# each reading may fail once, between two that work: the icon goes, or its line stays
+# each tool fails once, at its first call, its second and so on, both ways: an icon that is there has its line, and the next removal ends it
 hand '' Music; mkdir "$work/flaky"     # Music still had the icon that somebody chose
-for tool in shasum ls awk; do
-  printf '#!/bin/sh\nn=$(($(cat "%s/count") + 1)); echo $n > "%s/count"; [ $n != "$(cat "%s/bad")" ] || exit 1\nexec %s "$@"\n' "$work" "$work" "$work" "$(command -v $tool)" > "$work/flaky/$tool"; chmod +x "$work/flaky/$tool"
-  for bad in 1 2 3 4 5 6; do
-    sh "$pack/install.sh" > /dev/null; has Desktop Music; echo 0 > "$work/count"; echo $bad > "$work/bad"
-    PATH="$work/flaky:$PATH" sh "$pack/install.sh" --remove > /dev/null 2>&1 || true
-    for f in Desktop Music; do [ ! -e "$HOME/$f/$mark" ] || grep -q "$HOME/$f\$" "$list" || no "the line of $f is gone when reading $bad of $tool fails"; done
-  done
+for tool in shasum ls awk cat cp mv mkdir osascript; do
+  printf '#!/bin/sh\nn=$(($(/bin/cat "%s/count") + 1)); echo $n > "%s/count"; [ $n != "$(/bin/cat "%s/bad")" ] || exit 1\nexec %s "$@"\n' "$work" "$work" "$work" "$(command -v $tool)" > "$work/flaky/$tool"; chmod +x "$work/flaky/$tool"
+  for way in '' --remove; do bad=0; while :; do
+    bad=$((bad + 1)); [ -z "$way" ] || { sh "$pack/install.sh" > /dev/null; has Desktop Music; }; echo 0 > "$work/count"; echo $bad > "$work/bad"
+    PATH="$work/flaky:$PATH" sh "$pack/install.sh" $way > /dev/null 2>&1 || true
+    for f in Desktop Music; do [ ! -e "$HOME/$f/$mark" ] || grep -q "$HOME/$f\$" "$list" || no "the line of $f is gone when call $bad of $tool fails in '$way'"; done
+    sh "$pack/install.sh" --remove > /dev/null || no "the next removal does not end after call $bad of $tool failed in '$way'"; bare Desktop Music
+    [ "$(cat "$work/count")" -ge $bad ] || break
+  done; done
   rm "$work/flaky/$tool"
 done
 sh "$pack/install.sh" > /dev/null; chmod 000 "${list%/*}"     # and a list that cannot be looked at is not one that is not there

@@ -67,6 +67,28 @@ chmod 000 $HOME/.local/share/icons/ImpossibleIcons; if sh "$pack/install.sh" --r
 ours ImpossibleIcons-Dark
 printf '#!/bin/sh\necho "ls: cannot access: Permission denied" >&2; exit 2\n' > /tmp/unread/ls; chmod +x /tmp/unread/ls; rm /tmp/unread/cat
 if PATH=/tmp/unread:$PATH sh "$pack/install.sh" --remove; then bad 'a note that cannot be looked at counts as no choice'; fi; ours ImpossibleIcons-Dark
+# Each tool fails once, at its first call, its second and so on, on the way there and on the way back. After it the desktop shows what it
+# had, or the icons and the note are whole; and the next removal brings back exactly what was there.
+case $desk in gnome) asks='dconf gsettings' ;; plasma) asks='kreadconfig6 kwriteconfig6' ;; esac
+sh "$pack/install.sh" --remove > /dev/null; mkdir -p /tmp/flaky; runs=0
+for way in '' --remove; do for tool in $asks ls grep cat cp mv mkdir mktemp rm; do
+  printf '#!/bin/sh\nn=$(($(cat /tmp/count) + 1)); echo $n > /tmp/count; [ $n != "$(cat /tmp/fails)" ] || exit 2\nexec %s "$@"\n' "$(command -v $tool)" | sed "s#\$(cat #\$($(command -v cat) #g" > /tmp/flaky/$tool; chmod +x /tmp/flaky/$tool; fails=0
+  while :; do
+    fails=$((fails + 1)); [ -z "$way" ] || sh "$pack/install.sh" > /dev/null; echo 0 > /tmp/count; echo $fails > /tmp/fails
+    PATH=/tmp/flaky:$PATH sh "$pack/install.sh" $way > /tmp/said 2>&1 || true
+    runs=$((runs + 1)); case $(now) in
+      "$other") ;;
+      ImpossibleIcons*) [ -f "$state/$desk" ] && [ "$(cat "$state/$desk")" = "$other" ] || bad "$tool failed at call $fails of '$way', and the note is gone"
+        ours "$(now)" ;;
+      *) bad "$tool failed at call $fails of '$way', and $(now) is chosen" ;;
+    esac
+    sh "$pack/install.sh" --remove > /dev/null || bad "$tool failed at call $fails of '$way', and the next removal does not end"
+    [ "$(now)" = "$other" ] || bad "$tool failed at call $fails of '$way', and $(now) is there after the next removal"
+    [ -z "$(find $HOME/.local/share/icons -name 'ImpossibleIcons*')" ] || bad "$tool failed at call $fails of '$way', and the icons stay after the next removal"
+    [ "$(cat /tmp/count)" -ge $fails ] || break
+  done; rm /tmp/flaky/$tool
+done; done; echo "$runs runs with one call that fails"
+sh "$pack/install.sh" > /dev/null
 # removed from the other desktop of the same person: this one gets back what it had, too
 mkdir -p /tmp/other; printf '#!/bin/sh\n' > /tmp/other/kreadconfig6; chmod +x /tmp/other/kreadconfig6
 if [ "$desk" = gnome ]; then PATH=/tmp/other:$PATH XDG_CURRENT_DESKTOP=KDE sh "$pack/install.sh" --remove; else XDG_CURRENT_DESKTOP=Other sh "$pack/install.sh" --remove; fi

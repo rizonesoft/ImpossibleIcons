@@ -40,6 +40,48 @@
 - Every choice works with the keyboard and says what it is. Light and dark both, and in a theme with few colours the folder keeps its colours.
 - Without scripts the page says that it needs them and leads to the folder icons of the set.
 
+## What an installer survives
+
+The scripts of `install/` change what a person has now, so they note it first. Two rules hold for each row: only the system's own "not found" means that something is not there, and a note goes only when what it says is back. A row holds when its test passes; the tests run on every system of `.github/workflows/packs.yml`.
+
+| What happens | Linux | Mac | Windows |
+| --- | --- | --- | --- |
+| The note may not be looked at | L1 | M1 | W1 |
+| The note is there and cannot be read | L2 | M2 | W1 |
+| A theme, a folder or its icon may not be looked at | L1 | M1 | W1 |
+| The desktop or the registry does not answer | L3 | M2 | W1 |
+| A program that the script calls fails, at any of its calls | L4 | M2 | none is called |
+| A file cannot be written or replaced | L4 | M2 | W2 |
+| A run is cut off, and another follows | L4 | M3 | W3 |
+| It is installed twice | L5 | M4 | W3 |
+| Something else was chosen after the installation | L5 | M4 | W4 |
+| A folder was moved, once or twice, with what is in it | has none | not moved by a Mac | W5 |
+| It was moved, and the pack was installed again there | has none | not moved by a Mac | W5 |
+| Two folders of one kind, each with an icon of its own | has none | one of each kind | W5 |
+| The drive of a folder is away | has none | the home is one drive | W6 |
+| The same person uses another desktop | L6 | has one | has one |
+
+| Test | Where it is |
+| --- | --- |
+| L1 | `tests/desktops/icons.sh`, "cannot be looked at": the note, the note of the other desktop, the theme |
+| L2 | `tests/desktops/icons.sh`, "a note that cannot be read" |
+| L3 | `tests/desktops/icons.sh`, "a desktop that does not answer" |
+| L4 | `tests/desktops/icons.sh`, "Each tool fails once": every call of eleven programs, there and back |
+| L5 | `tests/desktops/icons.sh`, "twice" and "a theme that was chosen since then" |
+| L6 | `tests/desktops/icons.sh`, "removed from the other desktop" |
+| M1 | `tests/packs_mac.sh`, "a folder that macOS keeps from the Terminal", its icon, and the list |
+| M2 | `tests/packs_mac.sh`, "each tool fails once": every call of eight programs, there and back |
+| M3 | `tests/packs_mac.sh`, "a run that was cut off after its note" |
+| M4 | `tests/packs_mac.sh`, "a second run" and "chosen later" |
+| W1 | `tests/packs_windows.ps1`, "what may not be looked at": the note, a file, a folder and a value |
+| W2 | `tests/packs_windows.ps1`, "a folder that can be read and not written" and "an update that is cut off" |
+| W3 | `tests/packs_windows.ps1`, "a second installation" and "a run that is cut off" |
+| W4 | `tests/packs_windows.ps1`, "a line that was written since then" and "chosen since then" |
+| W5 | `tests/packs_windows.ps1`, "a folder that the person moved" up to "moved to a third place" |
+| W6 | `tests/packs_windows.ps1`, "a folder on a drive that is away" |
+
+Outside, because no script can know it: two runs at the same moment, rights that change while it runs, a note that somebody edited or deleted, a disk that loses what it said it wrote, and a folder that was copied by hand with our icon in it while the first one still shows it.
+
 ## The icons
 
 [The art rules](../docs/icons.md) hold the grid, light, colours and tests. An icon is ready when its four drawings pass `python3 tools/check.py`, its row stands in `catalogue.json`, and a person who sees it without its name says what it is.
