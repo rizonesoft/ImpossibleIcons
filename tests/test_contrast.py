@@ -2,6 +2,7 @@
 import hashlib
 import io
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -141,6 +142,53 @@ def test_another_value_of_the_theme_is_seen_and_a_weak_one_refused(few, monkeypa
     said(few, 'white', 'accent', 'less than 7:1')
     with pytest.raises(ValueError, match='less than 7:1'):
         contrast.make(few)
+
+
+def test_a_run_that_is_killed_while_it_writes_leaves_nothing_in_the_way(few):
+    """The process dies with half a file written, at the first picture and at the index. A file of somebody else stays."""
+    kill = '''
+import os, signal, sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+import contrast
+real, calls = Path.write_bytes, []
+def half(path, data):
+    calls.append(path)
+    if len(calls) == int(sys.argv[3]):
+        real(path, data[:len(data) // 2])
+        os.kill(os.getpid(), signal.SIGKILL)
+    return real(path, data)
+Path.write_bytes = half
+contrast.make(Path(sys.argv[2]))
+'''
+    own = few / contrast.HERE / 'black/16/mine.txt'
+    own.write_text('mine')
+    old = {path: path.read_bytes() for path in (few / contrast.HERE).rglob('*') if path.is_file()}
+    for turn, at in enumerate((1, 7)):     # a new drawing for the small sizes makes three files on each ground, and the index is the seventh and last
+        redraw(few, only(rectangle(6, 6, 42, 12), rectangle(6, 18, 42, 42 - 3 * turn, word='accent')))
+        done = subprocess.run([sys.executable, '-c', kill, str(ROOT / 'tools'), str(few), str(at)], capture_output=True, text=True, timeout=120)
+        assert done.returncode == -9, done.stderr
+        new = {path for path in (few / contrast.HERE).rglob('*') if path.is_file()}
+        assert new == set(old), new ^ set(old)
+        contrast.make(few)
+        assert list(contrast.problems(few)) == ['contrast: black/16/mine.txt belongs to no icon of the set'] and own.read_text() == 'mine'
+
+
+def test_the_guide_names_the_file_that_the_website_shows():
+    """The table of docs/use.md, for each number of pixels up to 256, and the rule of docs/icons.md for the drawings."""
+    import website
+    guide = (ROOT / 'docs/use.md').read_text().split('## Which file do I take for high contrast?')[1].split('\n## ')[0]
+    rows = dict(re.findall(r'^\| ([^|]+) \| `(contrast/[^`]+)`', guide, re.M))
+    assert list(rows) == ['16, 24, 32 or 48 pixels', '20 pixels and less', 'any other size']
+    for pixels in range(8, 257):
+        row = rows['16, 24, 32 or 48 pixels'].replace('/16/', f'/{pixels}/') if pixels in (16, 24, 32, 48) else rows['20 pixels and less'] if pixels <= 20 else rows['any other size']
+        assert '/' + row == website.address('settings', pixels, 'black'), pixels
+        assert (HERE / row.removeprefix('contrast/')).is_file(), row
+    listed = json.loads((HERE / 'index.json').read_text())['icons']
+    assert f'{len(listed)} icons have a version of their own' in guide
+    drawings = {(size, variant) for _, path, variant, size in contrast.places('settings') if path.endswith('.png')}
+    assert drawings == {(16, '.16'), (32, '.16'), (24, ''), (48, '')}
+    assert 'The one for 16 serves every size up to 20 pixels, and 32, which is its double. The one for 24 serves every other size.' in (ROOT / 'docs/icons.md').read_text()
 
 
 def test_a_run_that_stops_halfway_is_named_and_finished_by_the_next(few, monkeypatch):

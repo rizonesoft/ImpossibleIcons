@@ -85,8 +85,13 @@ class Site(Pages):
             with zipfile.ZipFile(io.BytesIO(self.files[path])) as held:
                 self.assertEqual(sorted(held.namelist()), sorted(wanted))
                 self.assertEqual([n for n in held.namelist() if held.read(n) != self.files[wanted[n]]], [])
+        for name, paths in clear.items():     # and all of one icon for high contrast, in one step
+            with zipfile.ZipFile(io.BytesIO(self.files[f"download/contrast/{name}.zip"])) as held:
+                self.assertEqual({n: held.read(n) for n in held.namelist()}, {p.removeprefix("contrast/"): self.files[p] for p in paths} | {"LICENSE.txt": self.files["LICENSE.txt"]})
+        self.assertEqual(sorted(p for p in self.files if p.startswith("download/contrast/")), sorted(f"download/contrast/{n}.zip" for n in clear))
         for name in names:
             page = self.files[f"icons/{name}/index.html"].decode()
+            self.assertEqual(f'href="/download/contrast/{name}.zip" download="{name}-contrast.zip"' in page, name in clear, name)
             self.assertEqual([p for p in one(name) if f'href="/{p}" download' not in page], [], name)
             self.assertEqual([p for p in clear.get(name, []) if f'href="/{p}" download="{name}-' not in page], [], name)
             self.assertEqual('<section class="clear">' in page, name in clear, name)     # a program keeps its colour icon

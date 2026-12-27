@@ -85,7 +85,9 @@ def clear(name, title, files, size):
         return (f'<div class="true" data-ground="{ground}">' + "".join(f"<figure>{picture(name, s, ground=ground)}<figcaption>{s}</figcaption></figure>" for s in contrast.SIZES) + "</div>"
                 f'<div class="get" role="group" aria-label="{title} for a {ground} ground">' + get(f"svg/{name}.svg", "SVG", ".svg") + get(f"svg/{name}.16.svg", "SVG for 16", "-16.svg")
                 + "".join(get(f"{s}/{name}.png", f"PNG {s}", f"-{s}.png") for s in contrast.SIZES) + copy("", "Copy the SVG") + copy(".16", "Copy for 16") + "</div>")
-    return f'<section class="clear"><h2>High contrast</h2>{one("black")}{one("white")}</section>' if f"contrast/black/svg/{name}.svg" in files else ""
+    whole = f"download/contrast/{name}.zip"
+    take = lambda: f'<div class="get"><a class="btn" href="/{whole}" download="{name}-contrast.zip">All of these files<span class="sr"> for high contrast</span><small>{size(whole)}</small></a></div>'
+    return f'<section class="clear"><h2>High contrast</h2>{take()}{one("black")}{one("white")}</section>' if f"contrast/black/svg/{name}.svg" in files else ""
 
 
 def article(name, row, near, files):
@@ -145,6 +147,8 @@ def build(site):
     licence, files = (root / "LICENSE").read_bytes(), drawn(root, listed)
     order = [n for c, _ in listed["categories"] for n in sorted((n for n, r in icons.items() if r["category"] == c), key=lambda n: icons[n]["title"].lower())]
     packed = {f"download/impossible-icons{kind and '-' + kind}.zip": content for kind, content in archives(root, files).items()}
+    for key in contrast.wanted(root):     # every file of one icon in one step
+        packed[f"download/contrast/{key}.zip"] = archive({path: files[f"contrast/{path}"] for _, path, _, _ in contrast.places(key)} | {"LICENSE.txt": licence})
     for path, content in (files | packed).items():
         site.add(path, content)
     site.add("catalogue.json", (root / "catalogue.json").read_bytes())

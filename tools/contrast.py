@@ -135,6 +135,8 @@ def make(root=ROOT):
     import reconcile
     import render
     theme()
+    beside = root / 'build/contrast'     # where a file is written before it takes its place: what a killed run leaves is no file of the set
+    beside.mkdir(parents=True, exist_ok=True)
     renderer, old, keys = shutil.which('rsvg-convert'), index(root).get('icons', {}), wanted(root)
 
     def one(key):
@@ -151,7 +153,7 @@ def make(root=ROOT):
                 except (ValueError, OSError, subprocess.TimeoutExpired) as error:
                     raise ValueError(f'contrast: {key}: {size} px on {ground}: {error}') from error
             if data != before:
-                reconcile.publish(root / HERE / path, data, before)
+                reconcile.publish(root / HERE / path, data, before, staging=beside)
             rows[ground].append(row(path, size, svg, data))
         return key, rows
     with render.render_lock(root):
@@ -166,7 +168,7 @@ def make(root=ROOT):
         text = f'{{\n "grounds": {json.dumps(GROUNDS)},\n "icons": {{\n{lines}\n }}\n}}\n'.encode()
         before = read(root, f'{HERE}/index.json')
         if text != before:
-            reconcile.publish(root / HERE / 'index.json', text, before)
+            reconcile.publish(root / HERE / 'index.json', text, before, staging=beside)
     return keys
 
 

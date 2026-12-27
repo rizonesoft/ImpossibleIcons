@@ -1,5 +1,6 @@
 /* The panel and the copy buttons when the line is slow, breaks or answers with something else, and what a visitor is told. */
 import {createHash} from 'node:crypto';
+import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 const later = ms => new Promise(done => setTimeout(done, ms));
 
@@ -195,11 +196,14 @@ async function pictures({browser, engine, address, say, shots}) {
   if (await still.locator('[data-copy]:visible').count()) tell(`${engine}: without scripts there is a button that does nothing`);
   if (new URL(still.url()).pathname !== '/icons/mail/') tell(`${engine}: without scripts an icon does not lead to its page`);
   const files = (await (await still.request.get(address + '/site.json')).json()).files;
-  for (const [name, least] of [['mail', 18], ['folder_music', 30]]) {     // one that keeps its icon in high contrast, and one with files for that
+  for (const [name, least] of [['mail', 18], ['folder_music', 31]]) {     // one that keeps its icon in high contrast, and one with files for that
     await still.goto(`${address}/icons/${name}/`, {waitUntil: 'load'});
-    const wanted = Object.keys(files).filter(f => new RegExp(`^(ico|svg|png/\\d+|contrast/.*)/${name}\\.(.*)$`).test(f)).map(f => `${address}/${f}`).sort();
+    const wanted = Object.keys(files).filter(f => new RegExp(`^(ico|svg|png/\\d+|contrast/.*|download/contrast)/${name}\\.(.*)$`).test(f)).map(f => `${address}/${f}`).sort();
     const led = (await still.locator('.get a[download]').evaluateAll(all => all.map(a => a.href))).sort();     // where a press leads, as the browser sees it
     if (wanted.length < least || wanted.join() !== led.join()) tell(`${engine}: without scripts the page of ${name} leads to ${led} and not to ${wanted}`);
+    const seen = await still.locator('.true img').evaluateAll(all => all.map(i => [i.width, i.closest('.clear') ? i.closest('[data-ground]').dataset.ground : '', i.naturalWidth && i.naturalHeight ? new URL(i.currentSrc).pathname : 'a picture that is none']));     // the page has loaded, so each is there; a promise is never kept without scripts
+    for (const [size, on, got] of seen) if (got !== wants(name, size, 1, on)) tell(`${engine}: without scripts the page of ${name} shows ${got} for ${size}${on && ' on ' + on}`);
+    if (seen.filter(([, on]) => on).length !== (name === 'mail' ? 0 : 8)) tell(`${engine}: without scripts the page of ${name} shows ${seen.length} pictures`);
     for (const file of led) {
       const answer = await still.request.get(file);
       if (!answer.ok() || createHash('sha256').update(await answer.body()).digest('hex') !== files[new URL(file).pathname.slice(1)]) tell(`${engine}: without scripts ${file} is not there or is another file`);
@@ -241,7 +245,7 @@ async function screens({browser, engine, address, say}) {
     if ([1.1, 1.2, 1.75].includes(ratio)) {     // the pages as they are sent: a PNG for 20 at 120 percent, else the drawing
       await one.goto(address + '/icons/settings/', {waitUntil: 'load'});
       for (const on of ['', 'black', 'white']) {
-        const seen = await one.evaluate(async on => { const all = [...document.querySelectorAll(on ? `.clear [data-ground=${on}] img` : '.true:not([data-ground]) img')]; await Promise.all(all.map(i => i.decode().catch(() => {}))); return all.map(i => [i.width, new URL(i.currentSrc).pathname]); }, on);
+        const seen = await one.evaluate(async on => { const all = [...document.querySelectorAll(on ? `.clear [data-ground=${on}] img` : '.true:not([data-ground]) img')]; await Promise.all(all.map(i => i.decode().catch(() => {}))); return all.map(i => [i.width, i.naturalWidth && i.naturalHeight ? new URL(i.currentSrc).pathname : 'a picture that is none']); }, on);
         if (seen.length < 4) tell(`the page shows ${seen.length} sizes`);
         for (const [size, got] of seen) if (got !== wants('settings', size, ratio, on)) tell(`the page of an icon shows ${got} for ${size}${on && ' on ' + on}`);
       }
@@ -256,7 +260,7 @@ async function screens({browser, engine, address, say}) {
   // Just beside a whole number, where two ways to count would part: no PNG is right there, and the page as it is sent and the slider show the same drawings.
   for (const ratio of [1.00103, .99897, 1.00003, 1 + 2 ** -23, 1 - 2 ** -24]) {     // the last two are the nearest numbers of 32 bits
     const other = await browser.newContext({viewport: {width: 1280, height: 900}, deviceScaleFactor: ratio}), one = await other.newPage();
-    const files = async on => Object.fromEntries(await one.evaluate(async on => { const all = [...document.querySelectorAll(on ? `.clear [data-ground=${on}] img` : '.true:not([data-ground]) img')]; await Promise.all(all.map(i => i.decode().catch(() => {}))); return all.map(i => [i.width, new URL(i.currentSrc).pathname]); }, on));
+    const files = async on => Object.fromEntries(await one.evaluate(async on => { const all = [...document.querySelectorAll(on ? `.clear [data-ground=${on}] img` : '.true:not([data-ground]) img')]; await Promise.all(all.map(i => i.decode().catch(() => {}))); return all.map(i => [i.width, i.naturalWidth && i.naturalHeight ? new URL(i.currentSrc).pathname : 'a picture that is none']); }, on));
     await one.goto(address + '/icons/settings/', {waitUntil: 'load'});
     const sent = {page: await files(''), black: await files('black')};
     for (const [on, all] of Object.entries(sent)) for (const [size, file] of Object.entries(all)) if (file !== wants('settings', +size, ratio, on === 'page' ? '' : on)) say(`${engine}: at ${ratio} pixels for one the page of the icon shows ${file} for ${size} on ${on}, and no PNG has those pixels`, other);
@@ -324,17 +328,23 @@ async function grounds({browser, engine, address, say}) {
     // The panel, one step on: its files are those of the icon that it shows, and a copy is its drawing.
     await one.goto(address + '/?in=folders#folder_libraries', {waitUntil: 'load'}); await one.waitForSelector('#panel .clear', {timeout: 6000});
     await one.keyboard.press('ArrowRight'); await one.waitForFunction(() => location.hash === '#folder_music' && document.querySelector('#own').getAttribute('href') === '/icons/folder_music/' && !document.getElementById('shown').inert && document.querySelector('#panel .clear a[href*=folder_music]'), null, {timeout: 6000}).catch(() => tell('a step with the arrow does not come'));
-    const files = (await (await one.request.get(address + '/site.json')).json()).files, wanted = Object.keys(files).filter(f => /^contrast\/.*\/folder_music\./.test(f)).sort();
+    const files = (await (await one.request.get(address + '/site.json')).json()).files, wanted = Object.keys(files).filter(f => /^(download\/)?contrast\/(.*\/)?folder_music\./.test(f)).sort();
     const led = (await one.locator('#panel .clear a[download]').evaluateAll(all => all.map(a => new URL(a.href).pathname.slice(1)))).sort();
-    if (wanted.length !== 12 || led.join() !== wanted.join()) tell(`the panel leads to ${led} and not to ${wanted}`);
+    if (wanted.length !== 13 || led.join() !== wanted.join()) tell(`the panel leads to ${led} and not to ${wanted}`);
     for (const path of led) { const answer = await one.request.get(`${address}/${path}`); if (!answer.ok() || createHash('sha256').update(await answer.body()).digest('hex') !== files[path]) tell(`${path} is not there or is another file`); }
+    // With the keyboard alone: the first stop after the buttons of the icon that is shown is reached with Tab, and Return takes the files of that icon in one step.
+    await one.focus('#panel .clear a'); const came = one.waitForEvent('download', {timeout: 6000}).catch(() => null);
+    await one.keyboard.press('Shift+Tab'); await one.keyboard.press('Tab');
+    if (await one.evaluate(() => document.activeElement.getAttribute('href')) !== '/download/contrast/folder_music.zip') tell('Tab does not come to all files for high contrast');
+    await one.keyboard.press('Enter'); const took = await came;
+    if (!took || took.suggestedFilename() !== 'folder_music-contrast.zip' || createHash('sha256').update(await readFile(await took.path())).digest('hex') !== files['download/contrast/folder_music.zip']) tell('Return does not take all files for high contrast');
     const pictures = await one.evaluate(async () => { const all = [...document.querySelectorAll('#panel .clear img')]; await Promise.all(all.map(i => i.decode().catch(() => {}))); return all.map(i => i.naturalWidth && new URL(i.currentSrc).pathname); });
     const eight = ['black', 'white'].flatMap(on => CONTRAST.map(size => wants('folder_music', size, 1, on)));
     if (pictures.join() !== eight.join()) tell(`the panel shows ${pictures}`);
     await one.evaluate(() => { window.took = null; Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: async t => { window.took = t; }}}); });
     const drawings = ['black', 'white'].flatMap(on => ['', '.16'].map(d => `/contrast/${on}/svg/folder_music${d}.svg`)), copies = await one.locator('#panel .clear [data-copy]').evaluateAll(all => all.map(b => b.dataset.copy));
     if (copies.join() !== drawings.join()) tell(`the panel copies ${copies}`);
-    const named = await one.locator('#panel .clear .btn').evaluateAll(all => all.map(b => b.textContent)); if (new Set(named.map(n => n.replace(/[\d.]+ KB/, ''))).size !== 16) tell(`two buttons for high contrast have one name: ${named}`);
+    const named = await one.locator('#panel .clear .btn').evaluateAll(all => all.map(b => b.textContent)); if (new Set(named.map(n => n.replace(/[\d.]+ KB/, ''))).size !== 17) tell(`two buttons for high contrast have one name: ${named}`);
     for (const button of await one.locator('#panel .clear [data-copy]').all()) {
       const path = await button.getAttribute('data-copy'), text = await (await one.request.get(address + path)).text(); await button.click();
       await one.waitForFunction(t => window.took === t, text, {timeout: 6000}).catch(() => tell(`${path} is not what its button copies`));
