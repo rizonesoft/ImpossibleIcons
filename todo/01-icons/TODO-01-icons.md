@@ -41,7 +41,7 @@ title: "TODO-01 -- Impossible Icons"
 | 5 | §5 | Rows of the family list and proof of every importer | §1 | [ ] |
 | 6 | §6 | Icons for high contrast | §3 | [ ] |
 | 7 | §7 | Files of every kind | §3 | [x] |
-| 8 | §8 | Devices and places people have | §3 | [ ] |
+| 8 | §8 | Devices and places people have | §3 | [x] |
 | 9 | §9 | Folder of your own | §8 | [ ] |
 | 10 | §10 | Icon theme for Linux, Mac files and a Windows pack | §4 | [ ] |
 | 11 | §11 | Picture for shared links on GitHub | -- | [ ] |
@@ -317,6 +317,9 @@ The device list and the file manager show more than what is drawn so far. The op
 - [x] Commit: `icons: devices and folders people have`
 
 **Test checkpoint:** `python3 tools/check.py` exits 0 with the new icons in `catalogue.json`, and fails when one loses its 16 and passes when it is put back.
+
+> **Verified:** 2026-12-27 | §8 | f764e3071a773594b76072b60ebc018ae97b55aa
+> **Review:** `docs/reviews/d01-t01-s8.json`
 
 ## 9. Folder of your own
 

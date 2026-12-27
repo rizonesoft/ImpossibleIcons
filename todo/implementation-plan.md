@@ -35,7 +35,7 @@ Sections: 3 | Checklist items: 25
 | ------ | ---------- | ------------------------------ | ----- | ----- |
 | [ ]    | D01 T01 §6 | Icons for high contrast        | none  | 9     |
 | [x]    | D01 T01 §7 | Files of every kind            | none  | 8     |
-| [ ]    | D01 T01 §8 | Devices and places people have | none  | 8     |
+| [x]    | D01 T01 §8 | Devices and places people have | none  | 8     |
 
 ### Phase 3: Own folders and whole systems
 
@@ -56,6 +56,6 @@ Sections: 1 | Checklist items: 2
 | ------ | ----------- | ---------------------------------- | -------- | ----- |
 | [ ]    | D01 T01 §11 | Picture for shared links on GitHub | operator | 2     |
 
-Progress: 7/15 verified sections, 5 ready to run now.
+Progress: 8/15 verified sections, 5 ready to run now.
 
 Checklist: 82/115 items completed (includes Commit items).
