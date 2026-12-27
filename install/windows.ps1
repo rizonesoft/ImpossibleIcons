@@ -204,24 +204,32 @@ function Install-Icons {
   foreach ($one in $user) {
     if (@($noted | Where-Object { $_.path -eq $one.path }) -and (Get-OurLine $one.path)) { continue }
     $was = Read-Folder $one.path
+    if (Get-OurLine $one.path) {     # it came here with its file: what it had is noted under its old place
+      $moved = @($noted | Where-Object { $_.icon -eq $one.icon }) | Select-Object -First 1
+      if ($moved) { $was = @{ attributes = $moved.attributes; ini = $moved.ini; marks = $moved.marks } }
+      else { $parts = Split-Ini (Get-Bytes $one.path); $was.ini = [Convert]::ToBase64String((Join-Ini $parts @($parts.icon | Where-Object { !(Test-Ours $_) }))) }
+    }
     $noted = @($noted | Where-Object { $_.path -ne $one.path }) + [pscustomobject]@{ path = $one.path; icon = $one.icon; attributes = $was.attributes; ini = $was.ini; marks = $was.marks }
   }
   Save-Record @{ values = $values; folders = $noted; icons = @(@($needed) + @(if ($held) { $held.icons }) | Sort-Object -Unique) }
   foreach ($icon in $needed) { Write-Icon (Join-Path $to "$icon.ico") ([IO.File]::ReadAllBytes((Join-Path $from "$icon.ico"))) }
 
-  $left = @()
-  foreach ($one in $places) { try { Write-Value $one.path $one.name @{ kind = 'String'; value = "$(Join-Path $to "$($one.icon).ico"),0" } } catch { $left += "$($one.icon): $($_.Exception.Message)" } }
-  foreach ($one in $user) { try { Set-FolderIcon $one.path (Join-Path $to "$($one.icon).ico") } catch { $left += "$($one.path): $($_.Exception.Message)" } }
+  $left = @(); $set = @(0, @())
+  foreach ($one in $places) { try { Write-Value $one.path $one.name @{ kind = 'String'; value = "$(Join-Path $to "$($one.icon).ico"),0" }; $set[0]++ } catch { $left += "$($one.icon): $($_.Exception.Message)" } }
+  foreach ($one in $user) { try { Set-FolderIcon $one.path (Join-Path $to "$($one.icon).ico"); $set[1] += Split-Path $one.path -Leaf } catch { $left += "$($one.path): $($_.Exception.Message)" } }
   Update-Icons
-  "The desktop, the drives and $($user.Count) user folders have their icons$(if ($left) { ", less $($left.Count)" })."
+  "$($set[0]) of $($places.Count) icons of the desktop and the drives are set, and $($set[1].Count) of $($user.Count) folders have theirs$(if ($set[1]) { ": $($set[1] -join ', ')" })."
   if ($left) { $left; throw 'Some icons were not taken. Start this again, or -Remove to go back.' }
   'To go back, start Remove.cmd.'
 }
 
 function Write-Icon($file, $bytes) {
   # Whole beside its place first: Explorer may show the old one now.
-  $new = "$file.new"; [IO.File]::WriteAllBytes($new, $bytes)
-  if (Test-Path -LiteralPath $file) { [IO.File]::Replace($new, $file, [NullString]::Value) } else { [IO.File]::Move($new, $file) }
+  $new = "$file.new"
+  try {
+    [IO.File]::WriteAllBytes($new, $bytes)
+    if (Test-Path -LiteralPath $file) { [IO.File]::Replace($new, $file, [NullString]::Value) } else { [IO.File]::Move($new, $file) }
+  } finally { if (Test-Path -LiteralPath $new -PathType Leaf) { [IO.File]::Delete($new) } }
 }
 
 function Test-Ours($text) { "$text".IndexOf("$Root\", [StringComparison]::OrdinalIgnoreCase) -ge 0 }
@@ -236,7 +244,7 @@ function Clear-Kept($icons) {
 function Remove-Icons {
   $held = Read-Record
   if (!$held) { 'The icons are not installed. Nothing was changed.'; return }
-  $left = @(); $user = @(Get-Folders)
+  $left = @(); $user = @(Get-Folders); $noted = @($held.folders | ForEach-Object { $_.path })
   foreach ($was in @($held.values)) {
     try {
       $now = Read-Value $was.path $was.name
@@ -246,7 +254,7 @@ function Remove-Icons {
   }
   foreach ($was in @($held.folders)) {
     try {
-      foreach ($now in $user | Where-Object { $_.icon -eq $was.icon -and $_.path -ne $was.path }) {     # the person moved it since then
+      foreach ($now in $user | Where-Object { $_.icon -eq $was.icon -and $noted -notcontains $_.path }) {     # the person moved it since then; a place that has a note of its own gets that one
         $moved = $was.PSObject.Copy(); $moved.path = $now.path; Restore-Folder $moved
       }
       if (Test-Path -LiteralPath $was.path) { Restore-Folder $was }

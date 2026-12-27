@@ -50,5 +50,19 @@ grep -q "$HOME/Desktop" "$list" || no 'the line of a folder that cannot be read 
 chmod 755 "$HOME/Desktop"; chmod 000 "$HOME/Desktop/$mark"     # and an icon that cannot be read is not taken for somebody's own
 if sh "$pack/install.sh" --remove > /dev/null 2>&1; then no 'an icon that cannot be read is passed over'; fi
 grep -q "$HOME/Desktop" "$list" || no 'the line of an icon that cannot be read is gone'
-chmod 644 "$HOME/Desktop/$mark"; sh "$pack/install.sh" --remove > /dev/null; bare Desktop; [ ! -e "${list%/*}" ] || no 'something is left'
+chmod 644 "$HOME/Desktop/$mark"
+# each reading may fail once, between two that work: the icon goes, or its line stays
+mkdir "$work/flaky"
+for tool in shasum ls awk; do
+  printf '#!/bin/sh\nn=$(($(cat "%s/count") + 1)); echo $n > "%s/count"; [ $n != "$(cat "%s/bad")" ] || exit 1\nexec %s "$@"\n' "$work" "$work" "$work" "$(command -v $tool)" > "$work/flaky/$tool"; chmod +x "$work/flaky/$tool"
+  for bad in 1 2 3 4 5 6; do
+    sh "$pack/install.sh" > /dev/null; has Desktop; echo 0 > "$work/count"; echo $bad > "$work/bad"
+    PATH="$work/flaky:$PATH" sh "$pack/install.sh" --remove > /dev/null 2>&1 || true
+    for f in Desktop Music; do [ ! -e "$HOME/$f/$mark" ] || grep -q "$HOME/$f\$" "$list" || no "the line of $f is gone when reading $bad of $tool fails"; done
+  done
+  rm "$work/flaky/$tool"
+done
+sh "$pack/install.sh" > /dev/null; chmod 000 "${list%/*}"     # and a list that cannot be looked at is not one that is not there
+if sh "$pack/install.sh" --remove > /dev/null 2>&1; then no 'a list that cannot be looked at counts as none'; fi
+chmod 755 "${list%/*}"; has Desktop; sh "$pack/install.sh" --remove > /dev/null; bare Desktop; [ ! -e "${list%/*}" ] || no 'something is left'
 echo "the pack for a Mac: $(ls "$pack"/*.icns | wc -l | tr -d ' ') files, and the way there and back, all right"

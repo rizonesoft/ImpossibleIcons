@@ -58,6 +58,10 @@ if PATH=/tmp/broken:$PATH sh "$pack/install.sh"; then bad 'a desktop that does n
 sh "$pack/install.sh"; if PATH=/tmp/broken:$PATH sh "$pack/install.sh" --remove; then bad 'icons are removed from a desktop that does not answer'; fi; ours ImpossibleIcons-Dark
 mkdir -p /tmp/unread; printf '#!/bin/sh\nexit 1\n' > /tmp/unread/cat; chmod +x /tmp/unread/cat
 if PATH=/tmp/unread:$PATH sh "$pack/install.sh" --remove; then bad 'a note that cannot be read counts as no choice'; fi; ours ImpossibleIcons-Dark
+state=$HOME/.local/state/impossible-icons; chmod 000 "$state"
+if [ "$(id -u)" != 0 ] && sh "$pack/install.sh" --remove; then bad 'a note that cannot be looked at counts as no choice'; fi; chmod 700 "$state"
+printf '#!/bin/sh\necho "ls: cannot access: Permission denied" >&2; exit 2\n' > /tmp/unread/ls; chmod +x /tmp/unread/ls; rm /tmp/unread/cat
+if PATH=/tmp/unread:$PATH sh "$pack/install.sh" --remove; then bad 'a note that cannot be looked at counts as no choice'; fi; ours ImpossibleIcons-Dark
 # removed from the other desktop of the same person: this one gets back what it had, too
 mkdir -p /tmp/other; printf '#!/bin/sh\n' > /tmp/other/kreadconfig6; chmod +x /tmp/other/kreadconfig6
 if [ "$desk" = gnome ]; then PATH=/tmp/other:$PATH XDG_CURRENT_DESKTOP=KDE sh "$pack/install.sh" --remove; else XDG_CURRENT_DESKTOP=Other sh "$pack/install.sh" --remove; fi

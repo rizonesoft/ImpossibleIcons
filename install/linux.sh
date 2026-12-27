@@ -43,6 +43,11 @@ dark() {
   esac
 }
 ours() { case " $themes " in *" $1 "*) [ -n "$1" ] ;; *) false ;; esac; }
+# Whether a file is there. Only the system's own "No such file" is a no: what cannot be looked at ends this before anything changes.
+there() {
+  said=$(LC_ALL=C ls -d "$1" 2>&1) && return 0
+  case $said in *'No such file or directory'*) return 1 ;; *) fail "$1 cannot be looked at. Nothing was $2." ;; esac
+}
 # A folder of this name that is not from here is somebody's own.
 made_here() { grep -qx 'Comment=Icons of the Impossible family, drawn for each size' "$icons/$1/index.theme" 2> /dev/null; }
 
@@ -73,7 +78,7 @@ remove() {
     [ "$desk" = "$now" ] || [ -f "$state/$desk" ] || continue
     was=$(chosen "$desk") || fail "$desk does not say which icons it has. Nothing was removed."
     ours "$was" || continue     # another theme that was chosen since then stays
-    old=; if [ -e "$state/$desk" ]; then old=$(cat "$state/$desk") || fail "$state/$desk should say which icons you had, and it cannot be read. Nothing was removed."; fi
+    old=; if there "$state/$desk" removed; then old=$(cat "$state/$desk") || fail "$state/$desk should say which icons you had, and it cannot be read. Nothing was removed."; fi
     choose "$desk" "$old" || fail "$desk did not take the icons that you had. Nothing was removed."
   done
   for name in $themes; do if made_here "$name"; then rm -rf "${icons:?}/$name" || fail "$icons/$name could not be removed."; fi; done

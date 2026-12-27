@@ -35,7 +35,7 @@ try {
 
   $said = Start-It 0 '-List'; Confirm-That ((Get-All) -ceq $before) '-List changes nothing'
   foreach ($line in 'This PC gets computer.ico', 'Documents gets folder_documents.ico', "Drive $($env:SystemDrive) gets drive_system.ico") { Confirm-That ($said.Contains($line)) "-List says $line" }
-  [void](Start-It 0); $after = Get-All
+  $said = Start-It 0; $after = Get-All; Confirm-That ($said -match '(\d+) of \1 icons of the desktop' -and $said -match '(\d+) of \1 folders have theirs: .*Music') 'it says what was set'
   foreach ($line in $after -split "`n" | Where-Object { $_ -match '=String:(.*),0$' }) { [void]($line -match '=String:(.*),0$'); if (!(Test-Path $Matches[1])) { throw "NOT: $($Matches[1]) is there" } }
   foreach ($name in 'computer', 'recycle_bin_empty', 'recycle_bin_full', 'network', 'user_folder', 'control_panel', 'drive_system', 'folder_desktop', 'folder_documents', 'folder_downloads', 'folder_music', 'folder_pictures', 'folder_videos') { Confirm-That ($after.Contains("\$name.ico,0")) "$name is set" }
   $said = [IO.File]::ReadAllText($ini)
@@ -86,12 +86,31 @@ try {
   ($away.folders | Where-Object { $_.icon -eq 'folder_documents' }).path = Join-Path $folders 'Old place'; [IO.File]::WriteAllText($note, (ConvertTo-Json $away -Depth 5))
   [void](Start-It 0 '-Remove'); Confirm-That ((Get-All) -ceq $before) 'a folder that was moved gets back what it had'
 
-  # an update that is cut off while it writes: the icon that Explorer shows stays whole
+  # it was moved with its file, and the pack was installed again there
+  [void](Start-It 0); $note = Join-Path $keep 'before.json'; $away = [IO.File]::ReadAllText($note) | ConvertFrom-Json
+  ($away.folders | Where-Object { $_.icon -eq 'folder_documents' }).path = Join-Path $folders 'Old place'; [IO.File]::WriteAllText($note, (ConvertTo-Json $away -Depth 5))
+  [void](Start-It 0); [void](Start-It 0 '-Remove'); Confirm-That ((Get-All) -ceq $before) 'also after a second installation at its new place'
+
+  # Documents now is another folder, with an icon of its own, and the one from before is still there: each gets back what it had
+  [void](Start-It 0); $note = Join-Path $keep 'before.json'; $docs = Join-Path $folders 'Documents'; $old = Join-Path $work 'Old documents'
+  Copy-Item -Recurse $docs $old; Copy-Item (Join-Path $docs 'desktop.ini') $old -Force; (Get-Item (Join-Path $old 'desktop.ini') -Force).Attributes = 'Hidden, System'
+  $away = [IO.File]::ReadAllText($note) | ConvertFrom-Json; ($away.folders | Where-Object { $_.icon -eq 'folder_documents' }).path = $old; [IO.File]::WriteAllText($note, (ConvertTo-Json $away -Depth 5))
+  (Get-Item $ini -Force).Attributes = 'Normal'; [IO.File]::WriteAllText($ini, "[.ShellClassInfo]`r`nIconResource=C:\second.ico,7`r`n", [Text.Encoding]::Unicode)
+  [void](Start-It 0); [void](Start-It 0 '-Remove')
+  Confirm-That ([IO.File]::ReadAllText($ini).Contains('C:\second.ico,7') -and ![IO.File]::ReadAllText($ini).Contains('C:\my.ico')) 'a second Documents gets back its own icon'
+  Confirm-That ([IO.File]::ReadAllText((Join-Path $old 'desktop.ini')).Contains('C:\my.ico,3')) 'and the first one its own'
+  Remove-Item $old -Recurse -Force; $before = Get-All
+
+  # an update that is cut off while it writes: the icon that Explorer shows is never written to, it is replaced by a whole one
   [void](Start-It 0); $shown = Join-Path $keep 'ico\computer.ico'; $was = [Convert]::ToBase64String([IO.File]::ReadAllBytes($shown))
   $right = [IO.File]::ReadAllBytes((Join-Path $from 'ico\computer.ico')); [IO.File]::WriteAllBytes((Join-Path $from 'ico\computer.ico'), [IO.File]::ReadAllBytes((Join-Path $from 'ico\network.ico')))
   $held = [IO.File]::Open($shown, 'Open', 'Read', 'Read'); try { [void](Start-It 1) } finally { $held.Close() }
   Confirm-That ([Convert]::ToBase64String([IO.File]::ReadAllBytes($shown)) -ceq $was) 'an icon that cannot be replaced stays whole'
-  [void](Start-It 0); Confirm-That ([Convert]::ToBase64String([IO.File]::ReadAllBytes($shown)) -cne $was) 'and the next run brings the new one'
+  $block = New-Item -ItemType Directory "$shown.new"; [void](Start-It 1); $block.Delete()
+  Confirm-That ([Convert]::ToBase64String([IO.File]::ReadAllBytes($shown)) -ceq $was) 'nor is it touched when the new one cannot be written'
+  $held = [IO.File]::Open($shown, 'Open', 'Read', 'ReadWrite, Delete')
+  try { [void](Start-It 0); $copy = New-Object IO.MemoryStream; $held.CopyTo($copy); Confirm-That ([Convert]::ToBase64String($copy.ToArray()) -ceq $was) 'who reads the old one meanwhile gets all of it' } finally { $held.Close() }
+  Confirm-That ([Convert]::ToBase64String([IO.File]::ReadAllBytes($shown)) -cne $was) 'and that run brings the new one'
   [IO.File]::WriteAllBytes((Join-Path $from 'ico\computer.ico'), $right); [void](Start-It 0 '-Remove'); Confirm-That (((Get-All) -ceq $before) -and !(Test-Path $keep)) 'and nothing of it is left'
 
   # a folder on a drive that is away: the note stays until it is back
