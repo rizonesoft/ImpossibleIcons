@@ -34,9 +34,9 @@
   }
  },
  "renders": {
-  "tools/check.py": 2978,
-  "tools/check_icons.py": 1904,
-  "tools/consistency.py": 677,
+  "tools/check.py": 2988,
+  "tools/check_icons.py": 1908,
+  "tools/consistency.py": 681,
   "tools/pack.py": 710
  },
  "processor": {
@@ -242,6 +242,27 @@
    "to": 87024,
    "reason": "Three readings of GitHub's runner with 169 icons and the set for high contrast, at b94f698, 6614b4b and cdb116e. The readings before came from 148 icons.",
    "commit": "c4b9537d5033702e7c2ffc4b579aeb5fb2e5b0de"
+  },
+  {
+   "limit": "renders.tools/check.py",
+   "from": 2978,
+   "to": 2988,
+   "reason": "One more icon came, the CSV file, 170 in place of 169: four drawings that are judged twice, and two for high contrast.",
+   "commit": "3c5537db5be28c24b0f43f3521da8559e97fe0bb"
+  },
+  {
+   "limit": "renders.tools/check_icons.py",
+   "from": 1904,
+   "to": 1908,
+   "reason": "One more icon came, the CSV file, 170 in place of 169: four drawings that are judged.",
+   "commit": "3c5537db5be28c24b0f43f3521da8559e97fe0bb"
+  },
+  {
+   "limit": "renders.tools/consistency.py",
+   "from": 677,
+   "to": 681,
+   "reason": "One more icon came, the CSV file, 170 in place of 169: four drawings that are judged.",
+   "commit": "3c5537db5be28c24b0f43f3521da8559e97fe0bb"
   }
  ]
 }
