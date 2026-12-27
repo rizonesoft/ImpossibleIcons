@@ -276,8 +276,13 @@ async function grounds({browser, engine, address, say}) {
     one.on('pageerror', e => tell(e.message));
     const check = async (what, size, on, ratio = 1) => { const got = await shown(one, 'folder_music'), wanted = wants('folder_music', size * ratio, on); if (got !== wanted) tell(`${what} shows ${got} and not ${wanted}`); };
     await one.goto(address, {waitUntil: 'load'}); await one.focus('[name=ground]:checked');
-    for (const on of ['light', 'dark', 'silk', 'black', 'white']) { await one.keyboard.press('ArrowRight'); await check(`the key for ${on}`, 64, /black|white/.test(on) ? on : ''); }
-    if (!await one.evaluate(() => [...document.querySelectorAll('.ground label')].every(l => { const r = l.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && l.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }))) tell('a ground cannot be reached');
+    await one.evaluate(() => { window.touched = l => { const r = l.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight && l.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }; });
+    for (const on of ['light', 'dark', 'silk', 'black', 'white']) {
+      await one.keyboard.press('ArrowRight'); await check(`the key for ${on}`, 64, /black|white/.test(on) ? on : '');
+      if (!await one.evaluate(() => touched(document.querySelector('.ground label:has(:checked)')))) tell(`the key leaves the ground ${on} out of sight`);
+    }
+    // Each can be seen and touched where a person scrolls to it: nothing lies over it, and it ends within the width.
+    if (!await one.evaluate(() => [...document.querySelectorAll('.ground label')].every(l => { l.scrollIntoView({block: 'nearest'}); return touched(l); }))) tell('a ground cannot be reached');
     await one.keyboard.press('ArrowLeft'); await check('the key back to black', 64, 'black');
     await one.goto(address + '/?size=24&on=white', {waitUntil: 'load'}); await check('an address', 24, 'white');
     if (engine === 'chromium') {

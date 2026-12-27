@@ -67,7 +67,8 @@ addEventListener('pagehide', () => { if (later) writeAddress(); });
 const pick = name => { category = name; document.querySelectorAll('.chips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.in === name)); };
 $('q').addEventListener('input', () => show());
 $('size').addEventListener('input', () => { size(); keepAddress(); });
-document.querySelector('.ground').addEventListener('change', () => { ground(); size(); keepAddress(); });
+// An arrow key chooses the next ground, and Safari leaves that one where it is, below the edge of a small screen.
+document.querySelector('.ground').addEventListener('change', e => { ground(); size(); keepAddress(); e.target.closest('label').scrollIntoView({block: 'nearest'}); });
 document.querySelector('.chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { pick(b.dataset.in); show(); } });
 $('clear').addEventListener('click', () => { $('q').value = ''; pick(''); show(); $('q').focus(); });
 addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $('q').focus(); } });
