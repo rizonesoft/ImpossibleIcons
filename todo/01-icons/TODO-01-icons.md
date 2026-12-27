@@ -540,7 +540,7 @@ After a run that broke off, the command that broke off is run again, and then `p
 
 Two ideas of the outside reviewer for doing better than other icon packs (`docs/reviews/01-icons/D01-T01-s10.md`, gaps 8 and 9). The pack works without them: `-List` says in words what would change, and whoever deleted the download can take the same one again. The operator says whether they are wanted.
 
-**Phase:** 99
+**Phase:** 3
 **Needs:** operator
 **Surface:** no
 **Threat model:** Windows 11 with Windows PowerShell 5.1 and without administrator rights. What the person has now is remembered and can come back. No picture of Windows comes into this repository or the pack.
