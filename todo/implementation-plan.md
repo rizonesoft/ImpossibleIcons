@@ -45,7 +45,7 @@ Sections: 4 | Checklist items: 26
 | ------ | ----------- | -------------------------------------------------- | ----- | ----- |
 | [ ]    | D01 T01 §9  | Folder of your own                                 | none  | 7     |
 | [ ]    | D01 T01 §10 | Icon theme for Linux, Mac files and a Windows pack | none  | 6     |
-| [ ]    | D01 T01 §14 | Large copies that go on where they stopped         | none  | 4     |
+| [x]    | D01 T01 §14 | Large copies that go on where they stopped         | none  | 4     |
 | [ ]    | D01 T01 §15 | Icons that people still mix up when they are small | none  | 9     |
 
 ### Phase 99: Manual, operator only
@@ -56,6 +56,6 @@ Sections: 1 | Checklist items: 2
 | ------ | ----------- | ---------------------------------- | -------- | ----- |
 | [ ]    | D01 T01 §11 | Picture for shared links on GitHub | operator | 2     |
 
-Progress: 8/15 verified sections, 5 ready to run now.
+Progress: 9/15 verified sections, 4 ready to run now.
 
 Checklist: 86/117 items completed (includes Commit items).

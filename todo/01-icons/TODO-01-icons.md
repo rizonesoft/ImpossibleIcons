@@ -47,7 +47,7 @@ title: "TODO-01 -- Impossible Icons"
 | 11 | §11 | Picture for shared links on GitHub | -- | [ ] |
 | 12 | §12 | App icons embedded by the SDK build | §1 | [x] |
 | 13 | §13 | Panel, copying and downloads that hold | §1 | [x] |
-| 14 | §14 | Large copies that go on where they stopped | §1 | [ ] |
+| 14 | §14 | Large copies that go on where they stopped | §1 | [x] |
 | 15 | §15 | Icons that people still mix up when they are small | §7 | [ ] |
 
 ## 1. Outside review of the first version
@@ -483,6 +483,9 @@ The completion review of §1 (2026-12-25, gaps 5 and 6) held `tools/common/drift
 - [x] Commit: `Site kit: a large copy goes on where it stopped`
 
 **Test checkpoint:** `python3 -m unittest tests.test_site` exits 0 and the new tests fail with the old `copy()`.
+
+> **Verified:** 2026-12-27 | §14 | 74dc2e03e81e601523e257f4e087f775446e91b5
+> **Review:** `docs/reviews/d01-t01-s14.json`
 
 ## 15. Icons that people still mix up when they are small
 
