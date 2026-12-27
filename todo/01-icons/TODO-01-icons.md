@@ -477,7 +477,7 @@ The completion review of §1 (2026-12-25, gaps 5 and 6) held `tools/common/drift
 1. Keep what was fetched and checked. Done when: a second run asks only for the rest.
 2. Say what is being done. Done when: a line comes within a second.
 
-- [ ] Offer the kit of §2 and §13 once, when both are stamped, with one `helio ask` to each of the four sister projects. Done when: `python3 tests/sisters.py --offered` ends with 0. Cheaper substitute: a request for each repair.
+- [x] Offer the kit of §2 and §13 once, when both are stamped, with one `helio ask` to each of the four sister projects. Done when: `python3 tests/sisters.py --offered` ends with 0. Cheaper substitute: a request for each repair.
 - [x] Keep each fetched file under its Git digest in `build/drift/` in `copy()` of `tools/common/drift.py`, check it again before it is used, and take the folder away when the row is done. Done when: a test breaks off the third of five downloads, the next run asks only for the last three, and a kept file that was changed is fetched again. Cheaper substitute: writing half of a list.
 - [x] Say on the error stream of `tools/common/drift.py` which row is looked at, and how many of its files have come. Done when: a test with slow answers reads the name of the row before the first answer and a count while files come. Cheaper substitute: a dot for each file.
 - [x] Commit: `Site kit: a large copy goes on where it stopped`
