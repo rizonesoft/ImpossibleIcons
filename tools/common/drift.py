@@ -22,6 +22,7 @@ import json
 import os
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -32,8 +33,10 @@ import urllib.error
 import urllib.request
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import suppress
 from email.utils import parsedate_to_datetime
 from hashlib import sha1
+from itertools import takewhile
 from pathlib import Path, PurePosixPath
 from queue import Empty, SimpleQueue
 from urllib.parse import quote
@@ -206,6 +209,69 @@ def kept(path, ours, there=None):
     return now(path) in (None, ours.get(str(path.relative_to(ROOT))), there, WROTE.get(path))
 
 
+def link(path):
+    """The nearest folder between this path and the project that is a link, or None. Each is looked at once: a path may be 2,000 folders deep."""
+    return next((way for way in takewhile(lambda way: way != ROOT, path.parents) if way.is_symlink()), None)
+
+
+def tell(text):
+    """What is being done now, on the error stream: the report on the other one stays as it is. Nobody has to listen."""
+    try:
+        if sys.stderr:
+            print(plain(text), file=sys.stderr, flush=True)
+    except (OSError, ValueError):
+        pass
+
+
+class Stock:
+    """What a row has fetched and checked, under build/drift/kept until the row is done: a run that breaks off is gone on with.
+    Each file has its Git digest for a name and is checked by it again before it is used. Where nothing can be kept, the
+    repair goes on without; a link on the way there is not followed."""
+
+    def __init__(self, name, wanted):
+        self.name, self.home = name, ROOT / "build/drift/kept" / sha1(name.encode()).hexdigest()[:12]
+        self.open = not link(self.home / "file")
+        for path in self.home.iterdir() if self.open and self.home.is_dir() else ():     # what the owner has no more, and what a kill left half
+            if path.name not in wanted:
+                self.drop(path)
+
+    @staticmethod
+    def drop(path):
+        if path.is_dir() and not path.is_symlink():
+            shutil.rmtree(path, ignore_errors=True)
+        else:
+            with suppress(OSError):
+                path.unlink()
+
+    def take(self, name):
+        path = self.home / name
+        with suppress(OSError):
+            if self.open and stat.S_ISREG((found := path.lstat()).st_mode) and found.st_size <= LIMIT and blob(data := path.read_bytes()) == name:
+                return data
+        if self.open:
+            self.drop(path)
+        return None
+
+    def put(self, name, data):
+        if not self.open:
+            return
+        part = self.home / f"{name}.part"
+        try:
+            self.home.mkdir(parents=True, exist_ok=True)
+            part.write_bytes(data)
+            os.replace(part, self.home / name)
+        except OSError as error:     # a full disk: what is kept must not take the room that the repair needs
+            tell(f"{self.name}: nothing is kept for the next run: {error}")
+            self.done()
+
+    def done(self):
+        if self.open:
+            self.open = False
+            self.drop(self.home)
+            with suppress(OSError):     # another row still has something there
+                self.home.parent.rmdir()
+
+
 def copy(row, repair):
     """All of a row is fetched before one file of it is written, so a download that fails leaves everything as it was."""
     commit, there = tree(row["owner"])
@@ -222,8 +288,7 @@ def copy(row, repair):
     faults, left, gone, fetch, links = [], [], [], {}, []
     for here, source in sorted((whole | pairs).items()):
         path = ROOT / here
-        way = next((p for p in path.parents if p != ROOT and p.is_relative_to(ROOT) and p.is_symlink()), None)
-        if way:     # behind it may stand what is not ours
+        if way := link(path):     # behind it may stand what is not ours
             faults.append(f"{here}: {way.relative_to(ROOT)} is a link here, and no folder")
             left.append(faults[-1])
         elif source not in there:
@@ -250,24 +315,42 @@ def copy(row, repair):
                 left.append(faults[-1])
     if not repair or links:     # a list with a link in it is not taken, no part of it
         return faults, [], faults
-    new = {}
+    stock, new, came, told_at = Stock(row["name"], {there[source][0] for source in fetch.values()}), {}, {}, 0
     for here, source in fetch.items():
-        for place in (commit, "main"):
-            data = get(f"https://raw.githubusercontent.com/{row['owner']}/{place}/{quote(source)}")
-            if data is not None and blob(data) == there[source][0]:
-                new[here] = data
+        name = there[source][0]
+        if name not in came and (data := stock.take(name)) is not None:
+            came[name] = data
+        for place in (commit, "main") if name not in came else ():     # a file that goes to two places comes once
+            try:
+                data = get(f"https://raw.githubusercontent.com/{row['owner']}/{place}/{quote(source)}")
+            except Unreachable:
+                tell(f"{row['name']}: broke off after {len(new)} of {len(fetch)} files" + (", and the next repair asks only for the rest" if stock.open else ""))
+                raise
+            if data is not None and blob(data) == name:
+                came[name] = data
+                stock.put(name, data)
                 break
-        else:
+        if name not in came:
             raise Unreachable(f"{source}: what came is not what the owner lists")
+        new[here] = came[name]
+        if len(new) == len(fetch) or time.monotonic() - told_at >= 1:
+            told_at = time.monotonic()
+            tell(f"{row['name']}: {len(new)} of {len(fetch)} files")
+
     def still(here, owner=None):
         """Looked at again before it is touched: somebody may have worked on it while the files came."""
         path = ROOT / here
-        good = kept(path, ours, owner) and not any(p.is_symlink() for p in path.parents if p != ROOT and p.is_relative_to(ROOT))
+        good = kept(path, ours, owner) and not link(path)
         if not good:
             left.append(f"{here}: it was changed here while the repair was made")
         return good
     new = {ROOT / here: (data, 0o755 if there[fetch[here]][1] else 0o644) for here, data in new.items()}
-    done = change(new, [ROOT / here for here in gone], lambda path: still(str(path.relative_to(ROOT)), blob(new[path][0]) if path in new else None))
+    try:
+        done = change(new, [ROOT / here for here in gone], lambda path: still(str(path.relative_to(ROOT)), blob(new[path][0]) if path in new else None))
+    except OSError:     # no room, perhaps for what is kept: the next repair starts with all of it
+        stock.done()
+        raise
+    stock.done()
     return faults, sorted(str(path.relative_to(ROOT)) for path in done), left
 
 
@@ -475,6 +558,7 @@ def links():
 
 
 def look(row, given):
+    tell(f"{row['name']}: looking")
     found = find(row, given)
     return found | {key: [plain(said) for said in found[key]] for key in ("faults", "left")}     # what others wrote must not break the report
 

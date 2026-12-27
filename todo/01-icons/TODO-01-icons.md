@@ -461,6 +461,8 @@ The two plan reviews of §1 (2026-12-25) read the website and found states nobod
 
 ## 14. Large copies that go on where they stopped
 
+> **Started:** 2026-12-27T03:33Z
+
 The completion review of §1 (2026-12-25, gaps 5 and 6) held `tools/common/drift.py` against rsync: a repair that breaks off fetches all again, and says nothing while it works. The lists of the family are a few megabytes, so this costs seconds today.
 
 **Phase:** 3

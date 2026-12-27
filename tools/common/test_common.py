@@ -1,12 +1,15 @@
 """The site kit itself, the same tests in each of its four repositories. tests/test_site.py runs them."""
 import contextlib
+import http.server
 import io
 import json
 import os
+import queue
 import re
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import tracemalloc
 import unittest
@@ -334,6 +337,127 @@ class Drift(unittest.TestCase):
         self.row = {"name": "art", "kind": "copy", "owner": "x/y", "folders": {"mine": "art"}}
         for command in (["init", "-q"], ["add", "mine"]):
             subprocess.run(["git", *command], cwd=self.root, check=True)
+
+    def test_a_large_copy_goes_on_where_it_stopped(self):
+        """Each run is a process of its own and knows only what is on the disk. The owner is a server that writes down what it is asked for."""
+        there = {f"art/{n}.svg": n.encode() * 9 for n in "abcde"} | {"art/twin.svg": b"a" * 9}
+        asked, broken, slow = [], {"art/c.svg"}, threading.Event()
+        slow.set()
+
+        class Owner(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                slow.wait(20)
+                path = self.path.split("/x/y/")[-1].split("/", 1)[-1]
+                if "/git/trees/" in self.path:
+                    said = json.dumps({"sha": "c" * 40, "truncated": False, "tree": [{"path": k, "type": "blob", "mode": "100755" if k == "art/e.svg" else "100644", "sha": drift.blob(v)} for k, v in there.items()]}).encode()
+                else:
+                    asked.append(path.removeprefix("art/"))
+                    said = there[path]
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(said)))
+                self.end_headers()
+                self.wfile.write(said[:3] if path in broken and "/git/trees/" not in self.path else said)
+                self.close_connection = True
+
+            def log_message(self, *_):
+                pass
+        with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Owner) as server:
+            threading.Thread(target=server.serve_forever, daemon=True).start()
+            self.addCleanup(server.shutdown)
+            (self.root / "family.json").write_text(json.dumps({"rows": [self.row]}))
+            run = """import json, sys, time; from pathlib import Path; sys.path[:0] = [sys.argv[1]]
+from common import drift
+drift.ROOT, drift.time.sleep, server = Path.cwd(), lambda seconds: None, sys.argv[2]
+drift.facts, real = lambda: json.loads(Path("family.json").read_text()), drift.fetch
+def fetch(call):
+    call.full_url = call.full_url.replace("https://api.github.com", server).replace("https://raw.githubusercontent.com", server)
+    return real(call)
+drift.fetch, sys.argv = fetch, ["drift.py", *sys.argv[3:]]
+sys.exit(drift.main())"""
+            start = lambda *words: subprocess.Popen([sys.executable, "-c", run, str(Path(drift.__file__).parents[1]), f"http://127.0.0.1:{server.server_port}", *words], cwd=self.root, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+
+            def look(*words):
+                asked.clear()
+                with start(*words) as one:
+                    out, said = one.communicate(timeout=60)
+                return out, said.splitlines(), list(dict.fromkeys(asked))
+            kept, before = self.root / "build/drift/kept", {p.name: p.read_bytes() for p in (self.root / "mine").iterdir()}
+            other, report = kept / "another row/of it", self.root / "build/drift/sources.json"
+            other.parent.mkdir(parents=True)
+            other.write_bytes(b"x")
+            report.write_text("[]")
+            out, said, first = look("--repair")
+            self.assertEqual((first, {p.name: p.read_bytes() for p in (self.root / "mine").iterdir()}), (["a.svg", "b.svg", "c.svg"], before))
+            self.assertIn("art: unreachable", out)
+            self.assertEqual(said, ["art: looking", "art: 1 of 6 files", "art: broke off after 2 of 6 files, and the next repair asks only for the rest"])
+            held = lambda: {p.name: p.read_bytes() for home in kept.iterdir() if home != other.parent for p in home.iterdir()}
+            self.assertEqual(held(), {drift.blob(n * 9): n * 9 for n in (b"a", b"b")})
+            self.assertEqual(look()[2], [])     # a look alone fetches nothing and leaves what is kept
+            self.assertEqual(len(held()), 2)
+            broken.clear()
+            there["art/b.svg"] = b"B" * 9     # the owner went on in the meantime
+            out, said, second = look("--repair")
+            self.assertEqual((second, said[-1]), (["b.svg", "c.svg", "d.svg", "e.svg"], "art: 6 of 6 files"))
+            self.assertEqual({f"art/{p.name}": p.read_bytes() for p in (self.root / "mine").iterdir()}, there)
+            self.assertEqual({p.name for p in (self.root / "mine").iterdir() if p.stat().st_mode & 0o100}, {"e.svg"})
+            self.assertEqual(([p.name for p in kept.iterdir()], other.read_bytes(), report.read_text()), (["another row"], b"x", "[]"))     # only its own is taken away
+            self.assertEqual(look("--repair")[0], "art: in step\n")
+            slow.clear()     # the row is named before the first answer, and the files are counted while they come
+            subprocess.run(["git", "add", "mine"], cwd=self.root, check=True)
+            there["art/a.svg"] = b"A"
+            with start("--repair") as one:
+                heard = queue.SimpleQueue()
+                threading.Thread(target=lambda: [heard.put(line) for line in one.stderr], daemon=True).start()
+                self.assertEqual(heard.get(timeout=20), "art: looking\n")
+                slow.set()
+                self.assertEqual(heard.get(timeout=20), "art: 1 of 1 files\n")
+                one.wait(20)
+
+    def test_what_is_kept_is_used_only_when_it_is_what_the_owner_lists(self):
+        new, asked, real = drift.blob(b"new"), [], drift.get
+        listen = lambda url, **_: asked.append(url.rsplit("/", 1)[-1]) or real(url)
+        outside = self.root / "outside"
+        outside.write_bytes(b"new")
+        wrong = {"another text": lambda p: p.write_bytes(b"old"), "half": lambda p: p.write_bytes(b"ne"), "a link": lambda p: p.symlink_to(outside), "a folder": lambda p: (p.mkdir(), (p / "x").write_bytes(b"x")), "a pipe": os.mkfifo, "right": lambda p: p.write_bytes(b"new")}
+        for what, make in wrong.items():
+            (self.root / "mine/a.svg").write_bytes(b"old")
+            (self.root / "mine/b.svg").write_bytes(b"b")
+            (self.root / "mine/b.svg").chmod(0o755)
+            home = drift.Stock("art", ()).home
+            home.mkdir(parents=True)
+            make(home / new)
+            (home / "f.part").write_bytes(b"a kill left it")
+            asked.clear()
+            with mock.patch.object(drift, "get", listen):
+                self.assertEqual(drift.copy(self.row, True)[2], [], what)
+            self.assertEqual((asked, (self.root / "mine/a.svg").read_bytes(), outside.read_bytes(), home.exists()), ([] if what == "right" else ["a.svg"], b"new", b"new", False), what)
+
+    def test_a_place_that_cannot_keep_costs_no_repair(self):
+        with tempfile.TemporaryDirectory() as other:
+            (Path(other) / "drift/kept").mkdir(parents=True)
+            (Path(other) / "drift/kept/mine").write_bytes(b"not ours")
+            (self.root / "build").symlink_to(other)     # nothing is written or deleted behind a link
+            self.assertEqual(drift.copy(self.row, True)[1:], (["mine/a.svg", "mine/b.svg", "mine/gone.svg"], []))
+            self.assertEqual([p.name for p in Path(other).rglob("*") if p.is_file()], ["mine"])
+            (self.root / "build").unlink()
+        (self.root / "mine/a.svg").write_bytes(b"old")
+        with mock.patch.object(Path, "write_bytes", side_effect=OSError(28, "full")), mock.patch("sys.stderr", io.StringIO()) as said:
+            self.assertEqual(drift.copy(self.row, True)[1:], (["mine/a.svg"], []))
+        self.assertIn("art: nothing is kept for the next run", said.getvalue())
+        self.assertFalse((self.root / "build/drift/kept").exists())
+
+        class Closed(io.StringIO):
+            def write(self, _):
+                raise BrokenPipeError
+        (self.root / "mine/a.svg").write_bytes(b"old")
+        for nobody in (Closed(), None):
+            with mock.patch("sys.stderr", nobody), contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(drift.look(self.row, mock.Mock(repair=True))["left"], [])
+            self.assertEqual(out.getvalue(), "")
+        with mock.patch.object(drift, "aside", self.full(0)), self.assertRaises(OSError):     # no room for the repair: what is kept makes room
+            (self.root / "mine/a.svg").write_bytes(b"old")
+            drift.copy(self.row, True)
+        self.assertFalse((self.root / "build/drift/kept").exists())
 
     def test_a_new_file_that_git_does_not_know_is_kept(self):
         (self.root / "mine/new.svg").write_bytes(b"drawn today")
