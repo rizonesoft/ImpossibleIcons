@@ -397,7 +397,8 @@ def test_a_check_that_fails_is_no_measurement(tmp_path):
 
 def test_a_small_drawing_that_renders_slowly_is_found(tmp_path):
     slow = tmp_path / 'slow.svg'
-    slow.write_text(SVG.format('<filter id="f"><feTurbulence baseFrequency="9" numOctaves="200"/></filter><rect width="48" height="48" filter="url(#f)"/>'))
+    # some 25 times a plain one, so the five below leaves room for a computer that starts a program slowly
+    slow.write_text(SVG.format('<filter id="f">' + '<feTurbulence baseFrequency="9" numOctaves="200"/>' * 8 + '</filter><rect width="48" height="48" filter="url(#f)"/>'))
     plain = tmp_path / 'plain.svg'
     plain.write_text(SVG.format('<rect width="48" height="48"/>'))
     assert limits.drawing(slow)['bytes'] < FILE['main']['bytes']
