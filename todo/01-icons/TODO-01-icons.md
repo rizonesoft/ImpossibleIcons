@@ -351,6 +351,8 @@ People want one folder that looks different from the rest. The folder is built f
 
 ## 10. Icon theme for Linux, Mac files and a Windows pack
 
+> **Started:** 2026-12-27T05:30Z
+
 Who likes the icons should be able to use them on the whole computer, not one file at a time.
 
 **Phase:** 3
