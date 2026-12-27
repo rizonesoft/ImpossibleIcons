@@ -227,18 +227,18 @@ async function pictures({browser, engine, address, say, shots}) {
 
 /* The file that the page has to show for so many pixels: the PNG with just those, else the drawing for that size. Written out again here, so that the page does not judge itself. */
 const PNG = [16, 20, 24, 32, 40, 48, 60, 64, 72, 80, 96, 128, 256], CONTRAST = [16, 24, 32, 48];
-const wants = (name, pixels, on) => on ? CONTRAST.includes(pixels) ? `/contrast/${on}/${pixels}/${name}.png` : `/contrast/${on}/svg/${name}${pixels <= 20 ? '.16' : ''}.svg`
+const wants = (name, exactly, on, pixels = Math.round(exactly * 100) / 100) => on ? CONTRAST.includes(pixels) ? `/contrast/${on}/${pixels}/${name}.png` : `/contrast/${on}/svg/${name}${pixels <= 20 ? '.16' : ''}.svg`
   : PNG.includes(pixels) ? `/png/${pixels}/${name}.png` : `/svg/${name}${pixels <= 16 ? '.16' : pixels <= 20 ? '.20' : pixels <= 24 ? '.24' : ''}.svg`;
 /* What an icon of the grid shows once it is decoded. A file that is not there never is, and then this says so. */
 const shown = (page, name) => page.evaluate(async name => { const i = document.querySelector(`#grid [data-name="${name}"] img`); i.loading = 'eager'; await i.decode().catch(() => {}); return i.naturalWidth ? new URL(i.currentSrc).pathname : 'nothing'; }, name);
 
 /* Every step of the slider at four zooms, on an ordinary ground and on those for high contrast. */
 async function screens({browser, engine, address, say}) {
-  for (const ratio of [1, 1.1, 1.25, 1.5, 1.75, 2.5]) {
+  for (const ratio of [1, 1.1, 1.2, 1.25, 1.5, 1.75, 2.5]) {
     const other = await browser.newContext({viewport: {width: 1280, height: 900}, deviceScaleFactor: ratio}), one = await other.newPage(), tell = text => say(`${engine}: at ${ratio} pixels for one ${text}`, other);
     const check = async (what, size, on) => { for (const [name, ground] of [['settings', on], ['mail', '']]) { const got = await shown(one, name), wanted = wants(name, size * ratio, ground); if (got !== wanted) tell(`${what} shows ${got} and not ${wanted}`); } };
     await one.goto(address, {waitUntil: 'load'}); await check('the first look', 64, '');     // nobody has touched the slider yet
-    if (ratio === 1.75 || ratio === 1.1) {     // no PNG has these pixels, so the pages as they are sent name the drawing
+    if ([1.1, 1.2, 1.75].includes(ratio)) {     // the pages as they are sent: a PNG for 20 at 120 percent, else the drawing
       await one.goto(address + '/icons/settings/', {waitUntil: 'load'});
       for (const on of ['', 'black', 'white']) {
         const seen = await one.evaluate(async on => { const all = [...document.querySelectorAll(on ? `.clear [data-ground=${on}] img` : '.true:not([data-ground]) img')]; await Promise.all(all.map(i => i.decode().catch(() => {}))); return all.map(i => [i.width, new URL(i.currentSrc).pathname]); }, on);
@@ -297,13 +297,15 @@ async function grounds({browser, engine, address, say}) {
     // Each can be seen and touched where a person scrolls to it: nothing lies over it, and it ends within the width.
     if (!await one.evaluate(() => [...document.querySelectorAll('.ground label')].every(l => { l.scrollIntoView({block: 'nearest'}); return touched(l); }))) tell('a ground cannot be reached');
     await one.keyboard.press('ArrowLeft'); await check('the key back to black', 64, 'black');
-    await one.goto(address + '/?size=24&on=white', {waitUntil: 'load'}); await check('an address', 24, 'white');
-    if (engine === 'chromium') {
-      const wire = await other.newCDPSession(one); await wire.send('Emulation.setDeviceMetricsOverride', {width: Math.round(width * .8), height: 720, deviceScaleFactor: 1.25, mobile: false});
-      await one.waitForFunction(() => document.querySelector('#grid [data-name=folder_music] img').src.endsWith('.svg'), null, {timeout: 6000}).catch(() => {}); await check('another zoom', 24, 'white', 1.25);
-      await wire.send('Emulation.clearDeviceMetricsOverride');
+    for (const on of ['black', 'white']) {
+      await one.goto(address + `/?size=24&on=${on}`, {waitUntil: 'load'}); await check('an address', 24, on);
+      if (engine === 'chromium') {
+        const wire = await other.newCDPSession(one); await wire.send('Emulation.setDeviceMetricsOverride', {width: Math.round(width * .8), height: 720, deviceScaleFactor: 1.25, mobile: false});
+        await one.waitForFunction(() => document.querySelector('#grid [data-name=folder_music] img').src.endsWith('.svg'), null, {timeout: 6000}).catch(() => {}); await check(`another zoom on ${on}`, 24, on, 1.25);
+        await wire.send('Emulation.clearDeviceMetricsOverride'); await one.waitForFunction(() => document.querySelector('#grid [data-name=folder_music] img').src.endsWith('.png'), null, {timeout: 6000}).catch(() => {}); await check(`the first zoom again on ${on}`, 24, on);
+      }
+      await one.click('.ground label:has([value=page])'); await check(`the way back from ${on}`, 24, '');
     }
-    await one.goto(address + '/?size=24&on=black', {waitUntil: 'load'}); await one.click('.ground label:has([value=page])'); await check('the way back', 24, '');
     // The panel, one step on: its files are those of the icon that it shows, and a copy is its drawing.
     await one.goto(address + '/?in=folders#folder_libraries', {waitUntil: 'load'}); await one.waitForSelector('#panel .clear', {timeout: 6000});
     await one.keyboard.press('ArrowRight'); await one.waitForFunction(() => location.hash === '#folder_music' && document.querySelector('#own').getAttribute('href') === '/icons/folder_music/' && !document.getElementById('shown').inert && document.querySelector('#panel .clear a[href*=folder_music]'), null, {timeout: 6000}).catch(() => tell('a step with the arrow does not come'));
@@ -317,6 +319,7 @@ async function grounds({browser, engine, address, say}) {
     await one.evaluate(() => { window.took = null; Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: async t => { window.took = t; }}}); });
     const drawings = ['black', 'white'].flatMap(on => ['', '.16'].map(d => `/contrast/${on}/svg/folder_music${d}.svg`)), copies = await one.locator('#panel .clear [data-copy]').evaluateAll(all => all.map(b => b.dataset.copy));
     if (copies.join() !== drawings.join()) tell(`the panel copies ${copies}`);
+    const named = await one.locator('#panel .clear .btn').evaluateAll(all => all.map(b => b.textContent)); if (new Set(named.map(n => n.replace(/[\d.]+ KB/, ''))).size !== 16) tell(`two buttons for high contrast have one name: ${named}`);
     for (const button of await one.locator('#panel .clear [data-copy]').all()) {
       const path = await button.getAttribute('data-copy'), text = await (await one.request.get(address + path)).text(); await button.click();
       await one.waitForFunction(t => window.took === t, text, {timeout: 6000}).catch(() => tell(`${path} is not what its button copies`));

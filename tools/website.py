@@ -50,21 +50,22 @@ def coloured(drawing, name, lookup, tokens):
 def address(name, pixels, ground=""):
     """The file that shows an icon in this many pixels: the PNG with just those, else the drawing for that size. ground is
     black or white for high contrast. file() in site/icons.js is the same rule for the page that is open."""
+    exact = next((size for size in (contrast.SIZES if ground else SIZES) if abs(size - pixels) < NEAR), None)
     if ground:
-        return f"/contrast/{ground}/{pixels:g}/{name}.png" if pixels in contrast.SIZES else f"/contrast/{ground}/svg/{name}{'.16' if pixels <= 20 else ''}.svg"
-    return f"/png/{pixels:g}/{name}.png" if pixels in SIZES else f"/svg/{name}{next((f'.{s}' for s in (16, 20, 24) if pixels <= s), '')}.svg"
+        return f"/contrast/{ground}/{exact}/{name}.png" if exact else f"/contrast/{ground}/svg/{name}{'.16' if pixels <= 20 else ''}.svg"
+    return f"/png/{exact}/{name}.png" if exact else f"/svg/{name}{next((f'.{s}' for s in (16, 20, 24) if pixels <= s), '')}.svg"
 
 
-SCREENS = (.5, .75, 1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4)     # pixels of the screen for one of the page, where a PNG may have just those
+NEAR = .05     # of a pixel: 60 pixels at a zoom of 106.67 percent are 64
 
 
 def picture(name, size, more="", ground=""):
     """An icon at one size, with the file that address() names for each kind of screen: the PNG with just its pixels, else the
     drawing. One srcset with all of them would leave the choice to the browser, and Chromium takes a larger one that it already
     has and scales it down."""
-    source = lambda media, file: f'<source media="({media}dppx)" srcset="{file}">'
-    exact = [source(f"resolution:{ratio:g}", file) for ratio in SCREENS if (file := address(name, size * ratio, ground)).endswith(".png")]
-    small = [source(f"max-resolution:{most / size:.4g}", address(name, most - .5, ground)) for most in ((20,) if ground else (16, 20, 24)) if most * 2 >= size]
+    source = lambda media, file: f'<source media="{media}" srcset="{file}">'
+    exact = [source(f"(min-resolution:{(s - NEAR) / size:.4f}dppx) and (max-resolution:{(s + NEAR) / size:.4f}dppx)", address(name, s, ground)) for s in (contrast.SIZES if ground else SIZES)]
+    small = [source(f"(max-resolution:{most / size:.4f}dppx)", address(name, most - .5, ground)) for most in ((20,) if ground else (16, 20, 24))]
     return f'<picture>{"".join(exact + small)}<img src="{address(name, 1000, ground)}" width="{size}" height="{size}" alt=""{more}></picture>'
 
 
@@ -72,8 +73,8 @@ def clear(name, title, files, size):
     """The icon for high contrast on its two grounds, and its files."""
     def one(ground):
         path = f"contrast/{ground}"
-        get = lambda file, text, ending: f'<a class="btn" href="/{path}/{file}" download="{name}-{ground}{ending}">{text}<small>{size(f"{path}/{file}")}</small></a>'
-        copy = lambda variant, text: f'<button class="btn" type="button" data-copy="/{path}/svg/{name}{variant}.svg" data-is="{digest(files[f"{path}/svg/{name}{variant}.svg"])}">{text}</button>'
+        get = lambda file, text, ending: f'<a class="btn" href="/{path}/{file}" download="{name}-{ground}{ending}">{text}<span class="sr"> on {ground}</span><small>{size(f"{path}/{file}")}</small></a>'
+        copy = lambda variant, text: f'<button class="btn" type="button" data-copy="/{path}/svg/{name}{variant}.svg" data-is="{digest(files[f"{path}/svg/{name}{variant}.svg"])}">{text}<span class="sr"> on {ground}</span></button>'
         return (f'<div class="true" data-ground="{ground}">' + "".join(f"<figure>{picture(name, s, ground=ground)}<figcaption>{s}</figcaption></figure>" for s in contrast.SIZES) + "</div>"
                 f'<div class="get" role="group" aria-label="{title} for a {ground} ground">' + get(f"svg/{name}.svg", "SVG", ".svg") + get(f"svg/{name}.16.svg", "SVG for 16", "-16.svg")
                 + "".join(get(f"{s}/{name}.png", f"PNG {s}", f"-{s}.png") for s in contrast.SIZES) + copy("", "Copy the SVG") + copy(".16", "Copy for 16") + "</div>")

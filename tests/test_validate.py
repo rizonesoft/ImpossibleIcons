@@ -308,6 +308,17 @@ def test_outside_face():
     assert 'glyph:' in str(list(validate.family('src', name, files, SPEC, LOOKUP)))
 
 
+@pytest.mark.parametrize(('columns', 'sign'), [(10, True), (11, False)])
+def test_a_sign_is_at_most_ten_pixels_wide_and_the_front_is_none(columns, sign):
+    import validate
+    name = 'folder_documents'
+    files = {p.name: p.read_bytes() for p in (REPO / 'icons/src').glob(name + '*.svg')}
+    source = files[name + '.16.svg']
+    base = source[:source.index(b'\n<path', source.index(b'palette:accent.amber'))]
+    files[name + '.16.svg'] = base + f'<rect x="9" y="18" width="{3 * columns}" height="18" fill="palette:blue.700"/></svg>'.encode()
+    assert ('glyph:' not in str(list(validate.family('src', name, files, SPEC, LOOKUP)))) == sign
+
+
 def test_folder_draft():
     import validate
     from parts import Part, compose

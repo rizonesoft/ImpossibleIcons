@@ -121,7 +121,7 @@ def native(root, size, rows, folder_glyph, *, draft=False):
                     xs, ys = zip(*points)
                     # The inset face mark sits below the tab, inside the full-width cover.
                     top, width = min(ys), max(xs) - min(xs)
-                    if ((folder_glyph == 'inset' and top >= 14 and width < 30)
+                    if ((folder_glyph == 'inset' and top >= 14 and width <= 30)
                             or (folder_glyph == 'network_share' and top >= 27)
                             or (folder_glyph == 'file_explorer' and top >= 30 and width >= 30)):
                         marks.append((node, min(xs), max(xs)))
