@@ -75,4 +75,4 @@ jobs:
       - if: matrix.pack == 'linux'
         run: |
           docker build -q -t desk - < tests/desktops/${{ matrix.desktop }}.Dockerfile
-          docker run --rm --network none -v "$PWD/opened:/pack:ro" -v "$PWD/tests/desktops:/t:ro" desk sh /t/icons.sh ${{ matrix.desktop }} /pack
+          docker run --rm --user nobody --network none -v "$PWD/opened:/pack:ro" -v "$PWD/tests/desktops:/t:ro" desk sh /t/icons.sh ${{ matrix.desktop }} /pack

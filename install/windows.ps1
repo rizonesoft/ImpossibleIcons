@@ -136,6 +136,18 @@ function Set-FolderIcon($folder, $file) {
   [IO.File]::SetAttributes($folder, [IO.File]::GetAttributes($folder) -bor [IO.FileAttributes]::ReadOnly)
 }
 
+function Find-Note($noted, $one) {
+  # What a folder had that came to its place with our icon in it. Several notes may be of this kind of folder: first those whose own
+  # place does not show our icon any more, then those whose other lines are the ones that stand here, and the newest of them.
+  $ours = Get-OurLine $one.path; $now = [Convert]::ToBase64String((Get-Bytes $one.path)); $best = $null; $most = -1
+  foreach ($note in $noted | Where-Object { $_.icon -eq $one.icon -and $_.path -ne $one.path }) {
+    $before = [byte[]]@(); if ($note.ini) { $before = [Convert]::FromBase64String($note.ini) }
+    $points = 2 * !((Test-Path -LiteralPath $note.path) -and (Get-OurLine $note.path)) + ([Convert]::ToBase64String((Join-Ini (Split-Ini $before) $ours)) -ceq $now)
+    if ($points -ge $most) { $best = $note; $most = $points }
+  }
+  $best
+}
+
 function Restore-Folder($was) {
   $folder = $was.path; $ini = Get-Ini $folder; $now = Get-Bytes $folder
   [byte[]]$before = @(); if ($was.ini) { $before = [Convert]::FromBase64String($was.ini) }
@@ -174,17 +186,18 @@ function Update-Icons {
 
 # --- the two ways ---
 
+function Get-Title($one) {
+  $titles = @{ computer = 'This PC'; recycle_bin_empty = 'Recycle Bin, empty'; recycle_bin_full = 'Recycle Bin, full'; network = 'Network'; user_folder = 'Your own folder'; control_panel = 'Control Panel' }
+  if ($titles[$one.icon]) { $titles[$one.icon] } elseif ($one.path -match 'Drives\\(.)\\') { "Drive $($Matches[1]):" } else { (Get-Culture).TextInfo.ToTitleCase($one.icon.Replace('folder_', '')) }
+}
+
 function Install-Icons {
   $places = @(Get-Places); $user = @(Get-Folders)
   $from = Join-Path $PSScriptRoot 'ico'; $to = Join-Path $Root 'ico'
   $needed = @(@($places) + @($user) | ForEach-Object { $_.icon } | Sort-Object -Unique)
   foreach ($icon in $needed) { if (!(Test-Path -LiteralPath (Join-Path $from "$icon.ico"))) { throw "$icon.ico is missing. Extract the whole download first. Nothing was changed." } }
   if ($List) {
-    $titles = @{ computer = 'This PC'; recycle_bin_empty = 'Recycle Bin, empty'; recycle_bin_full = 'Recycle Bin, full'; network = 'Network'; user_folder = 'Your own folder'; control_panel = 'Control Panel' }
-    foreach ($one in $places) {
-      $title = if ($titles[$one.icon]) { $titles[$one.icon] } elseif ($one.path -match 'Drives\\(.)\\') { "Drive $($Matches[1]):" } else { (Get-Culture).TextInfo.ToTitleCase($one.icon.Replace('folder_', '')) }
-      "$title gets $($one.icon).ico   (HKEY_CURRENT_USER\$($one.path) [$($one.name)])"
-    }
+    foreach ($one in $places) { "$(Get-Title $one) gets $($one.icon).ico   (HKEY_CURRENT_USER\$($one.path) [$($one.name)])" }
     foreach ($one in $user) { "The folder $($one.path) gets $($one.icon).ico   (desktop.ini)" }
     return
   }
@@ -205,7 +218,7 @@ function Install-Icons {
     if (@($noted | Where-Object { $_.path -eq $one.path }) -and (Get-OurLine $one.path)) { continue }
     $was = Read-Folder $one.path
     if (Get-OurLine $one.path) {     # it came here with its file: what it had is noted under its old place
-      $moved = @($noted | Where-Object { $_.icon -eq $one.icon }) | Select-Object -First 1
+      $moved = Find-Note $noted $one
       if ($moved) { $was = @{ attributes = $moved.attributes; ini = $moved.ini; marks = $moved.marks } }
       else { $parts = Split-Ini (Get-Bytes $one.path); $was.ini = [Convert]::ToBase64String((Join-Ini $parts @($parts.icon | Where-Object { !(Test-Ours $_) }))) }
     }
@@ -214,11 +227,12 @@ function Install-Icons {
   Save-Record @{ values = $values; folders = $noted; icons = @(@($needed) + @(if ($held) { $held.icons }) | Sort-Object -Unique) }
   foreach ($icon in $needed) { Write-Icon (Join-Path $to "$icon.ico") ([IO.File]::ReadAllBytes((Join-Path $from "$icon.ico"))) }
 
-  $left = @(); $set = @(0, @())
-  foreach ($one in $places) { try { Write-Value $one.path $one.name @{ kind = 'String'; value = "$(Join-Path $to "$($one.icon).ico"),0" }; $set[0]++ } catch { $left += "$($one.icon): $($_.Exception.Message)" } }
+  $left = @(); $set = @(@(), @())
+  foreach ($one in $places) { try { Write-Value $one.path $one.name @{ kind = 'String'; value = "$(Join-Path $to "$($one.icon).ico"),0" }; $set[0] += Get-Title $one } catch { $left += "$($one.icon): $($_.Exception.Message)" } }
   foreach ($one in $user) { try { Set-FolderIcon $one.path (Join-Path $to "$($one.icon).ico"); $set[1] += Split-Path $one.path -Leaf } catch { $left += "$($one.path): $($_.Exception.Message)" } }
   Update-Icons
-  "$($set[0]) of $($places.Count) icons of the desktop and the drives are set, and $($set[1].Count) of $($user.Count) folders have theirs$(if ($set[1]) { ": $($set[1] -join ', ')" })."
+  "$($set[0].Count) of $($places.Count) icons of the desktop and the drives are set$(if ($set[0]) { ": $(($set[0] | Select-Object -Unique) -join '; ')" })."
+  "$($set[1].Count) of $($user.Count) folders have theirs$(if ($set[1]) { ": $($set[1] -join '; ')" })."
   if ($left) { $left; throw 'Some icons were not taken. Start this again, or -Remove to go back.' }
   'To go back, start Remove.cmd.'
 }
@@ -252,11 +266,11 @@ function Remove-Icons {
       if ($was.kind) { Write-Value $was.path $was.name @{ kind = $was.kind; value = $was.value } } else { Remove-Value $was.path $was.name $was.until }
     } catch { $left += "$($was.path): $($_.Exception.Message)" }
   }
+  foreach ($one in $user | Where-Object { $noted -notcontains $_.path }) {     # a folder that the person moved since then; a place with a note of its own gets that one below
+    try { if ((Get-OurLine $one.path) -and ($was = Find-Note $held.folders $one)) { $moved = $was.PSObject.Copy(); $moved.path = $one.path; Restore-Folder $moved } } catch { $left += "$($one.path): $($_.Exception.Message)" }
+  }
   foreach ($was in @($held.folders)) {
     try {
-      foreach ($now in $user | Where-Object { $_.icon -eq $was.icon -and $noted -notcontains $_.path }) {     # the person moved it since then; a place that has a note of its own gets that one
-        $moved = $was.PSObject.Copy(); $moved.path = $now.path; Restore-Folder $moved
-      }
       if (Test-Path -LiteralPath $was.path) { Restore-Folder $was }
       elseif (!(Test-Path -LiteralPath ([IO.Path]::GetPathRoot($was.path)))) { throw 'its drive is not connected now.' }     # a folder that was deleted needs nothing
     } catch { $left += "$($was.path): $($_.Exception.Message)" }

@@ -44,7 +44,8 @@ install() {
   done=0 left=0 kept=0
   while read -r name icon; do
     folder="$HOME/$name"
-    [ -d "$folder" ] && [ ! -L "$folder" ] || continue
+    case $(there "$folder") in no) echo "$name: is not there"; continue ;; unread) left=$((left + 1)); echo "$name: macOS did not allow it" >&2; continue ;; esac
+    if [ -L "$folder" ] || [ ! -d "$folder" ]; then echo "$name: leads to another place, which stays as it is"; continue; fi
     case $(whose "$folder") in
       unread) left=$((left + 1)); echo "$name: macOS did not allow it" >&2; continue ;;
       theirs) echo "$name: has an icon of its own, which stays"; kept=$((kept + 1)); continue ;;

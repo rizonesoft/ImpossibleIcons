@@ -49,13 +49,16 @@ there() {
   case $said in *'No such file or directory'*) return 1 ;; *) fail "$1 cannot be looked at. Nothing was $2." ;; esac
 }
 # A folder of this name that is not from here is somebody's own.
-made_here() { grep -qx 'Comment=Icons of the Impossible family, drawn for each size' "$icons/$1/index.theme" 2> /dev/null; }
+made_here() {
+  there "$icons/$1/index.theme" "$2" || return 1
+  grep -qx 'Comment=Icons of the Impossible family, drawn for each size' "$icons/$1/index.theme" 2> /dev/null; case $? in 0) ;; 1) return 1 ;; *) fail "$icons/$1 cannot be read. Nothing was $2." ;; esac
+}
 
 install() {
   desk=$(desktop); theme=ImpossibleIcons; if dark "$desk"; then theme=ImpossibleIcons-Dark; fi
   for name in $themes; do
     [ -f "$here/$name/index.theme" ] || fail "$here/$name is missing. Extract the whole download first. Nothing was changed."
-    if { [ -e "$icons/$name" ] || [ -L "$icons/$name" ]; } && ! made_here "$name"; then fail "$icons/$name is not from Impossible Icons. Move it away and start again. Nothing was changed."; fi
+    if there "$icons/$name" changed && ! made_here "$name" changed; then fail "$icons/$name is not from Impossible Icons. Move it away and start again. Nothing was changed."; fi
   done
   mkdir -p "$icons" "$state" || fail 'Nothing was changed.'
   # All of it is written beside its place first, so a full disk changes nothing.
@@ -69,19 +72,20 @@ install() {
   for name in $themes; do rm -rf "${icons:?}/$name"; mv -T "$new/$name" "$icons/$name" || fail "$icons/$name could not be put in place. Start this again."; done
   if [ "$desk" = other ]; then echo "The icons are in $icons. Choose \"Impossible Icons\" in the settings of your desktop."; return; fi
   choose "$desk" "$theme" || fail "The icons are in $icons, but the desktop did not take them. Choose \"Impossible Icons\" in its settings."
-  echo "Your desktop shows $theme now. To go back: sh install.sh --remove"
+  echo "The light and the dark icons are in $icons, and your desktop shows $theme now. To go back: sh install.sh --remove"
 }
 
 remove() {
-  now=$(desktop)
+  now=$(desktop); gone=
+  for name in $themes; do if made_here "$name" removed; then gone="$gone $name"; fi; done     # looked at before the first change
   for desk in gnome plasma; do     # each desktop of this person that has the icons, and not only the one that runs
-    [ "$desk" = "$now" ] || [ -f "$state/$desk" ] || continue
+    [ "$desk" = "$now" ] || there "$state/$desk" removed || continue
     was=$(chosen "$desk") || fail "$desk does not say which icons it has. Nothing was removed."
     ours "$was" || continue     # another theme that was chosen since then stays
     old=; if there "$state/$desk" removed; then old=$(cat "$state/$desk") || fail "$state/$desk should say which icons you had, and it cannot be read. Nothing was removed."; fi
     choose "$desk" "$old" || fail "$desk did not take the icons that you had. Nothing was removed."
   done
-  for name in $themes; do if made_here "$name"; then rm -rf "${icons:?}/$name" || fail "$icons/$name could not be removed."; fi; done
+  for name in $gone; do rm -rf "${icons:?}/$name" || fail "$icons/$name could not be removed."; done
   rm -f "$state/gnome" "$state/plasma" "$state/gnome.new" "$state/plasma.new"; rmdir "$state" 2> /dev/null
   echo 'The icons are removed, and your desktop shows those that you had.'
 }

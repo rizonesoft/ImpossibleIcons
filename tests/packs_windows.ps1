@@ -35,7 +35,7 @@ try {
 
   $said = Start-It 0 '-List'; Confirm-That ((Get-All) -ceq $before) '-List changes nothing'
   foreach ($line in 'This PC gets computer.ico', 'Documents gets folder_documents.ico', "Drive $($env:SystemDrive) gets drive_system.ico") { Confirm-That ($said.Contains($line)) "-List says $line" }
-  $said = Start-It 0; $after = Get-All; Confirm-That ($said -match '(\d+) of \1 icons of the desktop' -and $said -match '(\d+) of \1 folders have theirs: .*Music') 'it says what was set'
+  $said = Start-It 0; $after = Get-All; Confirm-That ($said -match '(\d+) of \1 icons of the desktop' -and $said -match 'set: This PC; ' -and $said -match '(\d+) of \1 folders have theirs: .*Music') 'it says what was set'
   foreach ($line in $after -split "`n" | Where-Object { $_ -match '=String:(.*),0$' }) { [void]($line -match '=String:(.*),0$'); if (!(Test-Path $Matches[1])) { throw "NOT: $($Matches[1]) is there" } }
   foreach ($name in 'computer', 'recycle_bin_empty', 'recycle_bin_full', 'network', 'user_folder', 'control_panel', 'drive_system', 'folder_desktop', 'folder_documents', 'folder_downloads', 'folder_music', 'folder_pictures', 'folder_videos') { Confirm-That ($after.Contains("\$name.ico,0")) "$name is set" }
   $said = [IO.File]::ReadAllText($ini)
@@ -99,6 +99,15 @@ try {
   [void](Start-It 0); [void](Start-It 0 '-Remove')
   Confirm-That ([IO.File]::ReadAllText($ini).Contains('C:\second.ico,7') -and ![IO.File]::ReadAllText($ini).Contains('C:\my.ico')) 'a second Documents gets back its own icon'
   Confirm-That ([IO.File]::ReadAllText((Join-Path $old 'desktop.ini')).Contains('C:\my.ico,3')) 'and the first one its own'
+  # and that second one is moved to a third place with what is in it, before the removal and before another installation
+  foreach ($again in $false, $true) {
+    $third = Get-All; [void](Start-It 0); $away = [IO.File]::ReadAllText($note) | ConvertFrom-Json; $at = @($away.folders | Where-Object { $_.icon -eq 'folder_documents' })[0]
+    $first = $at.PSObject.Copy(); $first.path = $old; $first.ini = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetPreamble() + [Text.Encoding]::Unicode.GetBytes("[.ShellClassInfo]`r`nIconResource=C:\my.ico,3`r`n"))
+    [IO.File]::WriteAllText((Join-Path $old 'desktop.ini.txt'), ''); (Get-Item (Join-Path $old 'desktop.ini') -Force).Attributes = 'Normal'; [IO.File]::WriteAllBytes((Join-Path $old 'desktop.ini'), [IO.File]::ReadAllBytes($ini))
+    $at.path = Join-Path $folders 'Second place'; $away.folders = @($first) + @($away.folders); [IO.File]::WriteAllText($note, (ConvertTo-Json $away -Depth 5))
+    if ($again) { [void](Start-It 0) }; [void](Start-It 0 '-Remove'); Confirm-That ((Get-All) -ceq $third) "a folder that moved twice gets back what it had last$(if ($again) { ', also after another installation' })"
+    Confirm-That ([IO.File]::ReadAllText((Join-Path $old 'desktop.ini')).Contains('C:\my.ico,3')) 'and the first place what it had'
+  }
   Remove-Item $old -Recurse -Force; $before = Get-All
 
   # an update that is cut off while it writes: the icon that Explorer shows is never written to, it is replaced by a whole one

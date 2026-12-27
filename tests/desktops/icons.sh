@@ -3,6 +3,7 @@
 # It asks the desktop's own loader for names, and wants the file of our theme and nothing else.
 set -eu
 desk=$1 pack=$2
+[ "$(id -u)" != 0 ] || { echo "Run this as a person, with docker run --user nobody: root may look at everything."; exit 1; }
 export HOME=/tmp/person XDG_RUNTIME_DIR=/tmp/run; mkdir -p -m 700 $HOME $XDG_RUNTIME_DIR; unset XDG_DATA_HOME XDG_CONFIG_HOME XDG_STATE_HOME
 if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]; then exec dbus-run-session -- sh "$0" "$@"; fi     # after HOME: what the bus starts writes there too
 bad() { echo "NOT: $*"; exit 1; }
@@ -59,7 +60,11 @@ sh "$pack/install.sh"; if PATH=/tmp/broken:$PATH sh "$pack/install.sh" --remove;
 mkdir -p /tmp/unread; printf '#!/bin/sh\nexit 1\n' > /tmp/unread/cat; chmod +x /tmp/unread/cat
 if PATH=/tmp/unread:$PATH sh "$pack/install.sh" --remove; then bad 'a note that cannot be read counts as no choice'; fi; ours ImpossibleIcons-Dark
 state=$HOME/.local/state/impossible-icons; chmod 000 "$state"
-if [ "$(id -u)" != 0 ] && sh "$pack/install.sh" --remove; then bad 'a note that cannot be looked at counts as no choice'; fi; chmod 700 "$state"
+if sh "$pack/install.sh" --remove; then bad 'a note that cannot be looked at counts as no choice'; fi; chmod 700 "$state"
+# the same from another desktop, and for a theme that cannot be looked at
+chmod 000 "$state"; if XDG_CURRENT_DESKTOP=Other sh "$pack/install.sh" --remove; then bad 'a note of the other desktop that cannot be looked at counts as none'; fi; chmod 700 "$state"
+chmod 000 $HOME/.local/share/icons/ImpossibleIcons; if sh "$pack/install.sh" --remove; then bad 'a theme that cannot be looked at counts as removed'; fi; chmod 755 $HOME/.local/share/icons/ImpossibleIcons
+ours ImpossibleIcons-Dark
 printf '#!/bin/sh\necho "ls: cannot access: Permission denied" >&2; exit 2\n' > /tmp/unread/ls; chmod +x /tmp/unread/ls; rm /tmp/unread/cat
 if PATH=/tmp/unread:$PATH sh "$pack/install.sh" --remove; then bad 'a note that cannot be looked at counts as no choice'; fi; ours ImpossibleIcons-Dark
 # removed from the other desktop of the same person: this one gets back what it had, too
