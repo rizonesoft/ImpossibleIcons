@@ -17,6 +17,7 @@ unreachable (nobody can say now). What a repair could not settle is "left" for a
   links  the addresses of the family answer.
 """
 import argparse
+import errno
 import http.client
 import json
 import os
@@ -219,8 +220,9 @@ def tell(text):
     try:
         if sys.stderr:
             print(plain(text), file=sys.stderr, flush=True)
-    except (OSError, ValueError):
-        pass
+    except (OSError, ValueError):     # what could not be said would be tried again at the end, and make the exit code 120
+        with suppress(OSError, ValueError), open(os.devnull, "w") as nowhere:
+            os.dup2(nowhere.fileno(), sys.stderr.fileno())
 
 
 class Stock:
@@ -231,9 +233,10 @@ class Stock:
     def __init__(self, name, wanted):
         self.name, self.home = name, ROOT / "build/drift/kept" / sha1(name.encode()).hexdigest()[:12]
         self.open = not link(self.home / "file")
-        for path in self.home.iterdir() if self.open and self.home.is_dir() else ():     # what the owner has no more, and what a kill left half
-            if path.name not in wanted:
-                self.drop(path)
+        with suppress(OSError):     # it is not there, or may not be read
+            for path in list(self.home.iterdir()) if self.open else ():     # what the owner has no more, and what a kill left half
+                if path.name not in wanted:
+                    self.drop(path)
 
     @staticmethod
     def drop(path):
@@ -258,7 +261,8 @@ class Stock:
         part = self.home / f"{name}.part"
         try:
             self.home.mkdir(parents=True, exist_ok=True)
-            part.write_bytes(data)
+            with part.open("xb") as file:     # never into something that stands there
+                file.write(data)
             os.replace(part, self.home / name)
         except OSError as error:     # a full disk: what is kept must not take the room that the repair needs
             tell(f"{self.name}: nothing is kept for the next run: {error}")
@@ -345,11 +349,16 @@ def copy(row, repair):
             left.append(f"{here}: it was changed here while the repair was made")
         return good
     new = {ROOT / here: (data, 0o755 if there[fetch[here]][1] else 0o644) for here, data in new.items()}
+    put = lambda: change(new, [ROOT / here for here in gone], lambda path: still(str(path.relative_to(ROOT)), blob(new[path][0]) if path in new else None))
+    before = len(left)
     try:
-        done = change(new, [ROOT / here for here in gone], lambda path: still(str(path.relative_to(ROOT)), blob(new[path][0]) if path in new else None))
-    except OSError:     # no room, perhaps for what is kept: the next repair starts with all of it
-        stock.done()
-        raise
+        done = put()
+    except OSError as error:
+        if error.errno not in (errno.ENOSPC, errno.EDQUOT) or not stock.open:
+            raise
+        del left[before:]
+        stock.done()     # what is kept takes the room that the repair needs, and all of it is in the memory
+        done = put()
     stock.done()
     return faults, sorted(str(path.relative_to(ROOT)) for path in done), left
 

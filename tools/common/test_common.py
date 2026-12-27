@@ -6,6 +6,7 @@ import json
 import os
 import queue
 import re
+import signal
 import subprocess
 import sys
 import tempfile
@@ -341,16 +342,19 @@ class Drift(unittest.TestCase):
     def test_a_large_copy_goes_on_where_it_stopped(self):
         """Each run is a process of its own and knows only what is on the disk. The owner is a server that writes down what it is asked for."""
         there = {f"art/{n}.svg": n.encode() * 9 for n in "abcde"} | {"art/twin.svg": b"a" * 9}
-        asked, broken, slow = [], {"art/c.svg"}, threading.Event()
+        asked, broken, slow, files = [], {"art/c.svg"}, threading.Event(), threading.Event()
         slow.set()
+        files.set()
 
         class Owner(http.server.BaseHTTPRequestHandler):
             def do_GET(self):
-                slow.wait(20)
+                slow.wait(60)
                 path = self.path.split("/x/y/")[-1].split("/", 1)[-1]
                 if "/git/trees/" in self.path:
                     said = json.dumps({"sha": "c" * 40, "truncated": False, "tree": [{"path": k, "type": "blob", "mode": "100755" if k == "art/e.svg" else "100644", "sha": drift.blob(v)} for k, v in there.items()]}).encode()
                 else:
+                    if asked:
+                        files.wait(60)
                     asked.append(path.removeprefix("art/"))
                     said = there[path]
                 self.send_response(200)
@@ -373,21 +377,30 @@ def fetch(call):
     call.full_url = call.full_url.replace("https://api.github.com", server).replace("https://raw.githubusercontent.com", server)
     return real(call)
 drift.fetch, sys.argv = fetch, ["drift.py", *sys.argv[3:]]
+print("ready", file=sys.stderr, flush=True)
 sys.exit(drift.main())"""
-            start = lambda *words: subprocess.Popen([sys.executable, "-c", run, str(Path(drift.__file__).parents[1]), f"http://127.0.0.1:{server.server_port}", *words], cwd=self.root, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+            @contextlib.contextmanager
+            def start(*words):
+                one = subprocess.Popen([sys.executable, "-c", run, str(Path(drift.__file__).parents[1]), f"http://127.0.0.1:{server.server_port}", *words], cwd=self.root, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
+                try:
+                    yield one
+                finally:     # nothing that hangs outlives the test
+                    with contextlib.suppress(ProcessLookupError):
+                        os.killpg(one.pid, signal.SIGKILL)
+                    one.communicate()
 
             def look(*words):
                 asked.clear()
                 with start(*words) as one:
                     out, said = one.communicate(timeout=60)
-                return out, said.splitlines(), list(dict.fromkeys(asked))
+                return out, said.splitlines()[1:], asked[:]
             kept, before = self.root / "build/drift/kept", {p.name: p.read_bytes() for p in (self.root / "mine").iterdir()}
             other, report = kept / "another row/of it", self.root / "build/drift/sources.json"
             other.parent.mkdir(parents=True)
             other.write_bytes(b"x")
             report.write_text("[]")
             out, said, first = look("--repair")
-            self.assertEqual((first, {p.name: p.read_bytes() for p in (self.root / "mine").iterdir()}), (["a.svg", "b.svg", "c.svg"], before))
+            self.assertEqual((first, {p.name: p.read_bytes() for p in (self.root / "mine").iterdir()}), (["a.svg", "b.svg", *["c.svg"] * 4], before))
             self.assertIn("art: unreachable", out)
             self.assertEqual(said, ["art: looking", "art: 1 of 6 files", "art: broke off after 2 of 6 files, and the next repair asks only for the rest"])
             held = lambda: {p.name: p.read_bytes() for home in kept.iterdir() if home != other.parent for p in home.iterdir()}
@@ -404,14 +417,18 @@ sys.exit(drift.main())"""
             self.assertEqual(look("--repair")[0], "art: in step\n")
             slow.clear()     # the row is named before the first answer, and the files are counted while they come
             subprocess.run(["git", "add", "mine"], cwd=self.root, check=True)
-            there["art/a.svg"] = b"A"
+            there["art/a.svg"], there["art/b.svg"] = b"A", b"B"
+            files.clear()
+            asked.clear()
             with start("--repair") as one:
                 heard = queue.SimpleQueue()
                 threading.Thread(target=lambda: [heard.put(line) for line in one.stderr], daemon=True).start()
-                self.assertEqual(heard.get(timeout=20), "art: looking\n")
+                self.assertEqual(heard.get(timeout=60), "ready\n")
+                self.assertEqual(heard.get(timeout=1), "art: looking\n")
                 slow.set()
-                self.assertEqual(heard.get(timeout=20), "art: 1 of 1 files\n")
-                one.wait(20)
+                self.assertEqual(heard.get(timeout=60), "art: 1 of 2 files\n")     # the second is still held back
+                files.set()
+                self.assertEqual((heard.get(timeout=60), one.wait(60)), ("art: 2 of 2 files\n", 0))
 
     def test_what_is_kept_is_used_only_when_it_is_what_the_owner_lists(self):
         new, asked, real = drift.blob(b"new"), [], drift.get
@@ -441,7 +458,13 @@ sys.exit(drift.main())"""
             self.assertEqual([p.name for p in Path(other).rglob("*") if p.is_file()], ["mine"])
             (self.root / "build").unlink()
         (self.root / "mine/a.svg").write_bytes(b"old")
-        with mock.patch.object(Path, "write_bytes", side_effect=OSError(28, "full")), mock.patch("sys.stderr", io.StringIO()) as said:
+        opened = Path.open
+
+        def no_room(path, *given, **more):
+            if path.name.endswith(".part"):
+                raise OSError(28, "full")
+            return opened(path, *given, **more)
+        with mock.patch.object(Path, "open", no_room), mock.patch("sys.stderr", io.StringIO()) as said:
             self.assertEqual(drift.copy(self.row, True)[1:], (["mine/a.svg"], []))
         self.assertIn("art: nothing is kept for the next run", said.getvalue())
         self.assertFalse((self.root / "build/drift/kept").exists())
@@ -454,10 +477,27 @@ sys.exit(drift.main())"""
             with mock.patch("sys.stderr", nobody), contextlib.redirect_stdout(io.StringIO()) as out:
                 self.assertEqual(drift.look(self.row, mock.Mock(repair=True))["left"], [])
             self.assertEqual(out.getvalue(), "")
-        with mock.patch.object(drift, "aside", self.full(0)), self.assertRaises(OSError):     # no room for the repair: what is kept makes room
+        kept, real = self.root / "build/drift/kept", drift.aside
+
+        def tight(*given):     # there is room for the repair, or for what is kept
+            if kept.exists():
+                raise OSError(28, "full")
+            return real(*given)
+        for mode in (0o755, 0o000):     # and a folder of another run that may not be read
             (self.root / "mine/a.svg").write_bytes(b"old")
-            drift.copy(self.row, True)
-        self.assertFalse((self.root / "build/drift/kept").exists())
+            home = drift.Stock("art", ()).home
+            home.mkdir(parents=True)
+            home.chmod(mode)
+            with mock.patch.object(drift, "aside", tight if mode else real), mock.patch("sys.stderr"):
+                self.assertEqual(drift.copy(self.row, True)[1:], (["mine/a.svg"], []))
+            if mode:
+                self.assertFalse(kept.exists())
+            else:
+                home.chmod(0o755)
+        read, write = os.pipe()
+        os.close(read)
+        self.assertEqual(subprocess.run([sys.executable, "-c", "from common.drift import tell; tell('art: looking'); tell('art: 1 of 1 files')"], cwd=Path(drift.__file__).parents[1], stderr=write).returncode, 0)
+        os.close(write)
 
     def test_a_new_file_that_git_does_not_know_is_kept(self):
         (self.root / "mine/new.svg").write_bytes(b"drawn today")
@@ -697,7 +737,8 @@ sys.exit(drift.main())"""
             with placed(second_breaks, before=2), mock.patch.object(drift, "back", mock.Mock() if killed else drift.back), self.assertRaises(KeyboardInterrupt):
                 drift.copy(self.row, True)
             self.assertEqual(look(), {"a.svg": b"new" if killed else b"old", half: b"half", "gone.svg": b"gone"})
-            self.assertEqual(drift.copy(self.row, True)[1:], (["mine/a.svg"] * (not killed) + ["mine/b.svg", "mine/gone.svg"], []))
+            with mock.patch.object(drift, "get", side_effect=AssertionError("all of it is here")):     # each file is the old or the new one, whole, and the next repair ends it without the owner
+                self.assertEqual(drift.copy(self.row, True)[1:], (["mine/a.svg"] * (not killed) + ["mine/b.svg", "mine/gone.svg"], []))
             self.assertEqual(look(), {"a.svg": b"new", "b.svg": b"b", half: b"half"})
             self.assertEqual(drift.copy(self.row, True), ([], [], []))
 
