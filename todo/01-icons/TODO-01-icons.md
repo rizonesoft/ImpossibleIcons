@@ -230,7 +230,7 @@ Impossible SDK keeps the list of what every repository of the family takes from 
 
 With high contrast on, a person sees few colours and needs clear edges. Soft gradients disappear there. The system icons get a version for it.
 
-How it is made: each icon has two flat drawings, `icons/contrast/drawings/<key>.svg` on the grid of 24 pixels and `icons/contrast/drawings/<key>.16.svg` on the grid of 16, with three words for a colour: `ink`, `accent` and `ground`. `tools/contrast.py` writes both versions from them, so black and white cannot drift apart. On black the values are the ground, the text and the accent of `BRAND_CONTRAST` in `tools/palette.py`, which follows Impossible OS, and on white they are `#000000` and `#0000C0`. The tool refuses a value under 7:1 against its ground. Sizes 16, 20 and 32 come from the drawing on 16, every other size from the one on 24, so 32 and 48 are exact doubles. The set covers each key of the categories system, tools, settings, access, files, folders and devices in `catalogue.json`, 127 today. The programs keep their colour icon, which a person knows them by, and the website says so.
+How it is made: each icon has two flat drawings, `icons/contrast/drawings/<key>.svg` on the grid of 24 pixels and `icons/contrast/drawings/<key>.16.svg` on the grid of 16, with three words for a colour: `ink`, `accent` and `ground`. `tools/contrast.py` writes both versions from them, so black and white cannot drift apart. On black the values are the ground, the text and the accent of `BRAND_CONTRAST` in `tools/palette.py`, which follows Impossible OS, and on white they are `#000000` and `#0000C0`. The tool refuses a value under 7:1 against its ground. Sizes 16, 20 and 32 come from the drawing on 16, every other size from the one on 24, so 32 and 48 are exact doubles. A killed run or a full disk leaves each file whole, `tools/contrast.py --check` then names what is old, and the next run finishes it, because the record of the sources is written last. A visitor changes the address of the website only for themselves. The set covers each key of the categories system, tools, settings, access, files, folders and devices in `catalogue.json`, 127 today. The programs keep their colour icon, which a person knows them by, and the website says so.
 
 **Phase:** 2
 **Needs:** none
@@ -239,7 +239,7 @@ How it is made: each icon has two flat drawings, `icons/contrast/drawings/<key>.
 **Job:** A person who needs high contrast sees every system icon on black and on white at the size they use, and takes the files of one or of all in one click.
 **Treatment:** two more grounds beside the four that are there, and one more part on the page of an icon, in its look.
 **Chrome:** the bar of grounds and sizes, the panel and the cards of downloads, as they are.
-**Threat model:** Linux with Python 3.13, Pillow and `rsvg-convert`. Drawings are read from this repository only and pass the SVG profile before they are rendered. One run writes at a time. A killed run or a full disk leaves each file whole, `tools/contrast.py --check` then names what is old, and the next run finishes it, because the record of the sources is written last. A visitor changes the address of the website only for themselves.
+**Threat model:** Linux with Python 3.13, Pillow and `rsvg-convert`. Drawings are read from this repository only and pass the SVG profile before they are rendered. One run writes at a time and a killed run leaves the old files.
 
 **Build order:**
 
