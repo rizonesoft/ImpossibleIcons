@@ -253,12 +253,13 @@ async function screens({browser, engine, address, say}) {
     }
     await other.close();
   }
-  // Just beside a whole number, where two ways to count would part: the page as it is sent and the slider show the same files.
+  // Just beside a whole number, where two ways to count would part: no PNG is right there, and the page as it is sent and the slider show the same drawings.
   for (const ratio of [1.00103, .99897]) {
     const other = await browser.newContext({viewport: {width: 1280, height: 900}, deviceScaleFactor: ratio}), one = await other.newPage();
     const files = async on => Object.fromEntries(await one.evaluate(async on => { const all = [...document.querySelectorAll(on ? `.clear [data-ground=${on}] img` : '.true:not([data-ground]) img')]; await Promise.all(all.map(i => i.decode().catch(() => {}))); return all.map(i => [i.width, new URL(i.currentSrc).pathname]); }, on));
     await one.goto(address + '/icons/settings/', {waitUntil: 'load'});
     const sent = {page: await files(''), black: await files('black')};
+    for (const [on, all] of Object.entries(sent)) for (const [size, file] of Object.entries(all)) if (file !== wants('settings', size * ratio, on === 'page' ? '' : on)) say(`${engine}: at ${ratio} pixels for one the page of the icon shows ${file} for ${size} on ${on}, and no PNG has those pixels`, other);
     await one.goto(address, {waitUntil: 'load'});
     for (const [on, wanted] of Object.entries(sent)) for (const [size, file] of Object.entries(wanted).filter(([size]) => ['24', '48', '80'].includes(size))) {
       await one.evaluate(([size, on]) => { const s = document.getElementById('size'); s.value = JSON.parse(document.getElementById('grid').dataset.sizes).indexOf(+size); s.dispatchEvent(new Event('input')); document.querySelector(`.ground [value=${on}]`).click(); }, [size, on]);

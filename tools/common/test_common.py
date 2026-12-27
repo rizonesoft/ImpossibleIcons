@@ -409,7 +409,7 @@ sys.exit(drift.main())"""
             self.assertEqual(len(held()), 2)
             broken.clear()
             out, said, second = look("--repair")
-            self.assertEqual((second, said[-1]), (["c.svg", "d.svg", "e.svg"], "art: 6 of 6 files, 2 of them kept from a run before"))
+            self.assertEqual((second, said[-1]), (["c.svg", "d.svg", "e.svg"], "art: 6 of 6 files, 3 kept from a run before and 3 fetched"))
             self.assertEqual({f"art/{p.name}": p.read_bytes() for p in (self.root / "mine").iterdir()}, there)
             subprocess.run(["git", "add", "mine"], cwd=self.root, check=True)
             there |= {f"art/{n}.svg": n.encode() * 8 for n in "abcde"} | {"art/twin.svg": b"a" * 8}
@@ -418,7 +418,7 @@ sys.exit(drift.main())"""
             broken.clear()
             there["art/b.svg"] = b"B" * 9     # the owner went on in the meantime
             out, said, second = look("--repair")
-            self.assertEqual((second, said[-1]), (["b.svg", "c.svg", "d.svg", "e.svg"], "art: 6 of 6 files, 1 of them kept from a run before"))
+            self.assertEqual((second, said[-1]), (["b.svg", "c.svg", "d.svg", "e.svg"], "art: 6 of 6 files, 2 kept from a run before and 4 fetched"))
             self.assertEqual({f"art/{p.name}": p.read_bytes() for p in (self.root / "mine").iterdir()}, there)
             self.assertEqual({p.name for p in (self.root / "mine").iterdir() if p.stat().st_mode & 0o100}, {"e.svg"})
             self.assertEqual(([p.name for p in kept.iterdir()], other.read_bytes(), report.read_text()), (["another row"], b"x", "[]"))     # only its own is taken away
@@ -439,20 +439,35 @@ sys.exit(drift.main())"""
                 self.assertEqual((heard.get(timeout=60), one.wait(60)), ("art: 2 of 2 files\n", 0))
 
     def test_a_large_file_is_counted_while_it_comes(self):
-        now = [100.0]
+        go, big = threading.Event(), b"x" * 5120
 
-        class Slow(BytesIO):
-            status, length = 200, 0
+        class Slow(BytesIO):     # one KB, then nothing until it may go on
+            status, length = 200, 5120
 
             def read1(self, _):
-                now[0] += .5
-                return self.read(1024)
-        big = b"x" * 5000
-        listed = ("c" * 40, {"art/a.svg": (drift.blob(big), False)})
-        with mock.patch.object(drift, "tree", lambda _: listed), mock.patch.object(drift, "get", self.get), mock.patch("urllib.request.urlopen", lambda call, timeout: Slow(big)), \
-                mock.patch.object(drift.time, "monotonic", lambda: now[0]), mock.patch("sys.stderr", io.StringIO()) as said:
+                if self.tell():
+                    go.wait(60)
+                part = self.read(1024)
+                self.length -= len(part)
+                return part
+        listed, said = ("c" * 40, {"art/a.svg": (drift.blob(big), False)}), io.StringIO()
+
+        def heard(text):
+            print(text, file=said)
+            if said.getvalue().count("to go") == 2:     # it was said twice while nothing came
+                go.set()
+        with mock.patch.object(drift, "tree", lambda _: listed), mock.patch.object(drift, "get", self.get), mock.patch("urllib.request.urlopen", lambda call, timeout: Slow(big)), mock.patch.object(drift, "tell", heard):
             drift.copy(self.row, True)
-        self.assertEqual(said.getvalue().splitlines(), ["art: 0 of 1 files, 2 KB of the next at 2 KB a second", "art: 0 of 1 files, 4 KB of the next at 2 KB a second", "art: 1 of 1 files"])
+            self.assertRegex(said.getvalue(), r"\A(art: 0 of 1 files, 1 KB of 5 of the next at [01] KB a second, \d+ s to go\n){2}art: 1 of 1 files\n\Z")
+            go.clear()
+            lines = []
+            with mock.patch.object(drift, "WHOLE", 2.5), mock.patch.object(drift, "tell", lines.append):     # it never ends: after the last second nobody speaks of it
+                call = drift.urllib.request.Request("https://raw.githubusercontent.com/a/b/c/art/a.svg")
+                self.assertRaisesRegex(drift.Unreachable, "no whole answer", drift.fetch, call, lambda size, most: lines.append(size))
+                self.assertEqual(lines, [1024, 1024])
+                go.set()
+                time.sleep(1.2)
+                self.assertEqual(lines, [1024, 1024])
 
     def test_what_is_kept_is_used_only_when_it_is_what_the_owner_lists(self):
         new, asked, real = drift.blob(b"new"), [], drift.get

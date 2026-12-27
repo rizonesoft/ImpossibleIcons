@@ -56,15 +56,15 @@ def address(name, pixels, ground=""):
     return f"/png/{exact}/{name}.png" if exact else f"/svg/{name}{next((f'.{s}' for s in (16, 20, 24) if pixels <= s), '')}.svg"
 
 
-NEAR = .05     # of a pixel: 60 pixels at a zoom of 106.67 percent are 64
+NEAR = .001     # of a pixel, for the rounding of a browser alone: 24.02 pixels are 25 at some places of a page, and a PNG for 24 would be stretched there
 
 
 def fits(size, ground=""):
     """For an icon shown at this size: which file on which screen, as rules of CSS, the first that holds. The pages are sent with
     them, and site/icons.js asks the browser with the very same ones, so both choose alike on every screen. * stands for the name."""
-    at = lambda pixels: f"{pixels / size:.4f}dppx"
+    at = lambda pixels: f"{pixels / size:.7f}dppx"
     exact = [(f"(min-resolution:{at(s - NEAR)}) and (max-resolution:{at(s + NEAR)})", address("*", s, ground)) for s in (contrast.SIZES if ground else SIZES)]
-    small = [(f"(max-resolution:{at(most)})", address("*", most - .5, ground)) for most in ((20,) if ground else (16, 20, 24))]
+    small = [(f"(max-resolution:{at(most + NEAR)})", address("*", most - .5, ground)) for most in ((20,) if ground else (16, 20, 24))]
     return [*exact, *small, ("all", address("*", 1000, ground))]
 
 

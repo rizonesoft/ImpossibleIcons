@@ -28,6 +28,15 @@ class Site(Pages):
                 self.assertEqual([n for n in held.namelist() if n.endswith(".svg") and b"palette:" in held.read(n)], [])
 
 
+    def test_a_png_is_for_a_screen_with_just_its_pixels(self):
+        def file(size, ratio, ground=""):
+            for media, name in website.fits(size, ground):
+                if all(ratio >= float(at) if end == "min" else ratio <= float(at) for end, at in re.findall(r"(min|max)-resolution:([\d.]+)dppx", media)):
+                    return name
+        for size, ratio, ground, wanted in ((24, 1, "", "/png/24/*.png"), (24, 1.00103, "", "/svg/*.svg"), (24, .99897, "", "/svg/*.24.svg"), (60, 1.0667, "", "/svg/*.svg"), (24, 1.00103, "black", "/contrast/black/svg/*.svg"),
+                                            (20, 1.2000000476837158, "", "/png/24/*.png"), (16, 1.25, "", "/png/20/*.png"), (60, 1.0666667222976685, "", "/png/64/*.png"), (16, 1.25, "white", "/contrast/white/svg/*.16.svg")):
+            self.assertEqual(file(size, ratio, ground), wanted, (size, ratio, ground))
+
     def test_the_downloads_and_the_newest_version(self):
         page = self.files["index.html"].decode()
         taken = re.findall(r'<a href="/(download/[^"]+)" download>', page)

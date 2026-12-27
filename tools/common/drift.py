@@ -56,13 +56,12 @@ class Unreachable(Exception):
     pass
 
 
-def whole(answer, heard=None):
-    parts, size = [], 0
+def whole(answer, come=None):
+    parts, size, come = [], 0, come if come is not None else {}
+    come["all"] = getattr(answer, "length", None)
     while part := answer.read1(1 << 16):
         parts.append(part)
-        size += len(part)
-        if heard:
-            heard(size)
+        come["size"] = size = size + len(part)
         if size > LIMIT:
             raise OSError("its answer has no end")
     if getattr(answer, "length", 0):
@@ -72,22 +71,28 @@ def whole(answer, heard=None):
 
 def fetch(call, heard=None):
     """One answer from the first step to the last in WHOLE seconds: a slow one cannot hold on for ever, whatever part of it is slow.
-    heard is told how many bytes have come, each time that some do."""
-    said = SimpleQueue()
+    heard is told each second how many bytes have come, of how many when that is known, also when none do. Here and not beside the
+    reading: after the last second nothing is said any more."""
+    said, come, end = SimpleQueue(), {}, time.monotonic() + WHOLE
 
     def work():
         try:
             with urllib.request.urlopen(call, timeout=40) as answer:
                 if call.get_method() in ("GET", "HEAD") and answer.status != 200:     # 206 is a part, and what a part leaves out would count as gone
                     raise OSError(f"answers {answer.status}, and only 200 is a whole answer")
-                said.put((whole(answer, heard), None))
+                said.put((whole(answer, come), None))
         except Exception as error:
             said.put((None, error))
     threading.Thread(target=work, daemon=True).start()
-    try:
-        data, error = said.get(timeout=WHOLE)
-    except Empty:
-        raise Unreachable(f"{call.full_url}: no whole answer in {WHOLE} seconds") from None
+    while True:
+        try:
+            data, error = said.get(timeout=max(0, min(1, end - time.monotonic())))
+            break
+        except Empty:
+            if time.monotonic() >= end:
+                raise Unreachable(f"{call.full_url}: no whole answer in {WHOLE} seconds") from None
+            if heard:
+                heard(come.get("size", 0), come.get("all"))
     if error:
         raise error
     return data
@@ -322,22 +327,27 @@ def copy(row, repair):
                 left.append(faults[-1])
     if not repair or links:     # a list with a link in it is not taken, no part of it
         return faults, [], faults
-    stock, new, came, again, told_at = Stock(row["name"], {there[source][0] for source in fetch.values()}), {}, {}, 0, [time.monotonic()]
+    stock, new, came, again, told_at = Stock(row["name"], {there[source][0] for source in fetch.values()}), {}, {}, set(), [time.monotonic()]
 
     def count(more="", now=False):
         """How far it is, once a second at most."""
         if now or time.monotonic() - told_at[0] >= 1:
             told_at[0] = time.monotonic()
-            tell(f"{row['name']}: {len(new)} of {len(fetch)} files" + (f", {again} of them kept from a run before" if again else "") + more)
+            old = sum(there[fetch[here]][0] in again for here in new)
+            tell(f"{row['name']}: {len(new)} of {len(fetch)} files" + (f", {old} kept from a run before and {len(new) - old} fetched" if old else "") + more)
+
+    def coming(size, most):
+        """The file that comes now, said each second by fetch: how much of it, how fast and how long still."""
+        speed = size / max(.001, time.monotonic() - start)
+        count(f", {size / 1024:.0f} KB" + (f" of {most / 1024:.0f}" if most else "") + f" of the next at {speed / 1024:.0f} KB a second" + (f", {(most - size) / speed:.0f} s to go" if most and speed else ""), now=True)
     for here, source in fetch.items():
         name, start = there[source][0], time.monotonic()
         if name not in came and (data := stock.take(name)) is not None:
             came[name] = data
-            again += 1
+            again.add(name)
         for place in (commit, "main") if name not in came else ():     # a file that goes to two places comes once
             try:
-                data = get(f"https://raw.githubusercontent.com/{row['owner']}/{place}/{quote(source)}",
-                           heard=lambda size: count(f", {size / 1024:.0f} KB of the next at {size / 1024 / max(.001, time.monotonic() - start):.0f} KB a second"))
+                data = get(f"https://raw.githubusercontent.com/{row['owner']}/{place}/{quote(source)}", heard=coming)
             except Unreachable:
                 tell(f"{row['name']}: broke off after {len(new)} of {len(fetch)} files" + (", and the next repair asks only for the rest" if stock.open else ""))
                 raise
