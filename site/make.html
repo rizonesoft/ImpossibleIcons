@@ -1,0 +1,36 @@
+<main id="main" tabindex="-1" class="make wrap">
+<header><h1>Make a folder of your own</h1><p class="lead">Choose a colour and put a sign on it. It is made in your browser, and nothing you choose leaves it.</p></header>
+<noscript><p class="told">This page draws the folder with a script, and scripts are off in your browser. <a href="/?in=folders">The folders that are ready made</a> need none.</p></noscript>
+<div class="bench" id="bench" hidden>
+<section class="shown" aria-label="Your folder">
+<div class="big"><div data-ground="light"><canvas data-px="256" role="img"></canvas></div><div data-ground="dark"><canvas data-px="256" aria-hidden="true"></canvas></div></div>
+<div class="true">{{true}}</div>
+<p class="sr" id="says" role="status"></p>
+</section>
+<div class="choices">
+<fieldset class="picks"><legend><h2>Colour</h2><span id="colour-name"></span></legend><div class="row" id="colours">{{colours}}</div></fieldset>
+<section aria-labelledby="sign-head"><h2 id="sign-head">Sign</h2>
+<fieldset class="seg way"><legend class="sr">What kind of sign</legend><label><input type="radio" name="way" value="face" checked>Ready made</label><label><input type="radio" name="way" value="sign">Symbol</label><label><input type="radio" name="way" value="text">Letters</label><label><input type="radio" name="way" value="own">Your picture</label></fieldset>
+<fieldset class="picks" data-way="face"><legend class="sr">Ready made signs</legend><div class="row" id="faces">{{faces}}</div></fieldset>
+<div data-way="sign" hidden>
+<label class="field" for="find"><span class="sr">Search the symbols</span>{{search}}<input id="find" type="search" placeholder="Search: heart, car, camera" autocomplete="off" spellcheck="false" enterkeyhint="search"></label>
+<p class="found" id="symbols-found" role="status"></p>
+<fieldset class="picks"><legend class="sr">Symbols</legend><div class="row small" id="symbols"></div></fieldset>
+<p class="do"><button class="btn" id="more" type="button" hidden>Show more</button><button class="btn" id="again" type="button" hidden>Try again</button></p>
+</div>
+<div data-way="text" hidden><label class="letters" for="text"><span>One or two letters</span><input id="text" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><p class="hint" id="text-says" role="status"></p></div>
+<div data-way="own" hidden><p class="do"><label class="btn file"><input id="own" type="file" accept="image/*">Choose a picture</label><button class="btn" id="own-away" type="button" hidden>Take it away</button></p><p class="hint" id="own-says" role="status">A logo, a photo or a drawing. It stays in your browser, so the address of this page cannot bring it back.</p></div>
+</section>
+</div>
+<section class="take" aria-labelledby="take-head"><h2 id="take-head">Take it</h2>
+<div class="get" id="files"><button class="btn main" type="button" data-take="ico">ICO<small>for Windows, all sizes</small></button><button class="btn" type="button" data-take="png 512">PNG 512<small>for a Mac</small></button><button class="btn" type="button" data-take="svg">SVG<small>for every size from 28</small></button>
+<details><summary>Each size on its own</summary><div class="get">{{files}}</div></details></div>
+<p class="said" id="took" role="status"></p>
+<details><summary>How does a folder get this icon?</summary>
+<p><b>Windows:</b> put the ICO where it can stay. Right-click the folder, choose Properties, then Customize, then Change Icon, and browse to the file. Restore Defaults in the same place brings the old icon back.</p>
+<p><b>Mac:</b> open the PNG 512 in Preview, press Cmd+A and Cmd+C. Click the folder, press Cmd+I, click the small icon at the top of that window and press Cmd+V. To go back, click it again and press Delete.</p>
+<p><b>Linux:</b> in Files on GNOME, open the properties of the folder, click its icon and choose the SVG or a PNG. Revert in the same place brings the old icon back.</p></details>
+</section>
+</div>
+<script type="application/json" id="made">{{made}}</script>
+</main>

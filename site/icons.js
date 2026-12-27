@@ -1,5 +1,5 @@
 /* Search, sizes, grounds and the panel. The page of an icon is what the panel shows, so both always say the same. */
-const $ = id => document.getElementById(id), grid = $('grid'), cells = [...grid.children], sizes = JSON.parse(grid.dataset.sizes);
+const $ = id => document.getElementById(id), grid = $('grid'), quick = $('quick'), cells = [...grid.children], sizes = JSON.parse(grid.dataset.sizes);
 const plain = s => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, ' ').trim();
 let category = '', open = '';
 /* The whole name counts most, then the first word it is known by, the first word of its name, any whole word it is known by (the ending of a file), the start of its name, its other words, and the start of a word it is known by. */
@@ -18,7 +18,7 @@ function show(keep) {
   const ending = /\.([a-z0-9]{1,8})$/i.exec($('q').value.trim())?.[1].toLowerCase(), words = ending ? [ending] : plain($('q').value).split(' ').filter(Boolean);
   const kind = c => ending && c.dataset.category === 'files' && ` ${c.dataset.words} `.includes(` ${ending} `);
   const found = cells.map((c, i) => [category && c.dataset.category !== category ? -1 : kind(c) ? 0 : rank(c, words) + (ending ? .1 : 0), i, c]).filter(f => f[0] >= 0).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(f => f[2]);
-  grid.replaceChildren(...found);
+  quick.hidden = true; $('copied').after(quick); grid.replaceChildren(...found);
   $('found').textContent = found.length === 1 ? '1 icon' : `${found.length} icons`;
   $('none').hidden = !!found.length; grid.hidden = !found.length;
   if (!keep) keepAddress();
@@ -31,6 +31,7 @@ const chosen = () => document.querySelector('[name=ground]:checked').value;
 let shownAs = [fit(sizes[$('size').defaultValue], 'colour'), ''].join();     // the page is sent with the right files for this
 function size() {
   const s = sizes[$('size').value], on = chosen();
+  quick.hidden = true; $('copied').after(quick);
   grid.style.setProperty('--s', s + 'px'); $('px').textContent = s + ' px'; $('size').setAttribute('aria-valuetext', `${s} pixels`);
   const colour = fit(s, 'colour'), clear = on === 'black' || on === 'white' ? fit(s, 'contrast').replace('GROUND', on) : '', now = [colour, clear].join();
   if (now === shownAs) return;     // an ordinary ground after another one changes no file
@@ -72,6 +73,18 @@ document.querySelector('.ground').addEventListener('change', e => { own = false;
 document.querySelector('.chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { pick(b.dataset.in); show(); } });
 $('clear').addEventListener('click', () => { $('q').value = ''; pick(''); show(); $('q').focus(); });
 addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $('q').focus(); } });
+
+/* One button copies the icon that the pointer or the focus is on. It stands right behind that icon, so Tab leads from the icon to its button; a finger has no pointer that rests, and opens the panel as ever. */
+function offer(cell) {
+  if (!cell || cell.nextElementSibling === quick || quick.matches(':focus-visible')) return;     // a pointer that rests on the list takes it from nobody who came by key
+  const name = cell.querySelector('span').textContent;
+  quick.dataset.copy = `/svg/${cell.dataset.name}.svg`; quick.dataset.is = cell.dataset.is; quick.dataset.done = `${name} is copied as SVG.`; quick.setAttribute('aria-label', `Copy ${name} as SVG`);
+  cell.after(quick); quick.hidden = false;
+  quick.style.left = cell.offsetLeft + cell.offsetWidth - quick.offsetWidth - 3 + 'px'; quick.style.top = cell.offsetTop + 3 + 'px';
+}
+grid.addEventListener('pointerover', e => { if (e.pointerType !== 'touch') offer(e.target.closest('a')); });
+grid.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) offer(e.target.closest('a')); });
+grid.addEventListener('keydown', e => { if (e.key === 'Tab') offer(e.target.closest('a')); });     // the pointer may have taken it to another icon
 
 const panel = $('panel'), WAIT = 15000;
 let asked = null;
@@ -115,7 +128,7 @@ async function openIcon(name) {
 }
 /* Through the icons that are shown; an icon that is not among them has its place among all. */
 const step = by => {
-  const shown = [...grid.children], now = shown.some(c => c.dataset.name === open) ? shown : cells, at = now.findIndex(c => c.dataset.name === open);
+  const shown = [...grid.querySelectorAll('a')], now = shown.some(c => c.dataset.name === open) ? shown : cells, at = now.findIndex(c => c.dataset.name === open);
   openIcon(now[(at + by + now.length) % now.length].dataset.name);
 };
 grid.addEventListener('click', e => { const a = e.target.closest('a'); if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); openIcon(a.dataset.name); } });

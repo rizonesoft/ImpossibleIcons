@@ -68,11 +68,12 @@
 
 1. Download it on [the website](https://icons.impossibleos.co/), as SVG, PNG or ICO. The PNG files also stand in [`icons/color/`](icons/color/). The SVG files in this repository name their colours from [the palette](palette.json), so a browser needs the ones of the website.
 2. Choose the file: [ICO for Windows, SVG or PNG for a website](docs/use.md).
-3. A program or script reads [`catalogue.json`](catalogue.json): every icon with its title, category and search words.
+3. Want a folder in your own colour? [Make one](https://icons.impossibleos.co/make/), with a symbol, letters or your own picture on it.
+4. A program or script reads [`catalogue.json`](catalogue.json): every icon with its title, category and search words.
 
 ## What makes them different?
 
-- **Three drawings for each icon.** The 16 and the 24 are [drawn by hand for that size](docs/sizes.md), not scaled down.
+- **Four drawings for each icon.** The 16, the 20 and the 24 are [drawn by hand for that size](docs/sizes.md), not scaled down.
 - **One light, one grid, one palette.** Every icon keeps [the same art rules](docs/drawing.md), so any two of them look like a set.
 - **Checked, not hoped.** Tests measure the contrast on light and dark, the edges on the pixels, and whether two icons can be mistaken for each other.
 - **The same everywhere.** Impossible OS, its programs and the websites take these files instead of drawing their own.
@@ -81,7 +82,7 @@
 
 | Path | What it holds |
 | --- | --- |
-| [`icons/src/`](icons/src/), [`icons/apps/`](icons/apps/) | The drawings: main, 24 and 16 |
+| [`icons/src/`](icons/src/), [`icons/apps/`](icons/apps/) | The drawings: main, 24, 20 and 16 |
 | [`icons/color/`](icons/color/) | The PNG files in thirteen sizes |
 | [`parts/`](parts/) | Shapes that several icons share, such as the folder and the page |
 | [`catalogue.json`](catalogue.json) | Titles, categories and search words |

@@ -73,6 +73,8 @@ jobs:
       - run: python3 -m pip install --quiet -r requirements.txt
       - name: Build
         run: python3 tools/website.py --out build/site
+      - name: React and Vue draw the code that people copy
+        run: npm ci --prefix tools/browser --ignore-scripts --no-audit --no-fund && node --test tools/browser/code.test.mjs
       - name: Browsers
         run: tools/common/browser/install.sh chromium firefox webkit
       - name: The check itself finds what it is for

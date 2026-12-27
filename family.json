@@ -1,7 +1,7 @@
 {
   "name": "Impossible Icons",
   "repository": "rizonesoft/ImpossibleIcons",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "line": "Colour icons for programs, files, folders and devices, drawn for every size.",
   "licence": "MIT",
   "about": {
@@ -28,6 +28,10 @@
     [
       "By name",
       "/icons/"
+    ],
+    [
+      "Make a folder",
+      "/make/"
     ],
     [
       "Guides",

@@ -84,11 +84,21 @@ def pixels(png):
     raw, line, out = zlib.decompress(data), bytearray(wide * 4), bytearray()
     for y in range(high):
         way, now = raw[y * (wide * 4 + 1)], bytearray(raw[y * (wide * 4 + 1) + 1:(y + 1) * (wide * 4 + 1)])
-        for x in range(wide * 4):
-            left, up, corner = now[x - 4] if x > 3 else 0, line[x], line[x - 4] if x > 3 else 0
-            guess = left + up - corner
-            near = min((abs(guess - left), 0, left), (abs(guess - up), 1, up), (abs(guess - corner), 2, corner))[2]
-            now[x] = now[x] + (0, left, up, (left + up) // 2, near)[way] & 255
+        if way == 2:
+            now = bytearray(a + b & 255 for a, b in zip(now, line))
+        elif way:     # each of these needs the pixel to the left as it is already
+            now = bytearray(4) + now
+            for x, up in enumerate(line, 4):
+                left = now[x - 4]
+                if way == 1:
+                    now[x] = now[x] + left & 255
+                elif way == 3:
+                    now[x] = now[x] + (left + up) // 2 & 255
+                else:
+                    corner = line[x - 8] if x > 7 else 0
+                    a, b, c = abs(up - corner), abs(left - corner), abs(left + up - 2 * corner)
+                    now[x] = now[x] + (left if a <= b and a <= c else up if b <= c else corner) & 255
+            now = now[4:]
         line = now
         out += now
     return [bytes(out[c::4]) for c in range(4)]

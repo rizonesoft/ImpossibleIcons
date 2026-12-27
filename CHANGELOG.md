@@ -2,6 +2,11 @@
 
 An icon that is new, redrawn or taken away gets a line here. Each version is [a release](https://github.com/rizonesoft/ImpossibleIcons/releases) with its archives and checksums, and [the guide](docs/use.md#is-what-i-downloaded-whole) says how to check one archive or all.
 
+## 1.3.1 (2026-12-27)
+
+- Each ICO holds plain bitmaps up to 128 pixels and a PNG for 256. Programs on the .NET Framework drew noise from the small ones before; Windows itself reads both.
+- The packs take more care of what you had: nothing that cannot be read is taken for "not there", and a folder that you moved gets back its own icon.
+
 ## 1.3.0 (2026-12-27)
 
 - Packs for the whole computer. Linux gets a light and a dark theme for GNOME and KDE Plasma with 325 standard names, the Mac an `.icns` of each icon with sizes from 16 to 512 pixels, and Windows a script that gives the desktop, the drives and the user folders these icons and can bring back what was there.

@@ -1,0 +1,13 @@
+{
+  "name": "impossible-icons-checks",
+  "private": true,
+  "type": "module",
+  "description": "The code for React and Vue is run by React and Vue themselves in tools/browser/code.test.mjs.",
+  "dependencies": {
+    "@vue/compiler-sfc": "3.5.48",
+    "esbuild": "0.27.7",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vue": "3.5.48"
+  }
+}

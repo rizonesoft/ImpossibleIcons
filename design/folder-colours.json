@@ -1,0 +1,17 @@
+{
+  "note": "The colours of a folder on /make/. Each has a hue in degrees and a strength and a lightness beside those of the yellow folder; tools/folders.py makes the tones from them and refuses a sign that does not stand out.",
+  "colours": {
+    "yellow": {"title": "Yellow"},
+    "orange": {"title": "Orange", "hue": 58, "strength": 1.0, "lighter": -0.075},
+    "red": {"title": "Red", "hue": 24, "strength": 1.0, "lighter": -0.12},
+    "pink": {"title": "Pink", "hue": 355, "strength": 0.88, "lighter": -0.095},
+    "violet": {"title": "Violet", "hue": 305, "strength": 0.86, "lighter": -0.12},
+    "indigo": {"title": "Indigo", "hue": 277, "strength": 0.84, "lighter": -0.12},
+    "blue": {"title": "Blue", "hue": 247, "strength": 0.84, "lighter": -0.105},
+    "cyan": {"title": "Cyan", "hue": 212, "strength": 0.76, "lighter": -0.05},
+    "teal": {"title": "Teal", "hue": 180, "strength": 0.72, "lighter": -0.085},
+    "green": {"title": "Green", "hue": 147, "strength": 1.0, "lighter": -0.065},
+    "brown": {"title": "Brown", "hue": 62, "strength": 0.5, "lighter": -0.17},
+    "grey": {"title": "Grey", "hue": 255, "strength": 0.12, "lighter": -0.09}
+  }
+}

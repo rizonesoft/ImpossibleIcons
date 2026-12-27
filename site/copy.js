@@ -9,7 +9,7 @@ async function drawing(address, is, signal) {
 }
 document.addEventListener('leave', () => { press?.abort(); press = null; });     // icons.js: another icon is asked for, or the panel is closed
 function say(button, text, byHand) {
-  const place = button.closest('.get,.snip');
+  const place = button.closest('.get,.snip') ?? document.getElementById(button.dataset.at);     // the one button of the list has its words at the foot of the window
   let line = place.nextElementSibling;
   if (!line?.matches('.said')) { line = document.createElement('div'); line.className = 'said'; line.append(Object.assign(document.createElement('p'), {role: 'status'})); place.after(line); }
   line.querySelector('textarea')?.remove();
@@ -18,17 +18,19 @@ function say(button, text, byHand) {
   const field = Object.assign(document.createElement('textarea'), {readOnly: true, value: byHand, rows: 3});
   field.setAttribute('aria-label', 'The text to copy'); line.append(field); field.focus(); field.select();
 }
+addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('#copied+.said').forEach(old => old.remove()); });
 document.addEventListener('click', async e => {
+  if (!e.target.closest('.said')) document.querySelectorAll('#copied+.said').forEach(old => old.remove());
   const b = e.target.closest('[data-copy]');
   if (!b) return;
   press?.abort(); document.querySelectorAll('.said').forEach(old => old.remove());     // what an earlier press did is no longer so
-  const mine = press = new AbortController(), from = b.dataset.copy, over = () => press !== mine;
+  const mine = press = new AbortController(), from = b.dataset.copy, done = b.dataset.done ?? 'Copied.', over = () => press !== mine;
   const end = setTimeout(() => mine.abort(), 15000), slow = setTimeout(() => { if (!over()) say(b, 'The drawing is loading.'); }, 200);
   let text = from;
   try {
     if (from.startsWith('/')) text = await drawing(from, b.dataset.is, mine.signal);
     clearTimeout(slow);
     if (over()) return;     // another copy was asked for, or the panel shows another icon
-    try { await navigator.clipboard.writeText(text); if (!over()) say(b, 'Copied.'); } catch { if (!over()) say(b, 'The browser does not let this page copy. The text is selected here: ' + BY_HAND, text); }
+    try { await navigator.clipboard.writeText(text); if (!over()) say(b, done); } catch { if (!over()) say(b, 'The browser does not let this page copy. The text is selected here: ' + BY_HAND, text); }
   } catch { if (!over()) say(b, 'The file could not be loaded, so nothing is copied. Try again.'); } finally { clearTimeout(end); clearTimeout(slow); }
 });

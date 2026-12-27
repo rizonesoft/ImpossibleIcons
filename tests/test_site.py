@@ -10,6 +10,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
+from PIL import Image
+
 import release
 import struct
 import website
@@ -69,6 +71,23 @@ class Site(Pages):
                 said = site.finish()["index.html"].decode()
                 self.assertEqual(re.findall(r'<p id="release">.*?<a href="([^"]+)">version ([^<]+)</a> of <time>([^<]+)</time>', said), [(named["address"], named["version"], named["date"])] if named else [])
                 self.assertEqual('<a href="https://github.com/a/b/releases">all releases</a>' in said, bool(named))
+
+    def test_an_ico_is_the_png_files_in_the_form_that_every_program_reads(self):
+        for path in [p for p in self.files if p.startswith("ico/")]:
+            data, name = self.files[path], path[4:-4]
+            sizes = [struct.unpack_from("<BBBBHHII", data, 6 + 16 * n) for n in range(struct.unpack_from("<H", data, 4)[0])]
+            self.assertEqual([one[0] or 256 for one in sizes], list(website.ICO), name)
+            for wide, *_, size, at in sizes:
+                part, s, drawn = data[at:at + size], wide or 256, self.files[f"png/{wide or 256}/{name}.png"]
+                if s == 256:
+                    self.assertEqual(part, drawn)
+                    continue
+                self.assertEqual((struct.unpack_from("<IiiHH", part), len(part)), ((40, s, 2 * s, 1, 32), 40 + 4 * s * s + (s + 31) // 32 * 4 * s), (name, s))
+                want = Image.open(io.BytesIO(drawn)).convert("RGBA")
+                got = Image.frombytes("RGBA", (s, s), part[40:40 + 4 * s * s], "raw", "BGRA", 0, -1)
+                self.assertEqual(got.tobytes(), want.tobytes(), (name, s))
+                mask = Image.frombytes("1", (s, s), part[40 + 4 * s * s:], "raw", "1", (s + 31) // 32 * 4, -1)
+                self.assertEqual(mask.convert("L").tobytes(), want.getchannel("A").point(lambda a: 0 if a else 255).tobytes(), (name, s))
 
     def test_an_archive_holds_every_file_of_every_icon(self):
         """What the catalogue names and the page of an icon offers, byte for byte, and nothing else."""

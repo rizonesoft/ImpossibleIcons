@@ -95,11 +95,11 @@ class Archives(Folder):
                 self.assertTrue(all(w == h and (colours, zero, planes, bits) == (0, 0, 1, 32) for w, h, colours, zero, planes, bits, _, _ in inside))
                 with Image.open(io.BytesIO(made)) as icon:     # and a reader of ICO files that is not ours finds the same pictures
                     self.assertEqual({w for w, _ in icon.info["sizes"]}, set(website.ICO))
-                    for side in (20, 32, 40):     # Windows takes 20 and 40 at 125 and 250 percent
+                    for side in website.ICO:
                         icon.size = (side, side)
                         with Image.open(io.BytesIO(pictures[side])) as same:
                             self.assertEqual(icon.convert("RGBA").tobytes(), same.convert("RGBA").tobytes())
-                self.assertEqual({w or 256: made[at:at + size] for w, *_, size, at in inside}, {s: p for s, p in pictures.items() if s in website.ICO}, name)
+                self.assertEqual([made[at:at + size] for w, *_, size, at in inside if not w], [pictures[256]], name)     # the smaller ones are bitmaps: tests/test_site.py
             for variant in ("", ".24", ".20", ".16"):
                 source = next(ROOT.glob(f"icons/*/{name}{variant}.svg")).read_bytes()
                 for kind, path in (("", f"svg/{name}{variant}.svg"), ("svg", f"{name}{variant}.svg")):

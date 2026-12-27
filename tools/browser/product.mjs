@@ -1,6 +1,7 @@
 /* What only this website does: search, sizes, grounds and the panel, and every picture is the drawing it says it is. */
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
+import make from './make.mjs';
 import panel from './panel.mjs';
 export default async function ({browser, engine, address, say, shots}) {
   const context = await browser.newContext({viewport: {width: 1280, height: 900}}), page = await context.newPage();
@@ -69,7 +70,7 @@ export default async function ({browser, engine, address, say, shots}) {
     const data = new DataView(await (await fetch('/ico/mail.ico')).arrayBuffer()), sizes = [];
     for (let i = 0; i < data.getUint16(4, true); i++) sizes.push(data.getUint8(6 + 16 * i) || 256);
     const last = 6 + 16 * (sizes.length - 1);
-    return {sizes, whole: data.getUint32(last + 8, true) + data.getUint32(last + 12, true) === data.byteLength, png: data.getUint32(data.getUint32(18, true)) === 0x89504e47};
+    return {sizes, whole: data.getUint32(last + 8, true) + data.getUint32(last + 12, true) === data.byteLength, png: sizes.every((s, i) => (data.getUint32(data.getUint32(18 + 16 * i, true)) === 0x89504e47) === (s === 256))};
   });
   if (made.sizes.join() !== '16,20,24,32,40,48,64,128,256' || !made.whole || !made.png) say(`${engine}: a damaged ICO ${JSON.stringify(made)}`);
   await context.close();
@@ -105,4 +106,5 @@ export default async function ({browser, engine, address, say, shots}) {
     await other.close();
   }
   await panel({browser, engine, address, say, shots});
+  await make({browser, engine, address, say, shots});
 }

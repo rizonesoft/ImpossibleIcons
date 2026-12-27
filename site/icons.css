@@ -11,7 +11,7 @@ fieldset.seg{min-width:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8
 .found{margin:16px 0 10px;font-size:14px;color:var(--ink2)}
 .grid{--w:max(108px,calc(var(--s) + 28px));display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--w)),1fr));gap:4px;border-radius:14px;color:var(--ink)}
 .grid[data-ground]{padding:14px;border:1px solid var(--line)}
-.grid a{display:grid;grid-template-rows:minmax(calc(var(--s) + 16px),auto) auto;justify-items:center;align-items:center;gap:6px;padding:12px 6px 10px;border-radius:9px;color:inherit;text-decoration:none;font-size:13px;line-height:1.3;text-align:center;border:1px solid transparent}
+.grid a{display:grid;grid-template-rows:minmax(calc(var(--s) + 16px),auto) auto;justify-items:center;align-items:center;align-content:start;gap:6px;padding:12px 6px 10px;border-radius:9px;color:inherit;text-decoration:none;font-size:13px;line-height:1.3;text-align:center;border:1px solid transparent}
 .grid img{width:var(--s);height:var(--s);max-width:100%;object-fit:contain}
 .grid span{overflow-wrap:anywhere}@media(hover:hover){.grid a:hover{background:color-mix(in srgb,currentColor 8%,transparent);border-color:color-mix(in srgb,currentColor 16%,transparent)}}
 /* A theme with few colours may not take away the ground that an icon is shown on. */[data-ground],.bar{forced-color-adjust:none}[data-ground] :focus-visible{outline-color:currentColor}[data-ground=light]{background:#f3f3f3;color:#1b1b1b}[data-ground=dark]{background:#202020;color:#fff}[data-ground=black]{background:#000;color:#fff}[data-ground=white]{background:#fff;color:#000}[data-ground=silk]{background:#0a1a4c url(/silk-dark.jpg) 50% 50%/cover;color:#fff}[data-ground=silk] span{text-shadow:0 1px 3px #000}.grid[data-ground]{background-attachment:local}
@@ -37,3 +37,24 @@ fieldset.seg{min-width:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8
 @media(scripting:none){.tool,.chips,[data-copy]{display:none}}
 #release{margin-top:22px}
 #take h3{margin-top:34px}#take h3+.cards{margin-top:12px}#take .cards+p{margin-top:12px}
+/* The page that makes a folder. */
+.make{padding-block:36px 80px}.make h1{font-size:clamp(30px,4vw,44px);letter-spacing:-.02em}.make h2{font-size:20px;color:var(--ink)}
+.bench:not([hidden]){display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);grid-template-areas:"shown choices" "take choices";grid-template-rows:auto 1fr;gap:26px 48px;margin-top:30px}
+.shown{grid-area:shown}.shown .big canvas{display:block;width:min(180px,100%);height:auto;aspect-ratio:1}.shown .true{margin-top:18px}.shown .true canvas{display:block;margin-inline:auto}
+.choices{grid-area:choices;display:grid;align-content:start;gap:30px;min-width:0}.choices>*{min-width:0}.choices .way{margin:12px 0 16px}
+.take{grid-area:take;min-width:0}.take .get{margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(124px,1fr))}.take .get>details{grid-column:1/-1;margin:6px 0 0}.take #files>.btn{grid-column:1/-1;justify-content:start}.take .said:empty{display:none}.take details{margin-top:18px}.take summary{cursor:pointer;min-height:32px;font-weight:600}.take details p{color:var(--ink2);margin:8px 0 0}
+.picks{border:0;margin:0;padding:0;min-width:0}.picks legend{display:flex;align-items:baseline;gap:12px;padding:0;margin-bottom:12px;color:var(--ink2)}.picks legend.sr{margin:0}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}.row.small{grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:4px}
+.pick{position:relative;display:grid;justify-items:center;align-content:center;gap:3px;padding:8px 4px;border:1px solid transparent;border-radius:9px;font-size:13px;line-height:1.3;text-align:center;color:var(--ink2);cursor:pointer}.row.small .pick{min-height:52px;color:var(--ink)}.pick:hover{background:var(--bg2)}
+.pick input{position:absolute;opacity:0;pointer-events:none}.pick:has(:checked){background:var(--lit);border-color:var(--acc);color:var(--ink);font-weight:600}.pick:has(:focus-visible),[data-keys] .pick:has(:focus){outline:2px solid var(--acc);outline-offset:1px}
+.do{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.do:not(:has(>:not([hidden]))){display:none}.hint{margin:12px 0 0;color:var(--ink2);font-size:14px}.hint:empty{display:none}
+.letters{display:flex;align-items:center;gap:14px}.letters input{width:120px;height:52px;border:1px solid var(--line);border-bottom-color:var(--field);border-radius:6px;background:var(--card);color:var(--ink);font:700 24px var(--disp);text-align:center}
+.file{position:relative;cursor:pointer}.file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}.file:has(:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+@media(min-width:1000px){.bench .shown{position:sticky;top:16px;z-index:1;background:var(--bg)}}
+@media(max-width:999px){.bench:not([hidden]){display:flex;flex-direction:column;align-items:stretch}.shown{display:contents}.shown .big canvas{width:min(116px,100%)}.shown .big div{padding:8px}.shown .true{margin:-6px 0 0}}
+@media(max-width:999px) and (min-height:600px){.shown .big{position:sticky;top:8px;z-index:3;box-shadow:0 8px 24px var(--shade)}}
+@media(max-width:480px){.make .way{display:grid;grid-template-columns:1fr 1fr}.row:not(.small){grid-template-columns:repeat(4,minmax(0,1fr))}.pick{font-size:12px}}
+@media(forced-colors:active){.pick:has(:checked){outline:2px solid Highlight;outline-offset:-2px}.pick:has(:checked):has(:focus-visible){outline-width:4px}.pick img,canvas{forced-color-adjust:none}}
+/* The one button that copies from the list, and its words at the foot of the window. */
+.grid{position:relative}#quick{position:absolute;width:32px;height:32px;z-index:1}#quick[hidden]{display:none}@media(hover:none){#quick:not(:focus-visible){opacity:0;pointer-events:none}}
+#copied+.said{position:fixed;left:50%;bottom:18px;z-index:20;translate:-50% 0;margin:0;max-width:min(460px,calc(100vw - 32px));padding:10px 18px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);box-shadow:0 8px 30px var(--shade)}

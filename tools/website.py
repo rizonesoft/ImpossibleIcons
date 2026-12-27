@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """icons.impossibleos.co, built whole from icons/, catalogue.json, docs/ and site/: python3 tools/website.py --out build/site"""
 import json
+import re
 import struct
 import sys
+from functools import lru_cache
 from html import escape
 
 import contract
 import contrast
+import folders
 import palette
 from common.shell import Refused, archive, digest, main, slug
 import packs
@@ -17,8 +20,21 @@ DRAWN = ("", ".24", ".20", ".16")     # the drawings of an icon
 START, PROOF = 64, ("folder_pictures", "mail", "settings")
 
 
+@lru_cache(maxsize=None)
+def bitmap(size, data):
+    """The picture as an icon holds it: 32 bits a pixel from the bottom up, and a mask of what is clear."""
+    red, green, blue, alpha = packs.pixels(data)
+    drawn, mask = bytearray(4 * size * size), b""
+    drawn[::4], drawn[1::4], drawn[2::4], drawn[3::4] = blue, green, red, alpha
+    rows, clear, wide = range(size - 1, -1, -1), alpha.translate(b"1" + b"0" * 255), (size + 31) // 32 * 32
+    for y in rows:
+        mask += int(clear[y * size:(y + 1) * size].ljust(wide, b"0"), 2).to_bytes(wide // 8, "big")
+    return struct.pack("<IiiHHIIiiII", 40, size, 2 * size, 1, 32, 0, 0, 0, 0, 0, 0) + b"".join(drawn[4 * y * size:4 * (y + 1) * size] for y in rows) + mask
+
+
 def ico(pictures):
-    """An ICO that holds the PNG files as they are; Windows reads it since Vista."""
+    """An ICO of the PNG files. Only the one of 256 pixels stays a PNG: programs on the .NET Framework draw noise from a smaller one."""
+    pictures = [(size, data if size > 255 else bitmap(size, data)) for size, data in pictures]
     head, body, at = struct.pack("<HHH", 0, 1, len(pictures)), b"", 6 + 16 * len(pictures)
     for size, data in pictures:
         head += struct.pack("<BBBBHHII", size % 256, size % 256, 0, 0, 1, 32, len(data), at + len(body))
@@ -91,6 +107,20 @@ def clear(name, title, files, size):
     return f'<section class="clear"><h2>High contrast</h2>{take()}{one("black")}{one("white")}</section>' if f"contrast/black/svg/{name}.svg" in files else ""
 
 
+def component(name, drawing, kind):
+    """The drawing as a component: JSX names an attribute as JavaScript does, Vue takes it as it stands. Both hand on what their user gives them."""
+    text, called = re.sub(r"<!--.*?-->", "", drawing.decode(), flags=re.S).strip(), "".join(part.capitalize() for part in name.split("_"))
+    head, rest = text.split(">", 1)
+    if kind == "vue":
+        return f"<template>\n{head}>{rest}\n</template>\n"
+    parts = re.split(r'("[^"]*")', f"{head} {{...props}}>{rest}")
+    parts[::2] = [re.sub(r"(?<=\s)([a-z]+)((?:-[a-z]+)+)(?==)", lambda m: m[1] + "".join(p.capitalize() for p in m[2][1:].split("-")), part) for part in parts[::2]]
+    return f"export default function {called}(props) {{\n  return (\n{''.join(parts)}\n  );\n}}\n"
+
+
+CODE = {"react": ("jsx", "Copy for React"), "vue": ("vue", "Copy for Vue")}
+
+
 def article(name, row, near, files):
     title, png = escape(row["title"]), lambda s: picture(name, s)
     zoom = lambda s, note: f'<figure><img src="/png/{s}/{name}.png" width="{s}" height="{s}" alt="{title}, the pixels at {s}"><figcaption><b>{s} px</b><br>{note}</figcaption></figure>'
@@ -105,7 +135,9 @@ def article(name, row, near, files):
             f'<div class="bar dark">{png(16)}{title}<i aria-hidden="true">&#8211;&#9633;&#10005;</i></div>'
             f'<div class="bar" aria-hidden="true">{picture("start", 24)}{picture("file_explorer", 24)}<span class="on">{png(24)}</span>{picture("settings", 24)}</div></div></section>'
             '<section><h2>Download</h2><div class="get">' + get(f"ico/{name}.ico", "ICO") + get(f"svg/{name}.svg", "SVG") + "".join(get(f"svg/{name}{d}.svg", f"SVG for {d[1:]}") for d in DRAWN[1:])
-            + "".join(get(f"png/{s}/{name}.png", f"PNG {s}") for s in SIZES) + f'<button class="btn" type="button" data-copy="/svg/{name}.svg" data-is="{digest(files[f"svg/{name}.svg"])}">Copy the SVG</button></div></section>'
+            + "".join(get(f"png/{s}/{name}.png", f"PNG {s}") for s in SIZES) + f'<button class="btn" type="button" data-copy="/svg/{name}.svg" data-is="{digest(files[f"svg/{name}.svg"])}">Copy the SVG</button>'
+            + "".join(f'<button class="btn" type="button" data-copy="/code/{name}.{ending}" data-is="{digest(files[f"code/{name}.{ending}"])}">{text}</button>' for ending, text in CODE.values())
+            + (f'<a class="btn" href="/make/?colour=blue&amp;face={name.removeprefix("folder_")}">Another colour</a>' if name in faces(files) else "") + "</div></section>"
             f'{clear(name, title, files, size)}'
             f'<section><h2>In a page</h2><div class="snip"><pre tabindex="0"><code>{escape(html)}</code></pre><button class="ib" type="button" aria-label="Copy the code" data-copy="{escape(html)}">{COPY[0]}</button></div></section>'
             '<section class="more"><h2>More like it</h2>' + "".join(f'<a href="/icons/{n}/">{picture(n, 32, " loading=lazy")}{escape(r["title"])}</a>' for n, r in near) + "</section></article>")
@@ -142,6 +174,39 @@ def archives(root, files):
     return {"": archive(files | licence | {"catalogue.json": (root / "catalogue.json").read_bytes()}), "svg": archive(some("svg") | licence), "ico": archive(some("ico") | licence), "contrast": archive(some("contrast") | licence)} | packs.archives(root, files)
 
 
+def faces(files):
+    """The folders of the set that /make/ gives another colour: every one that is closed."""
+    return [p.removeprefix("svg/").removesuffix(".svg") for p in files if re.fullmatch(r"svg/folder_(?!open)[a-z_]+\.svg", p)]
+
+
+def maker(site, icons, order):
+    """/make/: the page that makes a folder. Its drawings keep the names of the palette that a colour of the folder changes."""
+    root, tones = site.root, folders.tones(site.root)
+    roles = palette.read(root / "palette.json")["roles"]
+    names, held = next(iter(tones.values())).keys(), {}
+    for name in order:
+        if name not in faces(site.files):
+            continue
+        drawings = {}
+        for variant in DRAWN:
+            text = (root / f"icons/src/{name}{variant}.svg").read_text()
+            drawings[variant] = re.sub(r"palette:([\w.]+)", lambda m: m[0] if m[1] in names else roles[m[1]]["light"], text)
+        held[name.removeprefix("folder_")] = {"title": re.sub(r"\s*\bfolder\b\s*", "", icons[name]["title"], flags=re.I) or "None", "drawings": drawings}
+    colours = json.loads((root / "design/folder-colours.json").read_bytes())["colours"]
+    for name in ("signs.json", "letters.json", "make.js"):
+        site.add(name, (root / "site" / name).read_bytes())
+    data = {"colours": {key: {"title": row["title"], "tones": tones[key]} for key, row in colours.items()}, "faces": held, "ico": ICO, "signs": site.stamp("signs.json"), "letters": site.stamp("letters.json")}
+    pick = lambda group, value, title, more: f'<label class="pick"><input type="radio" name="{group}" value="{value}"><img {more} width="48" height="48" alt="">{escape(title)}</label>'
+    values = dict(search=site.icons["search"], made=json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"),
+                  colours="".join(pick("colour", key, row["title"], f'data-colour="{key}"') for key, row in colours.items()),
+                  faces=pick("face", "", "None", 'data-face="closed"') + "".join(pick("face", key, row["title"], f'data-face="{key}"') for key, row in held.items() if key != "closed"),
+                  true="".join(f'<figure><canvas data-px="{s}" style="width:{s}px;height:{s}px" aria-hidden="true"></canvas><figcaption>{s}</figcaption></figure>' for s in (16, 20, 24, 32, 48, 64)),
+                  files="".join(f'<button class="btn" type="button" data-take="svg{d.replace(".", " ")}">SVG for {d[1:]}</button>' for d in DRAWN[1:]) + "".join(f'<button class="btn" type="button" data-take="png {s}">PNG {s}</button>' for s in SIZES))
+    text = re.sub(r"\{\{(\w+)\}\}", lambda m: values[m[1]], (root / "site/make.html").read_text())
+    site.page("make/", f"Make a folder of your own, {site.name}", f"Make a folder icon in {len(colours)} colours with a symbol, letters or your own picture on it, and take it as ICO, SVG and PNG. Free, and made in your browser.",
+              text, head=f'<link rel="stylesheet" href="{site.stamp("icons.css")}">\n<script src="{site.stamp("make.js")}" defer></script>\n', here="/make/")
+
+
 def build(site):
     root, listed = site.root, rows(site.root)
     icons, COPY[0] = listed["icons"], site.icons["copy"]
@@ -157,16 +222,20 @@ def build(site):
     site.add("LICENSE.txt", licence)
     for name in ("icons.css", "icons.js", "copy.js", "silk-light.jpg", "silk-dark.jpg"):
         site.add(name, (root / "site" / name).read_bytes())
+    for name in icons:
+        for kind, (ending, _) in CODE.items():
+            site.add(f"code/{name}.{ending}", component(name, files[f"svg/{name}.svg"], kind))
+    maker(site, icons, order)
     head = f'<link rel="stylesheet" href="{site.stamp("icons.css")}">\n'
     copying = f'<script src="{site.stamp("copy.js")}" defer></script>\n'
 
     counted = {c: sum(r["category"] == c for r in icons.values()) for c, _ in listed["categories"]}
     chip = lambda c, text, n: f'<button type="button" data-in="{c}" aria-pressed="{"false" if c else "true"}">{escape(text)}<small>{n}</small></button>'
     clearer = set(contrast.wanted(root))
-    cells = "".join(f'<a href="/icons/{n}/" data-name="{n}" data-category="{icons[n]["category"]}"{" data-contrast" if n in clearer else ""} data-title="{escape(icons[n]["title"].lower().replace(",", "").replace("-", " "))}" data-words="{escape(" ".join(icons[n]["words"] + [n.replace("_", " ")]))}">'
+    cells = "".join(f'<a href="/icons/{n}/" data-name="{n}" data-is="{digest(files[f"svg/{n}.svg"])}" data-category="{icons[n]["category"]}"{" data-contrast" if n in clearer else ""} data-title="{escape(icons[n]["title"].lower().replace(",", "").replace("-", " "))}" data-words="{escape(" ".join(icons[n]["words"] + [n.replace("_", " ")]))}">'
                     f'{picture(n, START, " loading=lazy" if i > 40 else "")}<span>{escape(icons[n]["title"])}</span></a>' for i, n in enumerate(order))
     proof = "".join(picture(n, s) for n in PROOF for s in (96, 48, 32, 24, 16))
-    values = dict(count=len(icons), proof=proof, search=site.icons["search"], last=len(SIZES) - 1, start=SIZES.index(START), start_px=START, cells=cells, sizes=len(SIZES),
+    values = dict(count=len(icons), proof=proof, copy=COPY[0], search=site.icons["search"], last=len(SIZES) - 1, start=SIZES.index(START), start_px=START, cells=cells, sizes=len(SIZES),
                   chips=chip("", "All", len(icons)) + "".join(chip(c, t, counted[c]) for c, t in listed["categories"]),
                   zip=f'{len(site.files["download/impossible-icons.zip"]) / 1e6:.0f}', svg=f'{len(site.files["download/impossible-icons-svg.zip"]) / 1e6:.1f}', ico=f'{len(site.files["download/impossible-icons-ico.zip"]) / 1e6:.1f}',
                   clear=len(clearer), contrast=f'{len(site.files["download/impossible-icons-contrast.zip"]) / 1e6:.1f}',

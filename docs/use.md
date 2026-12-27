@@ -18,6 +18,8 @@ Download one icon or all of them on [the website](https://icons.impossibleos.co/
 <img src="mail.svg" width="48" height="48" alt="Mail">
 ```
 
+In React or Vue, press `Copy for React` or `Copy for Vue` on the page of an icon and save it as a component. It takes a width, a class and a label as any element does: `<Mail width="24" aria-label="Mail" />`.
+
 At 16, 20 and 24 pixels use the small drawings, `mail.16.svg`, `mail.20.svg` and `mail.24.svg`. The large one scaled down is never as clear. Leave `alt` empty when the name stands beside the icon, so that a screen reader does not say it twice.
 
 On a sharp screen a PNG needs more pixels than it is wide. Name the files, and the browser takes the one that fits:
@@ -25,6 +27,12 @@ On a sharp screen a PNG needs more pixels than it is wide. Name the files, and t
 ```html
 <img src="16/mail.png" srcset="16/mail.png 1x, 20/mail.png 1.25x, 24/mail.png 1.5x, 32/mail.png 2x, 40/mail.png 2.5x" width="16" height="16" alt="Mail">
 ```
+
+## How do I make a folder in my own colour?
+
+[Make a folder](https://icons.impossibleos.co/make/) puts a sign on a folder in one of twelve colours: a sign of the ready-made folders, one of 3,960 symbols, one or two letters, or a picture of your own. Take the ICO for Windows, the PNG of 512 pixels for a Mac, or the SVG. All of it happens in your browser, and your picture is sent nowhere.
+
+The address holds the folder, so you can keep it or share it: [`/make/?colour=violet&sign=heart`](https://icons.impossibleos.co/make/?colour=violet&sign=heart). A picture of your own is not in the address.
 
 ## How do I give a Windows folder or shortcut an icon?
 
