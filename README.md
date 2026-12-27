@@ -43,7 +43,7 @@
 <!-- /made:counts -->
 
 <!-- made:release -->
-**Newest release:** [1.2.0](https://github.com/rizonesoft/ImpossibleIcons/releases/tag/v1.2.0) of 2026-12-27, with an archive of everything, one of the drawings, one of the ICO files, and checksums. [What changed](CHANGELOG.md)
+**Newest release:** [1.3.0](https://github.com/rizonesoft/ImpossibleIcons/releases/tag/v1.3.0) of 2026-12-27, with an archive of everything, one of the drawings, one of the ICO files, and checksums. [What changed](CHANGELOG.md)
 <!-- /made:release -->
 
 <!-- made:icons -->
