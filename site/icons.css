@@ -36,3 +36,4 @@ fieldset.seg{min-width:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8
 @media(prefers-reduced-motion:no-preference){#panel[open]{animation:in .18s ease-out}@keyframes in{from{transform:translateX(40px);opacity:0}}}
 @media(scripting:none){.tool,.chips,[data-copy]{display:none}}
 #release{margin-top:22px}
+#take h3{margin-top:34px}#take h3+.cards{margin-top:12px}#take .cards+p{margin-top:12px}

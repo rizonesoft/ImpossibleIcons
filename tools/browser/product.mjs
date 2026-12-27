@@ -78,7 +78,7 @@ export default async function ({browser, engine, address, say, shots}) {
     const other = await browser.newContext({viewport: {width, height: 900}, colorScheme: theme}), one = await other.newPage(), cards = one.locator('.cards a[download]');
     await one.goto(address, {waitUntil: 'load'});
     const names = await cards.evaluateAll(all => all.map(a => a.getAttribute('href')));
-    if (names.join() !== ['', '-svg', '-ico', '-contrast'].map(k => `/download/impossible-icons${k}.zip`).join()) say(`${engine}: the page offers ${names}`, other);
+    if (names.join() !== ['-windows', '-mac', '-linux', '', '-svg', '-ico', '-contrast'].map(k => `/download/impossible-icons${k}.zip`).join()) say(`${engine}: the page offers ${names}`, other);
     for (const [i, name] of names.entries()) {
       const wanted = await (await one.request.get(address + name)).body();
       await cards.nth(i).focus();

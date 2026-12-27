@@ -51,7 +51,7 @@ class Site(Pages):
     def test_the_downloads_and_the_newest_version(self):
         page = self.files["index.html"].decode()
         taken = re.findall(r'<a href="/(download/[^"]+)" download>', page)
-        self.assertEqual(taken, [f"download/impossible-icons{kind}.zip" for kind in ("", "-svg", "-ico", "-contrast")])
+        self.assertEqual(taken, [f"download/impossible-icons{kind}.zip" for kind in ("-windows", "-mac", "-linux", "", "-svg", "-ico", "-contrast")])
         self.assertLessEqual({*taken, "catalogue.json"}, self.files.keys())
         for name, content in release.archives(shell.ROOT, "1.2.3").items():     # each address has its own archive, the one of a release
             self.assertEqual(self.files["download/" + name.replace("-1.2.3", "")], content, name)

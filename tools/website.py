@@ -9,6 +9,7 @@ import contract
 import contrast
 import palette
 from common.shell import Refused, archive, digest, main, slug
+import packs
 from pack_inputs import SIZES
 
 ICO = (16, 20, 24, 32, 40, 48, 64, 128, 256)     # what an ICO holds; SIZES are those of the PNG files and of the slider
@@ -134,10 +135,11 @@ def drawn(root, listed):
 
 
 def archives(root, files):
-    """{kind: ZIP}: "" holds everything, "svg" the drawings, "ico" the ICO files and "contrast" the set for high contrast, for the website and for a release."""
+    """{kind: ZIP}: "" holds everything, "svg" the drawings, "ico" the ICO files, "contrast" the set for high contrast, and
+    "windows", "mac" and "linux" the packs for a whole computer. The website and a release take the same."""
     licence = {"LICENSE.txt": (root / "LICENSE").read_bytes()}
     some = lambda kind: {p.removeprefix(f"{kind}/"): c for p, c in files.items() if p.startswith(f"{kind}/")}
-    return {"": archive(files | licence | {"catalogue.json": (root / "catalogue.json").read_bytes()}), "svg": archive(some("svg") | licence), "ico": archive(some("ico") | licence), "contrast": archive(some("contrast") | licence)}
+    return {"": archive(files | licence | {"catalogue.json": (root / "catalogue.json").read_bytes()}), "svg": archive(some("svg") | licence), "ico": archive(some("ico") | licence), "contrast": archive(some("contrast") | licence)} | packs.archives(root, files)
 
 
 def build(site):
@@ -168,6 +170,7 @@ def build(site):
                   chips=chip("", "All", len(icons)) + "".join(chip(c, t, counted[c]) for c, t in listed["categories"]),
                   zip=f'{len(site.files["download/impossible-icons.zip"]) / 1e6:.0f}', svg=f'{len(site.files["download/impossible-icons-svg.zip"]) / 1e6:.1f}', ico=f'{len(site.files["download/impossible-icons-ico.zip"]) / 1e6:.1f}',
                   clear=len(clearer), contrast=f'{len(site.files["download/impossible-icons-contrast.zip"]) / 1e6:.1f}',
+                  **{f"{kind}_mb": f'{len(site.files[f"download/impossible-icons-{kind}.zip"]) / 1e6:.1f}' for kind in ("windows", "mac", "linux")},
                   release=f'<p id="release">To name a version that never changes, take <a href="{escape(now["address"])}">version {escape(now["version"])}</a> of <time>{escape(now["date"])}</time>, with <a href="/docs/use/#is-what-i-downloaded-whole">checksums</a>, or one of <a href="{escape(now["address"].rpartition("/tag/")[0])}">all releases</a>.</p>' if now else "")
     rules = {"colour": {s: fits(s) for s in SIZES}, "contrast": {s: fits(s, "GROUND") for s in SIZES}}
     text = (root / "site/index.html").read_text().replace('id="grid"', f'id="grid" data-sizes="{json.dumps(SIZES)}" data-fits="{escape(json.dumps(rules, separators=(",", ":")))}"')

@@ -2,6 +2,10 @@
 
 An icon that is new, redrawn or taken away gets a line here. Each version is [a release](https://github.com/rizonesoft/ImpossibleIcons/releases) with its archives and checksums, and [the guide](docs/use.md#is-what-i-downloaded-whole) says how to check one archive or all.
 
+## 1.3.0 (2026-12-27)
+
+- Packs for the whole computer. Linux gets a light and a dark theme for GNOME and KDE Plasma with 324 standard names, the Mac an `.icns` of each icon with sizes from 16 to 512 pixels, and Windows a script that gives the desktop, the drives and the user folders these icons and can bring back what was there.
+
 ## 1.2.0 (2026-12-27)
 
 - A set for high contrast: 128 icons for system, tools, settings, access, files, folders and devices, in two flat colours for a black and for a white ground, as SVG and as PNG of 16, 24, 32 and 48 pixels. `contrast/index.json` leads to every file.

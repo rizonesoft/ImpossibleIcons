@@ -1,0 +1,72 @@
+# The pack for Windows, installed and removed by Windows PowerShell: packs_windows.ps1 -Pack <folder with the archive opened>.
+# It writes into a branch of the registry and folders of its own, so whoever runs it keeps the icons they have.
+param([Parameter(Mandatory)][string]$Pack)
+$ErrorActionPreference = 'Stop'
+$work = Join-Path ([IO.Path]::GetTempPath()) "impossible-icons-$([Guid]::NewGuid().ToString('N'))"
+$branch = "Software\ImpossibleIconsTest-$PID"; $folders = Join-Path $work 'folders'; $keep = Join-Path $work 'keep'
+$computer = "HKCU:\$branch\Microsoft\Windows\CurrentVersion\Explorer\CLSID\{20D04FE0-3AEA-1069-A2D8-08002B30309D}\DefaultIcon"
+
+function Get-All {
+  $said = @()
+  foreach ($key in @(Get-Item "HKCU:\$branch") + @(Get-ChildItem "HKCU:\$branch" -Recurse)) {
+    $said += $key.Name
+    foreach ($name in $key.GetValueNames()) { $said += "  $name=$($key.GetValueKind($name)):$($key.GetValue($name, $null, 'DoNotExpandEnvironmentNames'))" }
+  }
+  foreach ($one in Get-ChildItem $folders -Recurse -Force | Sort-Object FullName) {
+    $said += "$($one.FullName) $([int]$one.Attributes) $(if (!$one.PSIsContainer) { [Convert]::ToBase64String([IO.File]::ReadAllBytes($one.FullName)) })"
+  }
+  $said -join "`n"
+}
+function Start-It([int]$code, [string[]]$more = @()) {
+  $said = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $script:from 'windows.ps1') -Branch $branch -Folders $folders -Keep $keep @more | Out-String
+  if ($LASTEXITCODE -ne $code) { throw "exit $LASTEXITCODE and not ${code}: $said" }
+  $said
+}
+function Confirm-That($true_, $what) { if (!$true_) { throw "NOT: $what" }; "ok  $what" }
+
+try {
+  $script:from = Join-Path $work 'pack'; Copy-Item -Recurse $Pack $from
+  foreach ($name in 'Desktop', 'Documents', 'Music', 'Pictures') { [void](New-Item -ItemType Directory -Force (Join-Path $folders $name)) }
+  $ini = Join-Path $folders 'Documents\desktop.ini'
+  [IO.File]::WriteAllText($ini, "[.ShellClassInfo]`r`nLocalizedResourceName=@shell32.dll,-21770`r`nIconResource=C:\my.ico,3`r`n[Other]`r`nA=$([char]0xE9)`r`n", [Text.Encoding]::Unicode)
+  (Get-Item $ini).Attributes = 'Hidden, System'; (Get-Item (Split-Path $ini)).Attributes = 'ReadOnly, Directory'
+  [void](New-Item $computer -Force); Set-ItemProperty $computer '(default)' '%SystemRoot%\mine.ico,1' -Type ExpandString
+  $before = Get-All
+
+  [void](Start-It 0 '-List'); Confirm-That ((Get-All) -ceq $before) '-List changes nothing'
+  [void](Start-It 0); $after = Get-All
+  foreach ($line in $after -split "`n" | Where-Object { $_ -match '=String:(.*),0$' }) { [void]($line -match '=String:(.*),0$'); if (!(Test-Path $Matches[1])) { throw "NOT: $($Matches[1]) is there" } }
+  foreach ($name in 'computer', 'recycle_bin_empty', 'recycle_bin_full', 'network', 'user_folder', 'control_panel', 'drive_system') { Confirm-That ($after.Contains("\$name.ico,0")) "$name is set" }
+  $said = [IO.File]::ReadAllText($ini)
+  Confirm-That ($said.Contains('folder_documents.ico,0') -and $said.Contains('LocalizedResourceName=@shell32.dll,-21770') -and $said.Contains([string][char]0xE9) -and !$said.Contains('my.ico')) 'a folder gets the icon and keeps its other lines'
+  Add-Type -AssemblyName System.Drawing
+  $icon = New-Object Drawing.Icon (Join-Path $keep 'ico\computer.ico'), 32, 32; Confirm-That ($icon.Width -eq 32) 'Windows reads the icon at 32 pixels'; $icon.Dispose()
+  [void](Start-It 0); Confirm-That ((Get-All) -ceq $after) 'a second installation changes nothing'
+  [void](Start-It 0 '-Remove'); Confirm-That ((Get-All) -ceq $before) 'the way back is exact, also after two installations'
+  Confirm-That (!(Test-Path $keep)) 'nothing is left'
+  Confirm-That ((Start-It 0 '-Remove').Contains('not installed')) 'a removal without an installation says so'
+
+  # a run that is cut off: what was there is noted, and some of it is changed already
+  [void](Start-It 0); Set-ItemProperty $computer '(default)' '%SystemRoot%\mine.ico,1' -Type ExpandString
+  [void](Start-It 0); [void](Start-It 0 '-Remove'); Confirm-That ((Get-All) -ceq $before) 'a run that was cut off is gone on with, and the way back is exact'
+
+  # a folder that refuses: the rest is set, it is said, and the way back stays open
+  $held = [IO.File]::Open($ini, 'Open', 'Read', 'None')
+  try { $refused = Start-It 1 } finally { $held.Close() }
+  Confirm-That (!(Test-Path (Join-Path $keep 'before.json'))) 'what cannot be noted is not changed'
+  Confirm-That ((Get-All) -ceq $before) 'and nothing else is'
+  [void](Start-It 0); $held = [IO.File]::Open($ini, 'Open', 'Read', 'None')
+  try { [void](Start-It 1 '-Remove') } finally { $held.Close() }
+  Confirm-That (Test-Path (Join-Path $keep 'before.json')) 'a removal that is refused keeps the note'
+  [void](Start-It 0 '-Remove'); Confirm-That ((Get-All) -ceq $before) 'and the next one ends it'
+
+  [void](Start-It 0); Set-ItemProperty $computer '(default)' 'C:\later.ico'
+  [void](Start-It 0 '-Remove'); Confirm-That ((Get-ItemProperty $computer).'(default)' -ceq 'C:\later.ico') 'an icon that was chosen since then stays'
+  Remove-Item (Join-Path $from 'ico\computer.ico'); $before = Get-All
+  [void](Start-It 1); Confirm-That ((Get-All) -ceq $before) 'a download that is not whole changes nothing'
+  'the pack for Windows: all right'
+} finally {
+  if (Test-Path "HKCU:\$branch") { Remove-Item "HKCU:\$branch" -Recurse }
+  Get-ChildItem $work -Recurse -Force | ForEach-Object { $_.Attributes = 'Normal' }
+  Remove-Item $work -Recurse -Force
+}

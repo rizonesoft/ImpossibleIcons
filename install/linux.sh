@@ -1,0 +1,83 @@
+#!/bin/sh
+trap 'echo "This script did not arrive whole. Nothing was changed." >&2; exit 1' EXIT     # main takes this back
+# Installs the icons of Impossible Icons for you alone and chooses them in GNOME or KDE Plasma. No administrator is needed.
+#   sh install.sh            the light or the dark theme, as your desktop is now
+#   sh install.sh --remove   the icons that you had come back
+set -u
+here=$(dirname "$(realpath "$0")")
+icons=${XDG_DATA_HOME:-${HOME:?}/.local/share}/icons
+state=${XDG_STATE_HOME:-${HOME:?}/.local/state}/impossible-icons
+themes='ImpossibleIcons ImpossibleIcons-Dark'
+key='org.gnome.desktop.interface icon-theme'
+
+fail() { printf '%s\n' "$*" >&2; exit 1; }
+kde() { for n in 6 5; do if command -v "k$1config$n" > /dev/null; then echo "k$1config$n"; return; fi; done; return 1; }
+desktop() {
+  case ":${XDG_CURRENT_DESKTOP:-}:" in
+    *:KDE:*) echo plasma ;;
+    *) if command -v gsettings > /dev/null && gsettings get $key > /dev/null 2>&1; then echo gnome; else echo other; fi ;;
+  esac
+}
+# The theme that was chosen, or nothing when none was: then the desktop shows its own.
+chosen() {
+  case $1 in
+    gnome) if command -v dconf > /dev/null; then dconf read /org/gnome/desktop/interface/icon-theme; else gsettings get $key; fi | tr -d "'" ;;
+    plasma) "$(kde read)" --file kdeglobals --group Icons --key Theme ;;
+  esac
+}
+choose() {
+  case $1 in
+    gnome) if [ -n "$2" ]; then gsettings set $key "$2"; else gsettings reset $key; fi ;;
+    plasma)
+      if [ -n "$2" ]; then "$(kde write)" --file kdeglobals --group Icons --key Theme "$2"; else "$(kde write)" --file kdeglobals --group Icons --key Theme --delete; fi || return 1
+      dbus-send --session --type=signal /KIconLoader org.kde.KIconLoader.iconChanged int32:0 2> /dev/null || true ;;     # programs that run read it now
+  esac && [ "$(chosen "$1")" = "$2" ]
+}
+dark() {
+  case $1 in
+    gnome) gsettings get org.gnome.desktop.interface color-scheme 2> /dev/null | grep -q dark ;;
+    plasma) "$(kde read)" --file kdeglobals --group General --key ColorScheme | grep -qi dark ;;
+    *) false ;;
+  esac
+}
+ours() { case " $themes " in *" $1 "*) [ -n "$1" ] ;; *) false ;; esac; }
+# A folder of this name that is not from here is somebody's own.
+made_here() { grep -qx 'Comment=Icons of the Impossible family, drawn for each size' "$icons/$1/index.theme" 2> /dev/null; }
+
+install() {
+  desk=$(desktop); theme=ImpossibleIcons; if dark "$desk"; then theme=ImpossibleIcons-Dark; fi
+  for name in $themes; do
+    [ -f "$here/$name/index.theme" ] || fail "$here/$name is missing. Extract the whole download first. Nothing was changed."
+    if { [ -e "$icons/$name" ] || [ -L "$icons/$name" ]; } && ! made_here "$name"; then fail "$icons/$name is not from Impossible Icons. Move it away and start again. Nothing was changed."; fi
+  done
+  mkdir -p "$icons" "$state" || fail 'Nothing was changed.'
+  # All of it is written beside its place first, so a full disk changes nothing.
+  for name in $themes; do
+    rm -rf "${icons:?}/.$name.new"
+    cp -R "$here/$name" "$icons/.$name.new" || { rm -rf "$icons/.ImpossibleIcons.new" "$icons/.ImpossibleIcons-Dark.new"; fail 'The icons could not be written. Nothing was changed.'; }
+  done
+  if [ "$desk" != other ]; then     # what was there is kept before the first change, and a second installation keeps the first answer
+    was=$(chosen "$desk") || fail 'The desktop does not say which icons it has. Nothing was changed.'
+    if ! ours "$was"; then printf '%s\n' "$was" > "$state/$desk.new" && mv "$state/$desk.new" "$state/$desk" || fail 'The icons that you have could not be noted. Nothing was changed.'; fi
+  fi
+  for name in $themes; do rm -rf "${icons:?}/$name"; mv "$icons/.$name.new" "$icons/$name" || fail "$icons/$name could not be put in place. Start this again."; done
+  if [ "$desk" = other ]; then echo "The icons are in $icons. Choose \"Impossible Icons\" in the settings of your desktop."; return; fi
+  choose "$desk" "$theme" || fail "The icons are in $icons, but the desktop did not take them. Choose \"Impossible Icons\" in its settings."
+  echo "Your desktop shows $theme now. To go back: sh install.sh --remove"
+}
+
+remove() {
+  desk=$(desktop)
+  if [ "$desk" != other ] && ours "$(chosen "$desk")"; then     # another theme that was chosen since then stays
+    choose "$desk" "$(cat "$state/$desk" 2> /dev/null)" || fail 'The desktop did not take the icons that you had. Nothing was removed.'
+  fi
+  for name in $themes; do if made_here "$name"; then rm -rf "${icons:?}/$name" || fail "$icons/$name could not be removed."; fi; rm -rf "${icons:?}/.$name.new"; done
+  rm -f "$state/gnome" "$state/plasma" "$state/gnome.new" "$state/plasma.new"; rmdir "$state" 2> /dev/null
+  echo 'The icons are removed, and your desktop shows those that you had.'
+}
+
+main() {
+  trap - EXIT
+  case "${1:-}" in '') install ;; --remove) remove ;; *) fail 'sh install.sh [--remove]' ;; esac
+}
+main "$@"

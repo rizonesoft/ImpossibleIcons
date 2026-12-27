@@ -10,6 +10,7 @@ Download one icon or all of them on [the website](https://icons.impossibleos.co/
 | A website | The SVG, or a PNG at the size you show and one at twice that size |
 | A phone or Mac app, a document or a slide | The PNG of 256 pixels |
 | A toolbar or a list with small icons | The PNG of 16, 20, 24 or 32 pixels. The first three are [drawings of their own](sizes.md) |
+| Your whole computer | [The pack for Windows, a Mac or Linux](#how-do-i-use-the-icons-on-my-whole-computer) |
 
 ## How do I put one in a web page?
 
@@ -31,6 +32,50 @@ On a sharp screen a PNG needs more pixels than it is wide. Name the files, and t
 2. Right-click the shortcut or folder and choose "Properties".
 3. For a shortcut choose "Change Icon" on the tab "Shortcut". For a folder choose it on the tab "Customize".
 4. Press "Browse" and choose the file.
+
+## How do I use the icons on my whole computer?
+
+Take the pack for your system and extract the whole archive first. None of them needs an administrator, and only your own account changes.
+
+### Windows 11
+
+1. Take [the pack for Windows](https://icons.impossibleos.co/download/impossible-icons-windows.zip) and extract it.
+2. Start `Install.cmd` in the folder. This PC, the Recycle Bin, Network, Control Panel, your drives and your own folders (Desktop, Documents, Downloads, Music, Pictures, Videos and Favorites) get the icons.
+3. To go back, start `Remove.cmd`. It brings back exactly the icons that you had before. An icon that you chose yourself in the meantime stays.
+
+To see first what would change, run this in the folder: `powershell -ExecutionPolicy Bypass -File windows.ps1 -List`. The icons are copied to your account, so you can delete the download. To give any other folder or a shortcut an icon, follow [these steps](#how-do-i-give-a-windows-folder-or-shortcut-an-icon) with a file from the folder `ico`. Windows keeps the icons of files and of its own programs.
+
+### Linux, in GNOME or KDE Plasma
+
+Take [the pack for Linux](https://icons.impossibleos.co/download/impossible-icons-linux.zip) and extract it. In that folder run:
+
+```sh
+sh install.sh
+```
+
+The light theme is chosen on a light desktop and the dark one on a dark desktop; both are in the settings of your desktop afterwards. To go back to the icons that you had:
+
+```sh
+sh install.sh --remove
+```
+
+The themes cover folders, drives, devices, kinds of files and common programs, 324 names in all. For anything else your desktop shows its own icon. Programs from Flatpak or Snap bring their own icons and may not see these.
+
+### Mac
+
+1. Take [the pack for a Mac](https://icons.impossibleos.co/download/impossible-icons-mac.zip) and open it.
+2. Open the Terminal, type `cd ` with a space after it, drag the folder with the icons into the window and press Return.
+3. Run `sh install.sh`. Desktop, Documents, Downloads, Movies, Music, Pictures and Public get their icons. A folder that already has an icon of its own keeps it.
+
+macOS may ask whether the Terminal may use these folders. To have them back as they were, run `sh install.sh --remove` in the same folder.
+
+Any other folder, a drive or a program gets its icon by hand:
+
+1. Open an `.icns` file in Preview, select all of it with Command-A and copy it with Command-C.
+2. Select the folder in Finder and press Command-I.
+3. Click the small icon at the top left of that window and paste with Command-V. To go back, click it again and press Delete.
+
+macOS has no setting for the icons of all folders, and it lets nobody change its own programs and folders, so those keep theirs.
 
 ## How do I put one in a program?
 

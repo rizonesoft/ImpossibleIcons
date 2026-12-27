@@ -1,0 +1,19 @@
+Impossible Icons for a Mac
+
+Your own folders, all at once: open the Terminal, type "cd " with a space after it, drag this folder into the window and press Return. Then type
+
+  sh install.sh
+
+Desktop, Documents, Downloads, Movies, Music, Pictures and Public get their icons. A folder that already has an icon of its own keeps it. macOS may ask whether the Terminal may use these folders. To have them back as they were:
+
+  sh install.sh --remove
+
+Any other folder, a drive or a program, one at a time. Each icon is one .icns file with every size from 16 to 512 pixels:
+
+  1. Open the .icns file in Preview, select all of it with Command-A and copy it with Command-C.
+  2. Select the folder in Finder and press Command-I.
+  3. Click the small icon at the top left of the window that opens, and paste with Command-V.
+
+To go back, click the small icon again and press Delete. macOS has no setting for the icons of all folders, and it does not let anybody change its own programs and folders, so those stay as they are.
+
+The icons are free to use: see LICENSE.txt. More: https://icons.impossibleos.co/

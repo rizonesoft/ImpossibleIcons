@@ -19,6 +19,7 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tests")]
 import opened
+import packs
 from PIL import Image
 import release as icons
 import website
@@ -50,6 +51,9 @@ class Archives(Folder):
         png = {f"png/{s}/{n}.png" for n in names for s in website.SIZES}
         clear = {row["path"] for rows in json.loads((ROOT / "icons/contrast/index.json").read_text())["icons"].values() for ground in rows.values() for row in ground} | {"index.json"}
         want = {"": {f"svg/{n}" for n in svg} | {f"ico/{n}" for n in ico} | png | {f"contrast/{n}" for n in clear} | {"catalogue.json"}, "svg-": svg, "ico-": ico, "contrast-": clear}
+        for kind, content in packs.archives(ROOT, website.drawn(ROOT, website.rows(ROOT))).items():     # what has to be in them: test_packs.py
+            with zipfile.ZipFile(io.BytesIO(content)) as held:
+                want[f"{kind}-"] = set(held.namelist()) - {"LICENSE.txt"}
         self.assertEqual(files.keys(), {f"impossible-icons-{kind}{version}.zip" for kind in want} | {"SHA256SUMS", "notes.md"})
         for kind, inside in want.items():
             with zipfile.ZipFile(io.BytesIO(files[f"impossible-icons-{kind}{version}.zip"])) as held:
@@ -57,7 +61,7 @@ class Archives(Folder):
                 self.assertEqual(sorted(held.namelist()), sorted(inside | {"LICENSE.txt"}))
                 self.assertEqual(held.read("LICENSE.txt"), (ROOT / "LICENSE").read_bytes())
                 for name in held.namelist():     # a name that Windows or a Mac cannot keep apart, or cannot have
-                    self.assertRegex(name, r"\A[A-Za-z0-9_./]+\Z")
+                    self.assertRegex(name, r"\A[A-Za-z0-9_./+-]+\Z")
                     self.assertNotRegex(Path(name).name, r"(?i)\A(con|prn|aux|nul|com\d|lpt\d)[.]")
                 self.assertEqual(len({n.lower() for n in held.namelist()}), len(held.namelist()))
                 held.extractall(self.root / "out" / f"impossible-icons-{kind}{version}")
@@ -191,7 +195,7 @@ class Workflow(Folder):
         release.build(ROOT, self.root / "release", icons.archives)
         self.assertEqual(opened.words(ROOT / "docs/use.md", self.root / "release", "linux"), [])
         (self.root / "guide.md").write_text((ROOT / "docs/use.md").read_text().replace("--check --ignore-missing", "--check"))
-        self.assertEqual(len(opened.words(self.root / "guide.md", self.root / "release", "linux")), 8)     # one archive alone, whole and damaged
+        self.assertEqual(len(opened.words(self.root / "guide.md", self.root / "release", "linux")), 2 * len(list((self.root / "release").glob("*.zip"))))     # each archive alone, whole and damaged
         short = [version for version, _, notes in release.entries((ROOT / "CHANGELOG.md").read_text()) if "sha256sum -c SHA256SUMS" in notes]
         self.assertEqual(short, ["1.0.0"])     # its notes are public and stay; those of a later version lead to the guide
         job = yaml.safe_load((ROOT / ".github/workflows/release.yml").read_text())["jobs"]["opens"]
