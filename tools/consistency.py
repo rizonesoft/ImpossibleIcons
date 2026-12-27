@@ -6,6 +6,7 @@
 
 The rules and their limits are explained in docs/icons.md, and measured in docs/quality/consistency.md."""
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -216,10 +217,10 @@ def family(icon, read, image=image):
 
 
 def remembered(icon, seen, image=image):
-    """image() that writes down in seen which icon shows which pixels."""
+    """image() that writes down in seen which icon shows which pixels, as their hash: the pictures of all icons are 50 MB."""
     def look(svg, size):
         picture = image(svg, size)
-        seen.setdefault((size, picture.tobytes()), []).append(icon)
+        seen.setdefault((size, hashlib.sha256(picture.tobytes()).digest()), []).append(icon)
         return picture
     return look
 
