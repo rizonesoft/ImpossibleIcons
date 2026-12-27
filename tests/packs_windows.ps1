@@ -36,7 +36,7 @@ try {
   [void](Start-It 0 '-List'); Confirm-That ((Get-All) -ceq $before) '-List changes nothing'
   [void](Start-It 0); $after = Get-All
   foreach ($line in $after -split "`n" | Where-Object { $_ -match '=String:(.*),0$' }) { [void]($line -match '=String:(.*),0$'); if (!(Test-Path $Matches[1])) { throw "NOT: $($Matches[1]) is there" } }
-  foreach ($name in 'computer', 'recycle_bin_empty', 'recycle_bin_full', 'network', 'user_folder', 'control_panel', 'drive_system') { Confirm-That ($after.Contains("\$name.ico,0")) "$name is set" }
+  foreach ($name in 'computer', 'recycle_bin_empty', 'recycle_bin_full', 'network', 'user_folder', 'control_panel', 'drive_system', 'folder_desktop', 'folder_documents', 'folder_downloads', 'folder_music', 'folder_pictures', 'folder_videos') { Confirm-That ($after.Contains("\$name.ico,0")) "$name is set" }
   $said = [IO.File]::ReadAllText($ini)
   Confirm-That ($said.Contains('folder_documents.ico,0') -and $said.Contains('LocalizedResourceName=@shell32.dll,-21770') -and $said.Contains([string][char]0xE9) -and !$said.Contains('my.ico')) 'a folder gets the icon and keeps its other lines'
   Add-Type -AssemblyName System.Drawing

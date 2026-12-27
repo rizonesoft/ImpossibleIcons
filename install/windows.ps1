@@ -25,6 +25,18 @@ function Get-Places {
       @('{5399E694-6CE5-4D6C-8FCE-1D8870FDCBA0}', '', 'control_panel'))) {
     @{ path = "$Classes\$($row[0])\DefaultIcon"; name = $row[1]; icon = $row[2] }
   }
+  # Explorer shows a user folder with the icon of its class; desktop.ini is for programs that ask by its path. Windows says which
+  # class it is, and has a second one for the same folder under This PC.
+  foreach ($row in @(@('folder_desktop', '{754AC886-DF64-4CBA-86B5-F7FBF4FBCEF5}'),
+      @('folder_documents', '{FDD39AD0-238F-46AF-ADB4-6C85480369C7}', '{F42EE2D3-909F-4907-8871-4C22FC0BF756}'), @('folder_downloads', '{374DE290-123F-4565-9164-39C4925E467B}', '{7D83EE9B-2244-4E70-B1F5-5393042AF1E4}'),
+      @('folder_music', '{4BD8D571-6D19-48D3-BE97-422220080E43}', '{A0C69A99-21C8-4671-8703-7934162FCF1D}'), @('folder_pictures', '{33E28130-4E1E-4676-835A-98395C3BC3BB}', '{0DDD015D-B06C-45D5-8C4C-F59713854639}'),
+      @('folder_videos', '{18989B1D-99B5-455B-841C-AB7C74E4DDFC}', '{35286A68-3C57-41A1-BBB1-0EAE73D76C95}'))) {
+    $kinds = @(foreach ($id in $row | Select-Object -Skip 1) {
+      $key = [Microsoft.Win32.Registry]::LocalMachine.OpenSubKey("SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\FolderDescriptions\$id")
+      if ($key) { try { if ("$($key.GetValue('ParsingName', ''))" -match '(\{[0-9A-Fa-f-]{36}\})\s*$') { $Matches[1].ToUpperInvariant() } } finally { $key.Close() } }
+    })
+    foreach ($class in $kinds | Sort-Object -Unique) { @{ path = "$Classes\$class\DefaultIcon"; name = ''; icon = $row[0] } }
+  }
   foreach ($drive in [IO.DriveInfo]::GetDrives()) {
     $icon = switch ("$($drive.DriveType)") { 'Fixed' { 'drive_fixed' } 'Removable' { 'drive_removable' } 'CDRom' { 'drive_optical' } 'Network' { 'drive_network' } default { '' } }
     if ("$($drive.Name)" -eq "$env:SystemDrive\") { $icon = 'drive_system' }
@@ -37,7 +49,7 @@ function Get-Folders {
   $said = $Hive.OpenSubKey('Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders')
   try {
     foreach ($row in @(@('Desktop', 'Desktop', 'folder_desktop'), @('Personal', 'Documents', 'folder_documents'), @('{374DE290-123F-4565-9164-39C4925E467B}', 'Downloads', 'folder_downloads'),
-        @('My Music', 'Music', 'folder_music'), @('My Pictures', 'Pictures', 'folder_pictures'), @('My Video', 'Videos', 'folder_videos'), @('Favorites', 'Favorites', 'folder_favorites'))) {
+        @('My Music', 'Music', 'folder_music'), @('My Pictures', 'Pictures', 'folder_pictures'), @('My Video', 'Videos', 'folder_videos'))) {
       $path = if ($Folders) { Join-Path $Folders $row[1] } else { [Environment]::ExpandEnvironmentVariables("$($said.GetValue($row[0], ''))") }
       if ($path -and (Test-Path -LiteralPath $path -PathType Container)) { @{ path = $path; icon = $row[2] } }
     }
@@ -193,7 +205,7 @@ function Install-Icons {
   foreach ($one in $places) { try { Write-Value $one.path $one.name @{ kind = 'String'; value = "$(Join-Path $to "$($one.icon).ico"),0" } } catch { $left += "$($one.icon): $($_.Exception.Message)" } }
   foreach ($one in $user) { try { Set-FolderIcon $one.path (Join-Path $to "$($one.icon).ico") } catch { $left += "$($one.path): $($_.Exception.Message)" } }
   Update-Icons
-  "$($places.Count) icons of the desktop and the drives and $($user.Count) user folders are set, less $($left.Count)."
+  "The desktop, the drives and $($user.Count) user folders have their icons$(if ($left) { ", less $($left.Count)" })."
   if ($left) { $left; throw 'Some icons were not taken. Start this again, or -Remove to go back.' }
   'To go back, start Remove.cmd.'
 }

@@ -174,7 +174,7 @@ class Packs(unittest.TestCase):
         self.assertEqual(script.count(b"\n"), script.count(b"\r\n"))
         asked = set(re.findall(r"'((?:drive|folder|recycle_bin)_\w+|computer|network|user_folder|control_panel)'", script.decode()))
         self.assertLessEqual(asked, set(self.icons))
-        self.assertEqual(len(asked), 18)
+        self.assertEqual(len(asked), 17)
 
     def test_the_guide_and_the_texts_say_the_same_steps(self):
         guide = re.split(r"(?m)^## ", (ROOT / "docs/use.md").read_text())

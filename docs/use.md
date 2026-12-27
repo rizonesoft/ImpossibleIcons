@@ -40,7 +40,7 @@ Take the pack for your system and extract the whole archive first. None of them 
 ### Windows 11
 
 1. Take [the pack for Windows](https://icons.impossibleos.co/download/impossible-icons-windows.zip) and extract it.
-2. Start `Install.cmd` in the folder. This PC, the Recycle Bin, Network, Control Panel, your drives and your own folders (Desktop, Documents, Downloads, Music, Pictures, Videos and Favorites) get the icons.
+2. Start `Install.cmd` in the folder. This PC, the Recycle Bin, Network, Control Panel, your drives and your own folders (Desktop, Documents, Downloads, Music, Pictures and Videos) get the icons.
 3. To go back, start `Remove.cmd`. It brings back exactly the icons that you had before. An icon that you chose yourself in the meantime stays.
 
 To see first what would change, run this in the folder: `powershell -ExecutionPolicy Bypass -File windows.ps1 -List`. The icons are copied to your account, so you can delete the download; to go back later, take it again and start `Remove.cmd`. To give any other folder or a shortcut an icon, follow [these steps](#how-do-i-give-a-windows-folder-or-shortcut-an-icon) with a file from the folder `ico`. Windows keeps the icons of files and of its own programs.

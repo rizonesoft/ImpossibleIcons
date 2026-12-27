@@ -5,7 +5,8 @@ $ErrorActionPreference = 'Stop'
 if (!$env:GITHUB_ACTIONS) { throw 'This changes the icons of the person who runs it. It is for GitHub.' }
 Add-Type -AssemblyName System.Drawing
 $places = [ordered]@{ '::{20D04FE0-3AEA-1069-A2D8-08002B30309D}' = 'computer'; '::{645FF040-5081-101B-9F08-00AA002F954E}' = 'recycle_bin_empty recycle_bin_full'; "$env:SystemDrive\" = 'drive_system' }
-foreach ($row in @('MyDocuments', 'folder_documents'), @('MyMusic', 'folder_music'), @('MyPictures', 'folder_pictures')) { $places[[Environment]::GetFolderPath($row[0])] = $row[1] }
+$places["$env:USERPROFILE\Downloads"] = 'folder_downloads'
+foreach ($row in @('MyDocuments', 'folder_documents'), @('MyMusic', 'folder_music'), @('MyPictures', 'folder_pictures'), @('MyVideos', 'folder_videos'), @('DesktopDirectory', 'folder_desktop')) { $places[[Environment]::GetFolderPath($row[0])] = $row[1] }
 
 if ($Ask) {     # a new process each time, so nothing that a process keeps is asked
   Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @'
@@ -47,8 +48,8 @@ $last = Get-Shown 'last'
 $n = 0; $bad = 0
 foreach ($place in $places.Keys) {
   $was = [Drawing.Bitmap]::FromFile("$first\$n.png"); $is = [Drawing.Bitmap]::FromFile("$with\$n.png"); $after = [Drawing.Bitmap]::FromFile("$last\$n.png")
-  $ours = ($places[$place].Split(' ') | ForEach-Object { $icon = New-Object Drawing.Icon (Join-Path $Pack "ico\$_.ico"), 32, 32; Get-Gap $icon.ToBitmap() $is } | Measure-Object -Minimum).Minimum
-  $row = "$place  to ours {0:n1}, to what was there {1:n1}, after the removal {2:n1}" -f $ours, (Get-Gap $was $is), (Get-Gap $was $after)
+  $ours = ($places[$place].Split(' ') | ForEach-Object { Get-Gap ([Drawing.Bitmap]::FromFile((Resolve-Path "$PSScriptRoot\..\icons\color\32\$_.png").Path)) $is } | Measure-Object -Minimum).Minimum
+  $row = "$place  " + "to ours {0:n1}, to what was there {1:n1}, after the removal {2:n1}" -f $ours, (Get-Gap $was $is), (Get-Gap $was $after)
   if ($ours -gt 3 -or (Get-Gap $was $is) -lt 5 -or (Get-Gap $was $after) -gt 1) { $bad++; "NOT  $row" } else { "ok   $row" }
   $n++
 }
