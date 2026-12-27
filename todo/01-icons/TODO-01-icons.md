@@ -226,7 +226,9 @@ Impossible SDK keeps the list of what every repository of the family takes from 
 
 ## 6. Icons for high contrast
 
-> **Started:** 2026-12-26T20:40Z
+> **Started:** 2026-12-27T08:03Z
+
+**Corrected 2026-12-27:** re-planned with `todo-graph.py replan`; the build first began at 2026-12-26T20:40Z; its review chain is kept as `docs/reviews/01-icons/D01-T01-s6-chain1.md`. The one round of that chain ran without the `design` lens, which a section with a surface must have, so it cannot be stamped and the whole review runs again. Nothing of the section is taken away: a PNG is for a screen with exactly its pixels, and every other screen gets the drawing.
 
 With high contrast on, a person sees few colours and needs clear edges. Soft gradients disappear there. The system icons get a version for it.
 
