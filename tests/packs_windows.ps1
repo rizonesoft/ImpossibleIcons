@@ -17,7 +17,8 @@ function Get-All {
   }
   $said -join "`n"
 }
-function Start-It([int]$code, [string[]]$more = @()) {
+function Start-It([int]$code, [string[]]$more = @(), [string]$documents = '') {
+  if ($documents) { $more = @($more | Where-Object { $_ }) + @('-Documents', $documents) }
   $said = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $script:from 'windows.ps1') -Branch $branch -Folders $folders -Keep $keep @more | Out-String
   if ($LASTEXITCODE -ne $code) { throw "exit $LASTEXITCODE and not ${code}: $said" }
   $said
@@ -70,6 +71,11 @@ try {
   Confirm-That ([int](Get-Item $ini -Force).Attributes -eq 6) 'nor when it cannot be replaced'
   [void](Start-It 0 '-Remove'); Confirm-That ((Get-All) -ceq $before) 'and the way back is exact again'
 
+  # two runs at the same moment: the second one says so and changes nothing
+  $first = New-Object Threading.Mutex($true, "Local\ImpossibleIcons-$($branch -replace '\W', '-')")
+  try { $said = Start-It 1; $two = Start-It 1 '-Remove' } finally { $first.ReleaseMutex(); $first.Close() }
+  Confirm-That ($said.Contains('runs now') -and $two.Contains('runs now') -and (Get-All) -ceq $before) 'a second run at the same moment changes nothing'
+
   # what may not be looked at is not what is not there: the note, the file of a folder, the folder itself and a value of the registry
   $docs = Split-Path $ini
   foreach ($shut in $keep, $ini, $docs) {
@@ -97,34 +103,36 @@ try {
   [void](Start-It 0 '-Remove'); Confirm-That (Test-Path $mine) 'also when nothing is installed'
   Remove-Item (Split-Path (Split-Path $mine)) -Recurse; $before = Get-All
 
-  # a folder that the person moved since then: the way back goes to where it is now
-  [void](Start-It 0); $note = Join-Path $keep 'before.json'; $away = [IO.File]::ReadAllText($note) | ConvertFrom-Json
-  ($away.folders | Where-Object { $_.icon -eq 'folder_documents' }).path = Join-Path $folders 'Old place'; [IO.File]::WriteAllText($note, (ConvertTo-Json $away -Depth 5))
-  [void](Start-It 0 '-Remove'); Confirm-That ((Get-All) -ceq $before) 'a folder that was moved gets back what it had'
-
-  # it was moved with its file, and the pack was installed again there
-  [void](Start-It 0); $note = Join-Path $keep 'before.json'; $away = [IO.File]::ReadAllText($note) | ConvertFrom-Json
-  ($away.folders | Where-Object { $_.icon -eq 'folder_documents' }).path = Join-Path $folders 'Old place'; [IO.File]::WriteAllText($note, (ConvertTo-Json $away -Depth 5))
-  [void](Start-It 0); [void](Start-It 0 '-Remove'); Confirm-That ((Get-All) -ceq $before) 'also after a second installation at its new place'
-
-  # Documents now is another folder, with an icon of its own, and the one from before is still there: each gets back what it had
-  [void](Start-It 0); $note = Join-Path $keep 'before.json'; $docs = Join-Path $folders 'Documents'; $old = Join-Path $work 'Old documents'
-  Copy-Item -Recurse $docs $old; Copy-Item (Join-Path $docs 'desktop.ini') $old -Force; (Get-Item (Join-Path $old 'desktop.ini') -Force).Attributes = 'Hidden, System'
-  $away = [IO.File]::ReadAllText($note) | ConvertFrom-Json; ($away.folders | Where-Object { $_.icon -eq 'folder_documents' }).path = $old; [IO.File]::WriteAllText($note, (ConvertTo-Json $away -Depth 5))
-  (Get-Item $ini -Force).Attributes = 'Normal'; [IO.File]::WriteAllText($ini, "[.ShellClassInfo]`r`nIconResource=C:\second.ico,7`r`n", [Text.Encoding]::Unicode)
-  [void](Start-It 0); [void](Start-It 0 '-Remove')
-  Confirm-That ([IO.File]::ReadAllText($ini).Contains('C:\second.ico,7') -and ![IO.File]::ReadAllText($ini).Contains('C:\my.ico')) 'a second Documents gets back its own icon'
-  Confirm-That ([IO.File]::ReadAllText((Join-Path $old 'desktop.ini')).Contains('C:\my.ico,3')) 'and the first one its own'
-  # and that second one is moved to a third place with what is in it, before the removal and before another installation
+  # a folder that the person moved since then, once or twice, back again or to where another one stood, with and without another
+  # installation at each place: every folder gets back what it had itself. A folder is moved as Windows does it, with what is in it.
+  $places = 'Documents', 'Second', 'Third' | ForEach-Object { Join-Path $folders $_ }; $docs = $places[0]
+  function Move-It($from, $to) { [IO.Directory]::Move($from, $to) }
+  function New-Own($at, $icon) { [void](New-Item -ItemType Directory -Force $at); $file = Join-Path $at 'desktop.ini'; [IO.File]::WriteAllText($file, "[.ShellClassInfo]`r`nIconResource=C:\$icon.ico,7`r`n", [Text.Encoding]::Unicode); (Get-Item $file).Attributes = 'Hidden, System'; (Get-Item $at).Attributes = 'ReadOnly, Directory' }
+  function Get-Own($at) { "$([int](Get-Item $at -Force).Attributes) $([int](Get-Item (Join-Path $at 'desktop.ini') -Force).Attributes) $([Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $at 'desktop.ini'))))" }
+  $first = Get-Own $docs
   foreach ($again in $false, $true) {
-    $third = Get-All; [void](Start-It 0); $away = [IO.File]::ReadAllText($note) | ConvertFrom-Json; $at = @($away.folders | Where-Object { $_.icon -eq 'folder_documents' })[0]
-    $first = $at.PSObject.Copy(); $first.path = $old; $first.ini = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetPreamble() + [Text.Encoding]::Unicode.GetBytes("[.ShellClassInfo]`r`nIconResource=C:\my.ico,3`r`n"))
-    [IO.File]::WriteAllText((Join-Path $old 'desktop.ini.txt'), ''); (Get-Item (Join-Path $old 'desktop.ini') -Force).Attributes = 'Normal'; [IO.File]::WriteAllBytes((Join-Path $old 'desktop.ini'), [IO.File]::ReadAllBytes($ini))
-    $at.path = Join-Path $folders 'Second place'; $away.folders = @($first) + @($away.folders); [IO.File]::WriteAllText($note, (ConvertTo-Json $away -Depth 5))
-    if ($again) { [void](Start-It 0) }; [void](Start-It 0 '-Remove'); Confirm-That ((Get-All) -ceq $third) "a folder that moved twice gets back what it had last$(if ($again) { ', also after another installation' })"
-    Confirm-That ([IO.File]::ReadAllText((Join-Path $old 'desktop.ini')).Contains('C:\my.ico,3')) 'and the first place what it had'
+    $how = if ($again) { ', installed again at each place' } else { '' }
+    # once: Documents is another place now, and the first one is gone
+    [void](Start-It 0); Move-It $docs $places[1]; if ($again) { [void](Start-It 0 '' $places[1]) }
+    [void](Start-It 0 '-Remove' $places[1]); Confirm-That ((Get-Own $places[1]) -ceq $first) "a folder that was moved gets back what it had$how"
+    Move-It $places[1] $docs; Confirm-That ((Get-All) -ceq $before) 'and nothing else is changed'
+    # two folders of one kind: the second has an icon of its own, is installed at its place, and is moved to a third
+    [void](Start-It 0); New-Own $places[1] 'second'; $second = Get-Own $places[1]
+    [void](Start-It 0 '' $places[1]); Move-It $places[1] $places[2]; if ($again) { [void](Start-It 0 '' $places[2]) }
+    [void](Start-It 0 '-Remove' $places[2]); Confirm-That ((Get-Own $places[2]) -ceq $second) "a second folder that moved on gets back its own$how"
+    Confirm-That ((Get-Own $docs) -ceq $first) 'and the first one its own'
+    # and the second comes back to the very place where the first one stood
+    [void](Start-It 0); New-Own $places[1] 'second'; [void](Start-It 0 '' $places[1]); Move-It $docs (Join-Path $folders 'Away'); Move-It $places[1] $docs; if ($again) { [void](Start-It 0) }
+    Move-It (Join-Path $folders 'Away') $places[1]; [void](Start-It 0 '-Remove' $places[1])
+    Confirm-That ((Get-Own $docs) -ceq $second) "a folder that took the place of another gets back its own$how"
+    Confirm-That ((Get-Own $places[1]) -ceq $first) 'and that other one its own'
+    foreach ($gone in $docs, $places[2]) { Get-ChildItem $gone -Force | ForEach-Object { $_.Attributes = 'Normal' }; (Get-Item $gone -Force).Attributes = 'Directory'; Remove-Item $gone -Recurse -Force }
+    Move-It $places[1] $docs; Confirm-That ((Get-All) -ceq $before) 'and nothing else is changed'
   }
-  Remove-Item $old -Recurse -Force; $before = Get-All
+  # what version 1.3.0 left has no number in its file and in its note
+  [void](Start-It 0); $note = Join-Path $keep 'before.json'; $old = [IO.File]::ReadAllText($note) | ConvertFrom-Json; foreach ($one in $old.folders) { $one.PSObject.Properties.Remove('number') }; [IO.File]::WriteAllText($note, (ConvertTo-Json $old -Depth 5))
+  foreach ($file in Get-ChildItem $folders -Recurse -Force -Filter desktop.ini) { $was = $file.Attributes; $file.Attributes = 'Normal'; [IO.File]::WriteAllText($file.FullName, ([IO.File]::ReadAllText($file.FullName) -replace 'ImpossibleIconsNote=\w+\r\n', ''), [Text.Encoding]::Unicode); $file.Attributes = $was }
+  [void](Start-It 0 '-Remove'); Confirm-That ((Get-All) -ceq $before) 'what version 1.3.0 left is brought back'
 
   # an update that is cut off while it writes: the icon that Explorer shows is never written to, it is replaced by a whole one
   [void](Start-It 0); $shown = Join-Path $keep 'ico\computer.ico'; $was = [Convert]::ToBase64String([IO.File]::ReadAllBytes($shown))

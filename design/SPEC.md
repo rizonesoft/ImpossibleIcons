@@ -42,7 +42,7 @@
 
 ## What an installer survives
 
-The scripts of `install/` change what a person has now, so they note it first. Two rules hold for each row: only the system's own "not found" means that something is not there, and a note goes only when what it says is back. A row holds when its test passes; the tests run on every system of `.github/workflows/packs.yml`.
+The scripts of `install/` change what a person has now, so they note it first. Three rules hold for each row: only the system's own "not found" means that something is not there, a note goes only when what it says is back, and on Windows a folder carries the number of its own note, so the note goes where the folder goes. A row holds when its test passes; the tests run on every system of `.github/workflows/packs.yml`.
 
 | What happens | Linux | Mac | Windows |
 | --- | --- | --- | --- |
@@ -55,32 +55,36 @@ The scripts of `install/` change what a person has now, so they note it first. T
 | A run is cut off, and another follows | L4 | M3 | W3 |
 | It is installed twice | L5 | M4 | W3 |
 | Something else was chosen after the installation | L5 | M4 | W4 |
-| A folder was moved, once or twice, with what is in it | has none | not moved by a Mac | W5 |
+| A folder was moved, once, twice or to where another one stood | has none | not moved by a Mac | W5 |
 | It was moved, and the pack was installed again there | has none | not moved by a Mac | W5 |
 | Two folders of one kind, each with an icon of its own | has none | one of each kind | W5 |
 | The drive of a folder is away | has none | the home is one drive | W6 |
 | The same person uses another desktop | L6 | has one | has one |
+| Two runs at the same moment | L7 | M5 | W7 |
 
 | Test | Where it is |
 | --- | --- |
 | L1 | `tests/desktops/icons.sh`, "cannot be looked at": the note, the note of the other desktop, the theme |
 | L2 | `tests/desktops/icons.sh`, "a note that cannot be read" |
 | L3 | `tests/desktops/icons.sh`, "a desktop that does not answer" |
-| L4 | `tests/desktops/icons.sh`, "Each tool fails once": every call of eleven programs, there and back |
+| L4 | `tests/desktops/icons.sh`, "Each tool fails once": every call of twelve programs, two states |
 | L5 | `tests/desktops/icons.sh`, "twice" and "a theme that was chosen since then" |
 | L6 | `tests/desktops/icons.sh`, "removed from the other desktop" |
+| L7 | `tests/desktops/icons.sh`, "two runs at the same moment" |
 | M1 | `tests/packs_mac.sh`, "a folder that macOS keeps from the Terminal", its icon, and the list |
 | M2 | `tests/packs_mac.sh`, "each tool fails once": every call of eight programs, there and back |
 | M3 | `tests/packs_mac.sh`, "a run that was cut off after its note" |
 | M4 | `tests/packs_mac.sh`, "a second run" and "chosen later" |
+| M5 | `tests/packs_mac.sh`, "two runs at the same moment" |
 | W1 | `tests/packs_windows.ps1`, "what may not be looked at": the note, a file, a folder and a value |
 | W2 | `tests/packs_windows.ps1`, "a folder that can be read and not written" and "an update that is cut off" |
 | W3 | `tests/packs_windows.ps1`, "a second installation" and "a run that is cut off" |
 | W4 | `tests/packs_windows.ps1`, "a line that was written since then" and "chosen since then" |
-| W5 | `tests/packs_windows.ps1`, "a folder that the person moved" up to "moved to a third place" |
+| W5 | `tests/packs_windows.ps1`, "a folder that the person moved": seven ways, and what 1.3.0 left |
 | W6 | `tests/packs_windows.ps1`, "a folder on a drive that is away" |
+| W7 | `tests/packs_windows.ps1`, "two runs at the same moment" |
 
-Outside, because no script can know it: two runs at the same moment, rights that change while it runs, a note that somebody edited or deleted, a disk that loses what it said it wrote, and a folder that was copied by hand with our icon in it while the first one still shows it.
+Outside, because no script can know it: a note that somebody edited or deleted, and a disk that loses what it said it wrote.
 
 ## The icons
 

@@ -3,8 +3,8 @@
 #   powershell -ExecutionPolicy Bypass -File windows.ps1            sets the icons
 #   powershell -ExecutionPolicy Bypass -File windows.ps1 -Remove    brings back exactly what was there
 # -List says what would change and changes nothing. -Branch and -Folders are for the tests: another branch of the registry of this
-# person, and a folder that holds the user folders; -Keep is where the icons then stay.
-param([switch]$Remove, [switch]$List, [switch]$Wait, [string]$Branch = 'Software', [string]$Folders = '', [string]$Keep = '')
+# person, and a folder that holds the user folders, of which -Documents may be elsewhere; -Keep is where the icons then stay.
+param([switch]$Remove, [switch]$List, [switch]$Wait, [string]$Branch = 'Software', [string]$Folders = '', [string]$Documents = '', [string]$Keep = '')
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version 2
 
@@ -50,7 +50,7 @@ function Get-Folders {
   try {
     foreach ($row in @(@('Desktop', 'Desktop', 'folder_desktop'), @('Personal', 'Documents', 'folder_documents'), @('{374DE290-123F-4565-9164-39C4925E467B}', 'Downloads', 'folder_downloads'),
         @('My Music', 'Music', 'folder_music'), @('My Pictures', 'Pictures', 'folder_pictures'), @('My Video', 'Videos', 'folder_videos'))) {
-      $path = if ($Folders) { Join-Path $Folders $row[1] } else { [Environment]::ExpandEnvironmentVariables("$($said.GetValue($row[0], ''))") }
+      $path = if ($Documents -and $row[1] -eq 'Documents') { $Documents } elseif ($Folders) { Join-Path $Folders $row[1] } else { [Environment]::ExpandEnvironmentVariables("$($said.GetValue($row[0], ''))") }
       if ($path -and (Test-Folder $path)) { @{ path = $path; icon = $row[2] } }
     }
   } finally { if ($said) { $said.Close() } }
@@ -122,7 +122,7 @@ function Split-Ini([byte[]]$bytes) {
   $reader = New-Object IO.StreamReader((New-Object IO.MemoryStream(, $bytes)), [Text.Encoding]::Default, $true)
   while ($null -ne ($line = $reader.ReadLine())) {
     if ($line -match '^\s*\[') { $in = $line -match '^\s*\[\.ShellClassInfo\]\s*$'; $lines += $line; if ($in -and !$done) { $lines += $null; $done = $true }; continue }
-    if ($in -and $line -match '^\s*Icon(Resource|File|Index)\s*=') { $icon += $line } else { $lines += $line }
+    if ($in -and $line -match '^\s*(Icon(Resource|File|Index)|ImpossibleIconsNote)\s*=') { $icon += $line } else { $lines += $line }
   }
   if (!$done) { $lines = @('[.ShellClassInfo]', $null) + $lines }
   @{ icon = $icon; lines = $lines }
@@ -136,24 +136,28 @@ function Join-Ini($parts, $icon) {
 
 function Get-Bytes($folder) { $ini = Get-Ini $folder; if (Test-There $ini) { , [IO.File]::ReadAllBytes($ini) } else { , [byte[]]@() } }
 
-function Get-OurLine($folder) { @((Split-Ini (Get-Bytes $folder)).icon | Where-Object { Test-Ours $_ }) }
+function Get-OurLine($folder) { $icon = @((Split-Ini (Get-Bytes $folder)).icon); if ($icon | Where-Object { Test-Ours $_ }) { $icon } }     # with the number beside it
 
-function Set-FolderIcon($folder, $file) {
-  Write-Ini $folder (Join-Ini (Split-Ini (Get-Bytes $folder)) @("IconResource=$file,0")) ([int][IO.FileAttributes]'Hidden, System')
+function Set-FolderIcon($folder, $file, $number) {
+  Write-Ini $folder (Join-Ini (Split-Ini (Get-Bytes $folder)) @("IconResource=$file,0", "ImpossibleIconsNote=$number")) ([int][IO.FileAttributes]'Hidden, System')
   [IO.File]::SetAttributes($folder, [IO.File]::GetAttributes($folder) -bor [IO.FileAttributes]::ReadOnly)
 }
 
-function Find-Note($noted, $one) {
-  # What a folder had that came to its place with our icon in it. Several notes may be of this kind of folder: first those whose own
-  # place does not show our icon any more, then those whose other lines are the ones that stand here, and the newest of them.
-  $ours = Get-OurLine $one.path; $now = [Convert]::ToBase64String((Get-Bytes $one.path)); $best = $null; $most = -1
-  foreach ($note in $noted | Where-Object { $_.icon -eq $one.icon -and $_.path -ne $one.path }) {
-    $before = [byte[]]@(); if ($note.ini) { $before = [Convert]::FromBase64String($note.ini) }
-    $points = 2 * !((Test-There $note.path) -and (Get-OurLine $note.path)) + ([Convert]::ToBase64String((Join-Ini (Split-Ini $before) $ours)) -ceq $now)
-    if ($points -ge $most) { $best = $note; $most = $points }
+function Get-Note($noted, $path) {
+  # What the folder at PATH had before our icon. The number that stands beside our icon in its file names the note, so the note goes
+  # with the folder wherever it is moved. A file of version 1.3.0 has no number: then the note of this place counts, or the newest of this kind.
+  $parts = Split-Ini (Get-Bytes $path); $number = Get-Number $parts
+  $found = if ($number) { @($noted | Where-Object { $_.number -eq $number }) } else { @($noted | Where-Object { !$_.number -and $_.path -eq $path }) }
+  if (!$found -and !$number) { $kind = Get-Folders | Where-Object { $_.path -eq $path } | ForEach-Object { $_.icon }; $found = @($noted | Where-Object { !$_.number -and $kind -and $_.icon -eq $kind }) }
+  if ($found) { $note = $found[-1].PSObject.Copy() }
+  else {     # nobody knows any more what was there: only our own lines go
+    $note = [pscustomobject]@{ icon = ''; attributes = [int][IO.File]::GetAttributes($path); marks = [int][IO.File]::GetAttributes((Get-Ini $path)); ini = [Convert]::ToBase64String((Join-Ini $parts @())) }
   }
-  $best
+  $note | Add-Member path $path -Force; $note | Add-Member number $number -Force
+  $note
 }
+
+function Get-Number($parts) { foreach ($line in $parts.icon) { if ($line -match '^\s*ImpossibleIconsNote\s*=\s*(\w+)') { return $Matches[1] } } }
 
 function Restore-Folder($was) {
   $folder = $was.path; $ini = Get-Ini $folder; $now = Get-Bytes $folder
@@ -174,7 +178,7 @@ function Restore-Folder($was) {
 
 function Read-Record {
   if (!(Test-There $Record)) { return $null }
-  try { $said = [IO.File]::ReadAllText($Record) | ConvertFrom-Json; [void]$said.values; [void]$said.folders; [void]$said.icons; $said } catch { throw "$Record should say which icons you had, and it cannot be read. Nothing was changed." }
+  try { $said = [IO.File]::ReadAllText($Record) | ConvertFrom-Json; [void]$said.values; [void]$said.folders; [void]$said.icons; foreach ($one in $said.folders) { if (!$one.PSObject.Properties['number']) { $one | Add-Member number '' } }; $said } catch { throw "$Record should say which icons you had, and it cannot be read. Nothing was changed." }
 }
 
 function Save-Record($said) {
@@ -221,25 +225,29 @@ function Install-Icons {
     $until = if ($old) { $old[0].until } else { Get-Standing $one.path }
     $values = @($values | Where-Object { $_.path -ne $one.path -or $_.name -ne $one.name }) + [pscustomobject]@{ path = $one.path; name = $one.name; until = $until; kind = if ($was) { $was.kind } else { '' }; value = if ($was) { $was.value } else { '' } }
   }
+  $numbers = @{}
   foreach ($one in $user) {
-    if (@($noted | Where-Object { $_.path -eq $one.path }) -and (Get-OurLine $one.path)) { continue }
-    $was = Read-Folder $one.path
-    if (Get-OurLine $one.path) {     # it came here with its file: what it had is noted under its old place
-      $moved = Find-Note $noted $one
-      if ($moved) { $was = @{ attributes = $moved.attributes; ini = $moved.ini; marks = $moved.marks } }
-      else { $parts = Split-Ini (Get-Bytes $one.path); $was.ini = [Convert]::ToBase64String((Join-Ini $parts @($parts.icon | Where-Object { !(Test-Ours $_) }))) }
+    if (Get-OurLine $one.path) {     # ours already, here or where it stood before
+      $was = Get-Note $noted $one.path; $was | Add-Member icon $one.icon -Force
+      if (!$was.number) { $was.number = [Guid]::NewGuid().ToString('N'); $noted = @($noted | Where-Object { $_.path -ne $one.path -or $_.number }) }
+      $noted = @($noted | Where-Object { $_.path -ne $one.path -or $_.number -ne $was.number }) + $was
+    } else {
+      $now = Read-Folder $one.path
+      $was = [pscustomobject]@{ path = $one.path; icon = $one.icon; number = [Guid]::NewGuid().ToString('N'); attributes = $now.attributes; ini = $now.ini; marks = $now.marks }
+      $noted = @($noted | Where-Object { $_.path -ne $one.path -or ($_.number -and $_.ini -cne $was.ini) }) + $was     # an older one may be of a folder that stood here and was moved
     }
-    $noted = @($noted | Where-Object { $_.path -ne $one.path }) + [pscustomobject]@{ path = $one.path; icon = $one.icon; attributes = $was.attributes; ini = $was.ini; marks = $was.marks }
+    $numbers[$one.path] = $was.number
   }
   Save-Record @{ values = $values; folders = $noted; icons = @(@($needed) + @(if ($held) { $held.icons }) | Sort-Object -Unique) }
   foreach ($icon in $needed) { Write-Icon (Join-Path $to "$icon.ico") ([IO.File]::ReadAllBytes((Join-Path $from "$icon.ico"))) }
 
   $left = @(); $set = @(@(), @())
   foreach ($one in $places) { try { Write-Value $one.path $one.name @{ kind = 'String'; value = "$(Join-Path $to "$($one.icon).ico"),0" }; $set[0] += Get-Title $one } catch { $left += "$($one.icon): $($_.Exception.Message)" } }
-  foreach ($one in $user) { try { Set-FolderIcon $one.path (Join-Path $to "$($one.icon).ico"); $set[1] += Split-Path $one.path -Leaf } catch { $left += "$($one.path): $($_.Exception.Message)" } }
+  foreach ($one in $user) { try { Set-FolderIcon $one.path (Join-Path $to "$($one.icon).ico") $numbers[$one.path]; $set[1] += Split-Path $one.path -Leaf } catch { $left += "$($one.path): $($_.Exception.Message)" } }
   Update-Icons
   "$($set[0].Count) of $($places.Count) icons of the desktop and the drives are set$(if ($set[0]) { ": $(($set[0] | Select-Object -Unique) -join '; ')" })."
   "$($set[1].Count) of $($user.Count) folders have theirs$(if ($set[1]) { ": $($set[1] -join '; ')" })."
+  "$($left.Count) were refused."
   if ($left) { $left; throw 'Some icons were not taken. Start this again, or -Remove to go back.' }
   'To go back, start Remove.cmd.'
 }
@@ -265,7 +273,7 @@ function Clear-Kept($icons) {
 function Remove-Icons {
   $held = Read-Record
   if (!$held) { 'The icons are not installed. Nothing was changed.'; return }
-  $left = @(); $user = @(Get-Folders); $noted = @($held.folders | ForEach-Object { $_.path })
+  $left = @(); $user = @(Get-Folders)
   foreach ($was in @($held.values)) {
     try {
       $now = Read-Value $was.path $was.name
@@ -273,14 +281,13 @@ function Remove-Icons {
       if ($was.kind) { Write-Value $was.path $was.name @{ kind = $was.kind; value = $was.value } } else { Remove-Value $was.path $was.name $was.until }
     } catch { $left += "$($was.path): $($_.Exception.Message)" }
   }
-  foreach ($one in $user | Where-Object { $noted -notcontains $_.path }) {     # a folder that the person moved since then; a place with a note of its own gets that one below
-    try { if ((Get-OurLine $one.path) -and ($was = Find-Note $held.folders $one)) { $moved = $was.PSObject.Copy(); $moved.path = $one.path; Restore-Folder $moved } } catch { $left += "$($one.path): $($_.Exception.Message)" }
-  }
-  foreach ($was in @($held.folders)) {
+  foreach ($path in @(@($held.folders | ForEach-Object { $_.path }) + @($user | ForEach-Object { $_.path }) | Select-Object -Unique)) {     # where they stood and where they are now
     try {
-      if (Test-There $was.path) { Restore-Folder $was }
-      elseif (!(Test-There ([IO.Path]::GetPathRoot($was.path)))) { throw 'its drive is not connected now.' }     # a folder that was deleted needs nothing
-    } catch { $left += "$($was.path): $($_.Exception.Message)" }
+      if (Test-There $path) {
+        if (Get-OurLine $path) { Restore-Folder (Get-Note $held.folders $path) }
+        else { $held.folders | Where-Object { $_.path -eq $path } | Select-Object -Last 1 | ForEach-Object { Restore-Folder $_ } }
+      } elseif (!(Test-There ([IO.Path]::GetPathRoot($path)))) { throw 'its drive is not connected now.' }     # a folder that was deleted needs nothing
+    } catch { $left += "$($path): $($_.Exception.Message)" }
   }
   Update-Icons
   if ($left) { $left; throw 'Not everything could be brought back. Start this again when that is repaired: what you had is still noted.' }
@@ -289,6 +296,9 @@ function Remove-Icons {
 }
 
 $code = 0
-try { if ($Remove) { Remove-Icons } else { Install-Icons } } catch { Write-Host "$($_.Exception.Message)" -ForegroundColor Red; $code = 1 }
+# One run at a time: a second one would note what the first is changing. Windows takes the lock back from a run that was cut off.
+$alone = New-Object Threading.Mutex($false, "Local\ImpossibleIcons-$($Branch -replace '\W', '-')")
+try { $mine = $alone.WaitOne(0) } catch [Threading.AbandonedMutexException] { $mine = $true }
+try { if (!$mine) { throw 'Another installation or removal runs now. Nothing was changed.' }; if ($Remove) { Remove-Icons } else { Install-Icons } } catch { Write-Host "$($_.Exception.Message)" -ForegroundColor Red; $code = 1 } finally { if ($mine) { $alone.ReleaseMutex() } }
 if ($Wait -and ![Console]::IsInputRedirected) { Write-Host 'Press a key to close this window.'; [void][Console]::ReadKey($true) }
 exit $code

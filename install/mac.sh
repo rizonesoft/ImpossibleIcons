@@ -41,11 +41,11 @@ trial() { rm -rf "$state/trial"; mkdir "$state/trial" && finder "$state/trial" "
 install() {
   for name in desktop documents downloads videos music pictures shared; do [ -f "$here/folder_$name.icns" ] || fail "folder_$name.icns is missing. Extract the whole download first. Nothing was changed."; done
   known; mkdir -p "$state" || fail 'Nothing was changed.'
-  done=0 left=0 kept=0
+  done=0 left=0 kept=0 other=0
   while read -r name icon; do
     folder="$HOME/$name"
-    case $(there "$folder") in no) echo "$name: is not there"; continue ;; unread) left=$((left + 1)); echo "$name: macOS did not allow it" >&2; continue ;; esac
-    if [ -L "$folder" ] || [ ! -d "$folder" ]; then echo "$name: leads to another place, which stays as it is"; continue; fi
+    case $(there "$folder") in no) echo "$name: is not there"; other=$((other + 1)); continue ;; unread) left=$((left + 1)); echo "$name: macOS did not allow it" >&2; continue ;; esac
+    if [ -L "$folder" ] || [ ! -d "$folder" ]; then echo "$name: leads to another place, which stays as it is"; other=$((other + 1)); continue; fi
     case $(whose "$folder") in
       unread) left=$((left + 1)); echo "$name: macOS did not allow it" >&2; continue ;;
       theirs) echo "$name: has an icon of its own, which stays"; kept=$((kept + 1)); continue ;;
@@ -63,7 +63,7 @@ Music music
 Pictures pictures
 Public shared
 L
-  echo "$done folders have their icons, $kept keep one of their own, $left were not allowed. To go back: sh install.sh --remove"
+  echo "$done folders have their icons, $kept keep one of their own, $other are not there or lead to another place, $left were not allowed. To go back: sh install.sh --remove"
   [ "$left" = 0 ] || fail 'Allow the Terminal to use your folders in System Settings, Privacy & Security, Files and Folders, and start this again.'
 }
 
@@ -86,6 +86,12 @@ remove() {
 
 main() {
   trap - EXIT
+  # One run at a time: a second one would note what the first is changing. The lock is gone when this ends, however it ends.
+  if [ -z "${IMPOSSIBLE_ICONS_ALONE:-}" ]; then
+    IMPOSSIBLE_ICONS_ALONE=yes lockf -s -t 0 "${TMPDIR:-/tmp}/impossible-icons-$(id -u).lock" sh "$here/$(basename "$0")" "$@"; code=$?
+    [ $code != 75 ] || fail 'Another installation or removal runs now. Nothing was changed.'
+    exit $code
+  fi
   case "${1:-}" in '') install ;; --remove) remove ;; *) fail 'sh install.sh [--remove]' ;; esac
 }
 main "$@"

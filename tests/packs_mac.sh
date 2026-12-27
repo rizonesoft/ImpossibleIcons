@@ -42,6 +42,8 @@ hand folder_desktop Own; mark_of=$(look Own | cut -d ' ' -f 1); hand '' Own; bar
 cut_off() { mkdir -p "${list%/*}"; printf '%s\t%s\n' "$mark_of" "$HOME/Desktop" > "$list"; }
 cut_off; hand folder_desktop Desktop; sh "$pack/install.sh" --remove > /dev/null; bare Desktop
 cut_off; hand drive_removable Desktop; later=$(look Desktop); sh "$pack/install.sh" --remove > /dev/null; [ "$(look Desktop)" = "$later" ] || no 'an icon that was chosen after a run that was cut off is gone'; hand '' Desktop
+# two runs at the same moment: the second one says so and changes nothing
+lockf -k -t 0 "${TMPDIR:-/tmp}/impossible-icons-$(id -u).lock" sleep 5 & sleep 1; for way in '' --remove; do if sh "$pack/install.sh" $way > /dev/null 2>&1; then no 'two runs at the same moment'; fi; done; wait; bare Desktop
 # a folder that macOS keeps from the Terminal: its line stays until it may be read again
 sh "$pack/install.sh" > /dev/null; has Desktop; chmod 000 "$HOME/Desktop"
 if sh "$pack/install.sh" --remove > /dev/null 2>&1; then no 'a folder that cannot be read is passed over'; fi

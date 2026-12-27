@@ -12,6 +12,8 @@ case $desk in
   gnome)
     export XDG_CURRENT_DESKTOP=GNOME GSK_RENDERER=cairo
     now() { gsettings get org.gnome.desktop.interface icon-theme | tr -d "'"; }
+    put() { gsettings set org.gnome.desktop.interface icon-theme "$1"; }
+    none() { gsettings reset org.gnome.desktop.interface icon-theme; }
     before() { dconf write /org/gnome/desktop/interface/icon-theme "'AdwaitaLegacy'"; }
     dark() { gsettings set org.gnome.desktop.interface color-scheme prefer-dark; }
     cat > /tmp/find.js <<'J'
@@ -30,6 +32,8 @@ J
   plasma)
     export XDG_CURRENT_DESKTOP=KDE QT_QPA_PLATFORM=offscreen
     now() { kreadconfig6 --file kdeglobals --group Icons --key Theme; }
+    put() { kwriteconfig6 --file kdeglobals --group Icons --key Theme "$1"; }
+    none() { kwriteconfig6 --file kdeglobals --group Icons --key Theme --delete; }
     before() { kwriteconfig6 --file kdeglobals --group Icons --key Theme breeze; }
     dark() { kwriteconfig6 --file kdeglobals --group General --key ColorScheme BreezeDark; }
     find_all() { for name in $names; do echo "$name 48 $(kiconfinder6 "$name" 2> /dev/null)"; done; } ;;
@@ -50,7 +54,7 @@ sh "$pack/install.sh" --remove; [ "$(now)" = "$first" ] || bad "$(now) is there 
 before; first=$(now); dark
 sh "$pack/install.sh"; [ "$(now)" = ImpossibleIcons-Dark ] || bad "$(now) is chosen in the dark"; ours ImpossibleIcons-Dark
 sh "$pack/install.sh" --remove; [ "$(now)" = "$first" ] || bad "$(now) is there after, and $first before"
-sh "$pack/install.sh"; case $desk in gnome) gsettings set org.gnome.desktop.interface icon-theme HighContrast ;; plasma) kwriteconfig6 --file kdeglobals --group Icons --key Theme oxygen ;; esac
+sh "$pack/install.sh"; case $desk in gnome) put HighContrast ;; plasma) put oxygen ;; esac
 other=$(now); sh "$pack/install.sh" --remove; [ "$(now)" = "$other" ] || bad 'a theme that was chosen since then is gone'
 # a desktop that does not answer: nothing changes, in both ways
 mkdir -p /tmp/broken; for tool in dconf kreadconfig6; do printf '#!/bin/sh\nexit 1\n' > /tmp/broken/$tool; chmod +x /tmp/broken/$tool; done
@@ -70,15 +74,17 @@ if PATH=/tmp/unread:$PATH sh "$pack/install.sh" --remove; then bad 'a note that 
 # Each tool fails once, at its first call, its second and so on, on the way there and on the way back. After it the desktop shows what it
 # had, or the icons and the note are whole; and the next removal brings back exactly what was there.
 case $desk in gnome) asks='dconf gsettings' ;; plasma) asks='kreadconfig6 kwriteconfig6' ;; esac
-sh "$pack/install.sh" --remove > /dev/null; mkdir -p /tmp/flaky; runs=0
-for way in '' --remove; do for tool in $asks ls grep cat cp mv mkdir mktemp rm; do
+sh "$pack/install.sh" --remove > /dev/null; mkdir -p /tmp/flaky; runs=0; chose=$other
+for kind in chosen none; do     # a theme that was chosen, and none: then the desktop has one of its own, and the note is empty
+  if [ $kind = chosen ]; then put "$chose"; other=$chose note=$chose; else none; other=$(now) note=; fi
+for way in '' --remove; do for tool in $asks ls grep cat cp mv mkdir mktemp rm realpath dirname; do
   printf '#!/bin/sh\nn=$(($(cat /tmp/count) + 1)); echo $n > /tmp/count; [ $n != "$(cat /tmp/fails)" ] || exit 2\nexec %s "$@"\n' "$(command -v $tool)" | sed "s#\$(cat #\$($(command -v cat) #g" > /tmp/flaky/$tool; chmod +x /tmp/flaky/$tool; fails=0
   while :; do
     fails=$((fails + 1)); [ -z "$way" ] || sh "$pack/install.sh" > /dev/null; echo 0 > /tmp/count; echo $fails > /tmp/fails
     PATH=/tmp/flaky:$PATH sh "$pack/install.sh" $way > /tmp/said 2>&1 || true
     runs=$((runs + 1)); case $(now) in
       "$other") ;;
-      ImpossibleIcons*) [ -f "$state/$desk" ] && [ "$(cat "$state/$desk")" = "$other" ] || bad "$tool failed at call $fails of '$way', and the note is gone"
+      ImpossibleIcons*) [ -f "$state/$desk" ] && [ "$(cat "$state/$desk")" = "$note" ] || bad "$tool failed at call $fails of '$way', and the note is gone"
         ours "$(now)" ;;
       *) bad "$tool failed at call $fails of '$way', and $(now) is chosen" ;;
     esac
@@ -87,8 +93,11 @@ for way in '' --remove; do for tool in $asks ls grep cat cp mv mkdir mktemp rm; 
     [ -z "$(find $HOME/.local/share/icons -name 'ImpossibleIcons*')" ] || bad "$tool failed at call $fails of '$way', and the icons stay after the next removal"
     [ "$(cat /tmp/count)" -ge $fails ] || break
   done; rm /tmp/flaky/$tool
-done; done; echo "$runs runs with one call that fails"
+done; done; done; echo "$runs runs with one call that fails"
+other=$chose; put "$other"
 sh "$pack/install.sh" > /dev/null
+# two runs at the same moment: the second one says so and changes nothing
+exec 8< $HOME; flock 8; for way in '' --remove; do if sh "$pack/install.sh" $way 8<&-; then bad 'two runs at the same moment'; fi; done; exec 8<&-; ours "$(now)"
 # removed from the other desktop of the same person: this one gets back what it had, too
 mkdir -p /tmp/other; printf '#!/bin/sh\n' > /tmp/other/kreadconfig6; chmod +x /tmp/other/kreadconfig6
 if [ "$desk" = gnome ]; then PATH=/tmp/other:$PATH XDG_CURRENT_DESKTOP=KDE sh "$pack/install.sh" --remove; else XDG_CURRENT_DESKTOP=Other sh "$pack/install.sh" --remove; fi

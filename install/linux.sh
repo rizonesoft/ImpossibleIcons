@@ -22,8 +22,8 @@ desktop() {
 chosen() {
   case $1 in
     gnome)
-      if command -v dconf > /dev/null; then said=$(dconf read /org/gnome/desktop/interface/icon-theme); else said=$(gsettings get $key); fi || return 1
-      printf '%s\n' "$said" | tr -d "'" ;;
+      if command -v dconf > /dev/null; then name=$(dconf read /org/gnome/desktop/interface/icon-theme); else name=$(gsettings get $key); fi || return 1
+      name=${name#\'}; printf '%s\n' "${name%\'}" ;;
     plasma) "$(kde read)" --file kdeglobals --group Icons --key Theme ;;
   esac
 }
@@ -33,7 +33,7 @@ choose() {
     plasma)
       if [ -n "$2" ]; then "$(kde write)" --file kdeglobals --group Icons --key Theme "$2"; else "$(kde write)" --file kdeglobals --group Icons --key Theme --delete; fi || return 1
       dbus-send --session --type=signal /KIconLoader org.kde.KIconLoader.iconChanged int32:0 2> /dev/null || true ;;     # programs that run read it now
-  esac && [ "$(chosen "$1")" = "$2" ]
+  esac && said=$(chosen "$1") && [ "$said" = "$2" ]
 }
 dark() {
   case $1 in
@@ -92,6 +92,8 @@ remove() {
 
 main() {
   trap - EXIT
+  # One run at a time: a second one would note what the first is changing. The lock is gone when this ends, however it ends.
+  exec 9< "$HOME" && flock -n 9 || fail 'Another installation or removal runs now. Nothing was changed.'
   case "${1:-}" in '') install ;; --remove) remove ;; *) fail 'sh install.sh [--remove]' ;; esac
 }
 main "$@"
