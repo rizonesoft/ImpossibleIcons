@@ -52,11 +52,11 @@ if sh "$pack/install.sh" --remove > /dev/null 2>&1; then no 'an icon that cannot
 grep -q "$HOME/Desktop" "$list" || no 'the line of an icon that cannot be read is gone'
 chmod 644 "$HOME/Desktop/$mark"
 # each reading may fail once, between two that work: the icon goes, or its line stays
-mkdir "$work/flaky"
+hand '' Music; mkdir "$work/flaky"     # Music still had the icon that somebody chose
 for tool in shasum ls awk; do
   printf '#!/bin/sh\nn=$(($(cat "%s/count") + 1)); echo $n > "%s/count"; [ $n != "$(cat "%s/bad")" ] || exit 1\nexec %s "$@"\n' "$work" "$work" "$work" "$(command -v $tool)" > "$work/flaky/$tool"; chmod +x "$work/flaky/$tool"
   for bad in 1 2 3 4 5 6; do
-    sh "$pack/install.sh" > /dev/null; has Desktop; echo 0 > "$work/count"; echo $bad > "$work/bad"
+    sh "$pack/install.sh" > /dev/null; has Desktop Music; echo 0 > "$work/count"; echo $bad > "$work/bad"
     PATH="$work/flaky:$PATH" sh "$pack/install.sh" --remove > /dev/null 2>&1 || true
     for f in Desktop Music; do [ ! -e "$HOME/$f/$mark" ] || grep -q "$HOME/$f\$" "$list" || no "the line of $f is gone when reading $bad of $tool fails"; done
   done
