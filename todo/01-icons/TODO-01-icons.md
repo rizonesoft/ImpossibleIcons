@@ -40,7 +40,7 @@ title: "TODO-01 -- Impossible Icons"
 | 4 | §4 | Sizes for screens at 125 and 250 percent | §1 | [x] |
 | 5 | §5 | Rows of the family list and proof of every importer | §1 | [ ] |
 | 6 | §6 | Icons for high contrast | §3 | [ ] |
-| 7 | §7 | Files of every kind | §3 | [ ] |
+| 7 | §7 | Files of every kind | §3 | [x] |
 | 8 | §8 | Devices and places people have | §3 | [ ] |
 | 9 | §9 | Folder of your own | §8 | [ ] |
 | 10 | §10 | Icon theme for Linux, Mac files and a Windows pack | §4 | [ ] |
@@ -286,6 +286,9 @@ A folder full of files is read by its icons. These kinds are common and have the
 - [x] Commit: `icons: nineteen more kinds of file`
 
 **Test checkpoint:** `python3 tools/check.py` exits 0 with the new kinds in `catalogue.json`, and `python3 tools/consistency.py` fails when the 16 of the shortcut and the 16 of the spreadsheet are exchanged, and passes when they are put back.
+
+> **Verified:** 2026-12-27 | §7 | c1c7d49c272111363a713995cb1187feb139579c
+> **Review:** `docs/reviews/d01-t01-s7.json`
 
 ## 8. Devices and places people have
 
