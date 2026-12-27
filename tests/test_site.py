@@ -11,6 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
 import release
+import struct
 import website
 from common import shell
 from common.test_common import Archive, Container, Drift, Newest, Pages     # noqa: F401  the tests of the site kit
@@ -29,13 +30,23 @@ class Site(Pages):
 
 
     def test_a_png_is_for_a_screen_with_just_its_pixels(self):
+        kept = lambda ratio: struct.unpack("f", struct.pack("f", ratio))[0]     # as a browser keeps it
+
         def file(size, ratio, ground=""):
             for media, name in website.fits(size, ground):
-                if all(ratio >= float(at) if end == "min" else ratio <= float(at) for end, at in re.findall(r"(min|max)-resolution:([\d.]+)dppx", media)):
+                asked = re.fullmatch(r"\((max-)?resolution:([\d.]+)dppx\)", media)
+                if not asked or (kept(ratio) <= kept(float(asked[2])) if asked[1] else kept(ratio) == kept(float(asked[2]))):
                     return name
         for size, ratio, ground, wanted in ((24, 1, "", "/png/24/*.png"), (24, 1.00103, "", "/svg/*.svg"), (24, .99897, "", "/svg/*.24.svg"), (60, 1.0667, "", "/svg/*.svg"), (24, 1.00103, "black", "/contrast/black/svg/*.svg"),
                                             (20, 1.2000000476837158, "", "/png/24/*.png"), (16, 1.25, "", "/png/20/*.png"), (60, 1.0666667222976685, "", "/png/64/*.png"), (16, 1.25, "white", "/contrast/white/svg/*.16.svg")):
             self.assertEqual(file(size, ratio, ground), wanted, (size, ratio, ground))
+        beside = lambda ratio, step: struct.unpack("f", struct.pack("I", struct.unpack("I", struct.pack("f", ratio))[0] + step))[0]
+        for ground, sizes in (("", website.SIZES), ("black", website.contrast.SIZES), ("white", website.contrast.SIZES)):     # each PNG at its own ratio, and at the nearest numbers on both sides never
+            for size in website.SIZES:
+                for pixels in sizes:
+                    self.assertRegex(file(size, pixels / size, ground), rf"/{pixels}/\*\.png$")
+                    for near in (beside(pixels / size, 1), beside(pixels / size, -1), pixels / size * 1.00003):
+                        self.assertTrue(file(size, near, ground).endswith(".svg"), (size, pixels, near, ground))
 
     def test_the_downloads_and_the_newest_version(self):
         page = self.files["index.html"].decode()

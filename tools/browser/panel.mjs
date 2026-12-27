@@ -227,23 +227,23 @@ async function pictures({browser, engine, address, say, shots}) {
 
 /* The file that the page has to show for so many pixels: the PNG with just those, else the drawing for that size. Written out again here, so that the page does not judge itself. */
 const PNG = [16, 20, 24, 32, 40, 48, 60, 64, 72, 80, 96, 128, 256], CONTRAST = [16, 24, 32, 48];
-const wants = (name, exactly, on, pixels = Math.round(exactly * 100) / 100) => on ? CONTRAST.includes(pixels) ? `/contrast/${on}/${pixels}/${name}.png` : `/contrast/${on}/svg/${name}${pixels <= 20 ? '.16' : ''}.svg`
+const wants = (name, size, ratio, on, same = [...PNG, 1000].find(p => Math.fround(ratio) <= Math.fround(p / size)), pixels = Math.fround(ratio) === Math.fround(same / size) ? same : same - .5) => on ? CONTRAST.includes(pixels) ? `/contrast/${on}/${pixels}/${name}.png` : `/contrast/${on}/svg/${name}${pixels <= 20 ? '.16' : ''}.svg`
   : PNG.includes(pixels) ? `/png/${pixels}/${name}.png` : `/svg/${name}${pixels <= 16 ? '.16' : pixels <= 20 ? '.20' : pixels <= 24 ? '.24' : ''}.svg`;
-/* What an icon of the grid shows once it is decoded. A file that is not there never is, and then this says so. */
-const shown = (page, name) => page.evaluate(async name => { const i = document.querySelector(`#grid [data-name="${name}"] img`); i.loading = 'eager'; await i.decode().catch(() => {}); return i.naturalWidth ? new URL(i.currentSrc).pathname : 'nothing'; }, name);
+/* What an icon of the grid shows once it is decoded. A file that is not there never is, and then this says so. Firefox names the picture before until the new one is there, so what is wanted has six seconds to come. */
+const shown = async (page, name, wanted) => { await page.waitForFunction(([name, wanted]) => { const i = document.querySelector(`#grid [data-name="${name}"] img`); i.loading = 'eager'; return i.currentSrc && new URL(i.currentSrc).pathname === wanted; }, [name, wanted], {timeout: 6000}).catch(() => {}); return page.evaluate(async name => { const i = document.querySelector(`#grid [data-name="${name}"] img`); i.loading = 'eager'; await i.decode().catch(() => {}); return i.naturalWidth ? new URL(i.currentSrc).pathname : 'nothing'; }, name); };
 
 /* Every step of the slider at four zooms, on an ordinary ground and on those for high contrast. */
 async function screens({browser, engine, address, say}) {
   for (const ratio of [1, 1.1, 1.2, 1.25, 1.5, 1.75, 2.5]) {
     const other = await browser.newContext({viewport: {width: 1280, height: 900}, deviceScaleFactor: ratio}), one = await other.newPage(), tell = text => say(`${engine}: at ${ratio} pixels for one ${text}`, other);
-    const check = async (what, size, on) => { for (const [name, ground] of [['settings', on], ['mail', '']]) { const got = await shown(one, name), wanted = wants(name, size * ratio, ground); if (got !== wanted) tell(`${what} shows ${got} and not ${wanted}`); } };
+    const check = async (what, size, on) => { for (const [name, ground] of [['settings', on], ['mail', '']]) { const wanted = wants(name, size, ratio, ground), got = await shown(one, name, wanted); if (got !== wanted) tell(`${what} shows ${got} and not ${wanted}`); } };
     await one.goto(address, {waitUntil: 'load'}); await check('the first look', 64, '');     // nobody has touched the slider yet
     if ([1.1, 1.2, 1.75].includes(ratio)) {     // the pages as they are sent: a PNG for 20 at 120 percent, else the drawing
       await one.goto(address + '/icons/settings/', {waitUntil: 'load'});
       for (const on of ['', 'black', 'white']) {
         const seen = await one.evaluate(async on => { const all = [...document.querySelectorAll(on ? `.clear [data-ground=${on}] img` : '.true:not([data-ground]) img')]; await Promise.all(all.map(i => i.decode().catch(() => {}))); return all.map(i => [i.width, new URL(i.currentSrc).pathname]); }, on);
         if (seen.length < 4) tell(`the page shows ${seen.length} sizes`);
-        for (const [size, got] of seen) if (got !== wants('settings', size * ratio, on)) tell(`the page of an icon shows ${got} for ${size}${on && ' on ' + on}`);
+        for (const [size, got] of seen) if (got !== wants('settings', size, ratio, on)) tell(`the page of an icon shows ${got} for ${size}${on && ' on ' + on}`);
       }
       await other.close(); continue;
     }
@@ -254,16 +254,16 @@ async function screens({browser, engine, address, say}) {
     await other.close();
   }
   // Just beside a whole number, where two ways to count would part: no PNG is right there, and the page as it is sent and the slider show the same drawings.
-  for (const ratio of [1.00103, .99897]) {
+  for (const ratio of [1.00103, .99897, 1.00003, 1 + 2 ** -23, 1 - 2 ** -24]) {     // the last two are the nearest numbers of 32 bits
     const other = await browser.newContext({viewport: {width: 1280, height: 900}, deviceScaleFactor: ratio}), one = await other.newPage();
     const files = async on => Object.fromEntries(await one.evaluate(async on => { const all = [...document.querySelectorAll(on ? `.clear [data-ground=${on}] img` : '.true:not([data-ground]) img')]; await Promise.all(all.map(i => i.decode().catch(() => {}))); return all.map(i => [i.width, new URL(i.currentSrc).pathname]); }, on));
     await one.goto(address + '/icons/settings/', {waitUntil: 'load'});
     const sent = {page: await files(''), black: await files('black')};
-    for (const [on, all] of Object.entries(sent)) for (const [size, file] of Object.entries(all)) if (file !== wants('settings', size * ratio, on === 'page' ? '' : on)) say(`${engine}: at ${ratio} pixels for one the page of the icon shows ${file} for ${size} on ${on}, and no PNG has those pixels`, other);
+    for (const [on, all] of Object.entries(sent)) for (const [size, file] of Object.entries(all)) if (file !== wants('settings', +size, ratio, on === 'page' ? '' : on)) say(`${engine}: at ${ratio} pixels for one the page of the icon shows ${file} for ${size} on ${on}, and no PNG has those pixels`, other);
     await one.goto(address, {waitUntil: 'load'});
     for (const [on, wanted] of Object.entries(sent)) for (const [size, file] of Object.entries(wanted).filter(([size]) => ['24', '48', '80'].includes(size))) {
       await one.evaluate(([size, on]) => { const s = document.getElementById('size'); s.value = JSON.parse(document.getElementById('grid').dataset.sizes).indexOf(+size); s.dispatchEvent(new Event('input')); document.querySelector(`.ground [value=${on}]`).click(); }, [size, on]);
-      await one.waitForFunction(file => new URL(document.querySelector('#grid [data-name=settings] img').currentSrc).pathname === file, file, {timeout: 6000}).catch(() => {}); const got = await shown(one, 'settings');     // Firefox names the old picture until the new one is there
+      const got = await shown(one, 'settings', file);
       if (got !== file) say(`${engine}: at ${ratio} pixels for one the list shows ${got} for ${size} on ${on}, and the page of the icon ${file}`, other);
     }
     await other.close();
@@ -284,7 +284,7 @@ async function screens({browser, engine, address, say}) {
   await two.addInitScript(() => {
     const real = matchMedia.bind(window); let ratio = 1;
     Object.defineProperty(window, 'devicePixelRatio', {get: () => ratio});
-    window.matchMedia = query => { if (!query.includes('dppx')) return real(query); const ends = [...query.matchAll(/(min|max)-resolution:([\d.]+)dppx/g)]; if (ends.length) return {matches: ends.every(([, end, at]) => end === 'min' ? ratio >= at : ratio <= at)}; const heard = new EventTarget(); window.moved = to => { ratio = to; heard.dispatchEvent(new Event('change')); }; return heard; };
+    window.matchMedia = query => { if (!query.includes('dppx')) return real(query); const asked = query.match(/^\((max-)?resolution:([\d.]+)dppx\)$/); if (asked) return {matches: asked[1] ? ratio <= Math.fround(asked[2]) : ratio === Math.fround(asked[2])}; const heard = new EventTarget(); window.moved = to => { ratio = to; heard.dispatchEvent(new Event('change')); }; return heard; };
   });
   await two.goto(address + '/?size=48', {waitUntil: 'load'});
   for (const [to, file] of [[1.25, 60], [1.5, 72], [1, 48]]) if (!await two.evaluate(([to, file]) => { moved(to); return document.querySelector('#grid img').src.includes(`/png/${file}/`); }, [to, file])) say(`${engine}: a screen with ${to} pixels for one does not get the file for ${file} when the window keeps its size`, third);
@@ -302,7 +302,7 @@ async function grounds({browser, engine, address, say}) {
   for (const width of [390, 1280]) {
     const other = await browser.newContext({viewport: {width, height: 900}}), one = await other.newPage(), tell = text => say(`${engine}: at ${width}: ${text}`, other);
     one.on('pageerror', e => tell(e.message));
-    const check = async (what, size, on, ratio = 1) => { const got = await shown(one, 'folder_music'), wanted = wants('folder_music', size * ratio, on); if (got !== wanted) tell(`${what} shows ${got} and not ${wanted}`); };
+    const check = async (what, size, on, ratio = 1) => { const wanted = wants('folder_music', size, ratio, on), got = await shown(one, 'folder_music', wanted); if (got !== wanted) tell(`${what} shows ${got} and not ${wanted}`); };
     await one.goto(address, {waitUntil: 'load'}); await one.focus('[name=ground]:checked');
     await one.evaluate(() => { window.touched = l => { const r = l.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight && l.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }; });
     for (const on of ['light', 'dark', 'silk', 'black', 'white']) {
@@ -329,7 +329,7 @@ async function grounds({browser, engine, address, say}) {
     if (wanted.length !== 12 || led.join() !== wanted.join()) tell(`the panel leads to ${led} and not to ${wanted}`);
     for (const path of led) { const answer = await one.request.get(`${address}/${path}`); if (!answer.ok() || createHash('sha256').update(await answer.body()).digest('hex') !== files[path]) tell(`${path} is not there or is another file`); }
     const pictures = await one.evaluate(async () => { const all = [...document.querySelectorAll('#panel .clear img')]; await Promise.all(all.map(i => i.decode().catch(() => {}))); return all.map(i => i.naturalWidth && new URL(i.currentSrc).pathname); });
-    const eight = ['black', 'white'].flatMap(on => CONTRAST.map(size => wants('folder_music', size, on)));
+    const eight = ['black', 'white'].flatMap(on => CONTRAST.map(size => wants('folder_music', size, 1, on)));
     if (pictures.join() !== eight.join()) tell(`the panel shows ${pictures}`);
     await one.evaluate(() => { window.took = null; Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: async t => { window.took = t; }}}); });
     const drawings = ['black', 'white'].flatMap(on => ['', '.16'].map(d => `/contrast/${on}/svg/folder_music${d}.svg`)), copies = await one.locator('#panel .clear [data-copy]').evaluateAll(all => all.map(b => b.dataset.copy));

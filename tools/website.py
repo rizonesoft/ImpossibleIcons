@@ -50,21 +50,20 @@ def coloured(drawing, name, lookup, tokens):
 def address(name, pixels, ground=""):
     """The file that shows an icon in this many pixels: the PNG with just those, else the drawing for that size. ground is
     black or white for high contrast."""
-    exact = next((size for size in (contrast.SIZES if ground else SIZES) if abs(size - pixels) < NEAR), None)
+    exact = pixels if pixels in (contrast.SIZES if ground else SIZES) else None
     if ground:
         return f"/contrast/{ground}/{exact}/{name}.png" if exact else f"/contrast/{ground}/svg/{name}{'.16' if pixels <= 20 else ''}.svg"
     return f"/png/{exact}/{name}.png" if exact else f"/svg/{name}{next((f'.{s}' for s in (16, 20, 24) if pixels <= s), '')}.svg"
 
 
-NEAR = .001     # of a pixel, for the rounding of a browser alone: 24.02 pixels are 25 at some places of a page, and a PNG for 24 would be stretched there
-
-
 def fits(size, ground=""):
     """For an icon shown at this size: which file on which screen, as rules of CSS, the first that holds. The pages are sent with
-    them, and site/icons.js asks the browser with the very same ones, so both choose alike on every screen. * stands for the name."""
-    at = lambda pixels: f"{pixels / size:.7f}dppx"
-    exact = [(f"(min-resolution:{at(s - NEAR)}) and (max-resolution:{at(s + NEAR)})", address("*", s, ground)) for s in (contrast.SIZES if ground else SIZES)]
-    small = [(f"(max-resolution:{at(most + NEAR)})", address("*", most - .5, ground)) for most in ((20,) if ground else (16, 20, 24))]
+    them, and site/icons.js asks the browser with the very same ones, so both choose alike on every screen. * stands for the name.
+    A PNG is for one ratio alone, without a tolerance: 24.02 pixels are 25 at some places of a page, and the PNG for 24 would be
+    stretched there. A browser keeps the ratio as a number of 32 bits, and nine digits name each of those."""
+    at = lambda pixels: f"{struct.unpack('f', struct.pack('f', pixels / size))[0]:.9g}dppx"
+    exact = [(f"(resolution:{at(s)})", address("*", s, ground)) for s in (contrast.SIZES if ground else SIZES)]
+    small = [(f"(max-resolution:{at(most)})", address("*", most - .5, ground)) for most in ((20,) if ground else (16, 20, 24))]
     return [*exact, *small, ("all", address("*", 1000, ground))]
 
 
