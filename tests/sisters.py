@@ -24,6 +24,7 @@ RECORD = ROOT / "docs/reviews/site-kit.json"
 SISTERS = {"Cursors": "ImpossibleCursors", "Screensavers": "Screensavers", "Sounds": "ImpossibleSounds", "Wallpapers": "ImpossibleWallpapers"}
 KIT = "tools/common"
 ASK = re.compile(r"\| (\S+)  \S+Z  impossible/icons to impossible/(\w+)  request (?:open|taken by \S+|done by \S+): Site kit: copy tools/common of Icons ([0-9a-f]{7,40})(?: \(newer than [0-9a-f]+\))?")
+IMPORT = re.compile(r"^( *from common\.test_common import )([\w, ]*\w)", re.M)
 OWNER = "https://github.com/rizonesoft"
 
 
@@ -37,6 +38,21 @@ def said(output):
     return int(ran[1]) if ran and re.search(r"^OK$", output, re.M) else None
 
 
+def joined(clone):
+    """The test classes of the kit that tests/test_site.py of a sister does not import yet. They are added to its line in this clone,
+    as the sister does when it copies the kit: it cannot name a class that its own kit does not have."""
+    file, kit = clone / "tests/test_site.py", clone / KIT / "test_common.py"
+    text = file.read_text()
+    line = IMPORT.search(text)
+    if not line or not kit.exists():
+        return []
+    there = {name.strip() for name in line[2].split(",")}
+    new = sorted(set(re.findall(r"^class (\w+)\(unittest\.TestCase\):", kit.read_text(), re.M)) - there)
+    if new:
+        file.write_text(text[:line.start()] + line[1] + ", ".join(sorted(there | set(new))) + text[line.end():])
+    return new
+
+
 def proved(name, work, owner):
     """The whole module of one sister, at its main, with this kit in place of its own. The clone is made here and is nobody's work."""
     clone = work / name
@@ -46,12 +62,13 @@ def proved(name, work, owner):
     subprocess.run(["tar", "-x", "-C", clone], input=kit, check=True)
     git(clone, "add", KIT)     # what a sister ignores it could not copy either
     same = git(clone, "write-tree", f"--prefix={KIT}/") == git(ROOT, "rev-parse", f"HEAD:{KIT}")
+    added = joined(clone)
     done = subprocess.run([sys.executable, "-m", "unittest", "tests.test_site"], cwd=clone, capture_output=True, text=True)
     told = ROOT / "build/sisters" / f"{name}.txt"
     told.parent.mkdir(parents=True, exist_ok=True)
     told.write_text(done.stdout + done.stderr)
     passed = said(done.stderr) if same and not done.returncode else None
-    return {"commit": git(clone, "rev-parse", "HEAD"), "passed": passed, "asked": None}
+    return {"commit": git(clone, "rev-parse", "HEAD"), "passed": passed, "imports": added, "asked": None}
 
 
 def faults(record, offered):
@@ -101,7 +118,7 @@ def main(words=None, owner=OWNER, show=None):
         part.write_text(json.dumps(record, indent=2) + "\n")
         os.replace(part, RECORD)
     for name, row in record.get("sisters", {}).items():
-        print(f"{name} {row['commit'][:7]}: {row['passed'] or 'NOT'} passed, asked {row['asked']}")
+        print(f"{name} {row['commit'][:7]}: {row['passed'] or 'NOT'} passed, asked {row['asked']}" + (f", and its tests/test_site.py has to import {', '.join(row['imports'])}" if row.get("imports") else ""))
     found = faults(record, bool(given.asked or given.offered))
     for fault in found:
         print("sisters:", fault, file=sys.stderr)

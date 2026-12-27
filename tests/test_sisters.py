@@ -90,6 +90,18 @@ class Sisters(unittest.TestCase):
         self.assertIn("Screensavers: its whole", said)     # one of its tests was skipped
         self.assertNotIn("Wallpapers: its whole", said)
 
+    def test_a_class_that_a_sister_does_not_import_yet_runs_and_is_named(self):
+        kit = "import unittest\nclass Pages(unittest.TestCase): pass\nclass Drift(unittest.TestCase):\n    def test_c(self): pass\nclass Newest(unittest.TestCase):\n    def test_d(self): pass\n"
+        self.commit(self.root, {"tools/common/test_common.py": kit})
+        head = "import sys\nsys.path.insert(0, 'tools')\n"
+        self.commit(self.top / "ImpossibleSounds", {"tests/test_site.py": f"{head}from common.test_common import Drift, Pages     # the kit\n{GOOD}"})
+        self.commit(self.top / "Screensavers", {"tests/test_site.py": f"{head}try:\n    from common.test_common import Drift, Newest, Pages\nfinally: pass\n{GOOD}"})
+        code, said = self.run_it("--run")
+        self.assertEqual(code, 0, said)
+        rows = json.loads(sisters.RECORD.read_text())["sisters"]
+        self.assertEqual({n: (rows[n]["passed"], rows[n]["imports"]) for n in rows}, {"Cursors": (2, []), "Wallpapers": (2, []), "Sounds": (4, ["Newest"]), "Screensavers": (4, [])})
+        self.assertIn("has to import Newest", said)
+
     def test_a_kit_that_is_not_committed_is_not_offered(self):
         (self.root / "tools/common/a.py").write_text("half")
         self.assertRaises(SystemExit, self.run_it, "--run")

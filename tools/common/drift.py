@@ -215,7 +215,7 @@ def kept(path, ours, there=None):
 
 def link(path):
     """The nearest folder between this path and the project that is a link, or None. Each is looked at once: a path may be 2,000 folders deep."""
-    return next((way for way in takewhile(lambda way: way != ROOT, path.parents) if way.is_symlink()), None)
+    return next((way for way in takewhile(lambda way: way != ROOT, path.parents) if os.path.islink(way)), None)
 
 
 def tell(text):
@@ -243,7 +243,7 @@ class Stock:
 
     @staticmethod
     def drop(path):
-        if path.is_dir() and not path.is_symlink():
+        if os.path.isdir(path) and not os.path.islink(path):     # these answer no where a Path raises before Python 3.14: in a folder that may not be read
             shutil.rmtree(path, ignore_errors=True)
         else:
             with suppress(OSError):
