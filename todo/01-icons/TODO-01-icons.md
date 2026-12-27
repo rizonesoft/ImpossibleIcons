@@ -486,6 +486,8 @@ The completion review of §1 (2026-12-25, gaps 5 and 6) held `tools/common/drift
 
 ## 15. Icons that people still mix up when they are small
 
+> **Started:** 2026-12-27T07:13Z
+
 The completion review of §7 (2026-12-26, gaps 5 and 6) held the file icons against Material Icon Theme 5.41.0. An outside reader named 14 of 17 shared kinds of ours at 16 and at 20 px, and 11 of 17 of theirs. The icon file is the one that is still read as something else: twelve drawings of it were shown in fifteen pictures, and only one picture got the right answer, as the second guess. The others were a cartridge, a disk image, a program or a QR code. CSV and JSON wear the same page, so a folder of data shows them alike.
 
 **Phase:** 3
