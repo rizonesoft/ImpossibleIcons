@@ -414,6 +414,11 @@
     "requested_by": [],
     "status": "hand-authored"
   },
+  "file_csv": {
+    "category": "file",
+    "requested_by": [],
+    "status": "hand-authored"
+  },
   "file_cursor": {
     "category": "file",
     "requested_by": [],

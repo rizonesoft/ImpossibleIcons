@@ -61,6 +61,7 @@ Run `python3 tools/consistency.py` to compare the main, 24 px, 20 px and 16 px d
 - **Colour:** the mean colour of what a small drawing paints is within 30 of 255 levels of the main in every channel.
 - **Centre:** the middle of what a small drawing paints is at most 1 px from the middle of the canvas on both axes.
 - **Size:** the longer side of the main fills at least 0.88 of the live area, which is 35.2 of its 40 units.
+- **Alone:** no two icons show the very same picture at 16, 20, 24 or at the size of the main.
 
 Run `python3 tools/consistency.py --sheet settings_network` to write `build/icons/settings_network.shapes.png`, with the four drawings at one size over their outlines. A drawing that breaks a rule is redrawn. Only a drawing that must break one gets a record in `icons/exceptions.json`, with the measured value of each part outside the limit, the section that owns it and the reason. No part may get worse, and no other part may join it. The limits and the values behind them are in [quality/consistency.md](quality/consistency.md).
 
@@ -249,7 +250,9 @@ The drawing must match the registered composition byte for byte. The sheet uses 
 | + | file_presentation | Score 13/13 in 1 round, attempt 2 |
 | Database File | `file_database.svg` | `.db`, `.sqlite`, `.mdb`: a page with a blue drum in three layers |
 | + | file_database | Score 13/13 in 1 round, attempt 1 |
-| Data File | `file_data.svg` | `.csv`, `.json`, `.xml`: a page with curly braces and two dots |
+| CSV File | `file_csv.svg` | `.csv`, `.tsv`: a page with a small teal table and an orange comma |
+| + | file_csv | Score 13/13 in 1 round, attempt 1 |
+| Data File | `file_data.svg` | `.json`, `.xml`: a page with curly braces and two dots |
 | + | file_data | Score 13/13 in 1 round, attempt 1 |
 | Web Page | `file_web.svg` | `.html`, `.htm`: a page with a blue globe |
 | + | file_web | Score 13/13 in 1 round, attempt 1 |
@@ -263,8 +266,8 @@ The drawing must match the registered composition byte for byte. The sheet uses 
 | + | file_playlist | Score 13/13 in 1 round, attempt 1 |
 | 3D Model | `file_3d.svg` | `.stl`, `.obj`, `.gltf`: a page with a blue cube |
 | + | file_3d | Score 13/13 in 1 round, attempt 3 |
-| Icon File | `file_icon.svg` | `.ico`, `.icns`: a page with one tile in three sizes |
-| + | file_icon | Score 13/13 in 1 round, attempt 1 |
+| Icon File | `file_icon.svg` | `.ico`, `.icns`: a page with three small icons over the letters ICO |
+| + | file_icon | Score 13/13 in 1 round, attempt 2 |
 | Cursor File | `file_cursor.svg` | `.cur`, `.ani`: a page with a dark pointer |
 | + | file_cursor | Score 13/13 in 1 round, attempt 1 |
 | Script File | `file_script.svg` | `.sh`, `.bat`, `.ps1`, `.cmd`: a page with a prompt |
@@ -437,7 +440,7 @@ Run `python3 tools/gallery.py` and then `python3 tools/approved.py <full pre-bui
 - **Silhouette.** Transparent space must follow the object. Reject any backing tile, including translucent plates. The live-area allowance for faint shadows does not exempt a backing tile. Ask whether removing the panel would leave the same object. Icon Editor needs its selection handles and canvas, Minesweeper its raised game square and Sudoku its grid. The shared check rejects full-canvas paint and plain square plates including the rounded 4 to 44 draft tile. It checks four opposing straight sides against painted bounds and checks each candidate panel with all of its foreground, in paint order, until a backing tile is found. For clipped main drawings it fits the visible corner arcs using local edge opacity. A circle has no straight sides and a folded page has unlike corners. It also checks composite near-square silhouettes with at least 90 percent coverage, including small plates behind a mark. Folded pages, solid inset colour samples without a subject and objects with opaque, contrasting side rims and top-lit faces can pass. Inspect framed or irregular plates by eye too.
 - **Light and corners.** Check that the brightest modelling faces straight up, with any shadow below. Fail side lighting. Trace rounded edges at 48 px and inspect each native size for spikes or unintended square corners. Keep intentional sharp details like a paper fold.
 - **Paint.** Match the system palette in hue and tone. Prefer named paints such as `palette:logo.blue.mid` and `palette:paper.white`. App sources also allow profile-valid literal hex colours. Check paint resolution with `python3 tools/icon_engine.py validate app_browser` and compare the result with its neighbours.
-- **Original shapes.** Verify the source paths against the author’s construction and design record. Reject third-party glyphs, traced outlines, uncertain provenance and lettering used in place of an object. An original specimen A on the Character Map card or Fonts page and the digits on a Sudoku board are part of the subject. Draw those shapes directly. The checker rejects SVG `text`, `tspan` and `textPath` elements. Paths alone cannot establish origin.
+- **Original shapes.** Verify the source paths against the author’s construction and design record. Reject third-party glyphs, traced outlines, uncertain provenance and lettering used in place of an object. An original specimen A on the Character Map card or Fonts page and the digits on a Sudoku board are part of the subject. The icon file carries its ending ICO in colour as well: without letters an outside reader named it in none of 16 pictures at 16 and 20 px. Draw those shapes directly. The checker rejects SVG `text`, `tspan` and `textPath` elements. Paths alone cannot establish origin.
 
 - **Sources:** four drawings per program, all on the 48 grid: `icons/apps/<program>.svg` (the main drawing, used from 32 px up), `<program>.24.svg` (drawn for 24 px), `<program>.16.svg` (drawn for 16 px) and `<program>.20.svg` (made for 20 px by `tools/snap.py`). A drawing aligned to one size is not aligned at another, so no small drawing is used at 32 px, where the taskbar and Start show icons at 133 percent scaling. Gradient ids start with the drawing's own name: `<program>-`, `<program>-24-`, `<program>-20-`, `<program>-16-`.
 - **Small drawings are redrawn for their size, never shrunk,** as Windows 11 does. At 16 px a pixel is 3 units and at 24 px it is 2, and every horizontal and vertical edge sits on a whole pixel: outlines are one pixel wide and lie inside the shape's edge, never straddling it; strokes are one pixel or more and centred on a pixel; shadows and highlight lines are left out, because they turn to blur. Diagonals and curves stay smooth and anti-aliased, as in Windows 11; never step them into visible pixels. A letter keeps its smooth legs while its apex, crossbar and feet sit on whole pixels. The small drawings keep the main drawing's silhouette and colours so all three read as one icon, recognisable and clean at its size.

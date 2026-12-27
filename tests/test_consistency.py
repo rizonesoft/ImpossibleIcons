@@ -23,6 +23,9 @@ def svg(body, size=48):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}">{body}</svg>'
 
 
+OTHER = '#0F9D58'
+
+
 def disc(x=24, y=24, r=20, fill='#1B74E2'):
     return svg(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{fill}"/>')
 
@@ -49,6 +52,26 @@ def test_two_kinds_of_file_that_got_each_others_small_drawing_are_refused():
     assert said(one[0], small16=one[16], small24=one[24]) == said(two[0], small16=two[16], small24=two[24]) == []
 
 
+def test_the_small_drawing_of_the_data_file_is_refused_in_the_place_of_the_one_for_csv(tmp_path, capsys):
+    pair = ('file_csv', 'file_data')
+    for folder in ('icons/src', 'icons/apps'):
+        (tmp_path / folder).mkdir(parents=True)
+    for kind in pair:
+        for path in (ROOT / 'icons/src').glob(f'{kind}.*'):
+            shutil.copy(path, tmp_path / 'icons/src')
+    (tmp_path / 'icons/status.json').write_text(json.dumps(dict.fromkeys(pair, {})))
+    (tmp_path / consistency.EXCEPTIONS).write_text('[]')
+    assert consistency.main([], tmp_path) == 0, capsys.readouterr()
+    for one, other in (pair, pair[::-1]):
+        path = tmp_path / f'icons/src/{one}.16.svg'
+        own = path.read_bytes()
+        shutil.copy(tmp_path / f'icons/src/{other}.16.svg', path)
+        capsys.readouterr()
+        assert consistency.main([], tmp_path) == 1
+        assert 'consistency: file_data: the drawing at 16 px is that of file_csv' in capsys.readouterr().out
+        path.write_bytes(own)
+
+
 SIZES = (16, 20, 24, 32, 40, 48, 60, 64, 72, 80, 96, 128, 256)
 
 
@@ -59,8 +82,8 @@ def drawings_and_sizes(key):
 
 def test_the_kinds_of_file_have_every_drawing_and_every_size():
     kinds = ('3d certificate cursor data database ebook icon key log playlist presentation script settings shortcut '
-             'spreadsheet subtitle torrent vector web').split()
-    assert len(kinds) == 19
+             'spreadsheet subtitle torrent vector web csv').split()
+    assert len(kinds) == 20
     for kind in kinds:
         drawings_and_sizes(f'file_{kind}')
 
@@ -231,7 +254,7 @@ def test_only_another_renderer_gets_slack(version, right, code, checkout, monkey
     (checkout / consistency.EXCEPTIONS).write_text(json.dumps([
         record(icon='app_demo', rule='margin', size=16, value={'right': 6}, owner='D06 T02 §1')]))
     monkeypatch.setattr(consistency, 'owners', lambda *args: [])
-    monkeypatch.setattr(consistency, 'family', lambda icon, read: {('margin', 16): {'right': right if icon == 'app_demo' else 0, 'top': 0}})
+    monkeypatch.setattr(consistency, 'family', lambda icon, read, *_: {('margin', 16): {'right': right if icon == 'app_demo' else 0, 'top': 0}})
     monkeypatch.setattr(consistency.subprocess, 'run', told)
     assert consistency.main([], checkout) == code
     assert code == 0 or 'margin at 16 px: right ' in capsys.readouterr().out
@@ -271,7 +294,7 @@ def checkout(tmp_path):
         folder = tmp_path / ('icons/apps' if name.startswith('app_') else 'icons/src')
         folder.mkdir(parents=True)
         for suffix in ('', '.16', '.24'):
-            (folder / f"{name.removeprefix('app_')}{suffix}.svg").write_text(disc())
+            (folder / f"{name.removeprefix('app_')}{suffix}.svg").write_text(disc(fill='#1B74E2' if name == 'app_demo' else OTHER))     # two alike would be a fault
     (tmp_path / 'icons/status.json').write_text(json.dumps({'app_demo': {}, 'other': {}}))
     (tmp_path / consistency.EXCEPTIONS).write_text('[]')
     return tmp_path
@@ -285,7 +308,7 @@ def test_the_command(checkout, capsys):
     (checkout / 'icons/apps/demo.svg').write_text(disc(r=14))
     assert consistency.main([], checkout) == 1
     assert 'consistency: app_demo: size: fill 0.7' in capsys.readouterr().out
-    (checkout / 'icons/src/other.svg').write_text(disc(r=13))
+    (checkout / 'icons/src/other.svg').write_text(disc(r=13, fill=OTHER))
     assert consistency.main(['--table'], checkout) == 0
     assert '| size | 2 | other, 0.65' in (out := capsys.readouterr().out) and out.rstrip().endswith('| none |')
 

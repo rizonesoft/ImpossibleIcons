@@ -3,9 +3,9 @@
 <path d="M12 3H30L39 12V42a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z" fill="url(#file_icon-16-page)"/>
 <path d="M13.5 4.5H29.4L37.5 12.6V40.5a3 3 0 0 1-3 3H13.5a3 3 0 0 1-3-3V7.5a3 3 0 0 1 3-3Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="3" stroke-linejoin="round"/>
 <path d="M30 3V12H39Z" fill="palette:neutral.364"/>
-<rect x="12" y="15" width="15" height="15" fill="palette:accent.purple.dark"/>
-<rect x="18" y="18" width="3" height="9" fill="palette:paper.white"/>
-<rect x="15" y="21" width="9" height="3" fill="palette:paper.white"/>
-<rect x="30" y="24" width="6" height="6" fill="palette:accent.purple.dark"/>
-<rect x="21" y="33" width="6" height="6" fill="palette:accent.purple.dark"/>
+<rect x="12" y="12" width="6" height="6" fill="palette:accent.orange"/>
+<rect x="21" y="12" width="6" height="6" fill="palette:accent.green.mid"/>
+<rect x="30" y="12" width="6" height="6" fill="palette:accent.purple.dark"/>
+<rect x="9" y="21" width="30" height="21" fill="palette:blue.600"/>
+<path d="M12 24L15 24L15 27L12 27ZM18 24L24 24L24 27L18 27ZM27 24L36 24L36 27L27 27ZM12 27L15 27L15 30L12 30ZM18 27L21 27L21 30L18 30ZM27 27L30 27L30 30L27 30ZM33 27L36 27L36 30L33 30ZM12 30L15 30L15 33L12 33ZM18 30L21 30L21 33L18 33ZM27 30L30 30L30 33L27 33ZM33 30L36 30L36 33L33 33ZM12 33L15 33L15 36L12 36ZM18 33L21 33L21 36L18 36ZM27 33L30 33L30 36L27 36ZM33 33L36 33L36 36L33 36ZM12 36L15 36L15 39L12 39ZM18 36L24 36L24 39L18 39ZM27 36L36 36L36 39L27 39Z" fill="palette:paper.white"/>
 </svg>

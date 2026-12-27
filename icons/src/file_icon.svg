@@ -1,14 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
-<defs><linearGradient id="file_icon-page" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:paper.white"/><stop offset="1" stop-color="palette:neutral.124"/></linearGradient><linearGradient id="file_icon-fold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.220"/><stop offset="1" stop-color="palette:neutral.388"/></linearGradient><linearGradient id="file_icon-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:accent.purple.light"/><stop offset="1" stop-color="palette:accent.purple.dark"/></linearGradient></defs>
+<defs><linearGradient id="file_icon-page" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:paper.white"/><stop offset="1" stop-color="palette:neutral.124"/></linearGradient><linearGradient id="file_icon-fold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:neutral.220"/><stop offset="1" stop-color="palette:neutral.388"/></linearGradient></defs>
 <path d="M12.5 4H31L38 11V41.5a2.5 2.5 0 0 1-2.5 2.5H12.5a2.5 2.5 0 0 1-2.5-2.5V6.5a2.5 2.5 0 0 1 2.5-2.5Z" fill="palette:logo.shadow" fill-opacity=".2" transform="translate(0 1.2)"/>
 <path d="M12.5 4H31L38 11V41.5a2.5 2.5 0 0 1-2.5 2.5H12.5a2.5 2.5 0 0 1-2.5-2.5V6.5a2.5 2.5 0 0 1 2.5-2.5Z" fill="url(#file_icon-page)"/>
 <path d="M12.5 4H31L38 11V41.5a2.5 2.5 0 0 1-2.5 2.5H12.5a2.5 2.5 0 0 1-2.5-2.5V6.5a2.5 2.5 0 0 1 2.5-2.5Z" fill="none" stroke="palette:blue.950" stroke-opacity=".28" stroke-width=".8"/>
 <path d="M12.5 4.6H30.5" stroke="palette:paper.white" stroke-opacity=".7" stroke-linecap="round"/>
 <path d="M31 4V9.5a1.5 1.5 0 0 0 1.5 1.5H38Z" fill="url(#file_icon-fold)"/>
-<rect x="13" y="18" width="13" height="13" rx="3" fill="url(#file_icon-a)"/>
-<path d="M19.50 19.50L20.85 22.64L24.26 22.95L21.69 25.21L22.44 28.55L19.50 26.80L16.56 28.55L17.31 25.21L14.74 22.95L18.15 22.64Z" fill="palette:paper.white"/>
-<rect x="28" y="23" width="8" height="8" rx="2" fill="url(#file_icon-a)"/>
-<path d="M32.00 24.00L32.81 25.88L34.85 26.07L33.31 27.43L33.76 29.43L32.00 28.38L30.24 29.43L30.69 27.43L29.15 26.07L31.19 25.88Z" fill="palette:paper.white"/>
-<rect x="21" y="33" width="5" height="5" rx="1.2" fill="url(#file_icon-a)"/>
-<path d="M23.50 33.60L24.01 34.79L25.31 34.91L24.33 35.77L24.62 37.04L23.50 36.37L22.38 37.04L22.67 35.77L21.69 34.91L22.99 34.79Z" fill="palette:paper.white"/>
+<rect x="11.5" y="15.5" width="7" height="7" fill="palette:accent.orange" rx="1.7"/>
+<rect x="20.5" y="15.5" width="7" height="7" fill="palette:accent.green.mid" rx="1.7"/>
+<rect x="29.5" y="15.5" width="7" height="7" fill="palette:accent.purple.dark" rx="1.7"/>
+<path d="M15 16.55L15.68 18.22L17.47 18.35L16.09 19.51L16.53 21.25L15 20.3L13.47 21.25L13.91 19.51L12.53 18.35L14.32 18.22Z" fill="palette:paper.white"/>
+<circle cx="24" cy="19" r="2" fill="palette:paper.white"/>
+<path d="M31.4 16.9L35.1 19L31.4 21.1Z" fill="palette:paper.white"/>
+<rect x="11.5" y="25.5" width="25" height="14" fill="palette:blue.600" rx="2.4"/>
+<rect x="15" y="28.7" width="2.4" height="7.6" fill="palette:paper.white"/>
+<path d="M26 30.6A3 3 0 0 0 20.9 31.5V33.5A3 3 0 0 0 26 34.4" fill="none" stroke="palette:paper.white" stroke-width="2.4"/>
+<rect x="28.2" y="29.9" width="5.4" height="5.2" rx="2.4" fill="none" stroke="palette:paper.white" stroke-width="2.4"/>
 </svg>

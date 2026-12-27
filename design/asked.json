@@ -66,6 +66,7 @@
     "file_calendar",
     "file_certificate",
     "file_code",
+    "file_csv",
     "file_cursor",
     "file_data",
     "file_database",

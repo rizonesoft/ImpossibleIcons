@@ -1,11 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
-<defs><linearGradient id="file_icon-24-page" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:paper.white"/><stop offset="1" stop-color="palette:neutral.124"/></linearGradient><linearGradient id="file_icon-24-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:accent.purple.light"/><stop offset="1" stop-color="palette:accent.purple.dark"/></linearGradient></defs>
+<defs><linearGradient id="file_icon-24-page" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:paper.white"/><stop offset="1" stop-color="palette:neutral.124"/></linearGradient></defs>
 <path d="M10 2H32L40 10V44a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" fill="url(#file_icon-24-page)"/>
 <path d="M11 3H31.6L39 10.4V43a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" fill="none" stroke="palette:blue.950" stroke-opacity=".3" stroke-width="2" stroke-linejoin="round"/>
 <path d="M32 2V10H40Z" fill="palette:neutral.364"/>
-<rect x="12" y="18" width="14" height="14" rx="2" fill="url(#file_icon-24-a)"/>
-<path d="M19.00 19.60L20.46 22.99L24.14 23.33L21.36 25.77L22.17 29.37L19.00 27.48L15.83 29.37L16.64 25.77L13.86 23.33L17.54 22.99Z" fill="palette:paper.white"/>
-<rect x="28" y="24" width="8" height="8" rx="1" fill="url(#file_icon-24-a)"/>
-<path d="M32.00 24.80L32.87 26.81L35.04 27.01L33.40 28.45L33.88 30.59L32.00 29.47L30.12 30.59L30.60 28.45L28.96 27.01L31.13 26.81Z" fill="palette:paper.white"/>
-<rect x="22" y="34" width="4" height="4" fill="url(#file_icon-24-a)"/>
+<rect x="10" y="16" width="8" height="8" fill="palette:accent.orange"/>
+<rect x="12" y="18" width="4" height="4" fill="palette:paper.white"/>
+<rect x="20" y="16" width="8" height="8" fill="palette:accent.green.mid"/>
+<rect x="22" y="18" width="4" height="4" fill="palette:paper.white"/>
+<rect x="30" y="16" width="8" height="8" fill="palette:accent.purple.dark"/>
+<rect x="32" y="18" width="4" height="4" fill="palette:paper.white"/>
+<rect x="8" y="26" width="32" height="16" fill="palette:blue.600"/>
+<path d="M10 28L14 28L14 30L10 30ZM18 28L26 28L26 30L18 30ZM30 28L36 28L36 30L30 30ZM10 30L14 30L14 32L10 32ZM16 30L20 30L20 32L16 32ZM28 30L32 30L32 32L28 32ZM34 30L38 30L38 32L34 32ZM10 32L14 32L14 34L10 34ZM16 32L20 32L20 34L16 34ZM28 32L32 32L32 34L28 34ZM34 32L38 32L38 34L34 34ZM10 34L14 34L14 36L10 36ZM16 34L20 34L20 36L16 36ZM28 34L32 34L32 36L28 36ZM34 34L38 34L38 36L34 36ZM10 36L14 36L14 38L10 38ZM16 36L20 36L20 38L16 38ZM28 36L32 36L32 38L28 38ZM34 36L38 36L38 38L34 38ZM10 38L14 38L14 40L10 40ZM18 38L26 38L26 40L18 40ZM30 38L36 38L36 40L30 40Z" fill="palette:paper.white"/>
 </svg>

@@ -26,7 +26,7 @@ function show(keep) {
 /* The file for an icon at this size on this screen: the first rule that holds, asked of the browser with the rules that the page was sent with (fits() in tools/website.py). */
 const fits = JSON.parse(grid.dataset.fits), fit = (size, set) => fits[set][size].find(([media]) => matchMedia(media).matches)[1];
 /* A system with a theme of few colours starts on the ground for high contrast. The address then always names the ground, because another visitor starts on another one. */
-const few = matchMedia('(forced-colors: active)').matches, start = few ? matchMedia('(prefers-color-scheme: dark)').matches ? 'black' : 'white' : 'page';
+const few = matchMedia('(forced-colors: active)'), night = matchMedia('(prefers-color-scheme: dark)'), start = () => few.matches ? night.matches ? 'black' : 'white' : 'page';
 const chosen = () => document.querySelector('[name=ground]:checked').value;
 let shownAs = [fit(sizes[$('size').defaultValue], 'colour'), ''].join();     // the page is sent with the right files for this
 function size() {
@@ -59,7 +59,7 @@ function writeAddress() {
   if ($('q').value.trim()) p.set('q', $('q').value.trim());
   if (category) p.set('in', category);
   if ($('size').value !== $('size').defaultValue) p.set('size', sizes[$('size').value]);
-  if (g !== 'page' || few) p.set('on', g);
+  if (g !== 'page' || few.matches) p.set('on', g);
   history.replaceState(history.state, '', (p.size ? '?' + p : location.pathname) + (open ? '#' + open : ''));
 }
 addEventListener('pagehide', () => { if (later) writeAddress(); });
@@ -67,7 +67,7 @@ const pick = name => { category = name; document.querySelectorAll('.chips button
 $('q').addEventListener('input', () => show());
 $('size').addEventListener('input', () => { size(); keepAddress(); });
 // An arrow key chooses the next ground, and Safari leaves that one where it is, below the edge of a small screen.
-document.querySelector('.ground').addEventListener('change', e => { ground(); size(); keepAddress(); e.target.closest('label').scrollIntoView({block: 'nearest'}); });
+document.querySelector('.ground').addEventListener('change', e => { own = false; ground(); size(); keepAddress(); e.target.closest('label').scrollIntoView({block: 'nearest'}); });
 document.querySelector('.chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { pick(b.dataset.in); show(); } });
 $('clear').addEventListener('click', () => { $('q').value = ''; pick(''); show(); $('q').focus(); });
 addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $('q').focus(); } });
@@ -133,6 +133,8 @@ const view = new URLSearchParams(location.search);
 $('q').value = view.get('q') ?? '';
 if (document.querySelector(`.chips [data-in="${CSS.escape(view.get('in') ?? '')}"]`)) pick(view.get('in') ?? '');
 if (sizes.includes(+view.get('size'))) $('size').value = sizes.indexOf(+view.get('size'));
-const grounds = [...document.querySelectorAll('[name=ground]')], on = grounds.find(r => r.value === view.get('on')) ?? grounds.find(r => r.value === start); on.checked = true;
+const grounds = [...document.querySelectorAll('[name=ground]')], named = grounds.find(r => r.value === view.get('on')), system = () => { grounds.find(r => r.value === start()).checked = true; };
+let own = !named; named ? named.checked = true : system();     // the ground is the system's own until the address or the visitor names one
+for (const theme of [few, night]) theme.addEventListener('change', () => { if (own) { system(); ground(); size(); } keepAddress(); });
 ground(); watch(); size(); show(true);
-const first = location.hash.slice(1); if (few) keepAddress(); if (first) openIcon(first);
+const first = location.hash.slice(1); if (few.matches) keepAddress(); if (first) openIcon(first);

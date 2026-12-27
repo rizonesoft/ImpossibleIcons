@@ -14,7 +14,7 @@
 
 27 December 2026 inspection (D01 T01 §8). The phone storage, the projects and the archives have other signs, because an outside reader missed them at true 16 px: a memory card beside the phone, a briefcase and a zipper. I inspected each at all ten sizes on #F3F3F3 and #202020, the small ones enlarged too.
 
-Measurement SHA-256 `ef85416ff36377ccf78c88b94a5b47c64c3733d647dae3fc739273050cc6d01e`
+Measurement SHA-256 `716896acd8c731e11ba7b6cf930a77fa8812a8524cb91a97460445baffabac4b`
 
 - device_battery | 16 px | light pass | dark pass | dark green charge in a dark cell
 - device_battery | 20 px | light pass | dark pass | charge in light green, pole at the right
@@ -186,6 +186,16 @@ Measurement SHA-256 `ef85416ff36377ccf78c88b94a5b47c64c3733d647dae3fc739273050cc
 - file_certificate | 96 px | light pass | dark pass | gold rim apart from the fill
 - file_certificate | 128 px | light pass | dark pass | check with round ends, ribbon light at the top
 - file_certificate | 256 px | light pass | dark pass | fourteen even points, the split of the ribbon is clean
+- file_csv | 16 px | light pass | dark pass | table of two rows, comma of four pixels with a tail
+- file_csv | 20 px | light pass | dark pass | comma apart from the table, tail bends
+- file_csv | 24 px | light pass | dark pass | rim of paper around the comma
+- file_csv | 32 px | light pass | dark pass | comma soft at its rim, still round
+- file_csv | 48 px | light pass | dark pass | three rows of cells, comma whole
+- file_csv | 64 px | light pass | dark pass | cells of one size
+- file_csv | 72 px | light pass | dark pass | comma bends evenly
+- file_csv | 96 px | light pass | dark pass | rim of one width
+- file_csv | 128 px | light pass | dark pass | table lighter at the top
+- file_csv | 256 px | light pass | dark pass | smooth curve down to the round end
 - file_cursor | 16 px | light pass | dark pass | arrow with a short tail to the right
 - file_cursor | 20 px | light pass | dark pass | arrow and tail apart, slant in single steps
 - file_cursor | 24 px | light pass | dark pass | straight left side, the notch is visible
@@ -226,16 +236,16 @@ Measurement SHA-256 `ef85416ff36377ccf78c88b94a5b47c64c3733d647dae3fc739273050cc
 - file_ebook | 96 px | light pass | dark pass | spine of even width
 - file_ebook | 128 px | light pass | dark pass | lines with round ends
 - file_ebook | 256 px | light pass | dark pass | smooth curves on top and foot
-- file_icon | 16 px | light pass | dark pass | large tile with a white plus, two small tiles
-- file_icon | 20 px | light pass | dark pass | white star soft, small tiles apart
-- file_icon | 24 px | light pass | dark pass | star in the large tile, pale spot in the next
-- file_icon | 32 px | light pass | dark pass | stars in two tiles, the third is a dot
-- file_icon | 48 px | light pass | dark pass | three stars, the last one small
-- file_icon | 64 px | light pass | dark pass | all three stars have five points
-- file_icon | 72 px | light pass | dark pass | tiles well apart
-- file_icon | 96 px | light pass | dark pass | star centred in each tile
-- file_icon | 128 px | light pass | dark pass | corners round in proportion
-- file_icon | 256 px | light pass | dark pass | fifteen clean points
+- file_icon | 16 px | light pass | dark pass | ICO in five pixels of height, three plain tiles
+- file_icon | 20 px | light pass | dark pass | ICO six high, a white pixel in each tile
+- file_icon | 24 px | light pass | dark pass | letters two pixels wide, tiles with white squares
+- file_icon | 32 px | light pass | dark pass | letters soft at the edge, still read
+- file_icon | 48 px | light pass | dark pass | letters and tiles clear
+- file_icon | 64 px | light pass | dark pass | star, ring and arrow readable
+- file_icon | 72 px | light pass | dark pass | band and tiles of one width
+- file_icon | 96 px | light pass | dark pass | letters even in weight
+- file_icon | 128 px | light pass | dark pass | round ends of the C clean
+- file_icon | 256 px | light pass | dark pass | smooth corners of band and tiles
 - file_key | 16 px | light pass | dark pass | square bow with a hole, two teeth
 - file_key | 20 px | light pass | dark pass | round bow, hole open, two teeth
 - file_key | 24 px | light pass | dark pass | bow ring two pixels, teeth apart

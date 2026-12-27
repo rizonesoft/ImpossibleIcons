@@ -375,6 +375,11 @@ async function grounds({browser, engine, address, say}) {
       }
       await one.emulateMedia({forcedColors: 'active', colorScheme});
       await one.goto(address + '/#folder_music', {waitUntil: 'load'}); await is('an address of an icon', `${own} ${own} #folder_music`);
+      // A theme that changes while the page is open takes the ground with it, and leaves the one that the visitor chose.
+      await one.emulateMedia({forcedColors: 'none', colorScheme}); await one.goto(address, {waitUntil: 'load'}); await one.emulateMedia({forcedColors: 'active', colorScheme});
+      await is('the theme that comes while the page is open', `${own} ${own} `); await check('the theme that comes while the page is open', 64, own);
+      await one.emulateMedia({forcedColors: 'none', colorScheme}); await is('the theme that goes', 'page  '); await check('the theme that goes', 64, '');
+      await one.click(`.ground label:has([value=${other_}])`); await one.emulateMedia({forcedColors: 'active', colorScheme}); await is('the theme after a choice', `${other_} ${other_} `);
     }
     await one.emulateMedia({forcedColors: 'none', colorScheme: 'dark'}); await one.goto(address, {waitUntil: 'load'});
     if (await one.evaluate(() => document.querySelector('[name=ground]:checked').value + location.search) !== 'page') tell('an ordinary dark theme does not start on the page');

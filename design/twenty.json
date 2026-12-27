@@ -291,6 +291,12 @@
   "source": "6d328407518eeaacbb0d02bb26a9b9955c50fb5acc81ad78398dd0492872bb52",
   "drawing": "fa30145e797a33b4f350b823504006c20c221ad36ab4a1824381ac9b4cbfdf96"
  },
+ "file_csv": {
+  "from": "hand",
+  "source": "0c33e6c1b2bcec0c01f3e57c0bc225873e2093815750365a7de9359832bbbfe3",
+  "drawing": "545e1e8fc2fd2296836f7d0737ee049e7967c473ec1d30123a49cf17ee56ba50",
+  "why": "the comma keeps a pixel of its own beside the table"
+ },
  "file_cursor": {
   "from": "24",
   "source": "2079011c546e039a14d2a77b5072dfc249dda602859ea8c5262ebb4c3f83c51d",
@@ -343,9 +349,10 @@
   "drawing": "16788c935723a1b4e7ff7e899adcc33b532f6b329ebc64807d6a957120768663"
  },
  "file_icon": {
-  "from": "24",
-  "source": "edec26471a920cf42b2f788e049e9aa56edbd457347c585e3f765cdc2ccc22a4",
-  "drawing": "100a7fc79add076a9afdb2c3b22ca095c8dd09bffd382b1d1f6160a3abc0939f"
+  "from": "hand",
+  "source": "b5e8ae77f8351c169a442523061fafc9bef28fe07dab7798fd1d1042b1cff46a",
+  "drawing": "cdc092f851b43f9f8d7c85ec2812285f93bcbfc104a4b2e81150071b754d6655",
+  "why": "three letters side by side fill 12 of 14 pixels, and the edges of the drawing for 24 do not fall on those"
  },
  "file_image": {
   "from": "24",

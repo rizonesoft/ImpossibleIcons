@@ -2409,6 +2409,35 @@
     },
     {
       "kind": "icon",
+      "name": "file_csv",
+      "requested_by": [],
+      "sha256": "c61a6fd0f50ac7057bf67eeddfe39429582012f87267abc2a285a20d41a04d93",
+      "sizes": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        72,
+        96,
+        128,
+        256
+      ],
+      "source": "icons/src/file_csv.svg",
+      "status": "hand-authored",
+      "variants": {
+        "16": {
+          "sha256": "8cd5b7d0a5e2b4fad7e141f59bfc23109d3a69998ef1f82f2ff1f85bd33230e0",
+          "source": "icons/src/file_csv.16.svg"
+        },
+        "24": {
+          "sha256": "0c33e6c1b2bcec0c01f3e57c0bc225873e2093815750365a7de9359832bbbfe3",
+          "source": "icons/src/file_csv.24.svg"
+        }
+      }
+    },
+    {
+      "kind": "icon",
       "name": "file_cursor",
       "requested_by": [],
       "sha256": "2d3c6c4372fd0c85601b336d95dcd5e47aedeb8d248e36e83508f2575230588e",
@@ -2701,7 +2730,7 @@
       "kind": "icon",
       "name": "file_icon",
       "requested_by": [],
-      "sha256": "d11860528a9db2245059b6b95da1f7022944213bffcf4e0cfa2f9fa1f48a5760",
+      "sha256": "995f9bafb0780d77f62b042e2db3e859c4ff1bb0512d8d0db527d8679cb6d3d2",
       "sizes": [
         16,
         24,
@@ -2717,11 +2746,11 @@
       "status": "hand-authored",
       "variants": {
         "16": {
-          "sha256": "bdc1d78539479a87db1543d73ac5fd4a6f9cc8b20caa1c70c37eb8fa04964239",
+          "sha256": "ba53e7b06bec5c10cbfa21d09bfdc70d396d060c0c241ea7094914d4b78068c2",
           "source": "icons/src/file_icon.16.svg"
         },
         "24": {
-          "sha256": "edec26471a920cf42b2f788e049e9aa56edbd457347c585e3f765cdc2ccc22a4",
+          "sha256": "b5e8ae77f8351c169a442523061fafc9bef28fe07dab7798fd1d1042b1cff46a",
           "source": "icons/src/file_icon.24.svg"
         }
       }

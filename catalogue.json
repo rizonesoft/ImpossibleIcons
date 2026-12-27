@@ -548,6 +548,17 @@
     "script"
    ]
   },
+  "file_csv": {
+   "title": "CSV File",
+   "category": "files",
+   "words": [
+    "csv",
+    "comma",
+    "separated",
+    "tsv",
+    "table"
+   ]
+  },
   "file_cursor": {
    "title": "Cursor File",
    "category": "files",
@@ -563,7 +574,6 @@
    "title": "Data File",
    "category": "files",
    "words": [
-    "csv",
     "json",
     "xml",
     "yaml",

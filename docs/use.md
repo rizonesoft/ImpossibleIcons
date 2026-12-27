@@ -68,7 +68,7 @@ The notes of version 1.0.0 name a shorter command, `sha256sum -c SHA256SUMS`. It
 
 ## Which file do I take for high contrast?
 
-Windows and other systems have themes with a black or a white ground and few colours. For those, 127 icons have a version of their own, for system, tools, settings, access, files, folders and devices. A program keeps the icon people know it by.
+Windows and other systems have themes with a black or a white ground and few colours. For those, 128 icons have a version of their own, for system, tools, settings, access, files, folders and devices. A program keeps the icon people know it by.
 
 | On the screen | Take |
 | --- | --- |

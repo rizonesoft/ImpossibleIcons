@@ -215,6 +215,20 @@ def family(icon, read, image=image):
     return measure(read(f'{name}.svg'), drawn(name, read), image)
 
 
+def remembered(icon, seen, image=image):
+    """image() that writes down in seen which icon shows which pixels."""
+    def look(svg, size):
+        picture = image(svg, size)
+        seen.setdefault((size, picture.tobytes()), []).append(icon)
+        return picture
+    return look
+
+
+def twins(seen):
+    """Icons that show the very same picture at one size: nobody can tell them apart there."""
+    return [f'consistency: {second}: the drawing at {size} px is that of {first}' for (size, _), (first, *others) in seen.items() for second in others]
+
+
 def source(icon, root=ROOT):
     folder = root / ('icons/apps' if icon.startswith('app_') else 'icons/src')
     return lambda name: (folder / name).read_text(encoding='utf-8')
@@ -284,12 +298,13 @@ def main(argv=None, root=ROOT):
         if gone := inventory(icons, names):
             print(*gone, sep='\n')
             return 1
-        measured = {icon: family(icon, source(icon, root)) for icon in sorted(icons)}
+        seen = {}     # who shows these pixels at this size
+        measured = {icon: family(icon, source(icon, root), remembered(icon, seen)) for icon in sorted(icons)}
         if args.table:
             print(*table(measured), sep='\n')
             return 0
         accepted = load(root)
-        found = [*strays(icons, accepted), *owners(root, accepted)]
+        found = [*strays(icons, accepted), *owners(root, accepted), *twins(seen)]
         same = exact()
         found += [line for icon, values in measured.items() for line in problems(icon, values, accepted, same)]
     except (OSError, ValueError) as error:
