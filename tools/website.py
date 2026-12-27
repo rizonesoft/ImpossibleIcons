@@ -49,7 +49,7 @@ def coloured(drawing, name, lookup, tokens):
 
 def address(name, pixels, ground=""):
     """The file that shows an icon in this many pixels: the PNG with just those, else the drawing for that size. ground is
-    black or white for high contrast. file() in site/icons.js is the same rule for the page that is open."""
+    black or white for high contrast."""
     exact = next((size for size in (contrast.SIZES if ground else SIZES) if abs(size - pixels) < NEAR), None)
     if ground:
         return f"/contrast/{ground}/{exact}/{name}.png" if exact else f"/contrast/{ground}/svg/{name}{'.16' if pixels <= 20 else ''}.svg"
@@ -59,14 +59,22 @@ def address(name, pixels, ground=""):
 NEAR = .05     # of a pixel: 60 pixels at a zoom of 106.67 percent are 64
 
 
+def fits(size, ground=""):
+    """For an icon shown at this size: which file on which screen, as rules of CSS, the first that holds. The pages are sent with
+    them, and site/icons.js asks the browser with the very same ones, so both choose alike on every screen. * stands for the name."""
+    at = lambda pixels: f"{pixels / size:.4f}dppx"
+    exact = [(f"(min-resolution:{at(s - NEAR)}) and (max-resolution:{at(s + NEAR)})", address("*", s, ground)) for s in (contrast.SIZES if ground else SIZES)]
+    small = [(f"(max-resolution:{at(most)})", address("*", most - .5, ground)) for most in ((20,) if ground else (16, 20, 24))]
+    return [*exact, *small, ("all", address("*", 1000, ground))]
+
+
 def picture(name, size, more="", ground=""):
-    """An icon at one size, with the file that address() names for each kind of screen: the PNG with just its pixels, else the
+    """An icon at one size, with the file that fits() names for each kind of screen: the PNG with just its pixels, else the
     drawing. One srcset with all of them would leave the choice to the browser, and Chromium takes a larger one that it already
     has and scales it down."""
-    source = lambda media, file: f'<source media="{media}" srcset="{file}">'
-    exact = [source(f"(min-resolution:{(s - NEAR) / size:.4f}dppx) and (max-resolution:{(s + NEAR) / size:.4f}dppx)", address(name, s, ground)) for s in (contrast.SIZES if ground else SIZES)]
-    small = [source(f"(max-resolution:{most / size:.4f}dppx)", address(name, most - .5, ground)) for most in ((20,) if ground else (16, 20, 24))]
-    return f'<picture>{"".join(exact + small)}<img src="{address(name, 1000, ground)}" width="{size}" height="{size}" alt=""{more}></picture>'
+    *others, (_, last) = [(media, file.replace("*", name)) for media, file in fits(size, ground)]
+    sources = "".join(f'<source media="{media}" srcset="{file}">' for media, file in others)
+    return f'<picture>{sources}<img src="{last}" width="{size}" height="{size}" alt=""{more}></picture>'
 
 
 def clear(name, title, files, size):
@@ -158,7 +166,8 @@ def build(site):
                   zip=f'{len(site.files["download/impossible-icons.zip"]) / 1e6:.0f}', svg=f'{len(site.files["download/impossible-icons-svg.zip"]) / 1e6:.1f}', ico=f'{len(site.files["download/impossible-icons-ico.zip"]) / 1e6:.1f}',
                   clear=len(clearer), contrast=f'{len(site.files["download/impossible-icons-contrast.zip"]) / 1e6:.1f}',
                   release=f'<p id="release">To name a version that never changes, take <a href="{escape(now["address"])}">version {escape(now["version"])}</a> of <time>{escape(now["date"])}</time>, with <a href="/docs/use/#is-what-i-downloaded-whole">checksums</a>, or one of <a href="{escape(now["address"].rpartition("/tag/")[0])}">all releases</a>.</p>' if now else "")
-    text = (root / "site/index.html").read_text().replace('id="grid"', f'id="grid" data-sizes="{json.dumps(SIZES)}"')
+    rules = {"colour": {s: fits(s) for s in SIZES}, "contrast": {s: fits(s, "GROUND") for s in SIZES}}
+    text = (root / "site/index.html").read_text().replace('id="grid"', f'id="grid" data-sizes="{json.dumps(SIZES)}" data-fits="{escape(json.dumps(rules, separators=(",", ":")))}"')
     for name, value in values.items():
         text = text.replace("{{" + name + "}}", str(value))
     if "{{" in text:

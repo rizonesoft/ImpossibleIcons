@@ -253,6 +253,20 @@ async function screens({browser, engine, address, say}) {
     }
     await other.close();
   }
+  // Just beside a whole number, where two ways to count would part: the page as it is sent and the slider show the same files.
+  for (const ratio of [1.00103, .99897]) {
+    const other = await browser.newContext({viewport: {width: 1280, height: 900}, deviceScaleFactor: ratio}), one = await other.newPage();
+    const files = async on => Object.fromEntries(await one.evaluate(async on => { const all = [...document.querySelectorAll(on ? `.clear [data-ground=${on}] img` : '.true:not([data-ground]) img')]; await Promise.all(all.map(i => i.decode().catch(() => {}))); return all.map(i => [i.width, new URL(i.currentSrc).pathname]); }, on));
+    await one.goto(address + '/icons/settings/', {waitUntil: 'load'});
+    const sent = {page: await files(''), black: await files('black')};
+    await one.goto(address, {waitUntil: 'load'});
+    for (const [on, wanted] of Object.entries(sent)) for (const [size, file] of Object.entries(wanted).filter(([size]) => ['24', '48', '80'].includes(size))) {
+      await one.evaluate(([size, on]) => { const s = document.getElementById('size'); s.value = JSON.parse(document.getElementById('grid').dataset.sizes).indexOf(+size); s.dispatchEvent(new Event('input')); document.querySelector(`.ground [value=${on}]`).click(); }, [size, on]);
+      await one.waitForFunction(file => new URL(document.querySelector('#grid [data-name=settings] img').currentSrc).pathname === file, file, {timeout: 6000}).catch(() => {}); const got = await shown(one, 'settings');     // Firefox names the old picture until the new one is there
+      if (got !== file) say(`${engine}: at ${ratio} pixels for one the list shows ${got} for ${size} on ${on}, and the page of the icon ${file}`, other);
+    }
+    await other.close();
+  }
   await grounds({browser, engine, address, say});
   // An address that names a size, on a sharp screen, and a window that is moved to another one.
   const other = await browser.newContext({viewport: {width: 1280, height: 900}, deviceScaleFactor: 1.25}), one = await other.newPage();
@@ -269,7 +283,7 @@ async function screens({browser, engine, address, say}) {
   await two.addInitScript(() => {
     const real = matchMedia.bind(window); let ratio = 1;
     Object.defineProperty(window, 'devicePixelRatio', {get: () => ratio});
-    window.matchMedia = query => { if (!query.includes('dppx')) return real(query); const heard = new EventTarget(); window.moved = to => { ratio = to; heard.dispatchEvent(new Event('change')); }; return heard; };
+    window.matchMedia = query => { if (!query.includes('dppx')) return real(query); const ends = [...query.matchAll(/(min|max)-resolution:([\d.]+)dppx/g)]; if (ends.length) return {matches: ends.every(([, end, at]) => end === 'min' ? ratio >= at : ratio <= at)}; const heard = new EventTarget(); window.moved = to => { ratio = to; heard.dispatchEvent(new Event('change')); }; return heard; };
   });
   await two.goto(address + '/?size=48', {waitUntil: 'load'});
   for (const [to, file] of [[1.25, 60], [1.5, 72], [1, 48]]) if (!await two.evaluate(([to, file]) => { moved(to); return document.querySelector('#grid img').src.includes(`/png/${file}/`); }, [to, file])) say(`${engine}: a screen with ${to} pixels for one does not get the file for ${file} when the window keeps its size`, third);

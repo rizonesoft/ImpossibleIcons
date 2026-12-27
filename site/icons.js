@@ -23,26 +23,19 @@ function show(keep) {
   $('none').hidden = !!found.length; grid.hidden = !found.length;
   if (!keep) keepAddress();
 }
-/* The file for an icon in this many pixels: the PNG with just those, else the drawing for that size. address() in tools/website.py is the same rule for a page as it is sent. */
-const CONTRAST = [16, 24, 32, 48];
-function file(cell, pixels, on) {
-  const name = cell.dataset.name, exact = all => all.find(n => Math.abs(n - pixels) < .05);
-  if ((on === 'black' || on === 'white') && 'contrast' in cell.dataset)     // a program keeps its own icon there
-    return exact(CONTRAST) ? `/contrast/${on}/${exact(CONTRAST)}/${name}.png` : `/contrast/${on}/svg/${name}${pixels <= 20 ? '.16' : ''}.svg`;
-  const drawing = [16, 20, 24].find(n => pixels <= n);
-  return exact(sizes) ? `/png/${exact(sizes)}/${name}.png` : `/svg/${name}${drawing ? '.' + drawing : ''}.svg`;
-}
+/* The file for an icon at this size on this screen: the first rule that holds, asked of the browser with the rules that the page was sent with (fits() in tools/website.py). */
+const fits = JSON.parse(grid.dataset.fits), fit = (size, set) => fits[set][size].find(([media]) => matchMedia(media).matches)[1];
 const chosen = () => document.querySelector('[name=ground]:checked').value;
-let shownAs = [sizes[$('size').defaultValue] * devicePixelRatio, ''].join();     // the page is sent with the right files for this
+let shownAs = [fit(sizes[$('size').defaultValue], 'colour'), ''].join();     // the page is sent with the right files for this
 function size() {
   const s = sizes[$('size').value], on = chosen();
   grid.style.setProperty('--s', s + 'px'); $('px').textContent = s + ' px'; $('size').setAttribute('aria-valuetext', `${s} pixels`);
-  const now = [s * devicePixelRatio, on === 'black' || on === 'white' ? on : ''].join();
+  const colour = fit(s, 'colour'), clear = on === 'black' || on === 'white' ? fit(s, 'contrast').replace('GROUND', on) : '', now = [colour, clear].join();
   if (now === shownAs) return;     // an ordinary ground after another one changes no file
   shownAs = now;
   for (const c of cells) {
     const img = c.querySelector('img');
-    c.querySelectorAll('source').forEach(s => s.remove()); img.src = file(c, s * devicePixelRatio, on);
+    c.querySelectorAll('source').forEach(s => s.remove()); img.src = (clear && 'contrast' in c.dataset ? clear : colour).replace('*', c.dataset.name);     // a program keeps its own icon there
   }
 }
 /* Another zoom, or a window that goes to another screen, has other pixels. A zoom also changes the size of the window, a screen of the same size does not. */
