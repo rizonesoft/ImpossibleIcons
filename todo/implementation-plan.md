@@ -44,7 +44,7 @@ Sections: 5 | Checklist items: 29
 | Status | Reference   | Deliverable                                                             | Needs    | Items |
 | ------ | ----------- | ----------------------------------------------------------------------- | -------- | ----- |
 | [ ]    | D01 T01 §9  | Folder of your own                                                      | none     | 7     |
-| [ ]    | D01 T01 §10 | Icon theme for Linux, Mac files and a Windows pack                      | none     | 6     |
+| [x]    | D01 T01 §10 | Icon theme for Linux, Mac files and a Windows pack                      | none     | 6     |
 | [x]    | D01 T01 §14 | Large copies that go on where they stopped                              | none     | 4     |
 | [ ]    | D01 T01 §15 | Icons that people still mix up when they are small                      | none     | 9     |
 | [ ]    | D01 T01 §16 | A look before, and a way back without the download, in the Windows pack | operator | 3     |
@@ -57,6 +57,6 @@ Sections: 1 | Checklist items: 2
 | ------ | ----------- | ---------------------------------- | -------- | ----- |
 | [ ]    | D01 T01 §11 | Picture for shared links on GitHub | operator | 2     |
 
-Progress: 10/16 verified sections, 3 ready to run now.
+Progress: 11/16 verified sections, 2 ready to run now.
 
 Checklist: 100/120 items completed (includes Commit items).

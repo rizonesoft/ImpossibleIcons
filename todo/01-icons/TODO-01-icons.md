@@ -43,7 +43,7 @@ title: "TODO-01 -- Impossible Icons"
 | 7 | §7 | Files of every kind | §3 | [x] |
 | 8 | §8 | Devices and places people have | §3 | [x] |
 | 9 | §9 | Folder of your own | §8 | [ ] |
-| 10 | §10 | Icon theme for Linux, Mac files and a Windows pack | §4 | [ ] |
+| 10 | §10 | Icon theme for Linux, Mac files and a Windows pack | §4 | [x] |
 | 11 | §11 | Picture for shared links on GitHub | -- | [ ] |
 | 12 | §12 | App icons embedded by the SDK build | §1 | [x] |
 | 13 | §13 | Panel, copying and downloads that hold | §1 | [x] |
@@ -383,6 +383,9 @@ Who likes the icons should be able to use them on the whole computer, not one fi
 - [x] Commit: `packs: the icons on every system`
 
 **Test checkpoint:** `python3 -m unittest tests.test_packs` exits 0 and fails when the theme names a file that is not in it.
+
+> **Verified:** 2026-12-27 | §10 | 3496c1bbcfd5376051bcdd0c509d529833f68ac0
+> **Review:** `docs/reviews/d01-t01-s10.json`
 
 ## 11. Picture for shared links on GitHub
 
