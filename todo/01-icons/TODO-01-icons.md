@@ -491,7 +491,9 @@ The completion review of §1 (2026-12-25, gaps 5 and 6) held `tools/common/drift
 
 ## 15. Icons that people still mix up when they are small
 
-> **Started:** 2026-12-27T07:13Z
+> **Started:** 2026-12-27T08:57Z
+
+**Corrected 2026-12-27:** re-planned with `todo-graph.py replan`; the build first began at 2026-12-27T07:13Z; its review chain is kept as `docs/reviews/01-icons/D01-T01-s15-chain1.md`. The item for the icon file asked for a picture without letters, and no such picture passes its own test: after the twelve of §7 came tiles in four and in nine, a heart on a grid, an image with handles and a group of signs, and nine tiles, the best to look at, were named in none of 16 pictures at 16 and 20 px. The item now asks for the ending ICO on a band, as the PDF file has had it since 1.0.0, and the test stays as strict as it was.
 
 The completion review of §7 (2026-12-26, gaps 5 and 6) held the file icons against Material Icon Theme 5.41.0. An outside reader named 14 of 17 shared kinds of ours at 16 and at 20 px, and 11 of 17 of theirs. The icon file is the one that is still read as something else: twelve drawings of it were shown in fifteen pictures, and only one picture got the right answer, as the second guess. The others were a cartridge, a disk image, a program or a QR code. CSV and JSON wear the same page, so a folder of data shows them alike.
 
@@ -512,7 +514,7 @@ The completion review of §7 (2026-12-26, gaps 5 and 6) held the file icons agai
 4. Start on the ground that the system asks for. Done when: the pictures are those of that ground.
 5. Compare the finished drawings with those of others, commit, and tell Impossible OS which commit. Done when: the counts stand in the record and Impossible OS has answered.
 
-- [ ] Draw `icons/src/file_icon.svg`, its 24, its 20 and its 16 with another picture of an icon, without letters. Done when: an outside reader who sees it numbered among other kinds of file names an icon file, a collection of icons or a library of icons with the first or second guess in at least half of the pictures of two orders and two grounds, at 16, at 20 and at 24 px. Cheaper substitute: one picture.
+- [ ] Draw `icons/src/file_icon.svg`, its 24, its 20 and its 16 with another picture of an icon: three small icons over the ending ICO on a band, in the form of the PDF file. Done when: an outside reader who sees it numbered among other kinds of file names an icon file, a collection of icons or a library of icons with the first or second guess in at least half of the pictures of two orders and two grounds, at 16, at 20 and at 24 px. Cheaper substitute: one picture.
 - [ ] Draw `file_csv` in `icons/src/` with its 24, its 20 and its 16, and in `icons/contrast/drawings/` with its 16. Take `.csv` from the words of `file_data`, record the icon in `docs/icons.md`, `catalogue.json`, `icons/status.json`, `icons/polish/` and `docs/quality/later.md`, promote it, and build the PNG files, the ICO, the pack, the gallery, `README.md` and the website. Done when: `python3 tools/check.py` and `python3 tools/icon_quality.py later --check --release` exit 0, `python3 tools/icon_engine.py score file_csv` gives a distance above the limit to every icon, and each download of the website holds its files. Cheaper substitute: the table of the spreadsheet in another colour.
 - [ ] Let the search find it. Done when: the browser check finds `file_csv` first by `csv`, `.csv` and `report.csv`, and `file_data` by `.json`. Cheaper substitute: the title alone.
 - [ ] Hold CSV, JSON, the spreadsheet and the icon file together against those of Material Icon Theme 5.41.0 at true 16 and 20 px. Done when: the record has the counts of both, and an outside reader names ours more often with the first guess. Cheaper substitute: our own four alone.
