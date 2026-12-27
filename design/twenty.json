@@ -164,9 +164,9 @@
  },
  "device_phone_storage": {
   "from": "16",
-  "source": "18b3930820b3de4c57b48b1ff8124dd5012c421e4f2bd70b549fbadbd664a0f9",
-  "drawing": "eac18e48457b91292eaa50ff30636cd6ba098848c844e5cec02a122dc4b4a80c",
-  "why": "The three layers and their gaps do not fit evenly between the rows of 20 pixels when they come from 24."
+  "source": "d92ea796fbbea9cca6c16d5b34dde3d6372040f6d53d5eda371b62a2bc79d9d6",
+  "drawing": "bed5554c854c9adc68b7d61821d8deb2a8339427f8dce9c21cb49dd86fbfd5ba",
+  "why": "The gap between phone and card and the three contacts stay whole pixels when they come from 16."
  },
  "device_printer": {
   "from": "hand",
@@ -438,8 +438,8 @@
  },
  "folder_archives": {
   "from": "24",
-  "source": "98c442df8e4202f3b8018c24ece860ec2cf0e189198ae18ea6fa49ca527191b4",
-  "drawing": "6b0facf11ef0b767a16c8d9f6eb89693b82faf25117999d83399aa5e82ccb580"
+  "source": "5ad2814762c5de786cd66c00b5efacb5d9995ed80112409924564543fac964a9",
+  "drawing": "b45c36b8321d4b4f725e7cfc5c4e5959fa98693612579f25bd98f5122539d413"
  },
  "folder_closed": {
   "from": "24",
@@ -503,8 +503,8 @@
  },
  "folder_projects": {
   "from": "24",
-  "source": "60d90b256a9d7c569d1c169cbbe40399b730ca30135ad1c76a598c5120a6e762",
-  "drawing": "f659f1fd225e6c1cb434f4ea3842f8446b2fb4b2be0a1d026f5d25eb667edeb3"
+  "source": "de018ac179d1e5ed1d8449590d0d059f9508f2dffaa0be75655fe6f4b8ee1d6c",
+  "drawing": "ab6e7ffad8976a5dd9bddbb23822528ce5f9e357e6c7c2da96c85c667a686416"
  },
  "folder_screenshots": {
   "from": "24",

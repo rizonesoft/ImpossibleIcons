@@ -1,27 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
-<defs><linearGradient id="device_phone_storage-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:terminal.slate.top"/><stop offset="1" stop-color="palette:terminal.slate.bottom"/></linearGradient><linearGradient id="device_phone_storage-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.450"/><stop offset="1" stop-color="palette:blue.750"/></linearGradient><linearGradient id="device_phone_storage-c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:accent.yellow"/><stop offset="1" stop-color="palette:accent.gold"/></linearGradient></defs>
-<g transform="translate(0.234 0.729) scale(0.9902)">
-<path d="M12 3.5H26a4 4 0 0 1 4 4V39.5a4 4 0 0 1 -4 4H12a4 4 0 0 1 -4 -4V7.5a4 4 0 0 1 4 -4Z" fill="palette:logo.shadow" fill-opacity=".2" transform="translate(0 1.2)"/>
-<path d="M12 3.5H26a4 4 0 0 1 4 4V39.5a4 4 0 0 1 -4 4H12a4 4 0 0 1 -4 -4V7.5a4 4 0 0 1 4 -4Z" fill="url(#device_phone_storage-a)"/>
-<path d="M12 3.5H26a4 4 0 0 1 4 4V39.5a4 4 0 0 1 -4 4H12a4 4 0 0 1 -4 -4V7.5a4 4 0 0 1 4 -4Z" fill="none" stroke="palette:neutral.580" stroke-width="1" stroke-opacity=".7"/>
-<path d="M12 4.2H26" fill="none" stroke="palette:paper.white" stroke-width="1" stroke-opacity=".6" stroke-linecap="round"/>
-<path d="M12.4 5.5H25.6a2.4 2.4 0 0 1 2.4 2.4V39.1a2.4 2.4 0 0 1 -2.4 2.4H12.4a2.4 2.4 0 0 1 -2.4 -2.4V7.9a2.4 2.4 0 0 1 2.4 -2.4Z" fill="url(#device_phone_storage-b)"/>
-<path d="M10 24.1C16.3 14.5 21.7 22 28 18.1V35.5H10Z" fill="palette:blue.200" fill-opacity=".45"/>
-<rect x="16" y="7.2" width="6" height="1.7" rx="0.8" fill="palette:terminal.slate.top"/>
-<path d="M21.4 24.6H42.6a1.9 1.9 0 0 1 1.9 1.9V28.1a1.9 1.9 0 0 1 -1.9 1.9H21.4a1.9 1.9 0 0 1 -1.9 -1.9V26.5a1.9 1.9 0 0 1 1.9 -1.9Z" fill="palette:logo.shadow" fill-opacity=".2" transform="translate(0 1.2)"/>
-<path d="M21.4 24.6H42.6a1.9 1.9 0 0 1 1.9 1.9V28.1a1.9 1.9 0 0 1 -1.9 1.9H21.4a1.9 1.9 0 0 1 -1.9 -1.9V26.5a1.9 1.9 0 0 1 1.9 -1.9Z" fill="url(#device_phone_storage-c)"/>
-<path d="M21.4 24.6H42.6a1.9 1.9 0 0 1 1.9 1.9V28.1a1.9 1.9 0 0 1 -1.9 1.9H21.4a1.9 1.9 0 0 1 -1.9 -1.9V26.5a1.9 1.9 0 0 1 1.9 -1.9Z" fill="none" stroke="palette:blue.950" stroke-width="0.8" stroke-opacity=".28"/>
-<path d="M22 25.3H42" fill="none" stroke="palette:paper.white" stroke-width="1" stroke-opacity=".6" stroke-linecap="round"/>
-<circle cx="40.6" cy="27.400000000000002" r="1.1" fill="palette:accent.orange"/>
-<path d="M21.4 30.9H42.6a1.9 1.9 0 0 1 1.9 1.9V34.4a1.9 1.9 0 0 1 -1.9 1.9H21.4a1.9 1.9 0 0 1 -1.9 -1.9V32.8a1.9 1.9 0 0 1 1.9 -1.9Z" fill="palette:logo.shadow" fill-opacity=".2" transform="translate(0 1.2)"/>
-<path d="M21.4 30.9H42.6a1.9 1.9 0 0 1 1.9 1.9V34.4a1.9 1.9 0 0 1 -1.9 1.9H21.4a1.9 1.9 0 0 1 -1.9 -1.9V32.8a1.9 1.9 0 0 1 1.9 -1.9Z" fill="url(#device_phone_storage-c)"/>
-<path d="M21.4 30.9H42.6a1.9 1.9 0 0 1 1.9 1.9V34.4a1.9 1.9 0 0 1 -1.9 1.9H21.4a1.9 1.9 0 0 1 -1.9 -1.9V32.8a1.9 1.9 0 0 1 1.9 -1.9Z" fill="none" stroke="palette:blue.950" stroke-width="0.8" stroke-opacity=".28"/>
-<path d="M22 31.6H42" fill="none" stroke="palette:paper.white" stroke-width="1" stroke-opacity=".6" stroke-linecap="round"/>
-<circle cx="40.6" cy="33.699999999999996" r="1.1" fill="palette:accent.orange"/>
-<path d="M21.4 37.2H42.6a1.9 1.9 0 0 1 1.9 1.9V40.7a1.9 1.9 0 0 1 -1.9 1.9H21.4a1.9 1.9 0 0 1 -1.9 -1.9V39.1a1.9 1.9 0 0 1 1.9 -1.9Z" fill="palette:logo.shadow" fill-opacity=".2" transform="translate(0 1.2)"/>
-<path d="M21.4 37.2H42.6a1.9 1.9 0 0 1 1.9 1.9V40.7a1.9 1.9 0 0 1 -1.9 1.9H21.4a1.9 1.9 0 0 1 -1.9 -1.9V39.1a1.9 1.9 0 0 1 1.9 -1.9Z" fill="url(#device_phone_storage-c)"/>
-<path d="M21.4 37.2H42.6a1.9 1.9 0 0 1 1.9 1.9V40.7a1.9 1.9 0 0 1 -1.9 1.9H21.4a1.9 1.9 0 0 1 -1.9 -1.9V39.1a1.9 1.9 0 0 1 1.9 -1.9Z" fill="none" stroke="palette:blue.950" stroke-width="0.8" stroke-opacity=".28"/>
-<path d="M22 37.9H42" fill="none" stroke="palette:paper.white" stroke-width="1" stroke-opacity=".6" stroke-linecap="round"/>
-<circle cx="40.6" cy="40.0" r="1.1" fill="palette:accent.orange"/>
+<defs><linearGradient id="device_phone_storage-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:terminal.slate.top"/><stop offset="1" stop-color="palette:terminal.slate.bottom"/></linearGradient><linearGradient id="device_phone_storage-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.450"/><stop offset="1" stop-color="palette:blue.750"/></linearGradient><linearGradient id="device_phone_storage-c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.450"/><stop offset="1" stop-color="palette:blue.750"/></linearGradient></defs>
+<g transform="translate(1.03 1.03) scale(0.9531)">
+<path d="M8 3.5H21a4 4 0 0 1 4 4V39.5a4 4 0 0 1 -4 4H8a4 4 0 0 1 -4 -4V7.5a4 4 0 0 1 4 -4Z" fill="palette:logo.shadow" fill-opacity=".2" transform="translate(0 1.2)"/>
+<path d="M8 3.5H21a4 4 0 0 1 4 4V39.5a4 4 0 0 1 -4 4H8a4 4 0 0 1 -4 -4V7.5a4 4 0 0 1 4 -4Z" fill="url(#device_phone_storage-a)"/>
+<path d="M8 3.5H21a4 4 0 0 1 4 4V39.5a4 4 0 0 1 -4 4H8a4 4 0 0 1 -4 -4V7.5a4 4 0 0 1 4 -4Z" fill="none" stroke="palette:neutral.580" stroke-width="1" stroke-opacity=".7"/>
+<path d="M8 4.2H21" fill="none" stroke="palette:paper.white" stroke-width="1" stroke-opacity=".6" stroke-linecap="round"/>
+<path d="M8.4 5.5H20.6a2.4 2.4 0 0 1 2.4 2.4V39.1a2.4 2.4 0 0 1 -2.4 2.4H8.4a2.4 2.4 0 0 1 -2.4 -2.4V7.9a2.4 2.4 0 0 1 2.4 -2.4Z" fill="url(#device_phone_storage-b)"/>
+<path d="M6 25.96C11.95 15.4 17.05 23.65 23 19.36V38.5H6Z" fill="palette:blue.200" fill-opacity=".45"/>
+<rect x="11.5" y="7.2" width="6" height="1.7" rx="0.8" fill="palette:terminal.slate.top"/>
+<rect x="11" y="38.6" width="7" height="1.2" rx="0.6" fill="palette:paper.white"/>
+<path d="M25.5 18H38.5L44 23.5V42a2 2 0 0 1 -2 2H25.5a2 2 0 0 1 -2 -2V20a2 2 0 0 1 2 -2Z" fill="palette:paper.white" stroke="palette:paper.white" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M25.5 18H38.5L44 23.5V42a2 2 0 0 1 -2 2H25.5a2 2 0 0 1 -2 -2V20a2 2 0 0 1 2 -2Z" fill="palette:logo.shadow" fill-opacity=".2" transform="translate(0 1.2)"/>
+<path d="M25.5 18H38.5L44 23.5V42a2 2 0 0 1 -2 2H25.5a2 2 0 0 1 -2 -2V20a2 2 0 0 1 2 -2Z" fill="url(#device_phone_storage-c)"/>
+<path d="M25.5 18H38.5L44 23.5V42a2 2 0 0 1 -2 2H25.5a2 2 0 0 1 -2 -2V20a2 2 0 0 1 2 -2Z" fill="none" stroke="palette:blue.950" stroke-width="0.8" stroke-opacity=".28"/>
+<rect x="26.4" y="20.2" width="2.4" height="5.2" rx="0.6" fill="palette:accent.yellow"/>
+<rect x="30.3" y="20.2" width="2.4" height="5.2" rx="0.6" fill="palette:accent.yellow"/>
+<rect x="34.2" y="20.2" width="2.4" height="5.2" rx="0.6" fill="palette:accent.yellow"/>
+<path d="M27.5 29.6H40.1a1.2 1.2 0 0 1 1.2 1.2V40a1.2 1.2 0 0 1 -1.2 1.2H27.5a1.2 1.2 0 0 1 -1.2 -1.2V30.8a1.2 1.2 0 0 1 1.2 -1.2Z" fill="palette:paper.white"/>
+<rect x="28.6" y="32.4" width="10.4" height="1.7" rx="0.8" fill="palette:blue.450"/>
+<rect x="28.6" y="36.2" width="6.6" height="1.7" rx="0.8" fill="palette:neutral.388"/>
 </g>
 </svg>

@@ -129,22 +129,22 @@ The drawing must match the registered composition byte for byte. The sheet uses 
 | Downloads | `folder_downloads.svg` | The Downloads known folder |
 | Pictures | `folder_pictures.svg` | The Pictures known folder |
 | Fonts | `folder_fonts.svg` | The Fonts folder. Aa on the shared folder, never a font file and never the font viewer |
-| + | folder_fonts | Score 13/13 in 1 round, attempt 3 |
+| + | folder_fonts | Score 13/13 in 1 round, attempt 4 |
 | Music | `folder_music.svg` | The Music known folder |
 | Videos | `folder_videos.svg` | The Videos known folder |
 | Desktop | `folder_desktop.svg` | The Desktop known folder |
-| Projects folder | `folder_projects.svg` | A folder for projects: a timeline of three bars |
-| + | folder_projects | Score 13/13 in 1 round, attempt 3 |
+| Projects folder | `folder_projects.svg` | A folder for projects: a briefcase with a clasp |
+| + | folder_projects | Score 13/13 in 1 round, attempt 4 |
 | Games folder | `folder_games.svg` | A folder for games and saved games: a dark game controller with coloured buttons |
-| + | folder_games | Score 13/13 in 1 round, attempt 3 |
+| + | folder_games | Score 13/13 in 1 round, attempt 4 |
 | Code folder | `folder_code.svg` | A folder for source code: angle brackets with a slash |
-| + | folder_code | Score 13/13 in 1 round, attempt 2 |
-| Archives folder | `folder_archives.svg` | A folder for archives and old files: a box with a lid |
-| + | folder_archives | Score 13/13 in 1 round, attempt 2 |
+| + | folder_code | Score 13/13 in 1 round, attempt 3 |
+| Archives folder | `folder_archives.svg` | A folder for archives and old files: a zipper with its pull |
+| + | folder_archives | Score 13/13 in 1 round, attempt 3 |
 | Shared folder | `folder_shared.svg` | A folder that others may open: two people |
-| + | folder_shared | Score 13/13 in 1 round, attempt 2 |
+| + | folder_shared | Score 13/13 in 1 round, attempt 3 |
 | Favorites folder | `folder_favorites.svg` | A folder for what one likes best: a star |
-| + | folder_favorites | Score 13/13 in 1 round, attempt 1 |
+| + | folder_favorites | Score 13/13 in 1 round, attempt 2 |
 | User folder | `user_folder.svg` | The signed-in user's profile folder |
 | File Explorer | `file_explorer.svg` | The File Explorer app, pinned to the taskbar |
 | Network | `network.svg` | Network location and the Network desktop icon: This PC's monitor (reused, at 80 percent) with a cable running out from under its stand to three devices |
@@ -228,8 +228,8 @@ The drawing must match the registered composition byte for byte. The sheet uses 
 | + | device_watch | Score 13/13 in 1 round, attempt 1 |
 | Memory Card | `device_memory_card.svg` | An SD card or its reader: a blue card with its contacts and a label |
 | + | device_memory_card | Score 13/13 in 1 round, attempt 2 |
-| Phone Storage | `device_phone_storage.svg` | The storage inside a phone: a phone with a stack of three layers in front of it |
-| + | device_phone_storage | Score 13/13 in 1 round, attempt 2 |
+| Phone Storage | `device_phone_storage.svg` | The storage inside a phone: a memory card beside a phone |
+| + | device_phone_storage | Score 13/13 in 1 round, attempt 3 |
 | Bluetooth | `device_bluetooth.svg` | A Bluetooth device or its adapter: the white sign on a blue plate |
 | + | device_bluetooth | Score 13/13 in 1 round, attempt 1 |
 | Other device | `device_generic.svg` | A device with no class icon: a USB plug |

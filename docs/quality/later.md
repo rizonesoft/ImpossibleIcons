@@ -12,7 +12,9 @@
 
 26 December 2026 inspection (D01 T01 §8). Fifteen devices and six folders. I inspected each at all ten sizes on #F3F3F3 and #202020, the small ones enlarged too, beside the devices and folders that were there before. The foot of the microphone and the radio sign of the router were too dark on #202020 and are lighter now, and the heads of the two people are round at 16, 20 and 24 px. After a test with an outside reader the phone storage has a stack of three layers, the plan of the projects a white sheet with coloured bars, and the box of the archives a white gap under its lid, and the television has an antenna; I inspected those again at all ten sizes. The controller of the games folder is dark with coloured buttons since a test at true 16 px, and I inspected it again at all ten sizes too.
 
-Measurement SHA-256 `6df8cd1857c59711a7082595edb1b24439429998948109963dcc760b78bb25ce`
+27 December 2026 inspection (D01 T01 §8). The phone storage, the projects and the archives have other signs, because an outside reader missed them at true 16 px: a memory card beside the phone, a briefcase and a zipper. I inspected each at all ten sizes on #F3F3F3 and #202020, the small ones enlarged too.
+
+Measurement SHA-256 `ef85416ff36377ccf78c88b94a5b47c64c3733d647dae3fc739273050cc6d01e`
 
 - device_battery | 16 px | light pass | dark pass | dark green charge in a dark cell
 - device_battery | 20 px | light pass | dark pass | charge in light green, pole at the right
@@ -114,16 +116,16 @@ Measurement SHA-256 `6df8cd1857c59711a7082595edb1b24439429998948109963dcc760b78b
 - device_phone | 96 px | light pass | dark pass | lit edge at the top thin and clean
 - device_phone | 128 px | light pass | dark pass | slot centred, bar centred
 - device_phone | 256 px | light pass | dark pass | clean wave, even corners all round
-- device_phone_storage | 16 px | light pass | dark pass | frame with cut corners, three layers in yellow and gold
-- device_phone_storage | 20 px | light pass | dark pass | three layers, the lowest gap one row wider
-- device_phone_storage | 24 px | light pass | dark pass | layers dark gold with an orange end
-- device_phone_storage | 32 px | light pass | dark pass | three layers thin but apart
-- device_phone_storage | 48 px | light pass | dark pass | orange lamp on each layer visible
-- device_phone_storage | 64 px | light pass | dark pass | layers over the lower right of the phone
-- device_phone_storage | 72 px | light pass | dark pass | lamps round
-- device_phone_storage | 96 px | light pass | dark pass | layers lit at their upper edge
-- device_phone_storage | 128 px | light pass | dark pass | three layers of one height
-- device_phone_storage | 256 px | light pass | dark pass | clean layers, even phone
+- device_phone_storage | 16 px | light pass | dark pass | large card before the phone, one clear pixel between them
+- device_phone_storage | 20 px | light pass | dark pass | three contacts, white label, gap of one pixel
+- device_phone_storage | 24 px | light pass | dark pass | three contacts, cut corner soft
+- device_phone_storage | 32 px | light pass | dark pass | card with a white rim before the phone
+- device_phone_storage | 48 px | light pass | dark pass | contacts apart, label with its lines
+- device_phone_storage | 64 px | light pass | dark pass | rim even all round the card
+- device_phone_storage | 72 px | light pass | dark pass | wave behind the card
+- device_phone_storage | 96 px | light pass | dark pass | card lit from above, corner cut straight
+- device_phone_storage | 128 px | light pass | dark pass | three contacts of one height
+- device_phone_storage | 256 px | light pass | dark pass | clean card, even phone
 - device_router | 16 px | light pass | dark pass | one arc and a dot between the aerials
 - device_router | 20 px | light pass | dark pass | arc and dot light blue, two green lights
 - device_router | 24 px | light pass | dark pass | two arcs, the inner one soft
@@ -354,16 +356,16 @@ Measurement SHA-256 `6df8cd1857c59711a7082595edb1b24439429998948109963dcc760b78b
 - file_web | 96 px | light pass | dark pass | lines end at the edge
 - file_web | 128 px | light pass | dark pass | meridian smooth
 - file_web | 256 px | light pass | dark pass | clean circle, even lines
-- folder_archives | 16 px | light pass | dark pass | wide lid, white gap, box with a white grip
-- folder_archives | 20 px | light pass | dark pass | gap below the lid clear
-- folder_archives | 24 px | light pass | dark pass | grip two pixels high
-- folder_archives | 32 px | light pass | dark pass | lid wider than the box
-- folder_archives | 48 px | light pass | dark pass | grip with round ends
-- folder_archives | 64 px | light pass | dark pass | box centred under the lid
-- folder_archives | 72 px | light pass | dark pass | even gap below the lid
-- folder_archives | 96 px | light pass | dark pass | foot of the box round
-- folder_archives | 128 px | light pass | dark pass | lid of even height
-- folder_archives | 256 px | light pass | dark pass | clean box and grip
+- folder_archives | 16 px | light pass | dark pass | dark teeth left and right, pale pull with a hole
+- folder_archives | 20 px | light pass | dark pass | pull with a darker foot, hole in its middle
+- folder_archives | 24 px | light pass | dark pass | teeth of one pixel, pull six wide
+- folder_archives | 32 px | light pass | dark pass | teeth soft, pull clear
+- folder_archives | 48 px | light pass | dark pass | teeth apart, pull with a rim
+- folder_archives | 64 px | light pass | dark pass | pull with round corners
+- folder_archives | 72 px | light pass | dark pass | teeth of one size
+- folder_archives | 96 px | light pass | dark pass | pull lit from above
+- folder_archives | 128 px | light pass | dark pass | hole round at its corners
+- folder_archives | 256 px | light pass | dark pass | clean teeth and pull
 - folder_code | 16 px | light pass | dark pass | two brackets in single pixels
 - folder_code | 20 px | light pass | dark pass | brackets in steps, wide gap
 - folder_code | 24 px | light pass | dark pass | brackets two pixels wide
@@ -404,16 +406,16 @@ Measurement SHA-256 `6df8cd1857c59711a7082595edb1b24439429998948109963dcc760b78b
 - folder_games | 96 px | light pass | dark pass | upper edge of the controller lighter
 - folder_games | 128 px | light pass | dark pass | dots of one size
 - folder_games | 256 px | light pass | dark pass | clean cross, round buttons
-- folder_projects | 16 px | light pass | dark pass | white sheet with three coloured bars, each further right
-- folder_projects | 20 px | light pass | dark pass | sheet clear, bars two rows high
-- folder_projects | 24 px | light pass | dark pass | sheet two pixels inside the folder
-- folder_projects | 32 px | light pass | dark pass | bars soft, three colours
-- folder_projects | 48 px | light pass | dark pass | sheet with round corners, bars round
-- folder_projects | 64 px | light pass | dark pass | blue, red and green in steps
-- folder_projects | 72 px | light pass | dark pass | gaps between the bars even
-- folder_projects | 96 px | light pass | dark pass | each bar begins under the one before
-- folder_projects | 128 px | light pass | dark pass | bars lit at their upper edge
-- folder_projects | 256 px | light pass | dark pass | clean round ends on a white sheet
+- folder_projects | 16 px | light pass | dark pass | dark case with a clasp, handle over the paper
+- folder_projects | 20 px | light pass | dark pass | handle three rows high, belt one row
+- folder_projects | 24 px | light pass | dark pass | case two pixels clear of the edge
+- folder_projects | 32 px | light pass | dark pass | clasp soft but bright
+- folder_projects | 48 px | light pass | dark pass | belt and clasp even
+- folder_projects | 64 px | light pass | dark pass | handle round, case clear of the edge
+- folder_projects | 72 px | light pass | dark pass | belt behind the clasp
+- folder_projects | 96 px | light pass | dark pass | case lit at its upper edge
+- folder_projects | 128 px | light pass | dark pass | round corners, even belt
+- folder_projects | 256 px | light pass | dark pass | clean handle and clasp
 - folder_shared | 16 px | light pass | dark pass | two heads, soft, over two shoulders
 - folder_shared | 20 px | light pass | dark pass | heads round, one larger
 - folder_shared | 24 px | light pass | dark pass | gap between the two clear

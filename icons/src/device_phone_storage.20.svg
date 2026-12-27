@@ -1,16 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
 <defs><linearGradient id="device_phone_storage-20-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="palette:blue.450" /><stop offset="1" stop-color="palette:blue.750" /></linearGradient></defs>
-<path d="M4.8 2.4L24 2.4L24 4.8L4.8 4.8L4.8 2.4Z" fill="palette:neutral.724" />
-<path d="M2.4 4.8L26.4 4.8L26.4 43.2L2.4 43.2L2.4 4.8Z" fill="palette:neutral.724" />
-<path d="M4.8 43.2L24 43.2L24 45.6L4.8 45.6L4.8 43.2Z" fill="palette:neutral.724" />
-<path d="M4.8 4.8L24 4.8L24 36L4.8 36L4.8 4.8Z" fill="url(#device_phone_storage-20-b)" />
-<path d="M4.8 21.6L16.8 21.6L16.8 36L4.8 36L4.8 21.6Z" fill="palette:blue.350" />
-<path d="M12 40.8L16.8 40.8L16.8 43.2L12 43.2L12 40.8Z" fill="palette:neutral.460" />
-<path d="M16.8 19.2L43.2 19.2L43.2 45.6L16.8 45.6L16.8 19.2Z" fill="palette:terminal.slate.bottom" />
-<path d="M19.2 21.6L43.2 21.6L43.2 24L19.2 24L19.2 21.6Z" fill="palette:accent.yellow" />
-<path d="M19.2 24L43.2 24L43.2 26.4L19.2 26.4L19.2 24Z" fill="palette:accent.gold" />
-<path d="M19.2 31.2L43.2 31.2L43.2 33.6L19.2 33.6L19.2 31.2Z" fill="palette:accent.yellow" />
-<path d="M19.2 33.6L43.2 33.6L43.2 36L19.2 36L19.2 33.6Z" fill="palette:accent.gold" />
-<path d="M19.2 40.8L43.2 40.8L43.2 43.2L19.2 43.2L19.2 40.8Z" fill="palette:accent.yellow" />
-<path d="M19.2 43.2L43.2 43.2L43.2 45.6L19.2 45.6L19.2 43.2Z" fill="palette:accent.gold" />
+<path d="M2.4 4.8L24 4.8L24 7.2L2.4 7.2L2.4 4.8Z" fill="palette:neutral.580" />
+<path d="M2.4 7.2L4.8 7.2L4.8 40.8L2.4 40.8L2.4 7.2Z" fill="palette:neutral.580" />
+<path d="M2.4 40.8L19.2 40.8L19.2 43.2L2.4 43.2L2.4 40.8Z" fill="palette:neutral.580" />
+<path d="M21.6 7.2L24 7.2L24 12L21.6 12L21.6 7.2Z" fill="palette:neutral.580" />
+<path d="M4.8 7.2L21.6 7.2L21.6 9.6L4.8 9.6L4.8 7.2Z" fill="palette:terminal.slate.top" />
+<path d="M4.8 9.6L21.6 9.6L21.6 12L4.8 12L4.8 9.6Z" fill="palette:blue.450" />
+<path d="M4.8 12L19.2 12L19.2 36L4.8 36Z" fill="url(#device_phone_storage-20-b)" />
+<path d="M4.8 36L19.2 36L19.2 40.8L4.8 40.8L4.8 36Z" fill="palette:terminal.slate.bottom" />
+<path d="M9.6 38.4L14.4 38.4L14.4 40.8L9.6 40.8L9.6 38.4Z" fill="palette:neutral.460" />
+<path d="M21.6 14.4L40.8 14.4L40.8 16.8L21.6 16.8L21.6 14.4Z" fill="palette:blue.700" />
+<path d="M21.6 16.8L43.2 16.8L43.2 19.2L21.6 19.2L21.6 16.8Z" fill="palette:blue.700" />
+<path d="M21.6 19.2L45.6 19.2L45.6 43.2L21.6 43.2L21.6 19.2Z" fill="palette:blue.700" />
+<path d="M24 16.8L26.4 16.8L26.4 26.4L24 26.4L24 16.8Z" fill="palette:accent.yellow" />
+<path d="M31.2 16.8L33.6 16.8L33.6 26.4L31.2 26.4L31.2 16.8Z" fill="palette:accent.yellow" />
+<path d="M38.4 16.8L40.8 16.8L40.8 26.4L38.4 26.4L38.4 16.8Z" fill="palette:accent.yellow" />
+<path d="M24 28.8L43.2 28.8L43.2 40.8L24 40.8L24 28.8Z" fill="palette:paper.white" />
 </svg>

@@ -1744,7 +1744,7 @@
       "kind": "icon",
       "name": "device_phone_storage",
       "requested_by": [],
-      "sha256": "d0c1fc51f6fc79225e6933641e533a427a5cd463f66ba2cd7731b968f1f14680",
+      "sha256": "fe4e7de811ac4e9f1c23f03928014f7418ac265caf59ba59244fbd5d57ad3a2a",
       "sizes": [
         16,
         24,
@@ -1760,11 +1760,11 @@
       "status": "hand-authored",
       "variants": {
         "16": {
-          "sha256": "18b3930820b3de4c57b48b1ff8124dd5012c421e4f2bd70b549fbadbd664a0f9",
+          "sha256": "d92ea796fbbea9cca6c16d5b34dde3d6372040f6d53d5eda371b62a2bc79d9d6",
           "source": "icons/src/device_phone_storage.16.svg"
         },
         "24": {
-          "sha256": "0b2f10f22e554e1aee1f5f771011edc9b2ef61e5570e28e888eb19ade2180efe",
+          "sha256": "6580b21fd3c47f77b9c083d053e2e5ec38c9d8a915a706c238b554434a753c97",
           "source": "icons/src/device_phone_storage.24.svg"
         }
       }
@@ -3223,7 +3223,7 @@
       "kind": "icon",
       "name": "folder_archives",
       "requested_by": [],
-      "sha256": "757f5421d1d5bf9a0266fbe588eefe20e8a0d16361b749d1ee774ac113c7381b",
+      "sha256": "bdccf1a1b99dff4ed5d595e4501495c95ce18f0b7cb12787b23396b6b7d4d384",
       "sizes": [
         16,
         24,
@@ -3239,11 +3239,11 @@
       "status": "hand-authored",
       "variants": {
         "16": {
-          "sha256": "91f37b0d7c14d40f8dc4cba711d2d049fd7da77e4e83f9e986c9ba2f0100b467",
+          "sha256": "8dd7bc81f6236962fbfebc2d49c9c69f26842df2566eefb69e10d6c6805f7af6",
           "source": "icons/src/folder_archives.16.svg"
         },
         "24": {
-          "sha256": "98c442df8e4202f3b8018c24ece860ec2cf0e189198ae18ea6fa49ca527191b4",
+          "sha256": "5ad2814762c5de786cd66c00b5efacb5d9995ed80112409924564543fac964a9",
           "source": "icons/src/folder_archives.24.svg"
         }
       }
@@ -3602,7 +3602,7 @@
       "kind": "icon",
       "name": "folder_projects",
       "requested_by": [],
-      "sha256": "4f2fd58e6af63131417658cec90de91818a9777a6cd31e8fe3fc5d06a90243a4",
+      "sha256": "12eddbd63322ff761bc5c5b8fca48b137d620363fc96c9534c451ca5cb4ecae4",
       "sizes": [
         16,
         24,
@@ -3618,11 +3618,11 @@
       "status": "hand-authored",
       "variants": {
         "16": {
-          "sha256": "efb427c8468872dadb4f8c022dc0749e8769351cd1625ea512704e72c560159f",
+          "sha256": "663b692462deb737968e8c702bfd2e5bf057c0a05a248895ab650064dfeb6294",
           "source": "icons/src/folder_projects.16.svg"
         },
         "24": {
-          "sha256": "60d90b256a9d7c569d1c169cbbe40399b730ca30135ad1c76a598c5120a6e762",
+          "sha256": "de018ac179d1e5ed1d8449590d0d059f9508f2dffaa0be75655fe6f4b8ee1d6c",
           "source": "icons/src/folder_projects.24.svg"
         }
       }
