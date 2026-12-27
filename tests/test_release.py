@@ -208,6 +208,9 @@ class Workflow(Folder):
             done = subprocess.run([sys.executable, "-c", "import sys; sys.modules.update(PIL=None, numpy=None, yaml=None, markdown_it=None); sys.path.insert(0, 'tools'); import release; "
                                    f"release.drift.get = lambda url: b'<'; sys.exit(release.release.main(release.archives, {words!r}))"], cwd=ROOT, capture_output=True, text=True)
             self.assertEqual(done.returncode, code, done.stderr)
+        for tests in re.findall(r"python3 -m unittest (tests\.\w+)", (ROOT / ".github/workflows/tests.yml").read_text()):     # and the tests that GitHub runs with them
+            done = subprocess.run([sys.executable, "-c", f"import sys; sys.modules.update(PIL=None, numpy=None, yaml=None, markdown_it=None); import {tests}"], cwd=ROOT, capture_output=True, text=True)
+            self.assertEqual(done.returncode, 0, done.stderr)
 
     def test_order_rights_and_commit_of_each_job(self):
         text = (ROOT / ".github/workflows/release.yml").read_text()

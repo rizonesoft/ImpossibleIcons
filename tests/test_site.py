@@ -2,6 +2,7 @@ import io
 import json
 import re
 import shutil
+import struct
 import sys
 import tempfile
 import unittest
@@ -10,10 +11,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
-from PIL import Image
 
+import packs
 import release
-import struct
 import website
 from common import shell
 from common.test_common import Archive, Container, Drift, Newest, Pages     # noqa: F401  the tests of the site kit
@@ -83,11 +83,12 @@ class Site(Pages):
                     self.assertEqual(part, drawn)
                     continue
                 self.assertEqual((struct.unpack_from("<IiiHH", part), len(part)), ((40, s, 2 * s, 1, 32), 40 + 4 * s * s + (s + 31) // 32 * 4 * s), (name, s))
-                want = Image.open(io.BytesIO(drawn)).convert("RGBA")
-                got = Image.frombytes("RGBA", (s, s), part[40:40 + 4 * s * s], "raw", "BGRA", 0, -1)
-                self.assertEqual(got.tobytes(), want.tobytes(), (name, s))
-                mask = Image.frombytes("1", (s, s), part[40 + 4 * s * s:], "raw", "1", (s + 31) // 32 * 4, -1)
-                self.assertEqual(mask.convert("L").tobytes(), want.getchannel("A").point(lambda a: 0 if a else 255).tobytes(), (name, s))
+                r, g, b, a = packs.pixels(drawn)
+                up = lambda channel: b"".join(bytes(channel[y * s:y * s + s]) for y in range(s - 1, -1, -1))     # a bitmap begins with its lowest row
+                self.assertEqual([part[40 + n:40 + 4 * s * s:4] for n in range(4)], [up(b), up(g), up(r), up(a)], (name, s))
+                rows, clear = part[40 + 4 * s * s:], (s + 31) // 32 * 4
+                mask = "".join(f"{int.from_bytes(rows[y * clear:y * clear + clear]):0{8 * clear}b}"[:s] for y in range(s))
+                self.assertEqual(mask, "".join("0" if n else "1" for n in up(a)), (name, s))
 
     def test_an_archive_holds_every_file_of_every_icon(self):
         """What the catalogue names and the page of an icon offers, byte for byte, and nothing else."""
