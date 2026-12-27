@@ -13,7 +13,7 @@ import zipfile
 from pathlib import Path
 from unittest import mock
 
-from PIL import Image
+from PIL import Image, ImageChops
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -148,9 +148,22 @@ class Packs(unittest.TestCase):
             source = {s: (ROOT / (f"install/mac/512/{name}.png" if s == 512 else f"icons/color/{s}/{name}.png")).read_bytes() for s in want}
             for (kind, frame), (_, size) in zip(packs.frames(data), packs.ICNS):
                 with Image.open(io.BytesIO(source[size])) as same:
-                    self.assertEqual((packs.picture(frame).size, packs.picture(frame).tobytes()), ((size, size), same.convert("RGBA").tobytes()), (name, kind))
+                    seen, same = packs.picture(frame), same.convert("RGBA")
+                    self.assertEqual(seen.size, (size, size))
+                    if kind in ("ic04", "ic05"):     # on the way through the alpha a faint pixel loses steps of its colour that nobody sees on a ground
+                        self.assertEqual(seen.getchannel("A").tobytes(), same.getchannel("A").tobytes(), (name, kind))
+                        for ground in ("black", "white"):
+                            on = [Image.alpha_composite(Image.new("RGBA", seen.size, ground), one).convert("RGB") for one in (seen, same)]
+                            self.assertLessEqual(max(high for _, high in ImageChops.difference(*on).getextrema()), 1, (name, kind, ground))
+                    else:
+                        self.assertEqual(seen.tobytes(), same.tobytes(), (name, kind))
             with Image.open(io.BytesIO(data)) as icon:     # Pillow reads the parts that are PNG
                 self.assertLessEqual({(32, 32, 2), (128, 128, 1), (128, 128, 2), (256, 256, 1), (256, 256, 2), (512, 512, 1)}, set(icon.info["sizes"]))
+        # iconutil of macOS shows 201, 255, 255 for a stored 104, 207, 249 with an alpha of 132: it divides, so the file holds the product
+        dot = io.BytesIO()
+        Image.new("RGBA", (16, 16), (104, 207, 249, 132)).save(dot, "PNG")
+        whole = packs.icns({size: dot.getvalue() for size in want})
+        self.assertEqual(whole[16:36], b"ARGB" + b"".join(bytes([255, v, 251, v]) for v in (132, 54, 107, 129)))
         self.assertEqual(packs.packed(b"aaab" + bytes(200) + b"xy"), bytes([128]) + b"a" + bytes([0]) + b"b" + bytes([255, 0, 195, 0, 1]) + b"xy")
 
     def test_the_pack_for_windows_has_each_icon_and_what_starts_it(self):

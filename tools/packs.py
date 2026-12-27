@@ -125,8 +125,8 @@ def icns(pictures):
     for kind, size in ICNS:
         data = pictures[size]
         if kind in ("ic04", "ic05"):
-            red, green, blue, clear = pixels(data)
-            data = b"ARGB" + b"".join(packed(channel) for channel in (clear, red, green, blue))
+            *colours, clear = pixels(data)     # macOS takes these colours as multiplied with their alpha; as they are in a PNG, each soft edge would shine white
+            data = b"ARGB" + b"".join(packed(channel) for channel in (clear, *(bytes((c * a + 127) // 255 for c, a in zip(colour, clear)) for colour in colours)))
         parts += kind.encode() + struct.pack(">I", 8 + len(data)) + data
     return b"icns" + struct.pack(">I", 8 + len(parts)) + parts
 
@@ -277,7 +277,8 @@ def picture(data):
         side = round((len(out) / 4) ** .5)
         if not side or side > 1024 or side * side * 4 != len(out):
             raise Refused("a picture has another number of pixels than a square")
-        channels = [Image.frombytes("L", (side, side), bytes(out[n * side * side:(n + 1) * side * side])) for n in range(4)]
+        clear, *colours = (out[n * side * side:(n + 1) * side * side] for n in range(4))
+        channels = [Image.frombytes("L", (side, side), bytes(channel)) for channel in (clear, *(bytes(min(255, (c * 255 + a // 2) // a) if a else 0 for c, a in zip(colour, clear)) for colour in colours))]
         return Image.merge("RGBA", [*channels[1:], channels[0]])
     if data[:4] != b"\x89PNG":     # a DIB has no head of its own in an icon: an .ico of one picture gives it one
         if len(data) < 40 or not 0 < (side := struct.unpack("<i", data[4:8])[0]) <= 1024:
