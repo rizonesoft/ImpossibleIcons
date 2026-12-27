@@ -31,7 +31,7 @@ By contributing you agree that your work is under the [MIT licence](LICENSE), an
 
 ## How do I make a release?
 
-A release is a version with three archives (everything, the drawings, the ICO files) and their checksums. An icon that is new, redrawn or taken away gets one.
+A release is a version with its archives (everything, the drawings, the ICO files, the set for high contrast, and a pack for Windows, the Mac and Linux) and their checksums. An icon that is new, redrawn or taken away gets one.
 
 1. Raise `version` in [`family.json`](family.json), and write what changed at the top of [`CHANGELOG.md`](CHANGELOG.md).
 2. Look at it: `python3 tools/release.py --check` and `python3 tools/release.py --out build/release`.
