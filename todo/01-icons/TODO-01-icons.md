@@ -332,6 +332,8 @@ The device list and the file manager show more than what is drawn so far. The op
 
 People want one folder that looks different from the rest. The folder is built from parts already, so the website can build one for them, by the art rules. The completion review of §13 (2026-12-25, gaps 8 and 11) held the list against Heroicons, where an icon is copied from the list itself and as code for a framework: both belong to the tools of this page and come here.
 
+> **Started:** 2026-12-27T16:40Z
+
 **Phase:** 3
 **Needs:** none
 **Surface:** yes
@@ -346,12 +348,12 @@ People want one folder that looks different from the rest. The folder is built f
 1. Draw the page in `design/SPEC.md`. Done when: both widths and lights are there.
 2. Build `/make/`. Done when: a folder made there works in Windows.
 
-- [ ] Build `/make/` in `site/make.js` with twelve colours of the palette, every sign of Iodine and every face of the folder icons. Done when: the folder keeps the light and the edges of `docs/icons.md` in each colour. Cheaper substitute: a colour laid over the yellow folder.
+- [ ] Build `/make/` in `site/make.js` with twelve colours, every sign of Iodine at a named commit and every face of the folder icons. Done when: each tone of the folder keeps its place between light and dark in each colour, a yellow folder with a face is the icon of the set, and a sign stands out from each colour by 3 to 1. Cheaper substitute: a colour laid over the yellow folder.
 - [ ] Let a visitor type one or two letters or choose a picture of their own as the sign. Done when: the picture is drawn into the face, is never sent anywhere, and a page or script given as a picture is refused. Cheaper substitute: an upload.
 - [ ] Make the ICO, the SVG and the PNG files in the browser, with a simpler sign at 16 and 24. Done when: the ICO opens in Windows with all sizes and the browser check reads it back. Cheaper substitute: one PNG.
 - [ ] Keep the folder in the address, so that it can be shared. Done when: `/make/?colour=violet&sign=heart` opens the same folder. Cheaper substitute: a page that forgets.
 - [ ] Copy an icon from the list with one press, by a button that comes with the pointer or the focus, in `site/icons.js`. Done when: one press on it puts the drawing on the clipboard without the panel, a phone opens the panel as before, and the browser check proves both. Cheaper substitute: a key that nobody finds.
-- [ ] Offer the drawing as code for React (JSX) and Vue beside `Copy the SVG`, made in `tools/website.py`. Done when: a test turns each of the 129 back into its drawing, attribute for attribute. Cheaper substitute: the SVG with a word of advice.
+- [ ] Offer the drawing as code for React (JSX) and Vue beside `Copy the SVG`, made in `tools/website.py`. Done when: a test turns each icon back into its drawing, attribute for attribute. Cheaper substitute: the SVG with a word of advice.
 - [ ] Commit: `site: a folder of your own`
 
 **Test checkpoint:** `node tools/common/browser/check.mjs build/site --all` exits 0 and fails when the ICO of a made folder loses its 16.

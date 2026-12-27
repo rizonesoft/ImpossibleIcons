@@ -21,6 +21,25 @@
 - Without scripts all icons, their pages and downloads are there.
 - Colours and type come from the site kit in `tools/common/site/`, which this repository owns for Icons, Cursors, Wallpapers and Sounds.
 
+## The page that makes a folder
+
+`/make/` builds a folder in any of twelve colours, with a sign on it, in the visitor's browser. A visitor sees the finished folder at once and changes one thing at a time.
+
+| Part | What it does |
+| --- | --- |
+| The folder | Large, on a light and on a dark ground, and under it at 16, 20, 24, 32, 48 and 64 pixels as they really are |
+| Colour | Twelve folders in their colours, one press each; the name of the chosen one stands beside the heading |
+| Sign | Four ways: the pictures of the folder icons, a symbol of Iodine, one or two letters, a picture of one's own. Nothing is one of them |
+| Symbols | A search and the symbols it finds, 60 at a time. They are loaded when somebody asks for them |
+| Take it | The ICO first, then SVG for 48, 24, 20 and 16 and a PNG in each size. Under it how a folder gets its icon in Windows and on a Mac |
+
+- At 1280 the folder and its files stay at the left while the choices scroll at the right. At 390 the folder comes first, smaller, then the choices, then the files.
+- The controls are those of the first page: the row of choices, the field, the buttons. No new colour and no new shape, the folders are the colour of this page.
+- The address keeps the folder: `/make/?colour=violet&sign=heart`, `&face=music` or `&text=AB`. A picture of one's own stays in the browser, so the address cannot hold it, and the page says so.
+- A sign at 16 and 24 is another drawing: the filled form of the symbol on the grid of 16, larger on the folder and without what is thinner than a pixel.
+- Every choice works with the keyboard and says what it is. Light and dark both, and in a theme with few colours the folder keeps its colours.
+- Without scripts the page says that it needs them and leads to the folder icons of the set.
+
 ## The icons
 
 [The art rules](../docs/icons.md) hold the grid, light, colours and tests. An icon is ready when its four drawings pass `python3 tools/check.py`, its row stands in `catalogue.json`, and a person who sees it without its name says what it is.
