@@ -49,6 +49,7 @@ title: "TODO-01 -- Impossible Icons"
 | 13 | §13 | Panel, copying and downloads that hold | §1 | [x] |
 | 14 | §14 | Large copies that go on where they stopped | §1 | [x] |
 | 15 | §15 | Icons that people still mix up when they are small | §7 | [ ] |
+| 16 | §16 | A look before, and a way back without the download, in the Windows pack | §10 | [ ] |
 
 ## 1. Outside review of the first version
 
@@ -534,6 +535,26 @@ After a run that broke off, the command that broke off is run again, and then `p
 - [x] Commit: `icons: the icon file is named when it is small, and CSV has its own page`
 
 **Test checkpoint:** `python3 -m pytest tests/test_consistency.py` exits 0 with `file_csv` among the families, and its test that puts `file_data.16.svg` in the place of `file_csv.16.svg` ends with a fault that has both names and the size, and without that change finds none. `python3 -m unittest tests.test_site` and the browser check exit 0, and the record holds the readings.
+
+## 16. A look before, and a way back without the download, in the Windows pack
+
+Two ideas of the outside reviewer for doing better than other icon packs (`docs/reviews/01-icons/D01-T01-s10.md`, gaps 8 and 9). The pack works without them: `-List` says in words what would change, and whoever deleted the download can take the same one again. The operator says whether they are wanted.
+
+**Phase:** 99
+**Needs:** operator
+**Surface:** no
+**Threat model:** Windows 11 with Windows PowerShell 5.1 and without administrator rights. What the person has now is remembered and can come back. No picture of Windows comes into this repository or the pack.
+
+**Build order:**
+
+1. Show the icons of now beside those that come. Done when: the operator has seen it on Windows.
+2. Keep the way back beside the icons. Done when: it works after the download is deleted.
+
+- [ ] Let `install/windows.ps1 -List` open one page with each place, its icon of now, read on that PC, and the one that comes. Done when: each place of the list is on it and the keyboard reaches all. Cheaper substitute: the list in words.
+- [ ] Copy `install/windows.ps1` and `install/Remove.cmd` beside the icons. Done when: `tests/packs_windows.ps1` deletes the pack, removes from there, and nothing of it is left. Cheaper substitute: a second download.
+- [ ] Commit: `install: a look before, and a way back without the download`
+
+**Test checkpoint:** `powershell -NoProfile -ExecutionPolicy Bypass -File tests/packs_windows.ps1` exits 0 and fails when the copy beside the icons is missing.
 
 ## Verification
 

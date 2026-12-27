@@ -50,12 +50,13 @@ Sections: 4 | Checklist items: 26
 
 ### Phase 99: Manual, operator only
 
-Sections: 1 | Checklist items: 2
+Sections: 2 | Checklist items: 5
 
-| Status | Reference   | Deliverable                        | Needs    | Items |
-| ------ | ----------- | ---------------------------------- | -------- | ----- |
-| [ ]    | D01 T01 §11 | Picture for shared links on GitHub | operator | 2     |
+| Status | Reference   | Deliverable                                                             | Needs    | Items |
+| ------ | ----------- | ----------------------------------------------------------------------- | -------- | ----- |
+| [ ]    | D01 T01 §11 | Picture for shared links on GitHub                                      | operator | 2     |
+| [ ]    | D01 T01 §16 | A look before, and a way back without the download, in the Windows pack | operator | 3     |
 
-Progress: 10/15 verified sections, 3 ready to run now.
+Progress: 10/16 verified sections, 3 ready to run now.
 
-Checklist: 100/117 items completed (includes Commit items).
+Checklist: 100/120 items completed (includes Commit items).
