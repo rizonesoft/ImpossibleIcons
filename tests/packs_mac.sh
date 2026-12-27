@@ -47,5 +47,8 @@ sh "$pack/install.sh" > /dev/null; has Desktop; chmod 000 "$HOME/Desktop"
 if sh "$pack/install.sh" --remove > /dev/null 2>&1; then no 'a folder that cannot be read is passed over'; fi
 if sh "$pack/install.sh" > /dev/null 2>&1; then no 'an installation says nothing of a folder that cannot be read'; fi
 grep -q "$HOME/Desktop" "$list" || no 'the line of a folder that cannot be read is gone'
-chmod 755 "$HOME/Desktop"; sh "$pack/install.sh" --remove > /dev/null; bare Desktop; [ ! -e "${list%/*}" ] || no 'something is left'
+chmod 755 "$HOME/Desktop"; chmod 000 "$HOME/Desktop/$mark"     # and an icon that cannot be read is not taken for somebody's own
+if sh "$pack/install.sh" --remove > /dev/null 2>&1; then no 'an icon that cannot be read is passed over'; fi
+grep -q "$HOME/Desktop" "$list" || no 'the line of an icon that cannot be read is gone'
+chmod 644 "$HOME/Desktop/$mark"; sh "$pack/install.sh" --remove > /dev/null; bare Desktop; [ ! -e "${list%/*}" ] || no 'something is left'
 echo "the pack for a Mac: $(ls "$pack"/*.icns | wc -l | tr -d ' ') files, and the way there and back, all right"

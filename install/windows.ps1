@@ -179,7 +179,15 @@ function Install-Icons {
   $from = Join-Path $PSScriptRoot 'ico'; $to = Join-Path $Root 'ico'
   $needed = @(@($places) + @($user) | ForEach-Object { $_.icon } | Sort-Object -Unique)
   foreach ($icon in $needed) { if (!(Test-Path -LiteralPath (Join-Path $from "$icon.ico"))) { throw "$icon.ico is missing. Extract the whole download first. Nothing was changed." } }
-  if ($List) { foreach ($one in $places) { "HKEY_CURRENT_USER\$($one.path) [$($one.name)]: $($one.icon)" }; foreach ($one in $user) { "$($one.path): $($one.icon)" }; return }
+  if ($List) {
+    $titles = @{ computer = 'This PC'; recycle_bin_empty = 'Recycle Bin, empty'; recycle_bin_full = 'Recycle Bin, full'; network = 'Network'; user_folder = 'Your own folder'; control_panel = 'Control Panel' }
+    foreach ($one in $places) {
+      $title = if ($titles[$one.icon]) { $titles[$one.icon] } elseif ($one.path -match 'Drives\\(.)\\') { "Drive $($Matches[1]):" } else { (Get-Culture).TextInfo.ToTitleCase($one.icon.Replace('folder_', '')) }
+      "$title gets $($one.icon).ico   (HKEY_CURRENT_USER\$($one.path) [$($one.name)])"
+    }
+    foreach ($one in $user) { "The folder $($one.path) gets $($one.icon).ico   (desktop.ini)" }
+    return
+  }
   $held = Read-Record
   [void][IO.Directory]::CreateDirectory($to)
 
@@ -196,10 +204,10 @@ function Install-Icons {
   foreach ($one in $user) {
     if (@($noted | Where-Object { $_.path -eq $one.path }) -and (Get-OurLine $one.path)) { continue }
     $was = Read-Folder $one.path
-    $noted = @($noted | Where-Object { $_.path -ne $one.path }) + [pscustomobject]@{ path = $one.path; attributes = $was.attributes; ini = $was.ini; marks = $was.marks }
+    $noted = @($noted | Where-Object { $_.path -ne $one.path }) + [pscustomobject]@{ path = $one.path; icon = $one.icon; attributes = $was.attributes; ini = $was.ini; marks = $was.marks }
   }
   Save-Record @{ values = $values; folders = $noted; icons = @(@($needed) + @(if ($held) { $held.icons }) | Sort-Object -Unique) }
-  foreach ($icon in $needed) { [IO.File]::WriteAllBytes((Join-Path $to "$icon.ico"), [IO.File]::ReadAllBytes((Join-Path $from "$icon.ico"))) }
+  foreach ($icon in $needed) { Write-Icon (Join-Path $to "$icon.ico") ([IO.File]::ReadAllBytes((Join-Path $from "$icon.ico"))) }
 
   $left = @()
   foreach ($one in $places) { try { Write-Value $one.path $one.name @{ kind = 'String'; value = "$(Join-Path $to "$($one.icon).ico"),0" } } catch { $left += "$($one.icon): $($_.Exception.Message)" } }
@@ -210,19 +218,25 @@ function Install-Icons {
   'To go back, start Remove.cmd.'
 }
 
+function Write-Icon($file, $bytes) {
+  # Whole beside its place first: Explorer may show the old one now.
+  $new = "$file.new"; [IO.File]::WriteAllBytes($new, $bytes)
+  if (Test-Path -LiteralPath $file) { [IO.File]::Replace($new, $file, [NullString]::Value) } else { [IO.File]::Move($new, $file) }
+}
+
 function Test-Ours($text) { "$text".IndexOf("$Root\", [StringComparison]::OrdinalIgnoreCase) -ge 0 }
 
 function Clear-Kept($icons) {
   # The files that were put there, and the folders when nothing else is in them.
   $ico = Join-Path $Root 'ico'
-  foreach ($file in @("$Record.new") + @($icons | ForEach-Object { Join-Path $ico "$_.ico" })) { if (Test-Path -LiteralPath $file) { [IO.File]::Delete($file) } }
+  foreach ($file in @("$Record.new") + @($icons | ForEach-Object { Join-Path $ico "$_.ico"; Join-Path $ico "$_.ico.new" })) { if (Test-Path -LiteralPath $file) { [IO.File]::Delete($file) } }
   foreach ($folder in $ico, $Root) { if ((Test-Path -LiteralPath $folder) -and !@(Get-ChildItem -LiteralPath $folder -Force)) { [IO.Directory]::Delete($folder) } }
 }
 
 function Remove-Icons {
   $held = Read-Record
   if (!$held) { 'The icons are not installed. Nothing was changed.'; return }
-  $left = @()
+  $left = @(); $user = @(Get-Folders)
   foreach ($was in @($held.values)) {
     try {
       $now = Read-Value $was.path $was.name
@@ -232,6 +246,9 @@ function Remove-Icons {
   }
   foreach ($was in @($held.folders)) {
     try {
+      foreach ($now in $user | Where-Object { $_.icon -eq $was.icon -and $_.path -ne $was.path }) {     # the person moved it since then
+        $moved = $was.PSObject.Copy(); $moved.path = $now.path; Restore-Folder $moved
+      }
       if (Test-Path -LiteralPath $was.path) { Restore-Folder $was }
       elseif (!(Test-Path -LiteralPath ([IO.Path]::GetPathRoot($was.path)))) { throw 'its drive is not connected now.' }     # a folder that was deleted needs nothing
     } catch { $left += "$($was.path): $($_.Exception.Message)" }

@@ -39,7 +39,7 @@
   "device_monitor": ["video-display", "monitor"],
   "device_mouse": ["input-mouse"],
   "device_phone": ["phone", "smartphone"],
-  "device_printer": ["printer", "printer-laser"],
+  "device_printer": ["printer", "printer-laser", "printer-network"],
   "device_router": ["network-wireless-hotspot"],
   "device_scanner": ["scanner"],
   "device_speakers": ["audio-speakers"],

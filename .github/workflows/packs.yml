@@ -36,7 +36,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {on: windows-latest, pack: windows}
+          - {on: windows-latest, pack: windows, desktop: windows-server}
+          - {on: windows-11-arm, pack: windows, desktop: windows-11}
           - {on: macos-latest, pack: mac}
           - {on: ubuntu-latest, pack: linux, desktop: gnome}
           - {on: ubuntu-latest, pack: linux, desktop: plasma}

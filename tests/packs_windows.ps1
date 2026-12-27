@@ -33,7 +33,8 @@ try {
   [void](New-Item $computer -Force); Set-ItemProperty $computer '(default)' '%SystemRoot%\mine.ico,1' -Type ExpandString
   $before = Get-All
 
-  [void](Start-It 0 '-List'); Confirm-That ((Get-All) -ceq $before) '-List changes nothing'
+  $said = Start-It 0 '-List'; Confirm-That ((Get-All) -ceq $before) '-List changes nothing'
+  foreach ($line in 'This PC gets computer.ico', 'Documents gets folder_documents.ico', "Drive $($env:SystemDrive) gets drive_system.ico") { Confirm-That ($said.Contains($line)) "-List says $line" }
   [void](Start-It 0); $after = Get-All
   foreach ($line in $after -split "`n" | Where-Object { $_ -match '=String:(.*),0$' }) { [void]($line -match '=String:(.*),0$'); if (!(Test-Path $Matches[1])) { throw "NOT: $($Matches[1]) is there" } }
   foreach ($name in 'computer', 'recycle_bin_empty', 'recycle_bin_full', 'network', 'user_folder', 'control_panel', 'drive_system', 'folder_desktop', 'folder_documents', 'folder_downloads', 'folder_music', 'folder_pictures', 'folder_videos') { Confirm-That ($after.Contains("\$name.ico,0")) "$name is set" }
@@ -79,6 +80,19 @@ try {
   Confirm-That ([IO.File]::ReadAllText($mine) -ceq 'mine') 'a file of somebody else beside the icons stays'
   [void](Start-It 0 '-Remove'); Confirm-That (Test-Path $mine) 'also when nothing is installed'
   Remove-Item (Split-Path (Split-Path $mine)) -Recurse; $before = Get-All
+
+  # a folder that the person moved since then: the way back goes to where it is now
+  [void](Start-It 0); $note = Join-Path $keep 'before.json'; $away = [IO.File]::ReadAllText($note) | ConvertFrom-Json
+  ($away.folders | Where-Object { $_.icon -eq 'folder_documents' }).path = Join-Path $folders 'Old place'; [IO.File]::WriteAllText($note, (ConvertTo-Json $away -Depth 5))
+  [void](Start-It 0 '-Remove'); Confirm-That ((Get-All) -ceq $before) 'a folder that was moved gets back what it had'
+
+  # an update that is cut off while it writes: the icon that Explorer shows stays whole
+  [void](Start-It 0); $shown = Join-Path $keep 'ico\computer.ico'; $was = [Convert]::ToBase64String([IO.File]::ReadAllBytes($shown))
+  $right = [IO.File]::ReadAllBytes((Join-Path $from 'ico\computer.ico')); [IO.File]::WriteAllBytes((Join-Path $from 'ico\computer.ico'), [IO.File]::ReadAllBytes((Join-Path $from 'ico\network.ico')))
+  $held = [IO.File]::Open($shown, 'Open', 'Read', 'Read'); try { [void](Start-It 1) } finally { $held.Close() }
+  Confirm-That ([Convert]::ToBase64String([IO.File]::ReadAllBytes($shown)) -ceq $was) 'an icon that cannot be replaced stays whole'
+  [void](Start-It 0); Confirm-That ([Convert]::ToBase64String([IO.File]::ReadAllBytes($shown)) -cne $was) 'and the next run brings the new one'
+  [IO.File]::WriteAllBytes((Join-Path $from 'ico\computer.ico'), $right); [void](Start-It 0 '-Remove'); Confirm-That (((Get-All) -ceq $before) -and !(Test-Path $keep)) 'and nothing of it is left'
 
   # a folder on a drive that is away: the note stays until it is back
   [void](Start-It 0); $note = Join-Path $keep 'before.json'; $said = [IO.File]::ReadAllText($note)

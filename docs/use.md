@@ -59,7 +59,7 @@ The light theme is chosen on a light desktop and the dark one on a dark desktop;
 sh install.sh --remove
 ```
 
-The themes cover folders, drives, devices, kinds of files and common programs, 324 names in all. For anything else your desktop shows its own icon. Programs from Flatpak or Snap bring their own icons and may not see these.
+The themes cover folders, drives, devices, kinds of files and common programs, 325 names in all. For anything else your desktop shows its own icon. Programs from Flatpak or Snap bring their own icons and may not see these.
 
 ### Mac
 

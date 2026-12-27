@@ -4,7 +4,7 @@ An icon that is new, redrawn or taken away gets a line here. Each version is [a 
 
 ## 1.3.0 (2026-12-27)
 
-- Packs for the whole computer. Linux gets a light and a dark theme for GNOME and KDE Plasma with 324 standard names, the Mac an `.icns` of each icon with sizes from 16 to 512 pixels, and Windows a script that gives the desktop, the drives and the user folders these icons and can bring back what was there.
+- Packs for the whole computer. Linux gets a light and a dark theme for GNOME and KDE Plasma with 325 standard names, the Mac an `.icns` of each icon with sizes from 16 to 512 pixels, and Windows a script that gives the desktop, the drives and the user folders these icons and can bring back what was there.
 - For high contrast the hard drive shows its lid and its front, and the torrent file a magnet with long arms. An outside reader names both at 16 pixels now.
 
 ## 1.2.0 (2026-12-27)

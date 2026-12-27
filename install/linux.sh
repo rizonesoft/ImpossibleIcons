@@ -73,7 +73,8 @@ remove() {
     [ "$desk" = "$now" ] || [ -f "$state/$desk" ] || continue
     was=$(chosen "$desk") || fail "$desk does not say which icons it has. Nothing was removed."
     ours "$was" || continue     # another theme that was chosen since then stays
-    choose "$desk" "$(cat "$state/$desk" 2> /dev/null)" || fail "$desk did not take the icons that you had. Nothing was removed."
+    old=; if [ -e "$state/$desk" ]; then old=$(cat "$state/$desk") || fail "$state/$desk should say which icons you had, and it cannot be read. Nothing was removed."; fi
+    choose "$desk" "$old" || fail "$desk did not take the icons that you had. Nothing was removed."
   done
   for name in $themes; do if made_here "$name"; then rm -rf "${icons:?}/$name" || fail "$icons/$name could not be removed."; fi; done
   rm -f "$state/gnome" "$state/plasma" "$state/gnome.new" "$state/plasma.new"; rmdir "$state" 2> /dev/null

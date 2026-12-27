@@ -39,12 +39,13 @@ function Get-Gap($one, $other) {     # the mean difference of two pictures with 
   $sum / 3072
 }
 $first = Get-Shown 'first'
-& powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $Pack 'windows.ps1'); if ($LASTEXITCODE) { throw 'not installed' }
+$null | & (Join-Path $Pack 'Install.cmd'); if ($LASTEXITCODE) { throw 'not installed' }
 Rename-Item $Pack "$Pack-gone"     # the download may go
 $with = Get-Shown 'with'
 Rename-Item "$Pack-gone" $Pack
-& powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $Pack 'windows.ps1') -Remove; if ($LASTEXITCODE) { throw 'not removed' }
+$null | & (Join-Path $Pack 'Remove.cmd'); if ($LASTEXITCODE) { throw 'not removed' }
 $last = Get-Shown 'last'
+"$((Get-CimInstance Win32_OperatingSystem).Caption) $([Environment]::OSVersion.Version)"
 $n = 0; $bad = 0
 foreach ($place in $places.Keys) {
   $was = [Drawing.Bitmap]::FromFile("$first\$n.png"); $is = [Drawing.Bitmap]::FromFile("$with\$n.png"); $after = [Drawing.Bitmap]::FromFile("$last\$n.png")

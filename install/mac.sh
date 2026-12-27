@@ -22,19 +22,20 @@ note() {
 }
 # Somebody's own icon: there is one, and it is not the one that was given here.
 theirs() { [ -e "$1/$own" ] && [ "$(noted "$1")" != "$(mark "$1")" ]; }
-readable() { ls "$1" > /dev/null 2>&1; }     # macOS asks the person whether the Terminal may
+# macOS asks the person whether the Terminal may use a folder. An icon that is there and cannot be read is nobody's yet.
+readable() { ls "$1" > /dev/null 2>&1 && { [ ! -e "$1/$own" ] || [ -n "$(mark "$1")" ]; }; }
 # The mark that an icon will have: Finder gives it to a folder of our own first. So the list is right before a folder is changed.
 trial() { rm -rf "$state/trial"; mkdir "$state/trial" && finder "$state/trial" "$1" && mark "$state/trial"; rm -rf "$state/trial"; }
 
 install() {
   for name in desktop documents downloads videos music pictures shared; do [ -f "$here/folder_$name.icns" ] || fail "folder_$name.icns is missing. Extract the whole download first. Nothing was changed."; done
   mkdir -p "$state" || fail 'Nothing was changed.'
-  done=0 left=0
+  done=0 left=0 kept=0
   while read -r name icon; do
     folder="$HOME/$name"
     [ -d "$folder" ] && [ ! -L "$folder" ] || continue
     if ! readable "$folder"; then left=$((left + 1)); echo "$name: macOS did not allow it" >&2; continue; fi
-    if theirs "$folder"; then echo "$name: has an icon of its own, which stays"; continue; fi
+    if theirs "$folder"; then echo "$name: has an icon of its own, which stays"; kept=$((kept + 1)); continue; fi
     given=$(trial "$here/folder_$icon.icns"); [ -n "$given" ] || fail 'Finder does not give a folder an icon here.'
     note "$folder" "$given" || fail "The list of folders could not be written, so $name and those after it stay as they are."
     if finder "$folder" "$here/folder_$icon.icns" && [ -e "$folder/$own" ]; then note "$folder" "$(mark "$folder")"; done=$((done + 1)); echo "$name: has its icon"
@@ -48,7 +49,7 @@ Music music
 Pictures pictures
 Public shared
 L
-  echo "$done folders have their icons. To go back: sh install.sh --remove"
+  echo "$done folders have their icons, $kept keep one of their own, $left were not allowed. To go back: sh install.sh --remove"
   [ "$left" = 0 ] || fail 'Allow the Terminal to use your folders in System Settings, Privacy & Security, Files and Folders, and start this again.'
 }
 
