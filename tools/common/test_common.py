@@ -295,6 +295,7 @@ class Archive(unittest.TestCase):
         modes = lambda data: {one.filename: one.external_attr >> 16 for one in zipfile.ZipFile(io.BytesIO(data)).infolist()}
         self.assertEqual(modes(shell.archive(files, runs=["start.sh"])), {"start.sh": 0o755, "a/readme.txt": 0o644})
         self.assertEqual(modes(shell.archive(files)), {"start.sh": 0o644, "a/readme.txt": 0o644})
+        self.assertEqual(modes(shell.archive(files, runs=iter(["start.sh"])))["start.sh"], 0o755)     # read once, as any list may be
         self.assertEqual(shell.digest(shell.archive({"a.png": b"a"})), "502084117aca7f5229d02df272a929a82150b55024f186e3a37e3c5f1a5da9f0")     # without a name every archive stays as it was
         with self.assertRaisesRegex(shell.Refused, "gone.sh"):
             shell.archive(files, runs=["gone.sh"])

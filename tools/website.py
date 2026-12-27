@@ -55,11 +55,17 @@ def address(name, pixels, ground=""):
     return f"/png/{pixels:g}/{name}.png" if pixels in SIZES else f"/svg/{name}{next((f'.{s}' for s in (16, 20, 24) if pixels <= s), '')}.svg"
 
 
+SCREENS = (.5, .75, 1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4)     # pixels of the screen for one of the page, where a PNG may have just those
+
+
 def picture(name, size, more="", ground=""):
-    """An icon at one size, with the file for each kind of screen. One srcset with all of them would leave the choice to the
-    browser, and Chromium takes a larger one that it already has and scales it down."""
-    sharp = "".join(f'<source media="(min-resolution:{least}dppx)" srcset="{address(name, size * ratio, ground)}">' for least, ratio in ((2.25, 2.5), (1.75, 2), (1.4, 1.5), (1.1, 1.25)))
-    return f'<picture>{sharp}<img src="{address(name, size, ground)}" width="{size}" height="{size}" alt=""{more}></picture>'
+    """An icon at one size, with the file that address() names for each kind of screen: the PNG with just its pixels, else the
+    drawing. One srcset with all of them would leave the choice to the browser, and Chromium takes a larger one that it already
+    has and scales it down."""
+    source = lambda media, file: f'<source media="({media}dppx)" srcset="{file}">'
+    exact = [source(f"resolution:{ratio:g}", file) for ratio in SCREENS if (file := address(name, size * ratio, ground)).endswith(".png")]
+    small = [source(f"max-resolution:{most / size:.4g}", address(name, most - .5, ground)) for most in ((20,) if ground else (16, 20, 24)) if most * 2 >= size]
+    return f'<picture>{"".join(exact + small)}<img src="{address(name, 1000, ground)}" width="{size}" height="{size}" alt=""{more}></picture>'
 
 
 def clear(name, title, files, size):

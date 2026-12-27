@@ -33,9 +33,13 @@ function file(cell, pixels, on) {
   return sizes.includes(pixels) ? `/png/${pixels}/${name}.png` : `/svg/${name}${drawing ? '.' + drawing : ''}.svg`;
 }
 const chosen = () => document.querySelector('[name=ground]:checked').value;
+let shownAs = [sizes[$('size').defaultValue] * devicePixelRatio, ''].join();     // the page is sent with the right files for this
 function size() {
   const s = sizes[$('size').value], on = chosen();
   grid.style.setProperty('--s', s + 'px'); $('px').textContent = s + ' px'; $('size').setAttribute('aria-valuetext', `${s} pixels`);
+  const now = [s * devicePixelRatio, on === 'black' || on === 'white' ? on : ''].join();
+  if (now === shownAs) return;     // an ordinary ground after another one changes no file
+  shownAs = now;
   for (const c of cells) {
     const img = c.querySelector('img');
     c.querySelectorAll('source').forEach(s => s.remove()); img.src = file(c, +(s * devicePixelRatio).toFixed(3), on);

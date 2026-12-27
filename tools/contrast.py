@@ -11,6 +11,7 @@ import io
 import json
 import re
 import shutil
+import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -145,7 +146,10 @@ def make(root=ROOT):
             elif before is not None and row(path, size, svg, before) in old.get(key, {}).get(ground, []):
                 data = before
             else:
-                data = render.convert(renderer, svg, size)
+                try:
+                    data = render.convert(renderer, svg, size)
+                except (ValueError, OSError, subprocess.TimeoutExpired) as error:
+                    raise ValueError(f'contrast: {key}: {size} px on {ground}: {error}') from error
             if data != before:
                 reconcile.publish(root / HERE / path, data, before)
             rows[ground].append(row(path, size, svg, data))
@@ -153,8 +157,11 @@ def make(root=ROOT):
     with render.render_lock(root):
         with ThreadPoolExecutor(4) as pool:
             made = dict(pool.map(one, keys))
+        # Only what this tool made goes away with its key. Any other file is somebody's own, and --check names it.
+        ours = {row['path']: row['sha256'] for rows in old.values() for ground in rows.values() for row in ground}
         for path in strays(root, keys):
-            (root / HERE / path).unlink()
+            if path in ours and digest(read(root, f'{HERE}/{path}')) == ours[path]:
+                (root / HERE / path).unlink()
         lines = ',\n'.join(f'  {json.dumps(key)}: {json.dumps(rows)}' for key, rows in made.items())
         text = f'{{\n "grounds": {json.dumps(GROUNDS)},\n "icons": {{\n{lines}\n }}\n}}\n'.encode()
         before = read(root, f'{HERE}/index.json')

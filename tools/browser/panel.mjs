@@ -194,12 +194,16 @@ async function pictures({browser, engine, address, say, shots}) {
   await still.goto(address, {waitUntil: 'load'}); await still.click('#grid [data-name="mail"]');
   if (await still.locator('[data-copy]:visible').count()) tell(`${engine}: without scripts there is a button that does nothing`);
   if (new URL(still.url()).pathname !== '/icons/mail/') tell(`${engine}: without scripts an icon does not lead to its page`);
-  const files = (await (await still.request.get(address + '/site.json')).json()).files, wanted = Object.keys(files).filter(f => /^(ico|svg|png\/\d+|contrast\/.*)\/mail\.(.*)$/.test(f)).map(f => `${address}/${f}`).sort();
-  const led = (await still.locator('.get a[download]').evaluateAll(all => all.map(a => a.href))).sort();     // where a press leads, as the browser sees it
-  if (wanted.length < 18 || wanted.join() !== led.join()) tell(`${engine}: without scripts the page of an icon leads to ${led} and not to ${wanted}`);
-  for (const file of led) {
-    const answer = await still.request.get(file);
-    if (!answer.ok() || createHash('sha256').update(await answer.body()).digest('hex') !== files[new URL(file).pathname.slice(1)]) tell(`${engine}: without scripts ${file} is not there or is another file`);
+  const files = (await (await still.request.get(address + '/site.json')).json()).files;
+  for (const [name, least] of [['mail', 18], ['folder_music', 30]]) {     // one that keeps its icon in high contrast, and one with files for that
+    await still.goto(`${address}/icons/${name}/`, {waitUntil: 'load'});
+    const wanted = Object.keys(files).filter(f => new RegExp(`^(ico|svg|png/\\d+|contrast/.*)/${name}\\.(.*)$`).test(f)).map(f => `${address}/${f}`).sort();
+    const led = (await still.locator('.get a[download]').evaluateAll(all => all.map(a => a.href))).sort();     // where a press leads, as the browser sees it
+    if (wanted.length < least || wanted.join() !== led.join()) tell(`${engine}: without scripts the page of ${name} leads to ${led} and not to ${wanted}`);
+    for (const file of led) {
+      const answer = await still.request.get(file);
+      if (!answer.ok() || createHash('sha256').update(await answer.body()).digest('hex') !== files[new URL(file).pathname.slice(1)]) tell(`${engine}: without scripts ${file} is not there or is another file`);
+    }
   }
   await plain.close();
 
@@ -230,10 +234,19 @@ const shown = (page, name) => page.evaluate(async name => { const i = document.q
 
 /* Every step of the slider at four zooms, on an ordinary ground and on those for high contrast. */
 async function screens({browser, engine, address, say}) {
-  for (const ratio of [1, 1.25, 1.5, 2.5]) {
+  for (const ratio of [1, 1.1, 1.25, 1.5, 1.75, 2.5]) {
     const other = await browser.newContext({viewport: {width: 1280, height: 900}, deviceScaleFactor: ratio}), one = await other.newPage(), tell = text => say(`${engine}: at ${ratio} pixels for one ${text}`, other);
     const check = async (what, size, on) => { for (const [name, ground] of [['settings', on], ['mail', '']]) { const got = await shown(one, name), wanted = wants(name, size * ratio, ground); if (got !== wanted) tell(`${what} shows ${got} and not ${wanted}`); } };
     await one.goto(address, {waitUntil: 'load'}); await check('the first look', 64, '');     // nobody has touched the slider yet
+    if (ratio === 1.75 || ratio === 1.1) {     // no PNG has these pixels, so the pages as they are sent name the drawing
+      await one.goto(address + '/icons/settings/', {waitUntil: 'load'});
+      for (const on of ['', 'black', 'white']) {
+        const seen = await one.evaluate(async on => { const all = [...document.querySelectorAll(on ? `.clear [data-ground=${on}] img` : '.true:not([data-ground]) img')]; await Promise.all(all.map(i => i.decode().catch(() => {}))); return all.map(i => [i.width, new URL(i.currentSrc).pathname]); }, on);
+        if (seen.length < 4) tell(`the page shows ${seen.length} sizes`);
+        for (const [size, got] of seen) if (got !== wants('settings', size * ratio, on)) tell(`the page of an icon shows ${got} for ${size}${on && ' on ' + on}`);
+      }
+      await other.close(); continue;
+    }
     for (const on of ['', 'black', 'white']) {
       await one.click(`.ground label:has([value=${on || 'page'}])`); await one.focus('#size'); await one.keyboard.press('Home');
       for (const size of PNG) { await one.waitForFunction(s => document.getElementById('px').textContent === s, `${size} px`, {timeout: 6000}).catch(() => tell(`the slider does not come to ${size}`)); await check(`the step ${size}${on && ' on ' + on}`, size, on); await one.keyboard.press('ArrowRight'); }
@@ -302,9 +315,17 @@ async function grounds({browser, engine, address, say}) {
     const eight = ['black', 'white'].flatMap(on => CONTRAST.map(size => wants('folder_music', size, on)));
     if (pictures.join() !== eight.join()) tell(`the panel shows ${pictures}`);
     await one.evaluate(() => { window.took = null; Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: async t => { window.took = t; }}}); });
+    const drawings = ['black', 'white'].flatMap(on => ['', '.16'].map(d => `/contrast/${on}/svg/folder_music${d}.svg`)), copies = await one.locator('#panel .clear [data-copy]').evaluateAll(all => all.map(b => b.dataset.copy));
+    if (copies.join() !== drawings.join()) tell(`the panel copies ${copies}`);
     for (const button of await one.locator('#panel .clear [data-copy]').all()) {
       const path = await button.getAttribute('data-copy'), text = await (await one.request.get(address + path)).text(); await button.click();
       await one.waitForFunction(t => window.took === t, text, {timeout: 6000}).catch(() => tell(`${path} is not what its button copies`));
+    }
+    // A theme with few colours takes the grounds of a page away unless it keeps them, and white lines on white are nothing.
+    if (engine === 'chromium') for (const colorScheme of ['light', 'dark']) {
+      await one.emulateMedia({forcedColors: 'active', colorScheme}); await one.goto(address + '/?on=black#folder_music', {waitUntil: 'load'}); await one.waitForSelector('#panel .clear', {timeout: 6000});
+      const seen = await one.evaluate(() => ['#grid', '#panel .clear [data-ground=black]', '#panel .clear [data-ground=white]'].map(q => getComputedStyle(document.querySelector(q)).backgroundColor));
+      if (seen.join(' ') !== 'rgb(0, 0, 0) rgb(0, 0, 0) rgb(255, 255, 255)') tell(`a ${colorScheme} theme with few colours makes the grounds ${seen}`);
     }
     await other.close();
   }

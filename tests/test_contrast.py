@@ -3,6 +3,7 @@ import hashlib
 import io
 import json
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -104,7 +105,32 @@ def test_a_file_that_is_gone_old_or_strange_is_named_and_made_again(few):
     for path in (gone, old, strange):
         said(few, path.relative_to(few / contrast.HERE).as_posix())
     contrast.make(few)
+    assert strange.exists()     # nobody but its owner takes it away
+    said(few, 'white/48/other.png')
+    strange.unlink()
     assert not list(contrast.problems(few))
+
+
+def test_the_files_of_a_key_that_is_gone_go_with_it_and_a_changed_one_stays(few):
+    listed = json.loads((few / 'catalogue.json').read_text())
+    del listed['icons'][KEY]
+    (few / 'catalogue.json').write_text(json.dumps(listed))
+    changed, made = few / contrast.HERE / f'white/16/{KEY}.png', few / contrast.HERE / f'black/16/{KEY}.png'
+    changed.write_bytes(b'somebody painted here')
+    contrast.make(few)
+    assert (changed.exists(), made.exists()) == (True, False)
+    said(few, f'white/16/{KEY}.png')
+
+
+def test_a_converter_that_takes_too_long_is_named_with_the_icon(few, monkeypatch, capsys):
+    import render
+
+    def slow(executable, *_):
+        raise subprocess.TimeoutExpired(['rsvg-convert'], 30)
+    (few / contrast.HERE / f'black/16/{KEY}.png').unlink()
+    monkeypatch.setattr(render, 'convert', slow)
+    assert contrast.main([], few) == 1
+    assert f'contrast: {KEY}: 16 px on black' in capsys.readouterr().err
 
 
 def test_another_value_of_the_theme_is_seen_and_a_weak_one_refused(few, monkeypatch):
