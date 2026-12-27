@@ -81,6 +81,8 @@ test('each context with a fault keeps its own trace, five at most, and only thos
     for (const [n, step] of [[1, 1], [2, 3], [3, 4], [4, 5], [5, 6]]) { assert.ok(holds(trace(root, name, n), `step number ${step}`)); assert.match(err, new RegExp(` ${name}: fault ${step} on .*\\n +npx playwright show-trace .*trace-${name}-${n}[.]zip`)); }
     assert.ok(!existsSync(trace(root, name, 6))); assert.match(err, /1 more pages with a fault keep no trace/);
   }
+  await check(root, {TRACES: '6'});
+  for (const name of names) { assert.ok(holds(trace(root, name, 6), 'step number 7')); assert.equal(readFileSync(trace(root, name, 'baseline'), 'utf8'), 'old'); }
 });
 
 test('a context that cannot be closed keeps its place, and no other page is named for it', async () => {

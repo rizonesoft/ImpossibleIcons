@@ -397,6 +397,7 @@ async function grounds({browser, engine, address, say}) {
       await one.emulateMedia({forcedColors: 'none', colorScheme}); await one.goto(`${address}/?on=${on}&size=48`, {waitUntil: 'load'}); await one.focus('[name=ground]:checked'); await one.keyboard.press('ArrowRight'); await one.keyboard.press('ArrowLeft');
       await ring(`the ground ${on} in a ${colorScheme} theme`, '.ground label:has(:checked)', '.ground label:has(:checked)');
       await one.focus('#grid a'); await ring(`an icon on ${on} in a ${colorScheme} theme`, '#grid a', '#grid');
+      await one.click('.ground label:has([value=page])'); if (await one.evaluate(() => getComputedStyle(document.querySelector('.ground label:has(:checked)')).outlineStyle) !== 'none') tell('a press with the mouse shows the ring of the keyboard');
     }
     if (engine !== 'webkit') for (const colorScheme of ['light', 'dark']) {
       await one.emulateMedia({forcedColors: 'active', colorScheme}); await one.goto(address, {waitUntil: 'load'}); await one.focus('[name=ground]:checked'); await one.keyboard.press('ArrowRight'); await one.keyboard.press('ArrowLeft');
