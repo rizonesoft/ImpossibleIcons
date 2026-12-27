@@ -84,11 +84,24 @@ def test_a_drawing_that_is_gone_or_grey_or_not_flat_is_named(few):
     ((rectangle(6, 6, 12, 12),), ('16 px on black', '7:1 on the ground')),
     (tuple(rectangle(x, 3, x + 1.5, 45) for x in (4,)) + (rectangle(10.5, 3, 25.5, 45, word='accent'),), ('16 px on black', 'soft')),
     ((rectangle(6, 6, 24, 42), rectangle(24, 6, 42, 42, word='accent')), ('16 px on white', 'ink stands beside the accent')),
+    ((rectangle(6, 6, 23.5, 42), rectangle(23.5, 6, 42, 42, word='accent')), ('16 px on white', 'ink stands beside the accent')),
+    ((rectangle(6, 6, 23.5, 42), rectangle(23.5, 6, 42, 42, word='accent')), ('32 px on black', 'ink stands beside the accent')),
 ])
 def test_each_rule_of_the_pixels_names_the_icon_the_size_and_the_rule(few, shapes, words):
     redraw(few, only(*shapes))
     contrast.make(few)
     said(few, KEY, *words)
+
+
+@pytest.mark.parametrize('row', [None, {}, {'category': None}, {'category': ['files']}, {'category': 'setings'}])
+def test_an_icon_without_a_known_kind_is_named_and_keeps_its_files(few, row):
+    listed = json.loads((few / 'catalogue.json').read_text())
+    listed['icons'][KEY] = row
+    (few / 'catalogue.json').write_text(json.dumps(listed))
+    said(few, 'catalogue.json', KEY, 'unknown category')
+    with pytest.raises(ValueError, match=KEY):
+        contrast.make(few)
+    assert (few / contrast.HERE / f'black/16/{KEY}.png').exists()
 
 
 def test_two_icons_that_look_alike_are_named(few):

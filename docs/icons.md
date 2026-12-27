@@ -70,7 +70,7 @@ Every icon but those of programs has two more drawings in `icons/contrast/drawin
 
 - **Three words for a colour.** `ink` draws the object, `accent` its sign, and `ground` is what is left open. On black they are `#FFFFFF`, `#00FFFF` and `#000000`, on white `#000000`, `#0000C0` and `#FFFFFF`. Ink and accent have 7:1 or more on their ground.
 - **Flat shapes only.** No opacity, no gradient, no line and no shadow: an object is its outline, one pixel wide or more, and its sign is filled.
-- **Ground between ink and accent.** They never touch, because white beside the light blue has 1.3:1. Where a sign crosses an outline, the outline is open.
+- **Ground between ink and accent.** They never touch, because white beside the light blue has 1.3:1. No pixel holds a part of both. Where a sign crosses an outline, the outline is open.
 - **Whole pixels.** At 16, 24, 32 and 48 pixels at most one drawn pixel in three is soft, and at least 10 percent of the picture has 7:1 against the ground.
 - **Which drawing for which size.** The one for 16 serves every size up to 20 pixels, and 32, which is its double. The one for 24 serves every other size.
 - **Distance.** At 16 pixels two icons differ in at least five pixels, as the colour icons do.

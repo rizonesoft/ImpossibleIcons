@@ -25,6 +25,8 @@ function show(keep) {
 }
 /* The file for an icon at this size on this screen: the first rule that holds, asked of the browser with the rules that the page was sent with (fits() in tools/website.py). */
 const fits = JSON.parse(grid.dataset.fits), fit = (size, set) => fits[set][size].find(([media]) => matchMedia(media).matches)[1];
+/* A system with a theme of few colours starts on the ground for high contrast. The address then always names the ground, because another visitor starts on another one. */
+const few = matchMedia('(forced-colors: active)').matches, start = few ? matchMedia('(prefers-color-scheme: dark)').matches ? 'black' : 'white' : 'page';
 const chosen = () => document.querySelector('[name=ground]:checked').value;
 let shownAs = [fit(sizes[$('size').defaultValue], 'colour'), ''].join();     // the page is sent with the right files for this
 function size() {
@@ -57,7 +59,7 @@ function writeAddress() {
   if ($('q').value.trim()) p.set('q', $('q').value.trim());
   if (category) p.set('in', category);
   if ($('size').value !== $('size').defaultValue) p.set('size', sizes[$('size').value]);
-  if (g !== 'page') p.set('on', g);
+  if (g !== 'page' || few) p.set('on', g);
   history.replaceState(history.state, '', (p.size ? '?' + p : location.pathname) + (open ? '#' + open : ''));
 }
 addEventListener('pagehide', () => { if (later) writeAddress(); });
@@ -131,5 +133,6 @@ const view = new URLSearchParams(location.search);
 $('q').value = view.get('q') ?? '';
 if (document.querySelector(`.chips [data-in="${CSS.escape(view.get('in') ?? '')}"]`)) pick(view.get('in') ?? '');
 if (sizes.includes(+view.get('size'))) $('size').value = sizes.indexOf(+view.get('size'));
-const on = [...document.querySelectorAll('[name=ground]')].find(r => r.value === view.get('on')); if (on) on.checked = true;
-ground(); watch(); if ($('size').value !== $('size').defaultValue || on) size(); show(true); if (location.hash) openIcon(location.hash.slice(1));
+const grounds = [...document.querySelectorAll('[name=ground]')], on = grounds.find(r => r.value === view.get('on')) ?? grounds.find(r => r.value === start); on.checked = true;
+ground(); watch(); size(); show(true);
+const first = location.hash.slice(1); if (few) keepAddress(); if (first) openIcon(first);

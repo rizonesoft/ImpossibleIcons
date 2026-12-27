@@ -43,7 +43,11 @@ def wanted(root):
     if path.is_symlink() or not path.is_file():
         raise ValueError('contrast: catalogue.json is missing, which says what kind each icon is')
     listed = json.loads(path.read_bytes())['icons']
-    return sorted(key for key, row in listed.items() if row['category'] in CATEGORIES)
+    kinds = {key: row.get('category') if isinstance(row, dict) else None for key, row in listed.items()}
+    for key, kind in kinds.items():     # an icon that is passed over here would lose its files
+        if kind not in (*CATEGORIES, 'programs'):
+            raise ValueError(f'contrast: catalogue.json: {key} has the unknown category {kind}')
+    return sorted(key for key, kind in kinds.items() if kind != 'programs')
 
 
 def luminance(colour):
@@ -107,6 +111,17 @@ def pixels(data, size, ground):
     return Image.alpha_composite(Image.new('RGBA', drawn.size, GROUNDS[ground]['ground']), drawn).convert('RGB')
 
 
+def shares(pixel, values):
+    """How much of a pixel is ink and how much is accent, from 0 to 1: its colour is mixed of the two and the ground."""
+    ink, accent, seen = ([c - g for c, g in zip(colour, values['ground'])] for colour in (values['ink'], values['accent'], pixel))
+
+    def cross(one, two, a, b):
+        return one[a] * two[b] - one[b] * two[a]
+    pair = max(((0, 1), (0, 2), (1, 2)), key=lambda ab: abs(cross(ink, accent, *ab)))     # the two of red, green and blue that tell them apart best
+    whole = cross(ink, accent, *pair)
+    return cross(seen, accent, *pair) / whole, cross(ink, seen, *pair) / whole
+
+
 def unclear(image, ground):
     """What is wrong with the pixels of one picture on its ground."""
     size, values = image.width, {word: rgb(value) for word, value in GROUNDS[ground].items()}
@@ -118,12 +133,12 @@ def unclear(image, ground):
     soft = sum(p not in (values['ink'], values['accent']) for p in drawn)
     if soft * SOFT > len(drawn):
         yield f'{soft} of {len(drawn)} drawn pixels are soft, where the limit is one in {SOFT}'
-    word = [next((w for w in ('ink', 'accent') if p == values[w]), None) for p in seen]
-    for at, here in enumerate(word):
-        for there in ([at + 1] if (at + 1) % size else []) + ([at + size] if at + size < len(word) else []):
-            if here and word[there] and here != word[there]:
-                yield f'ink stands beside the accent at {at % size}, {at // size}'
-                return
+    ink, accent = zip(*(shares(p, values) for p in seen))
+    for at in range(len(seen)):     # both in one pixel leave no ground between them, and so do two halves side by side
+        beside = ([at + 1] if (at + 1) % size else []) + ([at + size] if at + size < len(seen) else [])
+        if min(ink[at], accent[at]) > .03 or any(max(min(ink[at], accent[on]), min(accent[at], ink[on])) > .5 for on in beside):
+            yield f'ink stands beside the accent at {at % size}, {at // size}'
+            return
 
 
 def row(path, size, svg, data):

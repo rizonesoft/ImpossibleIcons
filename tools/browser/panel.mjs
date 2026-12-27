@@ -355,6 +355,47 @@ async function grounds({browser, engine, address, say}) {
       const seen = await one.evaluate(() => ['#grid', '#panel .clear [data-ground=black]', '#panel .clear [data-ground=white]'].map(q => getComputedStyle(document.querySelector(q)).backgroundColor));
       if (seen.join(' ') !== 'rgb(0, 0, 0) rgb(0, 0, 0) rgb(255, 255, 255)') tell(`a ${colorScheme} theme with few colours makes the grounds ${seen}`);
     }
+    // Such a theme starts on its own ground, unless the address or the visitor names another one, and the address says which.
+    if (engine !== 'webkit') for (const [colorScheme, own, other_] of [['dark', 'black', 'white'], ['light', 'white', 'black']]) {
+      await one.emulateMedia({forcedColors: 'active', colorScheme});
+      const now = () => one.evaluate(() => [document.querySelector('[name=ground]:checked').value, new URLSearchParams(location.search).get('on'), location.hash].join(' '));
+      const is = async (what, wanted) => { await one.waitForTimeout(250); const got = await now(); if (got !== wanted) tell(`a ${colorScheme} theme with few colours: ${what} gives "${got}" and not "${wanted}"`); };
+      await one.goto(address, {waitUntil: 'load'}); await is('the first look', `${own} ${own} `); await check('the first look with few colours', 64, own);
+      await one.focus('#size'); await one.keyboard.press('ArrowRight'); await check('another size with few colours', 72, own);
+      await one.click('.ground label:has([value=page])'); await is('the choice of the page', 'page page '); await check('the page again with few colours', 72, ''); await one.reload({waitUntil: 'load'}); await is('the same address again', 'page page ');
+      await one.goto(address + `/?on=${other_}`, {waitUntil: 'load'}); await is('an address with a ground', `${other_} ${other_} `);
+      await one.goto(address + '/?on=pink', {waitUntil: 'load'}); await is('a ground that does not exist', `${own} ${own} `);
+      // An address made with this theme, opened by someone whose theme is the other one, or has all colours.
+      const rest = 'q=music&in=folders&size=48', made = `${address}/?${rest}&on=${own}#folder_music`;
+      for (const theirs of [{forcedColors: 'active', colorScheme: colorScheme === 'dark' ? 'light' : 'dark'}, {forcedColors: 'none', colorScheme}]) {
+        await one.emulateMedia(theirs); await one.goto(made, {waitUntil: 'load'}); await is('its address with another theme', `${own} ${own} #folder_music`);
+        const view = await one.evaluate(() => [document.getElementById('q').value, document.querySelector('.chips [aria-pressed=true]')?.dataset.in, document.getElementById('px').textContent].join(' '));
+        if (view !== 'music folders 48 px') tell(`its address with another theme shows "${view}"`);
+        await check('its address with another theme', 48, own);
+      }
+      await one.emulateMedia({forcedColors: 'active', colorScheme});
+      await one.goto(address + '/#folder_music', {waitUntil: 'load'}); await is('an address of an icon', `${own} ${own} #folder_music`);
+    }
+    await one.emulateMedia({forcedColors: 'none', colorScheme: 'dark'}); await one.goto(address, {waitUntil: 'load'});
+    if (await one.evaluate(() => document.querySelector('[name=ground]:checked').value + location.search) !== 'page') tell('an ordinary dark theme does not start on the page');
+    // Where the keyboard is stays in sight: the ring has 3:1 on what it is drawn on, on each ground in each theme.
+    const ring = async (what, line, under) => {
+      const seen = await one.evaluate(([line, under]) => { const of = q => getComputedStyle(document.querySelector(q)); return [of(line).outlineStyle, parseFloat(of(line).outlineWidth), of(line).outlineColor, of(under).backgroundColor]; }, [line, under]);
+      const light = c => { const [r, g, b] = c.match(/[\d.]+/g).map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; }, [low, high] = [light(seen[2]), light(seen[3])].sort((a, b) => a - b);
+      if (seen[0] === 'none' || seen[1] < 2 || (high + .05) / (low + .05) < 3) tell(`${what}: the ring of the keyboard is ${seen}`);
+      return seen.slice(0, 3).join();
+    };
+    for (const colorScheme of ['light', 'dark']) for (const on of ['light', 'dark', 'silk', 'black', 'white']) {
+      await one.emulateMedia({forcedColors: 'none', colorScheme}); await one.goto(`${address}/?on=${on}&size=48`, {waitUntil: 'load'}); await one.focus('[name=ground]:checked'); await one.keyboard.press('ArrowRight'); await one.keyboard.press('ArrowLeft');
+      await ring(`the ground ${on} in a ${colorScheme} theme`, '.ground label:has(:checked)', '.ground label:has(:checked)');
+      await one.focus('#grid a'); await ring(`an icon on ${on} in a ${colorScheme} theme`, '#grid a', '#grid');
+    }
+    if (engine !== 'webkit') for (const colorScheme of ['light', 'dark']) {
+      await one.emulateMedia({forcedColors: 'active', colorScheme}); await one.goto(address, {waitUntil: 'load'}); await one.focus('[name=ground]:checked'); await one.keyboard.press('ArrowRight'); await one.keyboard.press('ArrowLeft');
+      const label = '.ground label:has(:checked)', on = await ring(`the ground in a ${colorScheme} theme with few colours`, label, label);
+      await one.evaluate(() => document.activeElement.blur());
+      if (on === await one.evaluate(q => { const s = getComputedStyle(document.querySelector(q)); return [s.outlineStyle, parseFloat(s.outlineWidth), s.outlineColor].join(); }, label)) tell(`a ${colorScheme} theme with few colours shows the same ring with the keyboard and without`);
+    }
     await other.close();
   }
 }
