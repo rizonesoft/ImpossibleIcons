@@ -57,10 +57,10 @@ jobs:
           if [ -s build/drift/paths ]; then git add --pathspec-from-file=build/drift/paths; fi
           git diff --cached --binary > build/drift/repair.patch
           if [ -s build/drift/repair.patch ]; then echo repaired=yes >> "$GITHUB_OUTPUT"; fi
-      - if: always()     # nothing left: that is kept too, or the next look would get the files of an older one again
+      - if: always() && steps.sources.outcome != 'skipped'     # nothing left: that is kept too, or the next look would get the files of an older one again
         run: mkdir -p build/drift/kept && if [ -z "$(ls build/drift/kept)" ]; then echo nothing > build/drift/kept/none; fi
       - uses: actions/cache/save@v6
-        if: always()
+        if: always() && steps.sources.outcome != 'skipped'     # without that step nothing was fetched, and an empty folder would take the place of a full one
         with:
           path: build/drift/kept
           key: drift-kept-${{ github.run_id }}-${{ github.run_attempt }}
