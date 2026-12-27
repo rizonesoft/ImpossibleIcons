@@ -373,9 +373,9 @@ class Drift(unittest.TestCase):
 from common import drift
 drift.ROOT, drift.time.sleep, server = Path.cwd(), lambda seconds: None, sys.argv[2]
 drift.facts, real = lambda: json.loads(Path("family.json").read_text()), drift.fetch
-def fetch(call):
+def fetch(call, *more):
     call.full_url = call.full_url.replace("https://api.github.com", server).replace("https://raw.githubusercontent.com", server)
-    return real(call)
+    return real(call, *more)
 drift.fetch, sys.argv = fetch, ["drift.py", *sys.argv[3:]]
 print("ready", file=sys.stderr, flush=True)
 sys.exit(drift.main())"""
@@ -408,9 +408,17 @@ sys.exit(drift.main())"""
             self.assertEqual(look()[2], [])     # a look alone fetches nothing and leaves what is kept
             self.assertEqual(len(held()), 2)
             broken.clear()
+            out, said, second = look("--repair")
+            self.assertEqual((second, said[-1]), (["c.svg", "d.svg", "e.svg"], "art: 6 of 6 files, 2 of them kept from a run before"))
+            self.assertEqual({f"art/{p.name}": p.read_bytes() for p in (self.root / "mine").iterdir()}, there)
+            subprocess.run(["git", "add", "mine"], cwd=self.root, check=True)
+            there |= {f"art/{n}.svg": n.encode() * 8 for n in "abcde"} | {"art/twin.svg": b"a" * 8}
+            broken.add("art/c.svg")
+            self.assertEqual(look("--repair")[2][:2], ["a.svg", "b.svg"])
+            broken.clear()
             there["art/b.svg"] = b"B" * 9     # the owner went on in the meantime
             out, said, second = look("--repair")
-            self.assertEqual((second, said[-1]), (["b.svg", "c.svg", "d.svg", "e.svg"], "art: 6 of 6 files"))
+            self.assertEqual((second, said[-1]), (["b.svg", "c.svg", "d.svg", "e.svg"], "art: 6 of 6 files, 1 of them kept from a run before"))
             self.assertEqual({f"art/{p.name}": p.read_bytes() for p in (self.root / "mine").iterdir()}, there)
             self.assertEqual({p.name for p in (self.root / "mine").iterdir() if p.stat().st_mode & 0o100}, {"e.svg"})
             self.assertEqual(([p.name for p in kept.iterdir()], other.read_bytes(), report.read_text()), (["another row"], b"x", "[]"))     # only its own is taken away
@@ -429,6 +437,22 @@ sys.exit(drift.main())"""
                 self.assertEqual(heard.get(timeout=60), "art: 1 of 2 files\n")     # the second is still held back
                 files.set()
                 self.assertEqual((heard.get(timeout=60), one.wait(60)), ("art: 2 of 2 files\n", 0))
+
+    def test_a_large_file_is_counted_while_it_comes(self):
+        now = [100.0]
+
+        class Slow(BytesIO):
+            status, length = 200, 0
+
+            def read1(self, _):
+                now[0] += .5
+                return self.read(1024)
+        big = b"x" * 5000
+        listed = ("c" * 40, {"art/a.svg": (drift.blob(big), False)})
+        with mock.patch.object(drift, "tree", lambda _: listed), mock.patch.object(drift, "get", self.get), mock.patch("urllib.request.urlopen", lambda call, timeout: Slow(big)), \
+                mock.patch.object(drift.time, "monotonic", lambda: now[0]), mock.patch("sys.stderr", io.StringIO()) as said:
+            drift.copy(self.row, True)
+        self.assertEqual(said.getvalue().splitlines(), ["art: 0 of 1 files, 2 KB of the next at 2 KB a second", "art: 0 of 1 files, 4 KB of the next at 2 KB a second", "art: 1 of 1 files"])
 
     def test_what_is_kept_is_used_only_when_it_is_what_the_owner_lists(self):
         new, asked, real = drift.blob(b"new"), [], drift.get
@@ -519,7 +543,7 @@ sys.exit(drift.main())"""
         real = drift.get
         (self.root / "elsewhere").mkdir()
 
-        def slow(url):
+        def slow(url, **_):
             for name in ("a.svg", "b.svg", "gone.svg"):
                 (self.root / "mine" / name).write_bytes(b"drawn just now")
             return real(url)

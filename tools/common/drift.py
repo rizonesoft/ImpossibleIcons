@@ -56,11 +56,13 @@ class Unreachable(Exception):
     pass
 
 
-def whole(answer):
+def whole(answer, heard=None):
     parts, size = [], 0
     while part := answer.read1(1 << 16):
         parts.append(part)
         size += len(part)
+        if heard:
+            heard(size)
         if size > LIMIT:
             raise OSError("its answer has no end")
     if getattr(answer, "length", 0):
@@ -68,8 +70,9 @@ def whole(answer):
     return b"".join(parts)
 
 
-def fetch(call):
-    """One answer from the first step to the last in WHOLE seconds: a slow one cannot hold on for ever, whatever part of it is slow."""
+def fetch(call, heard=None):
+    """One answer from the first step to the last in WHOLE seconds: a slow one cannot hold on for ever, whatever part of it is slow.
+    heard is told how many bytes have come, each time that some do."""
     said = SimpleQueue()
 
     def work():
@@ -77,7 +80,7 @@ def fetch(call):
             with urllib.request.urlopen(call, timeout=40) as answer:
                 if call.get_method() in ("GET", "HEAD") and answer.status != 200:     # 206 is a part, and what a part leaves out would count as gone
                     raise OSError(f"answers {answer.status}, and only 200 is a whole answer")
-                said.put((whole(answer), None))
+                said.put((whole(answer, heard), None))
         except Exception as error:
             said.put((None, error))
     threading.Thread(target=work, daemon=True).start()
@@ -101,7 +104,7 @@ def pause(error, turn):
         return min(60, 2 * 2 ** turn)
 
 
-def get(url, tries=4, method="GET", until=0):
+def get(url, tries=4, method="GET", until=0, heard=None):
     """What an address answers, None when it is not there. 429 and 503 say "not now": up to the moment `until` they cost no try."""
     head = {"User-Agent": "impossible-drift", "Cache-Control": "no-cache"}
     turn = busy = 0
@@ -110,7 +113,7 @@ def get(url, tries=4, method="GET", until=0):
             call = urllib.request.Request(url, headers=head, method=method)     # a new one each time: urllib leaves its proxy and its redirects in it
             if url.startswith("https://api.github.com/") and os.environ.get("GH_TOKEN"):
                 call.add_unredirected_header("Authorization", "Bearer " + os.environ["GH_TOKEN"])     # an ordinary header goes along to any host an answer sends to
-            return fetch(call)
+            return fetch(call, heard)
         except urllib.error.HTTPError as error:
             if error.code in (404, 410):
                 return None
@@ -319,14 +322,22 @@ def copy(row, repair):
                 left.append(faults[-1])
     if not repair or links:     # a list with a link in it is not taken, no part of it
         return faults, [], faults
-    stock, new, came, told_at = Stock(row["name"], {there[source][0] for source in fetch.values()}), {}, {}, 0
+    stock, new, came, again, told_at = Stock(row["name"], {there[source][0] for source in fetch.values()}), {}, {}, 0, [time.monotonic()]
+
+    def count(more="", now=False):
+        """How far it is, once a second at most."""
+        if now or time.monotonic() - told_at[0] >= 1:
+            told_at[0] = time.monotonic()
+            tell(f"{row['name']}: {len(new)} of {len(fetch)} files" + (f", {again} of them kept from a run before" if again else "") + more)
     for here, source in fetch.items():
-        name = there[source][0]
+        name, start = there[source][0], time.monotonic()
         if name not in came and (data := stock.take(name)) is not None:
             came[name] = data
+            again += 1
         for place in (commit, "main") if name not in came else ():     # a file that goes to two places comes once
             try:
-                data = get(f"https://raw.githubusercontent.com/{row['owner']}/{place}/{quote(source)}")
+                data = get(f"https://raw.githubusercontent.com/{row['owner']}/{place}/{quote(source)}",
+                           heard=lambda size: count(f", {size / 1024:.0f} KB of the next at {size / 1024 / max(.001, time.monotonic() - start):.0f} KB a second"))
             except Unreachable:
                 tell(f"{row['name']}: broke off after {len(new)} of {len(fetch)} files" + (", and the next repair asks only for the rest" if stock.open else ""))
                 raise
@@ -337,9 +348,7 @@ def copy(row, repair):
         if name not in came:
             raise Unreachable(f"{source}: what came is not what the owner lists")
         new[here] = came[name]
-        if len(new) == len(fetch) or time.monotonic() - told_at >= 1:
-            told_at = time.monotonic()
-            tell(f"{row['name']}: {len(new)} of {len(fetch)} files")
+        count(now=len(new) in (1, len(fetch)))
 
     def still(here, owner=None):
         """Looked at again before it is touched: somebody may have worked on it while the files came."""
